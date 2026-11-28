@@ -62,3 +62,28 @@ No published station exists for Jabal Shams, Jabal Abyad or Ashkharah; those are
 3. Fill `crop_requirements.csv` (`t_min, t_opt_low, t_opt_high, t_max, season_days_min/max`) from EcoCrop for those crops — the numbers behind the scores — as `draft`.
 4. Map the 9 zones to `wilayats.csv` (a `zone` column or a new `climate_zones.csv` table) and store per-zone scores in a new table only after the owner agrees on the schema.
 5. Run `python3 -m data.validate data/` and the tests; nothing goes `published` until the owner reviews it (`reviewed_by`, `reviewed_at`).
+
+## Integration status (2026-11-28, Claude Code)
+
+| Step | Done | Notes |
+|---|---|---|
+| 1 Sources | ✅ | `fao_wca2010` (FAO WCA 2010 Vol. 1, App. 4 ICC; reliability 3), `climates_to_travel` (reliability 1), `nasa_power` (reliability 2) added to `data/sources.csv`. |
+| 2 Crops | ✅ | **143 crops** with overall class "عالية" added to `crops.csv` as `draft` by `integrate.py`. `source_id=fao_wca2010`; `source_page` names the ICC code, sub-group and the zones scoring ≥ 75. |
+| 3 Requirements | ✅ | One `crop_requirements.csv` row per new crop, `draft`, `source_id=ecocrop_openclim`, filled from `EcoCrop_DB.csv` with the mapping in `data/SOURCES_NOTES.md`. `ece_*` and `chill_hours_min` empty. |
+| 4 Zones | ⏸ | Waits for the owner to agree the schema (a `zone` column in `wilayats.csv` or a `climate_zones.csv` table). |
+| 5 Validate / tests | ✅ | `python3 -m data.validate data/` OK; pytest and Flutter tests pass; `app/assets/seed/knowledge.json` regenerated. The app shows published rows only, so drafts stay hidden until review. |
+
+Re-run: `python3 -I data/research/2026-11-28-claude-chat/integrate.py <EcoCrop_DB.csv> --write` on a clean
+checkout of the two CSVs. `integration_report.txt` lists each of the 114 skipped rows and why:
+
+- **already in `crops.csv`** (same species, Arabic name or EcoCrop record): e.g. tomato, alfalfa, all grape and onion rows.
+- **merged** into one crop of the same species (categories combined): e.g. maize grain/silage/sweet → `corn` (cereal|forage); beetroot/chard/fodder beet → `red_beet`; clover seed/fodder → `clover_fodder`.
+- **no schema category** (54 rows: fibre, annual oilseeds such as sesame and sunflower seed, sugar, beverages, tobacco, rubber, "other") — needs an owner decision on a new category (e.g. `industrial`). Groundnut and soybean went in as `legume`; olive as `fruit`; argan, jojoba and oil palm as `tree`.
+- **no EcoCrop record in the OpenCLIM copy**: molokhia (*Corchorus olitorius*), mushroom, mixed grain.
+- **opium poppy**: excluded, cultivation is prohibited in Oman.
+
+Review items for the owner: (a) 15 rows named only by genus in the FAO list got a species chosen in
+`integrate.py` (`GENUS_CHOICE`, e.g. oats → *Avena sativa*, zucchini → *Cucurbita pepo*), and 6 misspelt names
+were mapped (`ALIASES`); both are stated in each row's `source_page`. (b) Rows scored with a related
+species' parameters say so in `source_page` (e.g. sidr *Ziziphus spina-christi* uses *Z. mauritiana*).
+(c) The suitability is temperature-only with irrigation assumed — not soil, salinity or water.

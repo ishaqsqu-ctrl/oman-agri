@@ -137,3 +137,11 @@ The app shows these on the crop detail screen ("Monthly crop coefficient"), mont
 **Still no data** (owner found no usable peer-reviewed value):
 - **garlic, okra:** Kc found (garlic FAO-56 0.7 / 1.00 / 0.70; okra Awari et al. 2023, Parbhani, 0.64 / 1.07 / 1.33 / 0.86) but no stage lengths, and the app needs all four stages.
 - **fenugreek, turmeric, Rhodes grass, frankincense, henna, bougainvillea, damask rose:** no measured Kc. For Rhodes grass in Oman, Mazahrih et al. (Grassland Science, DOI 10.1111/grs.12120) report 12 cuts in 514 days (≈43 days per cycle) without Kc.
+
+## Draft crops from the research package of 2026-11-28
+
+143 crops added as `draft` by `data/research/2026-11-28-claude-chat/integrate.py` (see that folder's
+README for selection, merges and skips). `crops.csv`: names and category from the FAO WCA 2010 crop
+list as translated in the package (`source_id=fao_wca2010`), `lifecycle` from EcoCrop as above.
+`crop_requirements.csv`: EcoCrop fields with the mapping above (`source_id=ecocrop_openclim`), the
+EcoPortCode in `source_page`. Not one of these rows is reviewed; none is published.

@@ -6,6 +6,7 @@ from data.import_db import import_dir
 from data.validate import validate_dir
 
 DATA = Path(__file__).resolve().parents[1]
+# The reviewed core set; the research package of 2026-11-28 adds draft crops beside it.
 CROP_IDS = {
     "tomato", "cucumber", "onion", "potato", "watermelon", "garlic", "cowpea", "wheat_omani",
     "alfalfa", "date_palm", "lime_omani", "banana", "pomegranate", "turmeric", "damask_rose",
@@ -21,8 +22,9 @@ def test_seed_validates():
 
 def test_seed_import_crops_and_requirements(db):
     counts = import_dir(DATA, db)
-    assert counts["crops"] == 32
-    assert {r[0] for r in db.execute("select id from crops")} == CROP_IDS
+    assert counts["crops"] >= 32
+    assert {r[0] for r in db.execute("select id from crops where status = 'published'")} == CROP_IDS
+    assert db.execute("select count(*) from crops where status not in ('published', 'draft')").fetchone()[0] == 0
     missing = db.execute(
         "select id from crops c where not exists "
         "(select 1 from crop_requirements r where r.crop_id = c.id)").fetchall()

@@ -1,0 +1,116 @@
+selected 143 crops; skipped 114
+  skip جزر علفي: already in crops.csv
+  skip حشيشة الرودس: already in crops.csv
+  skip حشيشة السودان: already in crops.csv
+  skip حناء: already in crops.csv
+  skip برسيم حجازي (بذور): already in crops.csv
+  skip برسيم حجازي (علف): already in crops.csv
+  skip حلبة: already in crops.csv
+  skip فول أخضر: already in crops.csv
+  skip فول جاف: already in crops.csv
+  skip لوبيا (حبوب): already in crops.csv
+  skip لوبيا خضراء: already in crops.csv
+  skip فلفل جاف: already in crops.csv
+  skip فلفل حار جاف: already in crops.csv
+  skip فلفل حار طازج: already in crops.csv
+  skip فلفل حلو: already in crops.csv
+  skip كركم: already in crops.csv
+  skip تبغ: no schema category for «تبغ» (owner decision)
+  skip بطاطس: already in crops.csv
+  skip خليط حبوب: no EcoCrop record for Mixture of Triticum spp. in the OpenCLIM copy
+  skip ذرة المكانس: already in crops.csv
+  skip ذرة المكانس (دخن): already in crops.csv
+  skip ذرة رفيعة (دُرّة): already in crops.csv
+  skip ذرة رفيعة (ذرة غينيا): already in crops.csv
+  skip ذرة رفيعة سكرية: already in crops.csv
+  skip قمح: already in crops.csv
+  skip باذنجان: already in crops.csv
+  skip بامية: already in crops.csv
+  skip بذور البصل: already in crops.csv
+  skip بصل أخضر: already in crops.csv
+  skip بصل جاف: already in crops.csv
+  skip بطيخ (جح): already in crops.csv
+  skip ثوم أخضر: already in crops.csv
+  skip ثوم جاف: already in crops.csv
+  skip جزر: already in crops.csv
+  skip خيار: already in crops.csv
+  skip شمام (كنتالوب): already in crops.csv
+  skip طماطم: already in crops.csv
+  skip فطر (عيش الغراب): no EcoCrop record for Agaricus bisporus in the OpenCLIM copy
+  skip ملوخية: no EcoCrop record for Corchorus olitorius in the OpenCLIM copy
+  skip خشخاش الأفيون: opium poppy: cultivation is prohibited in Oman
+  skip باباي: already in crops.csv
+  skip رمان: already in crops.csv
+  skip عنب: already in crops.csv
+  skip عنب للزبيب: already in crops.csv
+  skip عنب للنبيذ: already in crops.csv
+  skip عنب مائدة: already in crops.csv
+  skip موز: already in crops.csv
+  skip مانجو: already in crops.csv
+  skip تمر (نخيل): already in crops.csv
+  skip ليمون حامض (ليمون عُماني): already in crops.csv
+  skip أكاسيا سوداء (تانين): no schema category for «محاصيل أخرى» (owner decision)
+  skip سترونيلا: no schema category for «محاصيل أخرى» (owner decision)
+  skip فوفل (جوز التنبول): no schema category for «محاصيل أخرى» (owner decision)
+  skip نيلة: no schema category for «محاصيل أخرى» (owner decision)
+  skip نخيل البلميرا: no schema category for «محاصيل أخرى» (owner decision)
+  skip أورينا (جوت الكونغو): no schema category for «محاصيل ألياف» (owner decision)
+  skip بذرة القطن: no schema category for «محاصيل ألياف» (owner decision)
+  skip جوت: no schema category for «محاصيل ألياف» (owner decision)
+  skip رامي: no schema category for «محاصيل ألياف» (owner decision)
+  skip سيزال: no schema category for «محاصيل ألياف» (owner decision)
+  skip فيكه (ألياف): no schema category for «محاصيل ألياف» (owner decision)
+  skip قطن (ألياف): no schema category for «محاصيل ألياف» (owner decision)
+  skip قنب (ألياف): no schema category for «محاصيل ألياف» (owner decision)
+  skip قنب الشمس: no schema category for «محاصيل ألياف» (owner decision)
+  skip كابوك: no schema category for «محاصيل ألياف» (owner decision)
+  skip كتان (ألياف): no schema category for «محاصيل ألياف» (owner decision)
+  skip كتان زيتي (بذر الكتان): no schema category for «محاصيل ألياف» (owner decision)
+  skip كتان نيوزيلندي: no schema category for «محاصيل ألياف» (owner decision)
+  skip كتان نيوزيلندي: no schema category for «محاصيل ألياف» (owner decision)
+  skip كناف: no schema category for «محاصيل ألياف» (owner decision)
+  skip هينيكين (ألياف): no schema category for «محاصيل ألياف» (owner decision)
+  skip أباكا (قنب مانيلا): no schema category for «محاصيل ألياف» (owner decision)
+  skip قنب مانيلا: no schema category for «محاصيل ألياف» (owner decision)
+  skip بن (قهوة): no schema category for «محاصيل المشروبات» (owner decision)
+  skip شاي: no schema category for «محاصيل المشروبات» (owner decision)
+  skip كاكاو: no schema category for «محاصيل المشروبات» (owner decision)
+  skip متة: no schema category for «محاصيل المشروبات» (owner decision)
+  skip بذر الكتان: no schema category for «محاصيل زيتية» (owner decision)
+  skip بذور الخشخاش: no schema category for «محاصيل زيتية» (owner decision)
+  skip بذور القنب: no schema category for «محاصيل زيتية» (owner decision)
+  skip جوز الهند: no schema category for «محاصيل زيتية» (owner decision)
+  skip خردل: no schema category for «محاصيل زيتية» (owner decision)
+  skip خروع: no schema category for «محاصيل زيتية» (owner decision)
+  skip دوار الشمس (بذور زيتية): no schema category for «محاصيل زيتية» (owner decision)
+  skip سمسم: no schema category for «محاصيل زيتية» (owner decision)
+  skip عصفر (قرطم): no schema category for «محاصيل زيتية» (owner decision)
+  skip كولزا (لفت زيتي): no schema category for «محاصيل زيتية» (owner decision)
+  skip نيجر (نوك): no schema category for «محاصيل زيتية» (owner decision)
+  skip بنجر سكري: no schema category for «محاصيل سكرية» (owner decision)
+  skip بنجر سكري (بذور): no schema category for «محاصيل سكرية» (owner decision)
+  skip شمندر أحمر: no schema category for «محاصيل سكرية» (owner decision)
+  skip قصب السكر (سكر أو كحول): no schema category for «محاصيل سكرية» (owner decision)
+  skip قصب السكر (للسقوف): no schema category for «محاصيل سكرية» (owner decision)
+  skip مطاط: no schema category for «مطاط» (owner decision)
+  skip سلق: merged into «شمندر أحمر» (same species)
+  skip شمندر علفي: merged into «شمندر أحمر» (same species)
+  skip بنجر سكري (علف): merged into «شمندر أحمر» (same species)
+  skip دريس فول الصويا: merged into «فول الصويا» (same species)
+  skip ذرة عادية: merged into «ذرة صفراء (حبوب)» (same species)
+  skip ذرة هجينة: merged into «ذرة صفراء (حبوب)» (same species)
+  skip ذرة حلوة (خضار): merged into «ذرة صفراء (حبوب)» (same species)
+  skip ذرة صفراء (سيلاج): merged into «ذرة صفراء (حبوب)» (same species)
+  skip لفت سويدي (علف): merged into «لفت سويدي» (same species)
+  skip لفت علفي: merged into «لفت» (same species)
+  skip برسيم (بذور): merged into «برسيم (علف)» (same species)
+  skip شوفان (علف): merged into «شوفان (حبوب)» (same species)
+  skip بازلاء خضراء: merged into «بازلاء جافة» (same species)
+  skip فاصوليا خضراء: merged into «فاصوليا جافة» (same species)
+  skip بطاطا حلوة: merged into «بطاطا حلوة» (same species)
+  skip قلقاس (تانيا): merged into «قلقاس (إيدو)» (same species)
+  skip دخن الرماح: merged into «دخن لؤلؤي (باجرا)» (same species)
+  skip كرنب أبو ركبة: merged into «بروكلي» (same species)
+  skip هندباء ورقية: merged into «هندباء» (same species)
+  skip توت (لدودة القز): merged into «توت (ثمار)» (same species)
+written
