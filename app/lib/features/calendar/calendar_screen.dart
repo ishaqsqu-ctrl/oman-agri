@@ -76,6 +76,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           starts: starts,
           onMonth: (m) => setState(() => _month = m),
           onSelect: (d) => setState(() => _selected = d),
+          onToday: () => setState(() {
+            _month = DateTime(today.year, today.month);
+            _selected = today;
+          }),
         ),
         const SizedBox(height: 16),
         _Card(
@@ -98,7 +102,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               : next.isEmpty
                   ? Text(l10n.calendarNoEventsDay,
                       style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.outline))
-                  : Column(children: [for (final e in next) _EventRow(event: e, today: today, showDate: true)]),
+                  : Column(children: [
+                      for (var i = 0; i < next.length; i++)
+                        _TimelineRow(event: next[i], today: today, first: i == 0, last: i == next.length - 1),
+                    ]),
         ),
         const SizedBox(height: 16),
         Padding(
@@ -122,25 +129,82 @@ class _TodayCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final h = hijriOf(today, lang, starts);
+    final hDay = omaniHijri(today, starts).day;
+    final muted = theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.outline);
+    Widget side(String label, String day, String rest, {Widget? art}) => Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: muted),
+            const SizedBox(height: 2),
+            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              Text(day,
+                  style: theme.textTheme.displayMedium?.copyWith(color: theme.colorScheme.primary, height: 1.05)),
+              if (art != null) ...[const SizedBox(width: 10), art],
+            ]),
+            Text(rest, style: theme.textTheme.titleSmall),
+          ]),
+        );
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(24),
-      ),
+      key: const ValueKey('calendar-today'),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+      decoration: sectionDecoration(context, color: theme.colorScheme.primaryContainer.withValues(alpha: 0.5)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(latinDigits(DateFormat.EEEE(lang).format(today)),
-            style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.primary)),
-        Text(latinDigits(DateFormat.yMMMMd(lang).format(today)), style: theme.textTheme.headlineMedium),
-        const SizedBox(height: 4),
-        Text('${h.day} ${h.month} ${h.year} ${l10n.calendarHijriSuffix}',
-            style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.primary)),
-        const SizedBox(height: 8),
+        Text(latinDigits(DateFormat.EEEE(lang).format(today)), style: theme.textTheme.titleMedium),
+        const SizedBox(height: 10),
+        IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            side(l10n.calendarGregorian, '${today.day}',
+                latinDigits('${DateFormat.MMMM(lang).format(today)} ${today.year}')),
+            VerticalDivider(width: 24, color: theme.colorScheme.outlineVariant),
+            side(
+              l10n.calendarHijri,
+              '$hDay',
+              '${h.month} ${h.year} ${l10n.calendarHijriSuffix}',
+              art: Semantics(
+                label: l10n.calendarMoonAge(hDay),
+                child: SizedBox(width: 28, height: 28, child: CustomPaint(painter: _MoonPainter(hDay, dark: theme.brightness == Brightness.dark))),
+              ),
+            ),
+          ]),
+        ),
+        const SizedBox(height: 10),
         Text(h.official ? l10n.calendarHijriOfficial : l10n.calendarHijriNote,
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.65))),
       ]),
     );
   }
+}
+
+/// The moon as it looks on this day of the Hijri month (lunar months begin at
+/// the new crescent, so the day is the moon's age).
+class _MoonPainter extends CustomPainter {
+  _MoonPainter(this.day, {required this.dark});
+  final int day;
+  final bool dark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.shortestSide / 2;
+    final c = size.center(Offset.zero);
+    final lit = dark ? const Color(0xFFF4F1E4) : const Color(0xFFE2B455);
+    final shadow = dark ? const Color(0xFF2B3A34) : const Color(0xFFC9D2C6);
+    // Phase 0 new .. 0.5 full .. 1 new. A shadow disc slides off the moon
+    // while it waxes (light grows from the right) and back on as it wanes.
+    final p = ((day - 1) / 29.5).clamp(0.0, 1.0);
+    final dx = p < 0.5 ? -2 * r * (p / 0.5) : 2 * r * (1 - (p - 0.5) / 0.5);
+    final disc = Path()..addOval(Rect.fromCircle(center: c, radius: r));
+    canvas.save();
+    canvas.clipPath(disc);
+    canvas.drawCircle(c, r, Paint()..color = lit);
+    canvas.drawCircle(c.translate(dx, 0), r * 1.02, Paint()..color = shadow);
+    canvas.restore();
+    canvas.drawCircle(c, r, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = lit.withValues(alpha: 0.8));
+  }
+
+  @override
+  bool shouldRepaint(covariant _MoonPainter o) => o.day != day || o.dark != dark;
 }
 
 class _MonthGrid extends StatelessWidget {
@@ -153,7 +217,9 @@ class _MonthGrid extends StatelessWidget {
     required this.starts,
     required this.onMonth,
     required this.onSelect,
+    this.onToday,
   });
+  final VoidCallback? onToday;
   final DateTime month, today, selected;
   final Set<DateTime> marked;
   final String lang;
@@ -191,6 +257,12 @@ class _MonthGrid extends StatelessWidget {
             child: Column(children: [
               Text(latinDigits(DateFormat.yMMMM(lang).format(month)), style: theme.textTheme.titleMedium),
               Text(hRange, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+              if (onToday != null && (month.year != today.year || month.month != today.month))
+                TextButton(
+                  style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                  onPressed: onToday,
+                  child: Text(l10n.calendarJumpToday),
+                ),
             ]),
           ),
           IconButton(
@@ -252,10 +324,11 @@ class _DayCell extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final fg = isSelected ? scheme.onPrimary : scheme.onSurface;
+    final weekend = date.weekday == DateTime.friday || date.weekday == DateTime.saturday;
     return Padding(
       padding: const EdgeInsets.all(2),
       child: Material(
-        color: isSelected ? scheme.primary : Colors.transparent,
+        color: isSelected ? scheme.primary : (weekend ? scheme.surfaceContainerLow : Colors.transparent),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: isToday && !isSelected ? BorderSide(color: scheme.primary, width: 1.5) : BorderSide.none,
@@ -354,6 +427,48 @@ class _EventRow extends StatelessWidget {
           ),
         ]),
       ),
+    );
+  }
+}
+
+/// An upcoming event on a vertical line: the date at the start, the event beside it.
+class _TimelineRow extends StatelessWidget {
+  const _TimelineRow({required this.event, required this.today, required this.first, required this.last});
+  final FarmEvent event;
+  final DateTime today;
+  final bool first, last;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final tint = cropTint(event.crop, dark: theme.brightness == Brightness.dark);
+    final line = theme.colorScheme.outlineVariant;
+    return IntrinsicHeight(
+      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        SizedBox(
+          width: 44,
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text('${event.date.day}', style: theme.textTheme.titleMedium?.copyWith(color: tint.deep, height: 1.1)),
+            Text(latinDigits(DateFormat.MMM(lang).format(event.date)),
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelSmall),
+          ]),
+        ),
+        SizedBox(
+          width: 18,
+          child: Column(children: [
+            Expanded(child: Container(width: 2, color: first ? Colors.transparent : line)),
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(color: tint.deep, shape: BoxShape.circle),
+            ),
+            Expanded(child: Container(width: 2, color: last ? Colors.transparent : line)),
+          ]),
+        ),
+        const SizedBox(width: 6),
+        Expanded(child: _EventRow(event: event, today: today, showDate: true)),
+      ]),
     );
   }
 }

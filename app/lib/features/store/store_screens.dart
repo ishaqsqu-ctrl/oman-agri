@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/terrace_header.dart';
+import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/core/config.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
@@ -61,6 +62,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     if (!ref.watch(hasBackendProvider)) {
       return TabPage(header: header, children: [
         _Notice(icon: Icons.wifi_off_rounded, title: l10n.storeOfflineTitle, text: l10n.storeNeedsInternet),
+        const _WhatYouFind(),
       ]);
     }
     final regions = _regions(ref);
@@ -139,8 +141,10 @@ class _OwnerCta extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
-      decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(20)),
+      decoration: sectionDecoration(context, color: theme.colorScheme.primaryContainer.withValues(alpha: 0.5)),
       child: Row(children: [
+        Icon(Icons.add_business_outlined, color: theme.colorScheme.primary),
+        const SizedBox(width: 10),
         Expanded(child: Text(l10n.storeOwnerCta, style: theme.textTheme.titleSmall)),
         const SizedBox(width: 8),
         FilledButton(onPressed: () => context.push('/store/mine'), child: Text(l10n.storeRegisterButton)),
@@ -160,7 +164,10 @@ class _ShopCard extends StatelessWidget {
     return Pressable(
       child: Material(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(24),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.tile),
+          side: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           splashFactory: NoSplash.splashFactory,
@@ -171,17 +178,29 @@ class _ShopCard extends StatelessWidget {
               Container(
                 width: 52,
                 height: 52,
-                decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(16)),
-                child: Icon(Icons.storefront, color: theme.colorScheme.primary),
+                decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, shape: BoxShape.circle),
+                alignment: Alignment.center,
+                child: Text(
+                  shop.name.characters.isEmpty ? '?' : shop.name.characters.first,
+                  style: theme.textTheme.headlineMedium?.copyWith(color: theme.colorScheme.secondary, height: 1),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(shop.name, style: theme.textTheme.titleMedium),
                   if (place.isNotEmpty)
-                    Text(place, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                    Row(children: [
+                      Icon(Icons.place_outlined, size: 14, color: theme.colorScheme.outline),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(place, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                      ),
+                    ]),
                 ]),
               ),
+              Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                  color: theme.colorScheme.outline),
             ]),
           ),
         ),
@@ -717,6 +736,41 @@ class _ProductDialogState extends State<_ProductDialog> {
           child: Text(l10n.save),
         ),
       ],
+    );
+  }
+}
+
+/// What the store offers, shown while it cannot load.
+class _WhatYouFind extends StatelessWidget {
+  const _WhatYouFind();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    Widget row(IconData icon, String text) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, shape: BoxShape.circle),
+              child: Icon(icon, size: 20, color: theme.colorScheme.primary),
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: Text(text, style: theme.textTheme.bodyMedium)),
+          ]),
+        );
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      decoration: sectionDecoration(context),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(l10n.storeWhatTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 4),
+        row(Icons.storefront_outlined, l10n.storeFeatShops),
+        row(Icons.sell_outlined, l10n.storeFeatPrices),
+        row(Icons.call_outlined, l10n.storeFeatContact),
+      ]),
     );
   }
 }

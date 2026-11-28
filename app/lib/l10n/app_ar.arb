@@ -682,5 +682,23 @@
         "type": "String"
       }
     }
-  }
+  },
+  "mapLayerTerrain": "التضاريس",
+  "unitMeters": "م",
+  "calendarJumpToday": "اليوم",
+  "calendarGregorian": "ميلادي",
+  "calendarHijri": "هجري",
+  "calendarMoonAge": "عمر القمر {n} يوم",
+  "storeWhatTitle": "ماذا ستجد في المتجر",
+  "storeFeatShops": "محلات المستلزمات الزراعية في ولايتك",
+  "storeFeatPrices": "منتجاتها وأسعارها",
+  "storeFeatContact": "الاتصال بالمحل أو مراسلته بواتساب مباشرة",
+  "@calendarMoonAge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mapZoomHint": "كبّر الخريطة بإصبعين لترى أسماء كل الولايات."
 }

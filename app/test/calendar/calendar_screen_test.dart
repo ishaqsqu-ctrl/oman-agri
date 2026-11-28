@@ -62,8 +62,12 @@ void main() {
   testWidgets('today shows Gregorian and Umm al-Qura dates, with the sighting note', (tester) async {
     await _pump(tester);
     final h = HijriCalendar.fromDate(DateTime(2026, 11, 5));
-    expect(find.text('${h.hDay} ${hijriMonthName(h.hMonth, 'ar')} ${h.hYear} هـ'), findsOneWidget);
-    expect(find.text('5 نوفمبر 2026'), findsOneWidget); // 0–9 digits, as in the rest of the app
+    final today = find.byKey(const ValueKey('calendar-today'));
+    expect(find.descendant(of: today, matching: find.text('${h.hDay}')), findsOneWidget);
+    expect(find.descendant(of: today, matching: find.text('${hijriMonthName(h.hMonth, 'ar')} ${h.hYear} هـ')),
+        findsOneWidget);
+    expect(find.descendant(of: today, matching: find.text('5')), findsOneWidget);
+    expect(find.descendant(of: today, matching: find.text('نوفمبر 2026')), findsOneWidget); // 0–9 digits
     expect(find.textContaining('أم القرى'), findsOneWidget);
     expect(find.textContaining('الإعلان الرسمي'), findsNothing);
     expect(find.text('أضف محاصيلك في «مزرعتي» لترى هنا مواعيد مراحل نموها وحصادها.'), findsOneWidget);
@@ -86,7 +90,9 @@ void main() {
     await _pump(tester, starts: [
       HijriStart(year: 1448, month: 5, startsOn: DateTime(2026, 10, 13), source: 'test'),
     ]);
-    expect(find.text('24 جمادى الأولى 1448 هـ'), findsOneWidget);
+    final today = find.byKey(const ValueKey('calendar-today'));
+    expect(find.descendant(of: today, matching: find.text('24')), findsOneWidget);
+    expect(find.descendant(of: today, matching: find.text('جمادى الأولى 1448 هـ')), findsOneWidget);
     expect(find.text('حسب الإعلان الرسمي لبداية الشهر في سلطنة عُمان.'), findsOneWidget);
   });
 }

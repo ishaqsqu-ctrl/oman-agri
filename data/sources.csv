@@ -16,3 +16,6 @@ maf1990_soilmap,"General Soil Map of the Sultanate of Oman (soil atlas, 56 map s
 fao_wca2010,"A system of integrated agricultural censuses and surveys, Vol. 1: World Programme for the Census of Agriculture 2010 — Appendix 4, Indicative Crop Classification (ICC)",FAO,2005,https://www.fao.org/4/a0135e/a0135e.pdf,fao,3
 climates_to_travel,"Climates to Travel — station climate normals 1991–2020 (Muscat, Sohar, Sur, Masirah, Nizwa, Buraimi, Thumrait, Salalah, Saiq, Qairoon Hairiti, Khasab)",Climates to Travel,,https://www.climatestotravel.com/,other,1
 nasa_power,"NASA POWER — Prediction Of Worldwide Energy Resources, daily meteorology (MERRA-2), 2001–2025",NASA Langley Research Center,,https://power.larc.nasa.gov/,dataset,2
+geonames,"GeoNames gazetteer, cities1000 extract (towns of 1000+ people) — read from the lutangar/cities.json mirror",GeoNames,,https://www.geonames.org/,dataset,2
+natural_earth,"Natural Earth 1:10m Cultural and Physical vectors (populated places, geography regions)",Natural Earth,,https://www.naturalearthdata.com/,dataset,2
+geoboundaries_adm2,"geoBoundaries OMN ADM2 (wilayats, 2020) — from Oman National Geographic Structure, NCSI; licence: direct permission to geoBoundaries",geoBoundaries (William & Mary geoLab),2020,https://www.geoboundaries.org/,dataset,2

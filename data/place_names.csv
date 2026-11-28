@@ -1,0 +1,68 @@
+kind,id,name_ar,name_en,lat,lon,rank,elevation,source_id,source_page
+wilayat,muscat,مسقط,Muscat,23.5841,58.4078,1,,geonames,cities1000: Muscat
+wilayat,mutrah,مطرح,Mutrah,23.5848,58.5552,2,,geoboundaries_adm2,OMN ADM2 WILAYAT MUTRAH: a point inside the wilayat (not its seat town)
+wilayat,al_amrat,العامرات,Al Amrat,23.3718,58.4802,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AL AMRAT: a point inside the wilayat (not its seat town)
+wilayat,bawshar,بوشر,Bawshar,23.5777,58.3998,2,,geonames,cities1000: Bawshar
+wilayat,as_seeb,السيب,As Seeb,23.6703,58.1891,2,,geonames,cities1000: Seeb
+wilayat,qurayyat,قريات,Qurayyat,23.263,58.9201,2,,geonames,cities1000: Qurayyāt
+wilayat,salalah,صلالة,Salalah,17.015,54.0924,1,,geonames,cities1000: Şalālah
+wilayat,taqah,طاقة,Taqah,17.2166,54.4301,2,,geoboundaries_adm2,OMN ADM2 WILAYAT TAQAH: a point inside the wilayat (not its seat town)
+wilayat,mirbat,مرباط,Mirbat,16.9924,54.6918,2,,natural_earth,ne_10m_populated_places: Mirbat
+wilayat,rakhyut,رخيوت,Rakhyut,16.9176,53.3893,2,,geoboundaries_adm2,OMN ADM2 WILAYAT RAKHYUT: a point inside the wilayat (not its seat town)
+wilayat,thumrayt,ثمريت,Thumrayt,17.67,54.0333,2,,geonames,cities1000: Thamarīt
+wilayat,dalkut,ضلكوت,Dalkut,16.8727,53.0691,2,,geoboundaries_adm2,OMN ADM2 WILAYAT DALKUT: a point inside the wilayat (not its seat town)
+wilayat,al_mazuna,المزيونة,Al Mazuna,17.8384,52.6604,2,,geonames,cities1000: Al Mazyūnah
+wilayat,muqshin,مقشن,Muqshin,19.1128,54.8868,2,,geoboundaries_adm2,OMN ADM2 WILAYAT MUQSHIN: a point inside the wilayat (not its seat town)
+wilayat,shalim_wa_juzur_al_hallaniyat,شليم وجزر الحلانيات,Shalim Wa Juzur Al Hallaniyat,18.212,55.3632,2,,geoboundaries_adm2,OMN ADM2 WILAYAT SHALIM WA JUZOR AL HALLANIYAT: a point inside the wilayat (not its seat town)
+wilayat,sadh,سدح,Sadh,17.2752,54.9374,2,,geoboundaries_adm2,OMN ADM2 WILAYAT SADAH: a point inside the wilayat (not its seat town)
+wilayat,khasab,خصب,Khasab,26.1799,56.2477,1,,geonames,cities1000: Khasab
+wilayat,daba,دبا,Daba,25.6506,56.2652,2,,geonames,cities1000: Mīnā’ Dabā
+wilayat,bukha,بخاء,Bukha,26.0592,56.1128,2,,geoboundaries_adm2,OMN ADM2 WILAYAT BUKHA: a point inside the wilayat (not its seat town)
+wilayat,madha,مدحاء,Madha,25.2836,56.332,2,,geonames,cities1000: Madḩā’
+wilayat,al_buraymi,البريمي,Al Buraymi,24.2509,55.7931,1,,geonames,cities1000: Al Buraymī
+wilayat,mahdah,محضة,Mahdah,24.5329,55.9801,2,,geoboundaries_adm2,OMN ADM2 WILAYAT MAHADAH: a point inside the wilayat (not its seat town)
+wilayat,al_sinainah,السنينة,Al Sinainah,23.6961,55.7982,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AS SUNAYNAH: a point inside the wilayat (not its seat town)
+wilayat,nizwa,نزوى,Nizwa,22.9333,57.5333,1,,geonames,cities1000: Nizwá
+wilayat,bahla,بهلاء,Bahla,22.9789,57.3047,2,,geonames,cities1000: Bahlā’
+wilayat,manah,منح,Manah,22.7277,57.586,2,,geoboundaries_adm2,OMN ADM2 WILAYAT MANAH: a point inside the wilayat (not its seat town)
+wilayat,al_hamra,الحمراء,Al Hamra,23.1599,57.2862,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AL HAMRA: a point inside the wilayat (not its seat town)
+wilayat,adam,ادم,Adam,22.3793,57.5272,2,,geonames,cities1000: Adam
+wilayat,izki,ازكي,Izki,22.9333,57.7667,2,,geonames,cities1000: Izkī
+wilayat,samail,سمائل,Samail,23.2984,57.9531,2,,geonames,cities1000: Samā’il
+wilayat,bid_bid,بدبد,Bid Bid,23.4079,58.1283,2,,geonames,cities1000: Bidbid
+wilayat,sohar,صحار,Sohar,24.3474,56.7094,1,,geonames,cities1000: Sohar
+wilayat,shinas,شناص,Shinas,24.7426,56.467,2,,geonames,cities1000: Shināş
+wilayat,liwa,لوى,Liwa,24.5308,56.563,2,,geonames,cities1000: Liwá
+wilayat,saham,صحم,Saham,24.1722,56.8886,2,,geonames,cities1000: Şaḩam
+wilayat,al_khaburah,الخابورة,Al Khaburah,23.9714,57.0931,2,,geonames,cities1000: Al Khābūrah
+wilayat,as_suwayq,السويق,As Suwayq,23.8494,57.4386,2,,geonames,cities1000: As Suwayq
+wilayat,ar_rustaq,الرستاق,Ar Rustaq,23.3908,57.4244,1,,geonames,cities1000: Rustaq
+wilayat,al_awabi,العوابي,Al Awabi,23.3032,57.5246,2,,geonames,cities1000: Bayt al ‘Awābī
+wilayat,nakhal,نخل,Nakhal,23.3559,57.8309,2,,geoboundaries_adm2,OMN ADM2 WILAYAT NAKHAL: a point inside the wilayat (not its seat town)
+wilayat,wadi_al_maawil,وادي المعاول,Wadi Al Maawil,23.3742,57.7444,2,,geoboundaries_adm2,OMN ADM2 WILAYAT WADI AL MAAWIL: a point inside the wilayat (not its seat town)
+wilayat,barka,بركاء,Barka,23.6787,57.886,2,,geonames,cities1000: Barkā’
+wilayat,al_musanaah,المصنعة,Al Musanaah,23.6677,57.5613,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AL MUSANAAH: a point inside the wilayat (not its seat town)
+wilayat,sur,صور,Sur,22.5667,59.5289,1,,geonames,cities1000: Sur
+wilayat,al_kamil_wa_al_wafi,الكامل والوافي,Al Kamil Wa Al Wafi,22.3386,59.2058,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AL KAMIL WA AL WAFI: a point inside the wilayat (not its seat town)
+wilayat,jaalan_bani_bu_hasan,جعلان بني بو حسن,Jaalan Bani Bu Hasan,21.6994,59.1361,2,,geoboundaries_adm2,OMN ADM2 WILAYAT JAALAN BANI BU HASAN: a point inside the wilayat (not its seat town)
+wilayat,jaalan_bani_bu_ali,جعلان بني بو علي,Jaalan Bani Bu Ali,21.6694,59.3632,2,,geoboundaries_adm2,OMN ADM2 WILAYAT JAALAN BANI BU ALI: a point inside the wilayat (not its seat town)
+wilayat,masirah,مصيرة,Masirah,20.6506,58.8728,2,,geonames,cities1000: Maşīrah
+wilayat,ibra,ابراء,Ibra,22.6906,58.5334,1,,geonames,cities1000: Ibrā’
+wilayat,al_mudaybi,المضيبي,Al Mudaybi,22.1503,58.1062,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AL MUDAYBI: a point inside the wilayat (not its seat town)
+wilayat,bidiyah,بدية,Bidiyah,22.45,58.8,2,,geonames,cities1000: Badīyah
+wilayat,al_qabil,القابل,Al Qabil,22.571,58.6947,2,,geonames,cities1000: Al Qābil
+wilayat,wadi_bani_khalid,وادي بني خالد,Wadi Bani Khalid,22.6545,58.9904,2,,geoboundaries_adm2,OMN ADM2 WILAYAT WADI BANI KHALID: a point inside the wilayat (not its seat town)
+wilayat,dima_wa_at_taiyyin,دماء والطائيين,Dima Wa At Taiyyin,22.9989,58.6441,2,,geoboundaries_adm2,OMN ADM2 WILAYAT DAMA WA AT TAIYIN: a point inside the wilayat (not its seat town)
+wilayat,ibri,عبري,Ibri,23.2257,56.5157,1,,geonames,cities1000: ‘Ibrī
+wilayat,yanqul,ينقل,Yanqul,23.5864,56.5397,2,,geonames,cities1000: Yanqul
+wilayat,dank,ضنك,Dank,23.6979,56.113,2,,geoboundaries_adm2,OMN ADM2 WILAYAT DANK: a point inside the wilayat (not its seat town)
+wilayat,hayma,هيماء,Hayma,19.9593,56.2758,1,,geonames,cities1000: Haymā’
+wilayat,muhut,محوت,Muhut,20.6468,57.9697,2,,geoboundaries_adm2,OMN ADM2 WILAYAT MAHAWT: a point inside the wilayat (not its seat town)
+wilayat,ad_duqm,الدقم,Ad Duqm,19.3459,57.4174,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AD DUQM: a point inside the wilayat (not its seat town)
+wilayat,al_jazer,الجازر,Al Jazer,18.5192,56.2241,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AL JAZIR: a point inside the wilayat (not its seat town)
+cape,rasashsharbatat,رأس شربتات,Ras ash Sharbatat,18.167,56.5582,1,,natural_earth,ne_10m_geography_regions_points: Ras Sharbatat
+cape,rasalhadd,رأس الحد,Ras al Hadd,22.5187,59.7995,1,,natural_earth,ne_10m_geography_regions_points: Ra's al Had
+mountain,jebelshams,جبل شمس,Jebel Shams,23.2369,57.264,1,3035,natural_earth,ne_10m_geography_regions_elevation_points: Jabal Shams
+range_mtn,hajarmountains,جبال الحجر,Al Hajar Mountains,24.2316,56.4025,1,,natural_earth,ne_10m_geography_regions_polys: Al Hajar Mts.
+pen_cape,musandampeninsula,شبه جزيرة مسندم,Musandam Peninsula,25.9769,56.2807,1,,natural_earth,ne_10m_geography_regions_polys: Musandam Peninsula
+desert,wahibasands,رملة آل وهيبة,Wahiba Sands,21.8306,58.7506,1,,natural_earth,ne_10m_geography_regions_polys: Wahiba Sands

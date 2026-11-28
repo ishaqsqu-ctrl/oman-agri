@@ -16,6 +16,7 @@ import 'package:oman_agri/features/crops/ui/crop_art.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/features/map/land_class.dart';
+import 'package:oman_agri/features/map/map_labels.dart';
 import 'package:oman_agri/features/map/site_assessment.dart';
 import 'package:oman_agri/features/map/soil.dart';
 import 'package:oman_agri/features/map/suitability.dart';
@@ -111,7 +112,7 @@ Color suitColor(int score, {required bool dark}) {
   return dark ? const Color(0xFF39433D) : const Color(0xFFE2E5E0);
 }
 
-enum MapLayer { suitability, land, texture, ph, salinity }
+enum MapLayer { suitability, terrain, land, texture, ph, salinity }
 
 Color textureColor(String? t, {required bool dark}) => switch (t) {
       'sand' => const Color(0xFFE9D29A),
@@ -289,7 +290,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         child: Row(children: [
           for (final (l, label, icon) in [
             (MapLayer.suitability, l10n.mapLayerSuit, Icons.eco_outlined),
-            (MapLayer.land, l10n.mapLayerLand, Icons.terrain_outlined),
+            (MapLayer.terrain, l10n.mapLayerTerrain, Icons.landscape_outlined),
+            (MapLayer.land, l10n.mapLayerLand, Icons.grass_outlined),
             (MapLayer.texture, l10n.mapLayerTexture, Icons.grain_rounded),
             (MapLayer.ph, l10n.mapLayerPh, Icons.science_outlined),
             (MapLayer.salinity, l10n.mapLayerSalinity, Icons.opacity_rounded),
@@ -342,8 +344,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             month: _month,
             land: land,
             picked: picked,
+            names: ref.watch(placeNamesProvider).asData?.value ?? const [],
             // Overlays read in the app's direction; the map itself stays north-up.
-            legend: Directionality(textDirection: mapDir, child: _Legend(layer: _layer)),
             hint: picked == null
                 ? Directionality(
                     textDirection: mapDir,
@@ -368,7 +370,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             },
           ),
         ),
+      const SizedBox(height: 10),
+      if (usable || _layer != MapLayer.suitability) _Legend(layer: _layer),
       const SizedBox(height: 8),
+      Text(l10n.mapZoomHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.secondary)),
+      const SizedBox(height: 4),
       Text(l10n.mapModelNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
       const SizedBox(height: 12),
       if (picked != null)
@@ -489,9 +495,10 @@ class _MapCanvas extends StatefulWidget {
       required this.month,
       required this.picked,
       required this.onPick,
-      this.legend,
-      this.hint});
-  final Widget? legend, hint;
+      this.hint,
+      this.names = const []});
+  final Widget? hint;
+  final List<PlaceName> names;
   final MapData data;
   final LandRaster? land;
   final MapLayer layer;
@@ -506,6 +513,21 @@ class _MapCanvas extends StatefulWidget {
 
 class _MapCanvasState extends State<_MapCanvas> {
   final _cache = _RenderCache();
+  final _tc = TransformationController();
+  final _zoom = ValueNotifier<double>(1);
+
+  @override
+  void initState() {
+    super.initState();
+    _tc.addListener(() => _zoom.value = zoomOf(_tc.value));
+  }
+
+  @override
+  void dispose() {
+    _tc.dispose();
+    _zoom.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -528,6 +550,7 @@ class _MapCanvasState extends State<_MapCanvas> {
           child: LayoutBuilder(builder: (context, box) {
             final cw = box.maxWidth / data.cols, ch = box.maxHeight / data.rows;
             final map = InteractiveViewer(
+              transformationController: _tc,
               maxScale: 10,
               child: GestureDetector(
                 onTapUp: (e) {
@@ -536,7 +559,8 @@ class _MapCanvasState extends State<_MapCanvas> {
                   final lat = data.originLat - at.dy / ch * data.cellDeg;
                   w.onPick(data.nearestLand((at.dx / cw).floor(), (at.dy / ch).floor()), lon, lat);
                 },
-                child: RepaintBoundary(
+                child: Stack(children: [
+                  RepaintBoundary(
                   child: CustomPaint(
                     key: const ValueKey('map-canvas'),
                     size: Size(box.maxWidth, box.maxHeight),
@@ -553,30 +577,31 @@ class _MapCanvasState extends State<_MapCanvas> {
                       pickColor: theme.colorScheme.onSurface,
                     ),
                   ),
-                ),
+                  ),
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: CustomPaint(
+                        painter: LabelPainter(
+                          names: w.names,
+                          originLon: data.originLon,
+                          originLat: data.originLat,
+                          cellDeg: data.cellDeg,
+                          cols: data.cols,
+                          rows: data.rows,
+                          zoom: _zoom,
+                          arabic: Localizations.localeOf(context).languageCode == 'ar',
+                          dark: dark,
+                          showLandforms: w.layer == MapLayer.terrain,
+                        ),
+                      ),
+                    ),
+                  ),
+                ]),
               ),
             );
-            // The north-west corner is open sea and Iran: room for the legend.
             // The south-east is the Arabian Sea: room for the hint.
             return Stack(children: [
               Positioned.fill(child: map),
-              if (w.legend != null)
-                Positioned(
-                  left: 10,
-                  top: 10,
-                  width: math.min(170, box.maxWidth * 0.48),
-                  child: IgnorePointer(
-                    child: Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surface.withValues(alpha: 0.9),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: theme.colorScheme.outlineVariant),
-                      ),
-                      child: w.legend,
-                    ),
-                  ),
-                ),
               if (w.hint != null) Positioned(right: 10, bottom: 10, child: IgnorePointer(child: w.hint!)),
             ]);
           }),
@@ -621,6 +646,7 @@ class _MapPainter extends CustomPainter {
         MapLayer.suitability =>
           suitColor(req == null ? 0 : (suitabilityOf(req!, c, plantMonth: month)?.score ?? 0), dark: dark),
         MapLayer.land => null,
+        MapLayer.terrain => terrainColor(c.elev, dark: dark),
         MapLayer.texture => textureColor(textureClass(c.sand, c.clay), dark: dark),
         MapLayer.ph => phColor(c.ph, dark: dark),
         MapLayer.salinity => salinityColor(c.ec, dark: dark),
@@ -809,22 +835,26 @@ class _Legend extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
-    Widget item(Color color, String label) => Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Row(children: [
+    Widget item(Color color, String label) => Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Row(mainAxisSize: MainAxisSize.min, children: [
           Container(
             width: 14,
             height: 14,
             decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(4)),
           ),
           const SizedBox(width: 6),
-          Flexible(child: Text(label, style: theme.textTheme.labelSmall)),
+          Text(label, style: theme.textTheme.labelMedium),
         ]));
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+    return Wrap(spacing: 14, runSpacing: 4, children: [
       ...switch (layer) {
       MapLayer.suitability => [
           item(suitColor(100, dark: dark), l10n.suitHigh),
           item(suitColor(60, dark: dark), l10n.suitMedium),
           item(suitColor(20, dark: dark), l10n.suitLow),
           item(suitColor(0, dark: dark), l10n.suitNone),
+        ],
+      MapLayer.terrain => [
+          for (final (e, label) in [(2400, '> 2000'), (1600, '1200 – 2000'), (900, '600 – 1200'), (350, '200 – 600'), (60, '< 200')])
+            item(terrainColor(e, dark: dark), '$label ${l10n.unitMeters}'),
         ],
       MapLayer.land => [
           item(landColor(LandClass.s1, dark: dark), l10n.landS1),

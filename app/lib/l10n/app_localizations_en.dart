@@ -1215,4 +1215,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get waterSourcesTitle => 'Guidelines and source';
+
+  @override
+  String get mapLayerTerrain => 'Terrain';
+
+  @override
+  String get unitMeters => 'm';
+
+  @override
+  String get calendarJumpToday => 'Today';
+
+  @override
+  String get calendarGregorian => 'Gregorian';
+
+  @override
+  String get calendarHijri => 'Hijri';
+
+  @override
+  String calendarMoonAge(int n) {
+    return 'Moon day $n';
+  }
+
+  @override
+  String get storeWhatTitle => 'What you\'ll find in the store';
+
+  @override
+  String get storeFeatShops => 'Farm supply shops in your wilayat';
+
+  @override
+  String get storeFeatPrices => 'Their products and prices';
+
+  @override
+  String get storeFeatContact => 'Call the shop or message it on WhatsApp';
+
+  @override
+  String get mapZoomHint => 'Pinch to zoom in and see every wilayat\'s name.';
 }

@@ -1203,4 +1203,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get waterSourcesTitle => 'المعايير والمصدر';
+
+  @override
+  String get mapLayerTerrain => 'التضاريس';
+
+  @override
+  String get unitMeters => 'م';
+
+  @override
+  String get calendarJumpToday => 'اليوم';
+
+  @override
+  String get calendarGregorian => 'ميلادي';
+
+  @override
+  String get calendarHijri => 'هجري';
+
+  @override
+  String calendarMoonAge(int n) {
+    return 'عمر القمر $n يوم';
+  }
+
+  @override
+  String get storeWhatTitle => 'ماذا ستجد في المتجر';
+
+  @override
+  String get storeFeatShops => 'محلات المستلزمات الزراعية في ولايتك';
+
+  @override
+  String get storeFeatPrices => 'منتجاتها وأسعارها';
+
+  @override
+  String get storeFeatContact => 'الاتصال بالمحل أو مراسلته بواتساب مباشرة';
+
+  @override
+  String get mapZoomHint => 'كبّر الخريطة بإصبعين لترى أسماء كل الولايات.';
 }

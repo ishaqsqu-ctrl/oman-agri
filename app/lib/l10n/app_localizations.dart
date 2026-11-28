@@ -2173,6 +2173,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المعايير والمصدر'**
   String get waterSourcesTitle;
+
+  /// No description provided for @mapLayerTerrain.
+  ///
+  /// In ar, this message translates to:
+  /// **'التضاريس'**
+  String get mapLayerTerrain;
+
+  /// No description provided for @unitMeters.
+  ///
+  /// In ar, this message translates to:
+  /// **'م'**
+  String get unitMeters;
+
+  /// No description provided for @calendarJumpToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get calendarJumpToday;
+
+  /// No description provided for @calendarGregorian.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميلادي'**
+  String get calendarGregorian;
+
+  /// No description provided for @calendarHijri.
+  ///
+  /// In ar, this message translates to:
+  /// **'هجري'**
+  String get calendarHijri;
+
+  /// No description provided for @calendarMoonAge.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمر القمر {n} يوم'**
+  String calendarMoonAge(int n);
+
+  /// No description provided for @storeWhatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا ستجد في المتجر'**
+  String get storeWhatTitle;
+
+  /// No description provided for @storeFeatShops.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلات المستلزمات الزراعية في ولايتك'**
+  String get storeFeatShops;
+
+  /// No description provided for @storeFeatPrices.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتجاتها وأسعارها'**
+  String get storeFeatPrices;
+
+  /// No description provided for @storeFeatContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتصال بالمحل أو مراسلته بواتساب مباشرة'**
+  String get storeFeatContact;
+
+  /// No description provided for @mapZoomHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كبّر الخريطة بإصبعين لترى أسماء كل الولايات.'**
+  String get mapZoomHint;
 }
 
 class _AppLocalizationsDelegate

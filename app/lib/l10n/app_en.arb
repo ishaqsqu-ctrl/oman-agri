@@ -359,5 +359,16 @@
   "farmWaterStatus": "Irrigation water",
   "farmWaterUntested": "Not tested yet",
   "farmNoHarvestSoon": "No dates yet",
-  "waterSourcesTitle": "Guidelines and source"
+  "waterSourcesTitle": "Guidelines and source",
+  "mapLayerTerrain": "Terrain",
+  "unitMeters": "m",
+  "calendarJumpToday": "Today",
+  "calendarGregorian": "Gregorian",
+  "calendarHijri": "Hijri",
+  "calendarMoonAge": "Moon day {n}",
+  "storeWhatTitle": "What you'll find in the store",
+  "storeFeatShops": "Farm supply shops in your wilayat",
+  "storeFeatPrices": "Their products and prices",
+  "storeFeatContact": "Call the shop or message it on WhatsApp",
+  "mapZoomHint": "Pinch to zoom in and see every wilayat's name."
 }

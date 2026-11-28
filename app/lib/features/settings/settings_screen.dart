@@ -66,7 +66,7 @@ class SettingsScreen extends ConsumerWidget {
               contentPadding: const EdgeInsets.symmetric(horizontal: 8),
               leading: const Icon(Icons.admin_panel_settings_outlined),
               title: Text(l10n.admin),
-              trailing: const Icon(Icons.chevron_left_rounded),
+              trailing: Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded),
               onTap: () => context.push('/admin'),
             ),
           ),
