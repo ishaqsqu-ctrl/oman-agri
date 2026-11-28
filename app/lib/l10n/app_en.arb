@@ -338,5 +338,16 @@
   "siteWinterCold": "Cold winters: mean minimum {v}° in {month}, a risk to sensitive crops",
   "siteMildWinter": "Mild winter (mean minimum {v}° in {month}) suits the vegetable season",
   "siteCropsNow": "Crops whose temperature suits planting in {month}: {crops}",
-  "listSeparator": ", "
+  "listSeparator": ", ",
+  "calendarSubtitle": "Your farm dates in Hijri and Gregorian",
+  "farmSubtitle": "Your crops and their irrigation water in one place",
+  "mapSubtitle": "Pick a crop and a month to see where it suits Oman",
+  "storeSubtitle": "Farm supply shops in your wilayat",
+  "storeOfflineTitle": "The store needs an internet connection",
+  "cropsHeading": "Crops ({n})",
+  "tempBand": "Best temperature {range}°",
+  "settingsSubtitle": "Language and administration",
+  "settingsAbout": "About",
+  "settingsAboutBody": "Crop data from FAO and peer-reviewed sources, reviewed by the project owner before publishing.",
+  "retry": "Try again"
 }

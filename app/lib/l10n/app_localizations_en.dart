@@ -1143,4 +1143,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listSeparator => ', ';
+
+  @override
+  String get calendarSubtitle => 'Your farm dates in Hijri and Gregorian';
+
+  @override
+  String get farmSubtitle =>
+      'Your crops and their irrigation water in one place';
+
+  @override
+  String get mapSubtitle =>
+      'Pick a crop and a month to see where it suits Oman';
+
+  @override
+  String get storeSubtitle => 'Farm supply shops in your wilayat';
+
+  @override
+  String get storeOfflineTitle => 'The store needs an internet connection';
+
+  @override
+  String cropsHeading(int n) {
+    return 'Crops ($n)';
+  }
+
+  @override
+  String tempBand(String range) {
+    return 'Best temperature $range°';
+  }
+
+  @override
+  String get settingsSubtitle => 'Language and administration';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsAboutBody =>
+      'Crop data from FAO and peer-reviewed sources, reviewed by the project owner before publishing.';
+
+  @override
+  String get retry => 'Try again';
 }

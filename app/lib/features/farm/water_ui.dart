@@ -82,7 +82,7 @@ class WaterCard extends ConsumerWidget {
           decoration: BoxDecoration(
             color: theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(24),
-            boxShadow: softShadow(context),
+            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
         );

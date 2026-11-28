@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/core/arabic_normalize.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/core/theme.dart';
@@ -23,44 +24,45 @@ class FarmScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final plantings = ref.watch(farmProvider);
     final crops = {
       for (final c in ref.watch(knowledgeProvider).asData?.value.crops ?? const <Crop>[]) c.id: c
     };
     final shown = [for (final p in plantings) if (crops[p.cropId] != null) p];
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      floatingActionButton: shown.isEmpty
-          ? null
-          : FloatingActionButton.extended(
+    return TabPage(
+      header: TerraceHeader(
+        title: l10n.farmTitle,
+        subtitle: l10n.farmSubtitle,
+        seed: 3,
+        actions: [
+          if (shown.isNotEmpty)
+            IconButton(
+              tooltip: l10n.farmAdd,
+              icon: const Icon(Icons.add_circle_outline_rounded),
               onPressed: () => showAddPlanting(context),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.farmAdd),
             ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
-        children: [
-          if (shown.isEmpty)
-            _Empty(onAdd: () => showAddPlanting(context))
-          else ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-              child: Text(l10n.farmTitle,
-                  style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.primary)),
-            ),
-            for (final p in shown)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: PlantingCard(planting: p, crop: crops[p.cropId]!),
-              ),
-          ],
-          const SizedBox(height: 8),
-          WaterCard(crops: [
-            for (final id in {for (final p in shown) p.cropId}) crops[id]!,
-          ]),
         ],
       ),
+      children: [
+        if (shown.isEmpty)
+          _Empty(onAdd: () => showAddPlanting(context))
+        else ...[
+          for (final p in shown)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: PlantingCard(planting: p, crop: crops[p.cropId]!),
+            ),
+          OutlinedButton.icon(
+            onPressed: () => showAddPlanting(context),
+            icon: const Icon(Icons.add_rounded),
+            label: Text(l10n.farmAdd),
+          ),
+        ],
+        const SizedBox(height: 20),
+        WaterCard(crops: [
+          for (final id in {for (final p in shown) p.cropId}) crops[id]!,
+        ]),
+      ],
     );
   }
 }

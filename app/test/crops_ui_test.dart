@@ -156,7 +156,7 @@ void main() {
     expect(find.text('طماطم'), findsOneWidget);
     expect(find.text('ليمون عُماني'), findsOneWidget);
     expect(find.text('عدس'), findsOneWidget);
-    expect(find.byType(DraftBanner), findsOneWidget);
+    expect(find.byType(DraftBanner, skipOffstage: false), findsOneWidget);
     expect(find.text('مسودة — قيد المراجعة'), findsNothing);
   });
 
@@ -296,15 +296,12 @@ void main() {
     expect(find.textContaining('Crop page 7'), findsOneWidget);
   });
 
-  testWidgets('crop names are centred together under the picture', (tester) async {
+  testWidgets('crop page names the crop over the terraces, the other name beneath', (tester) async {
     await pumpApp(tester, snap: snapshot());
     await tester.tap(find.text('طماطم'));
     await tester.pumpAndSettle();
-    final ar = tester.getRect(find.descendant(
-        of: find.byType(ListView), matching: find.text('طماطم')));
+    final ar = tester.getRect(find.text('طماطم').last);
     final en = tester.getRect(find.text('Tomato'));
-    expect(en.center.dx, moreOrLessEquals(400, epsilon: 2));
-    expect(ar.center.dx, moreOrLessEquals(400, epsilon: 2));
     expect(en.top, greaterThan(ar.bottom - 1));
   });
 

@@ -2047,6 +2047,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'، '**
   String get listSeparator;
+
+  /// No description provided for @calendarSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواعيد مزرعتك بالتاريخين الهجري والميلادي'**
+  String get calendarSubtitle;
+
+  /// No description provided for @farmSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاصيلك وماء ريّها في مكان واحد'**
+  String get farmSubtitle;
+
+  /// No description provided for @mapSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر محصولًا وشهرًا لترى أين يناسب في عُمان'**
+  String get mapSubtitle;
+
+  /// No description provided for @storeSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلات المستلزمات الزراعية في ولايتك'**
+  String get storeSubtitle;
+
+  /// No description provided for @storeOfflineTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتجر يحتاج اتصالًا بالإنترنت'**
+  String get storeOfflineTitle;
+
+  /// No description provided for @cropsHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحاصيل ({n})'**
+  String cropsHeading(int n);
+
+  /// No description provided for @tempBand.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحرارة المثلى {range}°'**
+  String tempBand(String range);
+
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة والإدارة'**
+  String get settingsSubtitle;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن التطبيق'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsAboutBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المحاصيل من الفاو ومصادر محكّمة، يراجعها مالك المشروع قبل نشرها.'**
+  String get settingsAboutBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد المحاولة'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:oman_agri/core/theme.dart';
+import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/crop_art.dart';
@@ -190,11 +190,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final land = ref.watch(landRasterProvider).asData?.value;
     final pickedSuit = (picked != null && usable) ? suitabilityOf(req, picked, plantMonth: _month) : null;
 
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-        child: Text(l10n.mapTitle, style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.primary)),
-      ),
+    return TabPage(header: TerraceHeader(title: l10n.mapTitle, subtitle: l10n.mapSubtitle, seed: 1), children: [
       // Crop picker.
       if (crop != null)
         Material(
@@ -384,7 +380,7 @@ class _MapCanvasState extends State<_MapCanvas> {
         decoration: BoxDecoration(
           color: dark ? const Color(0xFF1B2A30) : const Color(0xFFE3EEF2),
           borderRadius: BorderRadius.circular(24),
-          boxShadow: softShadow(context),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         ),
         clipBehavior: Clip.antiAlias,
         child: AspectRatio(
@@ -733,7 +729,7 @@ class _PlaceCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: softShadow(context),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (suit != null) ...[

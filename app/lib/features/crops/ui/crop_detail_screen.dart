@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oman_agri/core/motion.dart';
+import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
@@ -22,30 +23,19 @@ class CropDetailScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final snap = ref.watch(knowledgeProvider);
     final crop = snap.asData?.value.crops.where((c) => c.id == cropId).firstOrNull;
+    final message = snap.isLoading
+        ? l10n.loading
+        : snap.hasError
+            ? l10n.loadError
+            : l10n.noData;
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        leading: const _BackCircle(),
-      ),
-      body: Column(children: [
-        const DraftBanner(),
-        Expanded(
-          child: snap.when(
-            loading: () => Center(
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const CircularProgressIndicator(),
-                const SizedBox(height: 12),
-                Text(l10n.loading),
-              ]),
-            ),
-            error: (e, _) => Center(child: Text(l10n.loadError)),
-            data: (_) => crop == null
-                ? Center(child: Text(l10n.noData))
-                : _Body(crop: crop),
-          ),
-        ),
-      ]),
+      body: crop == null
+          ? Column(children: [
+              AppBar(leading: const BackButton()),
+              const DraftBanner(),
+              Expanded(child: Center(child: snap.isLoading ? const CircularProgressIndicator() : Text(message))),
+            ])
+          : _Body(crop: crop),
     );
   }
 }
@@ -61,44 +51,60 @@ class _Body extends StatelessWidget {
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
     final notes = isAr ? crop.notesAr : crop.notesEn;
     final tint = cropTint(crop, dark: theme.brightness == Brightness.dark);
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 32),
-      children: [
-        _Header(crop: crop, tint: tint),
-        if (crop.requirements != null)
-          Transform.translate(offset: const Offset(0, -32), child: _Glance(r: crop.requirements!))
-        else
+    final data = DataColors.of(context);
+    final water = CropTint(data.waterSoft, data.water);
+    final other = isAr ? crop.nameEn : crop.nameAr;
+    return CustomScrollView(slivers: [
+      TerraceHeader(
+        title: crop.localizedName(Localizations.localeOf(context)),
+        subtitle: other,
+        seed: crop.id.hashCode % 7,
+        tint: tint.deep,
+        showSettings: false,
+        expandedHeight: 190,
+        leading: const _BackCircle(),
+        actions: [
+          SourceButton(key: const ValueKey('crop-source'), sourceId: crop.meta.sourceId, page: crop.meta.sourcePage),
+        ],
+      ),
+      const SliverToBoxAdapter(child: DraftBanner()),
+      SliverList(
+        delegate: SliverChildListDelegate([
+          _Header(crop: crop, tint: tint),
+          if (crop.requirements != null) _Glance(r: crop.requirements!) else const SizedBox(height: 8),
+          if (notes != null && notes.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+              child: Text(notes, style: theme.textTheme.bodyLarge),
+            ),
           const SizedBox(height: 16),
-        if (notes != null && notes.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-            child: Text(notes, style: theme.textTheme.bodyLarge),
-          ),
-        _Section(
-          title: l10n.waterNeedTitle,
-          icon: Icons.water_drop_outlined,
-          accent: tint.deep,
-          child: crop.stages.isNotEmpty
-              ? _StagesBlock(stages: crop.stages, tint: tint)
-              : crop.kcMonthly.isNotEmpty
-                  ? _MonthlyBlock(months: crop.kcMonthly, tint: tint)
-                  : _NoData(l10n.noData),
-        ),
-        if (crop.stages.isNotEmpty && crop.kcMonthly.isNotEmpty)
           _Section(
-              title: l10n.monthlyKc,
-              icon: Icons.bar_chart,
-              accent: tint.deep,
-              child: _MonthlyBlock(months: crop.kcMonthly, tint: tint)),
-        _Section(
-          title: l10n.requirements,
-          icon: Icons.checklist,
-          accent: tint.deep,
-          plain: true,
-          child: _Requirements(r: crop.requirements, isAr: isAr),
-        ),
-      ],
-    );
+            title: l10n.waterNeedTitle,
+            icon: Icons.water_drop_outlined,
+            accent: water.deep,
+            child: crop.stages.isNotEmpty
+                ? _StagesBlock(stages: crop.stages, tint: water)
+                : crop.kcMonthly.isNotEmpty
+                    ? _MonthlyBlock(months: crop.kcMonthly, tint: water)
+                    : _NoData(l10n.noData),
+          ),
+          if (crop.stages.isNotEmpty && crop.kcMonthly.isNotEmpty)
+            _Section(
+                title: l10n.monthlyKc,
+                icon: Icons.bar_chart_rounded,
+                accent: water.deep,
+                child: _MonthlyBlock(months: crop.kcMonthly, tint: water)),
+          _Section(
+            title: l10n.requirements,
+            icon: Icons.checklist_rounded,
+            accent: tint.deep,
+            plain: true,
+            child: _Requirements(r: crop.requirements, isAr: isAr),
+          ),
+          const SizedBox(height: 24),
+        ]),
+      ),
+    ]);
   }
 }
 
@@ -115,7 +121,8 @@ class _BackCircle extends StatelessWidget {
       );
 }
 
-/// The crop's face: its picture on its own pastel, names centred beneath.
+/// The crop's face under the terraces: its picture on a plot of its colour,
+/// the scientific name and its categories.
 class _Header extends StatelessWidget {
   const _Header({required this.crop, required this.tint});
   final Crop crop;
@@ -126,78 +133,49 @@ class _Header extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final ink = theme.colorScheme.onSurface;
-    final top = MediaQuery.paddingOf(context).top + kToolbarHeight;
-    return Container(
-      decoration: BoxDecoration(
-        color: tint.soft,
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
-      ),
-      padding: EdgeInsets.fromLTRB(20, top - 24, 20, 56),
-      child: Column(children: [
-        CropArt(cropArtAsset(crop), size: 112),
-        const SizedBox(height: 8),
-        // Crop-level facts (names, categories, notes) cite the crop row's source.
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const SizedBox(width: 40),
-          Flexible(
-            child: Text(crop.nameAr,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineMedium?.copyWith(color: ink)),
-          ),
-          SizedBox(
-            width: 40,
-            child: SourceButton(
-                key: const ValueKey('crop-source'),
-                sourceId: crop.meta.sourceId,
-                page: crop.meta.sourcePage),
-          ),
-        ]),
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: Text(crop.nameEn,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium?.copyWith(color: ink.withValues(alpha: 0.7))),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        Container(
+          width: 88,
+          height: 88,
+          decoration: BoxDecoration(color: tint.soft, shape: BoxShape.circle),
+          alignment: Alignment.center,
+          child: Hero(tag: 'crop-art-${crop.id}', child: CropArt(cropArtAsset(crop), size: 58)),
         ),
-        if (crop.scientificName != null && crop.scientificName!.isNotEmpty) ...[
-          const SizedBox(height: 2),
-          // Label and name wrap onto two lines rather than push off-screen.
-          Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text('${l10n.scientificName}: ',
-                  style: theme.textTheme.bodySmall?.copyWith(color: ink.withValues(alpha: 0.6))),
-              Directionality(
-                textDirection: TextDirection.ltr,
-                child: Text(crop.scientificName!,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: ink.withValues(alpha: 0.75), fontStyle: FontStyle.italic)),
-              ),
-            ],
-          ),
-        ],
-        if (crop.categories.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
-            for (final c in crop.categories)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surface.withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(20),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (crop.scientificName != null && crop.scientificName!.isNotEmpty)
+              Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Text('${l10n.scientificName}: ',
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(crop.scientificName!,
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: ink.withValues(alpha: 0.8), fontStyle: FontStyle.italic)),
                 ),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  CropArt(categoryArtAsset(c), size: 16),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(categoryLabel(l10n, c),
-                        style: theme.textTheme.labelMedium?.copyWith(color: tint.deep)),
+              ]),
+            if (crop.categories.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final c in crop.categories)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(color: tint.soft, borderRadius: BorderRadius.circular(20)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      CropArt(categoryArtAsset(c), size: 15),
+                      const SizedBox(width: 5),
+                      Flexible(
+                        child: Text(categoryLabel(l10n, c), style: theme.textTheme.labelMedium?.copyWith(color: tint.deep)),
+                      ),
+                    ]),
                   ),
-                ]),
-              ),
+              ]),
+            ],
           ]),
-        ],
+        ),
       ]),
     );
   }
@@ -223,7 +201,7 @@ class _Glance extends StatelessWidget {
             decoration: BoxDecoration(
               color: theme.colorScheme.surface,
               borderRadius: BorderRadius.circular(20),
-              boxShadow: softShadow(context),
+              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
             ),
             child: Column(children: [
               Icon(icon, color: color, size: 22),
@@ -293,7 +271,7 @@ class _Section extends StatelessWidget {
               decoration: BoxDecoration(
                 color: theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(24),
-                boxShadow: softShadow(context),
+                border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 head,

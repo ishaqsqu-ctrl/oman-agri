@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/locale_controller.dart';
+import 'package:oman_agri/core/terrace_header.dart';
+import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -10,33 +12,76 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final current = ref.watch(localeControllerProvider).languageCode;
     final controller = ref.read(localeControllerProvider.notifier);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.settings)),
-      body: RadioGroup<String>(
-        groupValue: current,
-        onChanged: (v) {
-          if (v != null) controller.setLocale(Locale(v));
-        },
-        child: ListView(
-          children: [
+    Widget section({required String title, required Widget child}) => Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(l10n.language,
-                  style: Theme.of(context).textTheme.titleMedium),
+              padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
+              child: Text(title, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.outline)),
             ),
-            RadioListTile<String>(value: 'ar', title: Text(l10n.arabic)),
-            RadioListTile<String>(value: 'en', title: Text(l10n.english)),
-            const Divider(),
-            ListTile(
+            Material(
+              color: theme.colorScheme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Radii.section),
+                side: BorderSide(color: theme.colorScheme.outlineVariant),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Padding(padding: const EdgeInsets.all(12), child: SizedBox(width: double.infinity, child: child)),
+            ),
+          ]),
+        );
+    return Scaffold(
+      body: TabPage(
+        header: TerraceHeader(
+          title: l10n.settings,
+          subtitle: l10n.settingsSubtitle,
+          seed: 5,
+          showSettings: false,
+          expandedHeight: 170,
+          leading: const BackButton(),
+        ),
+        children: [
+          section(
+            title: l10n.language,
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<String>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(value: 'ar', label: Text(l10n.arabic)),
+                  ButtonSegment(value: 'en', label: Text(l10n.english)),
+                ],
+                selected: {current},
+                onSelectionChanged: (v) => controller.setLocale(Locale(v.first)),
+              ),
+            ),
+          ),
+          section(
+            title: l10n.admin,
+            child: ListTile(
               key: const ValueKey('settings-admin'),
-              leading: const Icon(Icons.admin_panel_settings),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+              leading: const Icon(Icons.admin_panel_settings_outlined),
               title: Text(l10n.admin),
+              trailing: const Icon(Icons.chevron_left_rounded),
               onTap: () => context.push('/admin'),
             ),
-          ],
-        ),
+          ),
+          section(
+            title: l10n.settingsAbout,
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(l10n.appTitle, style: theme.textTheme.titleMedium),
+                const SizedBox(height: 4),
+                Text(l10n.settingsAboutBody, style: theme.textTheme.bodySmall),
+              ]),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -71,12 +71,20 @@ flutter:
   generate: true
 
   fonts:
-    - family: NotoKufiArabic
+    # Display: Reem Kufi (variable, wght 400-700). Text: IBM Plex Sans Arabic. Both SIL OFL 1.1.
+    - family: ReemKufi
       fonts:
-        - asset: assets/fonts/NotoKufiArabic.ttf
-    - family: NotoNaskhArabic
+        - asset: assets/fonts/ReemKufi.ttf
+    - family: IBMPlexSansArabic
       fonts:
-        - asset: assets/fonts/NotoNaskhArabic.ttf
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700
 
   assets:
     - assets/seed/knowledge.json

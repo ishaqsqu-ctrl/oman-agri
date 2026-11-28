@@ -39,6 +39,14 @@ final _snap = KnowledgeSnapshot(
   ],
 );
 
+/// Scrolls until [f] is built, then a little further so it clears the
+/// screen edge and the pinned header.
+Future<void> _reveal(WidgetTester tester, Finder f) async {
+  await tester.scrollUntilVisible(f, 200);
+  await tester.drag(find.byType(Scrollable).first, const Offset(0, -160));
+  await tester.pumpAndSettle();
+}
+
 Future<SharedPreferences> _pump(WidgetTester tester, {Map<String, Object> prefs = const {}, double width = 420}) async {
   tester.view.physicalSize = Size(width, 900);
   tester.view.devicePixelRatio = 1;
@@ -127,7 +135,7 @@ void main() {
     final sp = await _pump(tester, prefs: {
       farmPrefKey: '[{"id":"a","crop_id":"tomato","planted_on":"2026-11-01"},{"id":"b","crop_id":"henna","planted_on":"2026-11-01"}]',
     });
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('water-add')), 200);
+    await _reveal(tester, find.byKey(const ValueKey('water-add')));
     await tester.tap(find.byKey(const ValueKey('water-add')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('water-save')));
@@ -153,7 +161,7 @@ void main() {
 
   testWidgets('an out-of-range pH is refused', (tester) async {
     await _pump(tester);
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('water-add')), 200);
+    await _reveal(tester, find.byKey(const ValueKey('water-add')));
     await tester.tap(find.byKey(const ValueKey('water-add')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('water-ec')), '1.2');

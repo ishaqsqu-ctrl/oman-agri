@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/core/config.dart';
 import 'package:oman_agri/core/motion.dart';
-import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/store/store_repository.dart';
@@ -57,14 +57,10 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context);
-    final title = Padding(
-      padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-      child: Text(l10n.storeTitle, style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.primary)),
-    );
+    final header = TerraceHeader(title: l10n.storeTitle, subtitle: l10n.storeSubtitle, seed: 4);
     if (!ref.watch(hasBackendProvider)) {
-      return ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
-        title,
-        _Notice(icon: Icons.wifi_off, text: l10n.storeNeedsInternet),
+      return TabPage(header: header, children: [
+        _Notice(icon: Icons.wifi_off_rounded, title: l10n.storeOfflineTitle, text: l10n.storeNeedsInternet),
       ]);
     }
     final regions = _regions(ref);
@@ -72,10 +68,9 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     final govs = ref.watch(knowledgeProvider).asData?.value.governorates ?? const <Region>[];
     return RefreshIndicator(
       onRefresh: () => ref.refresh(approvedShopsProvider.future),
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      child: TabPage(
+        header: header,
         children: [
-          title,
           _OwnerCta(),
           const SizedBox(height: 12),
           SizedBox(
@@ -205,13 +200,20 @@ class _Notice extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
       child: Column(children: [
-        Icon(icon, size: 44, color: theme.colorScheme.outline),
-        const SizedBox(height: 12),
+        Container(
+          width: 88,
+          height: 88,
+          decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, shape: BoxShape.circle),
+          child: Icon(icon, size: 40, color: theme.colorScheme.secondary),
+        ),
+        const SizedBox(height: 16),
         if (title != null) Text(title!, style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
-        const SizedBox(height: 4),
-        Text(text, style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+        const SizedBox(height: 6),
+        Text(text,
+            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.75)),
+            textAlign: TextAlign.center),
       ]),
     );
   }
@@ -293,7 +295,7 @@ class _ProductRow extends StatelessWidget {
         : l10n.priceOmr(product.priceOmr!.toStringAsFixed(3));
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), boxShadow: softShadow(context)),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
       child: Material(
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(18),

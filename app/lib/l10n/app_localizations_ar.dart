@@ -1133,4 +1133,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get listSeparator => '، ';
+
+  @override
+  String get calendarSubtitle => 'مواعيد مزرعتك بالتاريخين الهجري والميلادي';
+
+  @override
+  String get farmSubtitle => 'محاصيلك وماء ريّها في مكان واحد';
+
+  @override
+  String get mapSubtitle => 'اختر محصولًا وشهرًا لترى أين يناسب في عُمان';
+
+  @override
+  String get storeSubtitle => 'محلات المستلزمات الزراعية في ولايتك';
+
+  @override
+  String get storeOfflineTitle => 'المتجر يحتاج اتصالًا بالإنترنت';
+
+  @override
+  String cropsHeading(int n) {
+    return 'المحاصيل ($n)';
+  }
+
+  @override
+  String tempBand(String range) {
+    return 'الحرارة المثلى $range°';
+  }
+
+  @override
+  String get settingsSubtitle => 'اللغة والإدارة';
+
+  @override
+  String get settingsAbout => 'عن التطبيق';
+
+  @override
+  String get settingsAboutBody =>
+      'بيانات المحاصيل من الفاو ومصادر محكّمة، يراجعها مالك المشروع قبل نشرها.';
+
+  @override
+  String get retry => 'أعد المحاولة';
 }

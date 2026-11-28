@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/features/calendar/farm_events.dart';
 import 'package:oman_agri/features/calendar/omani_hijri.dart';
@@ -61,14 +62,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final next = upcoming(events, today).take(6).toList();
     final selectedEvents = byDay[_selected] ?? const <FarmEvent>[];
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+    return TabPage(
+      header: TerraceHeader(title: l10n.calendarTitle, subtitle: l10n.calendarSubtitle, seed: 2),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-          child: Text(l10n.calendarTitle,
-              style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.primary)),
-        ),
         _TodayCard(today: today, lang: lang, starts: starts),
         const SizedBox(height: 16),
         _MonthGrid(
@@ -182,7 +178,7 @@ class _MonthGrid extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: softShadow(context),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(children: [
         Row(children: [
@@ -300,7 +296,7 @@ class _Card extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: softShadow(context),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(title, style: theme.textTheme.titleLarge),

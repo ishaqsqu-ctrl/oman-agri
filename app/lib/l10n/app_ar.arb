@@ -637,5 +637,30 @@
         "type": "String"
       }
     }
-  }
+  },
+  "calendarSubtitle": "مواعيد مزرعتك بالتاريخين الهجري والميلادي",
+  "farmSubtitle": "محاصيلك وماء ريّها في مكان واحد",
+  "mapSubtitle": "اختر محصولًا وشهرًا لترى أين يناسب في عُمان",
+  "storeSubtitle": "محلات المستلزمات الزراعية في ولايتك",
+  "storeOfflineTitle": "المتجر يحتاج اتصالًا بالإنترنت",
+  "cropsHeading": "المحاصيل ({n})",
+  "tempBand": "الحرارة المثلى {range}°",
+  "settingsSubtitle": "اللغة والإدارة",
+  "settingsAbout": "عن التطبيق",
+  "settingsAboutBody": "بيانات المحاصيل من الفاو ومصادر محكّمة، يراجعها مالك المشروع قبل نشرها.",
+  "@cropsHeading": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@tempBand": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "retry": "أعد المحاولة"
 }
