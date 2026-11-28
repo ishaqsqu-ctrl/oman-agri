@@ -2113,6 +2113,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أعد المحاولة'**
   String get retry;
+
+  /// No description provided for @mapAboutData.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن البيانات ومصادرها'**
+  String get mapAboutData;
+
+  /// No description provided for @mapChangeCrop.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير'**
+  String get mapChangeCrop;
+
+  /// No description provided for @mapSuitShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاءمة عالية في {share} من أراضي عُمان عند الزراعة في {month}'**
+  String mapSuitShare(String share, String month);
+
+  /// No description provided for @mapTapHintShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على أي مكان لتقييمه'**
+  String get mapTapHintShort;
+
+  /// No description provided for @farmOverviewCrops.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاصيل في مزرعتك'**
+  String get farmOverviewCrops;
+
+  /// No description provided for @farmNextHarvest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقرب حصاد'**
+  String get farmNextHarvest;
+
+  /// No description provided for @farmWaterStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماء الري'**
+  String get farmWaterStatus;
+
+  /// No description provided for @farmWaterUntested.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُفحص بعد'**
+  String get farmWaterUntested;
+
+  /// No description provided for @farmNoHarvestSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مواعيد بعد'**
+  String get farmNoHarvestSoon;
+
+  /// No description provided for @waterSourcesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعايير والمصدر'**
+  String get waterSourcesTitle;
 }
 
 class _AppLocalizationsDelegate

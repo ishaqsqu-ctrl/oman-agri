@@ -96,7 +96,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('أولية'), findsOneWidget);
     expect(find.text('اليوم 14 من 135'), findsOneWidget);
-    expect(find.text('الحصاد بعد 121 يومًا'), findsOneWidget);
+    expect(find.text('الحصاد بعد 121 يومًا'), findsWidgets); // card and overview
     expect(find.text('Kc 0.60'), findsOneWidget);
     expect(sp.getString(farmPrefKey), contains('"planted_on":"2026-11-01"'));
   });

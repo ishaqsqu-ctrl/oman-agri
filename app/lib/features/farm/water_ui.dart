@@ -143,14 +143,27 @@ class WaterCard extends ConsumerWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(color: sc.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
-        child: Text(
-          switch (overall) {
-            Severity.none => l10n.waterVerdictNone,
-            Severity.slight => l10n.waterVerdictSlight,
-            Severity.severe => l10n.waterVerdictSevere,
-          },
-          style: theme.textTheme.titleMedium?.copyWith(color: sc),
-        ),
+        child: Row(children: [
+          Icon(
+              switch (overall) {
+                Severity.none => Icons.check_circle_outline_rounded,
+                Severity.slight => Icons.info_outline_rounded,
+                Severity.severe => Icons.warning_amber_rounded,
+              },
+              color: sc,
+              size: 22),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              switch (overall) {
+                Severity.none => l10n.waterVerdictNone,
+                Severity.slight => l10n.waterVerdictSlight,
+                Severity.severe => l10n.waterVerdictSevere,
+              },
+              style: theme.textTheme.titleMedium?.copyWith(color: sc),
+            ),
+          ),
+        ]),
       ),
       const SizedBox(height: 8),
       for (final f in findings) _FindingRow(finding: f),
@@ -180,7 +193,19 @@ class WaterCard extends ConsumerWidget {
           ),
       ],
       const SizedBox(height: 12),
-      Text(l10n.waterNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+      Theme(
+        data: theme.copyWith(dividerColor: Colors.transparent),
+        child: Material(type: MaterialType.transparency, child: ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.only(bottom: 4),
+          dense: true,
+          leading: Icon(Icons.menu_book_outlined, size: 20, color: theme.colorScheme.outline),
+          title: Text(l10n.waterSourcesTitle, style: theme.textTheme.labelLarge),
+          children: [
+            Text(l10n.waterNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+          ],
+        )),
+      ),
     ]);
   }
 

@@ -662,5 +662,25 @@
       }
     }
   },
-  "retry": "أعد المحاولة"
+  "retry": "أعد المحاولة",
+  "mapAboutData": "عن البيانات ومصادرها",
+  "mapChangeCrop": "تغيير",
+  "mapSuitShare": "ملاءمة عالية في {share} من أراضي عُمان عند الزراعة في {month}",
+  "mapTapHintShort": "اضغط على أي مكان لتقييمه",
+  "farmOverviewCrops": "محاصيل في مزرعتك",
+  "farmNextHarvest": "أقرب حصاد",
+  "farmWaterStatus": "ماء الري",
+  "farmWaterUntested": "لم يُفحص بعد",
+  "farmNoHarvestSoon": "لا مواعيد بعد",
+  "waterSourcesTitle": "المعايير والمصدر",
+  "@mapSuitShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  }
 }

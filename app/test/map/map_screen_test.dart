@@ -78,7 +78,7 @@ Future<void> _pump(WidgetTester tester, {List<Crop>? crops}) async {
 void main() {
   testWidgets('tapping a place shows its score, reason and environment', (tester) async {
     await _pump(tester);
-    final map = tester.getRect(find.byType(CustomPaint).last);
+    final map = tester.getRect(find.byKey(const ValueKey('map-canvas')));
     // Left cell (ideal), middle cell (too hot in Nov: tmax 39 > 35), right cell (3000 m).
     await tester.tapAt(Offset(map.left + map.width / 6, map.center.dy));
     await tester.pumpAndSettle();
@@ -104,7 +104,7 @@ void main() {
 
   testWidgets('place card shows the soil and its conditions for the crop', (tester) async {
     await _pump(tester);
-    final map = tester.getRect(find.byType(CustomPaint).last);
+    final map = tester.getRect(find.byKey(const ValueKey('map-canvas')));
     await tester.tapAt(Offset(map.left + map.width / 6, map.center.dy));
     await tester.pumpAndSettle();
     expect(find.text('التربة (أعلى 30 سم)'), findsOneWidget);
@@ -118,10 +118,14 @@ void main() {
 
   testWidgets('soil layers switch the legend', (tester) async {
     await _pump(tester);
+    await tester.ensureVisible(find.text('القوام'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('القوام'));
     await tester.pumpAndSettle();
     expect(find.text('رملية'), findsOneWidget);
     expect(find.text('طينية'), findsOneWidget);
+    await tester.ensureVisible(find.text('الحموضة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('الحموضة'));
     await tester.pumpAndSettle();
     expect(find.text('أعلى من 8.0'), findsOneWidget);
@@ -135,11 +139,13 @@ void main() {
 
   testWidgets('land layer shows the atlas classes; the place card assesses the site', (tester) async {
     await _pump(tester);
+    await tester.ensureVisible(find.text('صلاحية الأرض'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('صلاحية الأرض'));
     await tester.pumpAndSettle();
     expect(find.text('صالحة (S1)'), findsOneWidget);
     expect(find.text('غير صالحة للري (N)'), findsOneWidget);
-    final map = tester.getRect(find.byType(CustomPaint).last);
+    final map = tester.getRect(find.byKey(const ValueKey('map-canvas')));
     await tester.tapAt(Offset(map.left + map.width / 6, map.center.dy));
     await tester.pumpAndSettle();
     expect(find.text('تقييم الموقع'), findsOneWidget);

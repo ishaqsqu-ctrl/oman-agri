@@ -1171,4 +1171,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get retry => 'أعد المحاولة';
+
+  @override
+  String get mapAboutData => 'عن البيانات ومصادرها';
+
+  @override
+  String get mapChangeCrop => 'تغيير';
+
+  @override
+  String mapSuitShare(String share, String month) {
+    return 'ملاءمة عالية في $share من أراضي عُمان عند الزراعة في $month';
+  }
+
+  @override
+  String get mapTapHintShort => 'اضغط على أي مكان لتقييمه';
+
+  @override
+  String get farmOverviewCrops => 'محاصيل في مزرعتك';
+
+  @override
+  String get farmNextHarvest => 'أقرب حصاد';
+
+  @override
+  String get farmWaterStatus => 'ماء الري';
+
+  @override
+  String get farmWaterUntested => 'لم يُفحص بعد';
+
+  @override
+  String get farmNoHarvestSoon => 'لا مواعيد بعد';
+
+  @override
+  String get waterSourcesTitle => 'المعايير والمصدر';
 }

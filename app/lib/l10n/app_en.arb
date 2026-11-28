@@ -349,5 +349,15 @@
   "settingsSubtitle": "Language and administration",
   "settingsAbout": "About",
   "settingsAboutBody": "Crop data from FAO and peer-reviewed sources, reviewed by the project owner before publishing.",
-  "retry": "Try again"
+  "retry": "Try again",
+  "mapAboutData": "About the data and sources",
+  "mapChangeCrop": "Change",
+  "mapSuitShare": "Highly suitable on {share} of Oman's land when planted in {month}",
+  "mapTapHintShort": "Tap any place to assess it",
+  "farmOverviewCrops": "crops on your farm",
+  "farmNextHarvest": "Next harvest",
+  "farmWaterStatus": "Irrigation water",
+  "farmWaterUntested": "Not tested yet",
+  "farmNoHarvestSoon": "No dates yet",
+  "waterSourcesTitle": "Guidelines and source"
 }

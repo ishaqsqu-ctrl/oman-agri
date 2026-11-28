@@ -1183,4 +1183,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get mapAboutData => 'About the data and sources';
+
+  @override
+  String get mapChangeCrop => 'Change';
+
+  @override
+  String mapSuitShare(String share, String month) {
+    return 'Highly suitable on $share of Oman\'s land when planted in $month';
+  }
+
+  @override
+  String get mapTapHintShort => 'Tap any place to assess it';
+
+  @override
+  String get farmOverviewCrops => 'crops on your farm';
+
+  @override
+  String get farmNextHarvest => 'Next harvest';
+
+  @override
+  String get farmWaterStatus => 'Irrigation water';
+
+  @override
+  String get farmWaterUntested => 'Not tested yet';
+
+  @override
+  String get farmNoHarvestSoon => 'No dates yet';
+
+  @override
+  String get waterSourcesTitle => 'Guidelines and source';
 }

@@ -12,6 +12,7 @@ import 'package:oman_agri/features/crops/ui/crop_art.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/farm/farm_store.dart';
 import 'package:oman_agri/features/farm/season.dart';
+import 'package:oman_agri/features/farm/water_quality.dart';
 import 'package:oman_agri/features/farm/water_ui.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
@@ -47,6 +48,8 @@ class FarmScreen extends ConsumerWidget {
         if (shown.isEmpty)
           _Empty(onAdd: () => showAddPlanting(context))
         else ...[
+          _Overview(plantings: shown, crops: crops),
+          const SizedBox(height: 16),
           for (final p in shown)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -148,12 +151,12 @@ class PlantingCard extends ConsumerWidget {
             padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 6, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(color: tint.soft, borderRadius: BorderRadius.circular(18)),
-                  alignment: Alignment.center,
-                  child: CropArt(cropArtAsset(crop), size: 38),
+                _SeasonRing(
+                  fraction: pos.status == SeasonStatus.growing || pos.status == SeasonStatus.finished
+                      ? pos.fraction
+                      : null,
+                  tint: tint,
+                  child: CropArt(cropArtAsset(crop), size: 34),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -399,6 +402,113 @@ class _AddPlantingSheetState extends ConsumerState<_AddPlantingSheet> {
                   ),
                 ]),
               ),
+      ),
+    );
+  }
+}
+
+/// The crop's picture inside a ring that fills as its season passes.
+class _SeasonRing extends StatelessWidget {
+  const _SeasonRing({required this.fraction, required this.tint, required this.child});
+  final double? fraction;
+  final CropTint tint;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: 62,
+        height: 62,
+        child: Stack(alignment: Alignment.center, children: [
+          if (fraction != null)
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: fraction!.clamp(0.0, 1.0)),
+              duration: Motion.reduced(context) ? Duration.zero : Motion.explain,
+              curve: Motion.easeOut,
+              builder: (context, v, _) => SizedBox.expand(
+                child: CircularProgressIndicator(
+                  value: v,
+                  strokeWidth: 3.5,
+                  strokeCap: StrokeCap.round,
+                  color: tint.deep,
+                  backgroundColor: tint.soft,
+                ),
+              ),
+            ),
+          Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(color: tint.soft, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: child,
+          ),
+        ]),
+      );
+}
+
+/// The farm at a glance: how many crops, the next harvest, the water verdict.
+class _Overview extends ConsumerWidget {
+  const _Overview({required this.plantings, required this.crops});
+  final List<Planting> plantings;
+  final Map<String, Crop> crops;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context);
+    final today = ref.watch(todayProvider);
+    final data = DataColors.of(context);
+    (Crop, int)? next;
+    for (final p in plantings) {
+      final c = crops[p.cropId]!;
+      final pos = SeasonPosition.of(c.stages, day: dayOfSeason(p.plantedOn, today));
+      if (pos.status != SeasonStatus.growing) continue;
+      if (next == null || pos.daysToHarvest < next.$2) next = (c, pos.daysToHarvest);
+    }
+    final tests = ref.watch(waterTestsProvider);
+    final sev = tests.isEmpty ? null : overallSeverity(assessWater(tests.first));
+    final dark = theme.brightness == Brightness.dark;
+    Widget stat(IconData icon, Color color, String big, String small) => Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(icon, size: 20, color: color),
+            const SizedBox(height: 6),
+            Text(big, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleSmall),
+            Text(small,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
+          ]),
+        );
+    return Container(
+      key: const ValueKey('farm-overview'),
+      padding: const EdgeInsets.all(16),
+      decoration: sectionDecoration(context, color: theme.colorScheme.primaryContainer.withValues(alpha: 0.45)),
+      child: IntrinsicHeight(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('${plantings.length}',
+                  style: theme.textTheme.displaySmall?.copyWith(color: theme.colorScheme.primary, height: 1)),
+              const SizedBox(height: 4),
+              Text(l10n.farmOverviewCrops,
+                  style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
+            ]),
+          ),
+          VerticalDivider(color: theme.colorScheme.outlineVariant, width: 20),
+          stat(
+            Icons.agriculture_outlined,
+            data.heat,
+            next == null ? l10n.farmNoHarvestSoon : next.$1.localizedName(locale),
+            next == null ? l10n.farmNextHarvest : l10n.farmDaysToHarvest(next.$2),
+          ),
+          VerticalDivider(color: theme.colorScheme.outlineVariant, width: 20),
+          stat(
+            Icons.water_drop_outlined,
+            sev == null ? theme.colorScheme.outline : severityColor(sev, dark: dark),
+            sev == null ? l10n.farmWaterUntested : severityLabel(l10n, sev),
+            l10n.farmWaterStatus,
+          ),
+        ]),
       ),
     );
   }

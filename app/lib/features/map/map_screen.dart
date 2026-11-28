@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/core/terrace_header.dart';
+import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/crop_art.dart';
@@ -190,95 +192,115 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final land = ref.watch(landRasterProvider).asData?.value;
     final pickedSuit = (picked != null && usable) ? suitabilityOf(req, picked, plantMonth: _month) : null;
 
+    final share = (usable && data.hasValue) ? _shareFor(crop!.id, req, data.value!) : null;
+    final mapDir = Directionality.of(context);
+
     return TabPage(header: TerraceHeader(title: l10n.mapTitle, subtitle: l10n.mapSubtitle, seed: 1), children: [
-      // Crop picker.
-      if (crop != null)
-        Material(
-          color: theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(20),
-          child: ListTile(
-            key: const ValueKey('map-crop'),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            leading: CropArt(cropArtAsset(crop), size: 36),
-            title: Text(crop.localizedName(locale), style: theme.textTheme.titleMedium),
-            subtitle: Text(l10n.mapPickCrop, style: theme.textTheme.bodySmall),
-            trailing: const Icon(Icons.expand_more),
-            onTap: () async {
-              final id = await showModalBottomSheet<String>(
-                context: context,
-                useRootNavigator: true,
-                showDragHandle: true,
-                isScrollControlled: true,
-                builder: (c) => SizedBox(
-                  height: MediaQuery.sizeOf(c).height * 0.7,
-                  child: ListView(children: [
-                    for (final x in crops)
-                      ListTile(
-                        leading: CropArt(cropArtAsset(x), size: 28),
-                        title: Text(x.localizedName(locale)),
-                        selected: x.id == crop.id,
-                        onTap: () => Navigator.pop(c, x.id),
-                      ),
-                  ]),
-                ),
-              );
-              if (id != null) setState(() => _cropId = id);
-            },
-          ),
-        ),
-      const SizedBox(height: 12),
-      // Month strip.
-      Text(l10n.mapPlantIn, style: theme.textTheme.labelLarge),
-      const SizedBox(height: 6),
-      // All twelve months at once, so the chosen one is always in view.
-      GridView.count(
-        crossAxisCount: 4,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 6,
-        crossAxisSpacing: 6,
-        childAspectRatio: 2.4,
-        children: [
-          for (var m = 1; m <= 12; m++)
+      // What and when: one card.
+      Container(
+        decoration: sectionDecoration(context),
+        clipBehavior: Clip.antiAlias,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (crop != null)
             Material(
-              key: ValueKey('map-month-$m'),
-              color: m == _month ? theme.colorScheme.primary : theme.colorScheme.surface,
-              borderRadius: BorderRadius.circular(14),
+              color: Colors.transparent,
               child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => setState(() => _month = m),
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Text(_monthName(m, lang),
-                          style: theme.textTheme.labelLarge?.copyWith(
-                              color: m == _month ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface)),
+                key: const ValueKey('map-crop'),
+                onTap: () async {
+                  final id = await showModalBottomSheet<String>(
+                    context: context,
+                    useRootNavigator: true,
+                    showDragHandle: true,
+                    isScrollControlled: true,
+                    builder: (c) => SizedBox(
+                      height: MediaQuery.sizeOf(c).height * 0.7,
+                      child: ListView(children: [
+                        for (final x in crops)
+                          ListTile(
+                            leading: CropArt(cropArtAsset(x), size: 28),
+                            title: Text(x.localizedName(locale)),
+                            selected: x.id == crop.id,
+                            onTap: () => Navigator.pop(c, x.id),
+                          ),
+                      ]),
                     ),
-                  ),
+                  );
+                  if (id != null) setState(() => _cropId = id);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  child: Row(children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                          color: cropTint(crop, dark: theme.brightness == Brightness.dark).soft, shape: BoxShape.circle),
+                      alignment: Alignment.center,
+                      child: CropArt(cropArtAsset(crop), size: 30),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(crop.localizedName(locale), style: theme.textTheme.titleMedium),
+                        Text(l10n.mapPickCrop,
+                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                      ]),
+                    ),
+                    Text(l10n.mapChangeCrop,
+                        style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.secondary)),
+                    Icon(Icons.expand_more_rounded, color: theme.colorScheme.secondary),
+                  ]),
                 ),
               ),
             ),
-        ],
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l10n.mapPlantIn, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.outline)),
+              const SizedBox(height: 8),
+              // All twelve months at once, so the chosen one is always in view.
+              GridView.count(
+                crossAxisCount: 6,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 6,
+                crossAxisSpacing: 6,
+                childAspectRatio: 1.45 / MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6),
+                children: [
+                  for (var m = 1; m <= 12; m++)
+                    _MonthCell(
+                      key: ValueKey('map-month-$m'),
+                      label: _monthName(m, lang),
+                      selected: m == _month,
+                      onTap: () => setState(() => _month = m),
+                    ),
+                ],
+              ),
+            ]),
+          ),
+        ]),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: 14),
       // Layers scroll sideways so every name stays whole on a narrow phone.
       SingleChildScrollView(
         key: const ValueKey('map-layer'),
         scrollDirection: Axis.horizontal,
         child: Row(children: [
-          for (final (l, label) in [
-            (MapLayer.suitability, l10n.mapLayerSuit),
-            (MapLayer.land, l10n.mapLayerLand),
-            (MapLayer.texture, l10n.mapLayerTexture),
-            (MapLayer.ph, l10n.mapLayerPh),
-            (MapLayer.salinity, l10n.mapLayerSalinity),
+          for (final (l, label, icon) in [
+            (MapLayer.suitability, l10n.mapLayerSuit, Icons.eco_outlined),
+            (MapLayer.land, l10n.mapLayerLand, Icons.terrain_outlined),
+            (MapLayer.texture, l10n.mapLayerTexture, Icons.grain_rounded),
+            (MapLayer.ph, l10n.mapLayerPh, Icons.science_outlined),
+            (MapLayer.salinity, l10n.mapLayerSalinity, Icons.opacity_rounded),
           ])
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 8),
               child: ChoiceChip(
-                label: Text(label),
+                avatar: Icon(icon,
+                    size: 18, color: _layer == l ? theme.colorScheme.onPrimary : theme.colorScheme.primary),
+                label: Text(label,
+                    style: _layer == l ? TextStyle(color: theme.colorScheme.onPrimary) : null),
                 selected: _layer == l,
                 showCheckmark: false,
                 onSelected: (_) => setState(() => _layer = l),
@@ -287,6 +309,20 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         ]),
       ),
       const SizedBox(height: 12),
+      if (_layer == MapLayer.suitability && share != null)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+          child: Row(children: [
+            Icon(Icons.insights_rounded, size: 20, color: theme.colorScheme.primary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l10n.mapSuitShare('\u2066${(share * 100).round()}%\u2069', _monthName(_month, lang)),
+                style: theme.textTheme.titleSmall,
+              ),
+            ),
+          ]),
+        ),
       if (!usable && _layer == MapLayer.suitability)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 24),
@@ -306,40 +342,141 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             month: _month,
             land: land,
             picked: picked,
-            onPick: (c, lon, lat) => setState(() {
-              _picked = c;
-              _pickedLand = land?.at(lon, lat);
-            }),
+            // Overlays read in the app's direction; the map itself stays north-up.
+            legend: Directionality(textDirection: mapDir, child: _Legend(layer: _layer)),
+            hint: picked == null
+                ? Directionality(
+                    textDirection: mapDir,
+                    child: _Pill(icon: Icons.touch_app_outlined, text: l10n.mapTapHintShort),
+                  )
+                : null,
+            onPick: (c, lon, lat) {
+              setState(() {
+                _picked = c;
+                _pickedLand = land?.at(lon, lat);
+              });
+              // Bring the answer into view without moving the map away.
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                final ctx = _cardKey.currentContext;
+                if (ctx != null && ctx.mounted) {
+                  Scrollable.ensureVisible(ctx,
+                      duration: Motion.reduced(ctx) ? Duration.zero : const Duration(milliseconds: 420),
+                      curve: Motion.easeOut,
+                      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd);
+                }
+              });
+            },
           ),
         ),
       const SizedBox(height: 8),
-      if (usable || _layer != MapLayer.suitability) _Legend(layer: _layer),
+      Text(l10n.mapModelNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
       const SizedBox(height: 12),
       if (picked != null)
-        _PlaceCard(
-          cell: picked,
-          suit: pickedSuit,
-          req: req,
-          month: _month,
-          lang: lang,
-          assessment: assessSite(
+        KeyedSubtree(
+          key: _cardKey,
+          child: _PlaceCard(
             cell: picked,
-            land: _pickedLand,
-            relief: data.asData?.value.relief(picked),
-            crops: crops,
+            suit: pickedSuit,
+            req: req,
             month: _month,
+            lang: lang,
+            assessment: assessSite(
+              cell: picked,
+              land: _pickedLand,
+              relief: data.asData?.value.relief(picked),
+              crops: crops,
+              month: _month,
+            ),
+            cropNames: {for (final c in crops) c.id: c.localizedName(locale)},
           ),
-          cropNames: {for (final c in crops) c.id: c.localizedName(locale)},
-        )
-      else if (usable || _layer != MapLayer.suitability)
-        Text(l10n.mapTapHint, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.outline)),
+        ),
       const SizedBox(height: 12),
-      Text(l10n.mapModelNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
-      const SizedBox(height: 4),
-      Text(l10n.soilNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
-      const SizedBox(height: 4),
-      Text(l10n.mapSources, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+      Theme(
+        data: theme.copyWith(dividerColor: Colors.transparent),
+        child: Material(type: MaterialType.transparency, child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+          childrenPadding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+          leading: Icon(Icons.menu_book_outlined, color: theme.colorScheme.outline),
+          title: Text(l10n.mapAboutData, style: theme.textTheme.titleSmall),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.soilNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+            const SizedBox(height: 6),
+            Text(l10n.mapSources, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+          ],
+        )),
+      ),
     ]);
+  }
+
+  final _cardKey = GlobalKey();
+  final _shareCache = <String, double>{};
+
+  /// Share of land cells scoring >= 80 for this crop and month (memoised).
+  double _shareFor(String cropId, CropRequirements req, MapData d) => _shareCache.putIfAbsent('$cropId/$_month', () {
+        var good = 0;
+        for (final c in d.cells) {
+          if ((suitabilityOf(req, c, plantMonth: _month)?.score ?? 0) >= 80) good++;
+        }
+        return d.cells.isEmpty ? 0 : good / d.cells.length;
+      });
+}
+
+class _MonthCell extends StatelessWidget {
+  const _MonthCell({super.key, required this.label, required this.selected, required this.onTap});
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Theme.of(context).colorScheme;
+    return Material(
+      color: selected ? s.primary : s.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(label,
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelMedium
+                      ?.copyWith(color: selected ? s.onPrimary : s.onSurface)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A small frosted label over the map.
+class _Pill extends StatelessWidget {
+  const _Pill({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 16, color: theme.colorScheme.secondary),
+        const SizedBox(width: 6),
+        Text(text, style: theme.textTheme.labelMedium),
+      ]),
+    );
   }
 }
 
@@ -351,7 +488,10 @@ class _MapCanvas extends StatefulWidget {
       required this.req,
       required this.month,
       required this.picked,
-      required this.onPick});
+      required this.onPick,
+      this.legend,
+      this.hint});
+  final Widget? legend, hint;
   final MapData data;
   final LandRaster? land;
   final MapLayer layer;
@@ -387,7 +527,7 @@ class _MapCanvasState extends State<_MapCanvas> {
           aspectRatio: data.cols / data.rows,
           child: LayoutBuilder(builder: (context, box) {
             final cw = box.maxWidth / data.cols, ch = box.maxHeight / data.rows;
-            return InteractiveViewer(
+            final map = InteractiveViewer(
               maxScale: 10,
               child: GestureDetector(
                 onTapUp: (e) {
@@ -398,6 +538,7 @@ class _MapCanvasState extends State<_MapCanvas> {
                 },
                 child: RepaintBoundary(
                   child: CustomPaint(
+                    key: const ValueKey('map-canvas'),
                     size: Size(box.maxWidth, box.maxHeight),
                     painter: _MapPainter(
                       data: data,
@@ -415,6 +556,29 @@ class _MapCanvasState extends State<_MapCanvas> {
                 ),
               ),
             );
+            // The north-west corner is open sea and Iran: room for the legend.
+            // The south-east is the Arabian Sea: room for the hint.
+            return Stack(children: [
+              Positioned.fill(child: map),
+              if (w.legend != null)
+                Positioned(
+                  left: 10,
+                  top: 10,
+                  width: math.min(170, box.maxWidth * 0.48),
+                  child: IgnorePointer(
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surface.withValues(alpha: 0.9),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: theme.colorScheme.outlineVariant),
+                      ),
+                      child: w.legend,
+                    ),
+                  ),
+                ),
+              if (w.hint != null) Positioned(right: 10, bottom: 10, child: IgnorePointer(child: w.hint!)),
+            ]);
           }),
         ),
       ),
@@ -645,16 +809,16 @@ class _Legend extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
-    Widget item(Color color, String label) => Row(mainAxisSize: MainAxisSize.min, children: [
+    Widget item(Color color, String label) => Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Row(children: [
           Container(
             width: 14,
             height: 14,
             decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(4)),
           ),
           const SizedBox(width: 6),
-          Text(label, style: theme.textTheme.bodySmall),
-        ]);
-    return Wrap(spacing: 14, runSpacing: 6, children: [
+          Flexible(child: Text(label, style: theme.textTheme.labelSmall)),
+        ]));
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
       ...switch (layer) {
       MapLayer.suitability => [
           item(suitColor(100, dark: dark), l10n.suitHigh),
