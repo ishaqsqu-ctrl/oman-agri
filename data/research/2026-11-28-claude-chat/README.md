@@ -78,7 +78,7 @@ checkout of the two CSVs. `integration_report.txt` lists each of the 114 skipped
 
 - **already in `crops.csv`** (same species, Arabic name or EcoCrop record): e.g. tomato, alfalfa, all grape and onion rows.
 - **merged** into one crop of the same species (categories combined): e.g. maize grain/silage/sweet → `corn` (cereal|forage); beetroot/chard/fodder beet → `red_beet`; clover seed/fodder → `clover_fodder`.
-- **no schema category** (54 rows: fibre, annual oilseeds such as sesame and sunflower seed, sugar, beverages, tobacco, rubber, "other") — needs an owner decision on a new category (e.g. `industrial`). Groundnut and soybean went in as `legume`; olive as `fruit`; argan, jojoba and oil palm as `tree`.
+- **no schema category** (45 rows: fibre, annual oilseeds such as sesame and sunflower seed, sugar, beverages, tobacco, rubber, "other") — needs an owner decision on a new category (e.g. `industrial`). Groundnut and soybean went in as `legume`; olive as `fruit`; argan, jojoba and oil palm as `tree`.
 - **no EcoCrop record in the OpenCLIM copy**: molokhia (*Corchorus olitorius*), mushroom, mixed grain.
 - **opium poppy**: excluded, cultivation is prohibited in Oman.
 
