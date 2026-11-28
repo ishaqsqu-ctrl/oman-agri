@@ -352,7 +352,7 @@
   "envTmin": "متوسط الصغرى",
   "envTmax": "متوسط العظمى",
   "mapScore": "درجة الملاءمة",
-  "mapSources": "المناخ والارتفاع: WorldClim 2.1 (Fick & Hijmans 2017). القوام والحموضة: SoilGrids 2.0 (Poggio وآخرون 2021، ISRIC). الملوحة: HWSD v2.0 (FAO و IIASA 2023، CC BY-NC-SA 3.0 IGO). قطاعات التربة الموثّقة: الخريطة العامة للتربة في سلطنة عُمان (وزارة الزراعة والثروة السمكية والفاو، 1990). حدود عُمان: © مساهمو OpenStreetMap.",
+  "mapSources": "المناخ والارتفاع: WorldClim 2.1 (Fick & Hijmans 2017). القوام والحموضة: SoilGrids 2.0 (Poggio وآخرون 2021، ISRIC). الملوحة: HWSD v2.0 (FAO و IIASA 2023، CC BY-NC-SA 3.0 IGO). صلاحية الأرض: الخريطة العامة للتربة في سلطنة عُمان (وزارة الزراعة والثروة السمكية والفاو، 1990)، رُقمنت من صور الأطلس. حدود عُمان: © مساهمو OpenStreetMap.",
   "mapLoading": "جارٍ تحميل الخريطة…",
   "@limitCold": {
     "placeholders": {
@@ -513,29 +513,127 @@
       }
     }
   },
-  "pedonTitle": "قطاع تربة موثّق رقم {n}",
-  "pedonMeasured": "حُفر ووُصف وحُلّل في المختبر لأطلس التربة 1990",
-  "pedonLandSlope": "{land}، انحدار {slope}",
-  "pedonSaline": "ملحية",
-  "pedonSodic": "صودية",
-  "pedonShallow": "صخر قريب من السطح",
-  "pedonGravelly": "كثيرة الحصى",
-  "pedonGypsumPan": "طبقة جبس متصلّبة",
-  "pedonLegend": "قطاع تربة موثّق (1990)",
-  "pedonSource": "المصدر: الخريطة العامة للتربة في سلطنة عُمان، وزارة الزراعة والثروة السمكية بالتعاون مع الفاو، 1990.",
-  "@pedonTitle": {
+  "mapLayerLand": "صلاحية الأرض",
+  "landS1": "صالحة (S1)",
+  "landS2": "صالحة بقيود (S2)",
+  "landN": "غير صالحة للري (N)",
+  "landNoSheet": "لوحة غير متوفرة",
+  "siteTitle": "تقييم الموقع",
+  "sitePotential": "الإمكانيات",
+  "siteChallenges": "التحديات",
+  "siteClimateTitle": "المناخ والارتفاع",
+  "siteLandS1": "أرض صالحة للزراعة المروية بدرجة عالية إلى متوسطة (أطلس التربة 1990)",
+  "siteLandS2": "أرض صالحة للزراعة المروية بقيود تحتاج معالجة (أطلس التربة 1990)",
+  "siteLandN": "أرض غير صالحة للزراعة المروية الواسعة (أطلس التربة 1990)؛ قد تصلح مساحات صغيرة بعد فحص التربة",
+  "siteLandNoSheet": "لوحة أطلس التربة لهذه المنطقة غير متوفرة بعد",
+  "siteNonSaline": "تربة غير مالحة ({v})",
+  "siteSalineSlight": "ملوحة خفيفة ({v}): تتأثر المحاصيل الحساسة",
+  "siteSalineModerate": "ملوحة متوسطة ({v}): اختر محاصيل متحملة واغسل الأملاح بالري",
+  "siteSalineStrong": "ملوحة شديدة ({v}): لا يصلح إلا القليل من المحاصيل المتحملة",
+  "siteLoam": "قوام طميي: احتفاظ جيد بالماء والعناصر",
+  "siteSandy": "تربة رملية: تحتفظ بالماء والسماد قليلًا، والري بالتنقيط أنسب",
+  "siteClayey": "تربة طينية: صرف بطيء، احذر تجمع الماء والأملاح",
+  "siteAlkaline": "تربة قلوية (pH {v}): قد يقل امتصاص الحديد والزنك والفوسفور",
+  "siteMountainous": "تضاريس جبلية (فرق ارتفاع {v} م في المحيط): منحدرات وتربة ضحلة",
+  "siteRolling": "أرض متموجة (فرق ارتفاع {v} م في المحيط)",
+  "siteHighland": "مرتفعات ({v} م): صيف أقل حرارة",
+  "siteSummerHeat": "حرارة صيف شديدة: متوسط العظمى {v}° في {month}",
+  "siteWinterCold": "برودة شتاء: متوسط الصغرى {v}° في {month}، خطر على المحاصيل الحساسة",
+  "siteMildWinter": "شتاء معتدل (متوسط الصغرى {v}° في {month}) مناسب لموسم الخضار",
+  "siteCropsNow": "محاصيل تناسب حرارتها الزراعة في {month}: {crops}",
+  "listSeparator": "، ",
+  "@siteNonSaline": {
     "placeholders": {
-      "n": {
-        "type": "int"
+      "v": {
+        "type": "String"
       }
     }
   },
-  "@pedonLandSlope": {
+  "@siteSalineSlight": {
     "placeholders": {
-      "land": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteSalineModerate": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteSalineStrong": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteAlkaline": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteMountainous": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteRolling": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteHighland": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteSummerHeat": {
+    "placeholders": {
+      "v": {
         "type": "String"
       },
-      "slope": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteWinterCold": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteMildWinter": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@siteCropsNow": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "crops": {
         "type": "String"
       }
     }

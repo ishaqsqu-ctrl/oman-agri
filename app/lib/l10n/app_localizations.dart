@@ -1439,7 +1439,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapSources.
   ///
   /// In ar, this message translates to:
-  /// **'المناخ والارتفاع: WorldClim 2.1 (Fick & Hijmans 2017). القوام والحموضة: SoilGrids 2.0 (Poggio وآخرون 2021، ISRIC). الملوحة: HWSD v2.0 (FAO و IIASA 2023، CC BY-NC-SA 3.0 IGO). قطاعات التربة الموثّقة: الخريطة العامة للتربة في سلطنة عُمان (وزارة الزراعة والثروة السمكية والفاو، 1990). حدود عُمان: © مساهمو OpenStreetMap.'**
+  /// **'المناخ والارتفاع: WorldClim 2.1 (Fick & Hijmans 2017). القوام والحموضة: SoilGrids 2.0 (Poggio وآخرون 2021، ISRIC). الملوحة: HWSD v2.0 (FAO و IIASA 2023، CC BY-NC-SA 3.0 IGO). صلاحية الأرض: الخريطة العامة للتربة في سلطنة عُمان (وزارة الزراعة والثروة السمكية والفاو، 1990)، رُقمنت من صور الأطلس. حدود عُمان: © مساهمو OpenStreetMap.'**
   String get mapSources;
 
   /// No description provided for @mapLoading.
@@ -1874,65 +1874,179 @@ abstract class AppLocalizations {
   /// **'المعايير: نشرة الفاو للري والصرف رقم 29 (أيرز وويستكوت، 1985). يُقدَّر الإنتاج بمعادلة ماس وهوفمان على افتراض أن ملوحة التربة تبلغ مرة ونصف ملوحة الماء (غسيل 15–20%). يبقى الفحص على جهازك فقط.'**
   String get waterNote;
 
-  /// No description provided for @pedonTitle.
+  /// No description provided for @mapLayerLand.
   ///
   /// In ar, this message translates to:
-  /// **'قطاع تربة موثّق رقم {n}'**
-  String pedonTitle(int n);
+  /// **'صلاحية الأرض'**
+  String get mapLayerLand;
 
-  /// No description provided for @pedonMeasured.
+  /// No description provided for @landS1.
   ///
   /// In ar, this message translates to:
-  /// **'حُفر ووُصف وحُلّل في المختبر لأطلس التربة 1990'**
-  String get pedonMeasured;
+  /// **'صالحة (S1)'**
+  String get landS1;
 
-  /// No description provided for @pedonLandSlope.
+  /// No description provided for @landS2.
   ///
   /// In ar, this message translates to:
-  /// **'{land}، انحدار {slope}'**
-  String pedonLandSlope(String land, String slope);
+  /// **'صالحة بقيود (S2)'**
+  String get landS2;
 
-  /// No description provided for @pedonSaline.
+  /// No description provided for @landN.
   ///
   /// In ar, this message translates to:
-  /// **'ملحية'**
-  String get pedonSaline;
+  /// **'غير صالحة للري (N)'**
+  String get landN;
 
-  /// No description provided for @pedonSodic.
+  /// No description provided for @landNoSheet.
   ///
   /// In ar, this message translates to:
-  /// **'صودية'**
-  String get pedonSodic;
+  /// **'لوحة غير متوفرة'**
+  String get landNoSheet;
 
-  /// No description provided for @pedonShallow.
+  /// No description provided for @siteTitle.
   ///
   /// In ar, this message translates to:
-  /// **'صخر قريب من السطح'**
-  String get pedonShallow;
+  /// **'تقييم الموقع'**
+  String get siteTitle;
 
-  /// No description provided for @pedonGravelly.
+  /// No description provided for @sitePotential.
   ///
   /// In ar, this message translates to:
-  /// **'كثيرة الحصى'**
-  String get pedonGravelly;
+  /// **'الإمكانيات'**
+  String get sitePotential;
 
-  /// No description provided for @pedonGypsumPan.
+  /// No description provided for @siteChallenges.
   ///
   /// In ar, this message translates to:
-  /// **'طبقة جبس متصلّبة'**
-  String get pedonGypsumPan;
+  /// **'التحديات'**
+  String get siteChallenges;
 
-  /// No description provided for @pedonLegend.
+  /// No description provided for @siteClimateTitle.
   ///
   /// In ar, this message translates to:
-  /// **'قطاع تربة موثّق (1990)'**
-  String get pedonLegend;
+  /// **'المناخ والارتفاع'**
+  String get siteClimateTitle;
 
-  /// No description provided for @pedonSource.
+  /// No description provided for @siteLandS1.
   ///
   /// In ar, this message translates to:
-  /// **'المصدر: الخريطة العامة للتربة في سلطنة عُمان، وزارة الزراعة والثروة السمكية بالتعاون مع الفاو، 1990.'**
-  String get pedonSource;
+  /// **'أرض صالحة للزراعة المروية بدرجة عالية إلى متوسطة (أطلس التربة 1990)'**
+  String get siteLandS1;
+
+  /// No description provided for @siteLandS2.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرض صالحة للزراعة المروية بقيود تحتاج معالجة (أطلس التربة 1990)'**
+  String get siteLandS2;
+
+  /// No description provided for @siteLandN.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرض غير صالحة للزراعة المروية الواسعة (أطلس التربة 1990)؛ قد تصلح مساحات صغيرة بعد فحص التربة'**
+  String get siteLandN;
+
+  /// No description provided for @siteLandNoSheet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة أطلس التربة لهذه المنطقة غير متوفرة بعد'**
+  String get siteLandNoSheet;
+
+  /// No description provided for @siteNonSaline.
+  ///
+  /// In ar, this message translates to:
+  /// **'تربة غير مالحة ({v})'**
+  String siteNonSaline(String v);
+
+  /// No description provided for @siteSalineSlight.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملوحة خفيفة ({v}): تتأثر المحاصيل الحساسة'**
+  String siteSalineSlight(String v);
+
+  /// No description provided for @siteSalineModerate.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملوحة متوسطة ({v}): اختر محاصيل متحملة واغسل الأملاح بالري'**
+  String siteSalineModerate(String v);
+
+  /// No description provided for @siteSalineStrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملوحة شديدة ({v}): لا يصلح إلا القليل من المحاصيل المتحملة'**
+  String siteSalineStrong(String v);
+
+  /// No description provided for @siteLoam.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوام طميي: احتفاظ جيد بالماء والعناصر'**
+  String get siteLoam;
+
+  /// No description provided for @siteSandy.
+  ///
+  /// In ar, this message translates to:
+  /// **'تربة رملية: تحتفظ بالماء والسماد قليلًا، والري بالتنقيط أنسب'**
+  String get siteSandy;
+
+  /// No description provided for @siteClayey.
+  ///
+  /// In ar, this message translates to:
+  /// **'تربة طينية: صرف بطيء، احذر تجمع الماء والأملاح'**
+  String get siteClayey;
+
+  /// No description provided for @siteAlkaline.
+  ///
+  /// In ar, this message translates to:
+  /// **'تربة قلوية (pH {v}): قد يقل امتصاص الحديد والزنك والفوسفور'**
+  String siteAlkaline(String v);
+
+  /// No description provided for @siteMountainous.
+  ///
+  /// In ar, this message translates to:
+  /// **'تضاريس جبلية (فرق ارتفاع {v} م في المحيط): منحدرات وتربة ضحلة'**
+  String siteMountainous(String v);
+
+  /// No description provided for @siteRolling.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرض متموجة (فرق ارتفاع {v} م في المحيط)'**
+  String siteRolling(String v);
+
+  /// No description provided for @siteHighland.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفعات ({v} م): صيف أقل حرارة'**
+  String siteHighland(String v);
+
+  /// No description provided for @siteSummerHeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرارة صيف شديدة: متوسط العظمى {v}° في {month}'**
+  String siteSummerHeat(String v, String month);
+
+  /// No description provided for @siteWinterCold.
+  ///
+  /// In ar, this message translates to:
+  /// **'برودة شتاء: متوسط الصغرى {v}° في {month}، خطر على المحاصيل الحساسة'**
+  String siteWinterCold(String v, String month);
+
+  /// No description provided for @siteMildWinter.
+  ///
+  /// In ar, this message translates to:
+  /// **'شتاء معتدل (متوسط الصغرى {v}° في {month}) مناسب لموسم الخضار'**
+  String siteMildWinter(String v, String month);
+
+  /// No description provided for @siteCropsNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاصيل تناسب حرارتها الزراعة في {month}: {crops}'**
+  String siteCropsNow(String month, String crops);
+
+  /// No description provided for @listSeparator.
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get listSeparator;
 }
 
 class _AppLocalizationsDelegate

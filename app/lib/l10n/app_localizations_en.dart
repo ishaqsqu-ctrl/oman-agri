@@ -783,7 +783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapSources =>
-      'Climate and elevation: WorldClim 2.1 (Fick & Hijmans 2017). Texture and pH: SoilGrids 2.0 (Poggio et al. 2021, ISRIC). Salinity: HWSD v2.0 (FAO & IIASA 2023, CC BY-NC-SA 3.0 IGO). Documented soil profiles: General Soil Map of the Sultanate of Oman (Ministry of Agriculture and Fisheries and FAO, 1990). Oman outline: © OpenStreetMap contributors.';
+      'Climate and elevation: WorldClim 2.1 (Fick & Hijmans 2017). Texture and pH: SoilGrids 2.0 (Poggio et al. 2021, ISRIC). Salinity: HWSD v2.0 (FAO & IIASA 2023, CC BY-NC-SA 3.0 IGO). Land suitability: General Soil Map of the Sultanate of Oman (Ministry of Agriculture and Fisheries and FAO, 1990), digitised from photos of the atlas. Oman outline: © OpenStreetMap contributors.';
 
   @override
   String get mapLoading => 'Loading the map…';
@@ -1028,38 +1028,119 @@ class AppLocalizationsEn extends AppLocalizations {
       'Guidelines: FAO Irrigation and Drainage Paper 29 (Ayers & Westcot 1985). Yield follows Maas & Hoffman, assuming soil salinity reaches 1.5 × water salinity (15–20% leaching). The test stays on your device only.';
 
   @override
-  String pedonTitle(int n) {
-    return 'Documented soil profile no. $n';
+  String get mapLayerLand => 'Land suitability';
+
+  @override
+  String get landS1 => 'Suitable (S1)';
+
+  @override
+  String get landS2 => 'Suitable with limits (S2)';
+
+  @override
+  String get landN => 'Not suitable for irrigation (N)';
+
+  @override
+  String get landNoSheet => 'Sheet not available';
+
+  @override
+  String get siteTitle => 'Site assessment';
+
+  @override
+  String get sitePotential => 'Potential';
+
+  @override
+  String get siteChallenges => 'Challenges';
+
+  @override
+  String get siteClimateTitle => 'Climate and elevation';
+
+  @override
+  String get siteLandS1 =>
+      'Highly to moderately suitable for irrigated farming (1990 soil atlas)';
+
+  @override
+  String get siteLandS2 =>
+      'Suitable for irrigated farming with limitations to treat (1990 soil atlas)';
+
+  @override
+  String get siteLandN =>
+      'Not suitable for large-scale irrigated farming (1990 soil atlas); small plots may suit after a soil test';
+
+  @override
+  String get siteLandNoSheet =>
+      'The soil atlas sheet for this area is not available yet';
+
+  @override
+  String siteNonSaline(String v) {
+    return 'Non-saline soil ($v)';
   }
 
   @override
-  String get pedonMeasured =>
-      'Dug, described and lab-analysed for the 1990 soil atlas';
-
-  @override
-  String pedonLandSlope(String land, String slope) {
-    return '$land, slope $slope';
+  String siteSalineSlight(String v) {
+    return 'Slightly saline ($v): sensitive crops are affected';
   }
 
   @override
-  String get pedonSaline => 'Saline';
+  String siteSalineModerate(String v) {
+    return 'Moderately saline ($v): choose tolerant crops and leach with irrigation';
+  }
 
   @override
-  String get pedonSodic => 'Sodic';
+  String siteSalineStrong(String v) {
+    return 'Strongly saline ($v): only a few tolerant crops';
+  }
 
   @override
-  String get pedonShallow => 'Rock near the surface';
+  String get siteLoam => 'Loamy: holds water and nutrients well';
 
   @override
-  String get pedonGravelly => 'Gravelly';
+  String get siteSandy =>
+      'Sandy: holds little water or fertiliser; drip irrigation suits it';
 
   @override
-  String get pedonGypsumPan => 'Hardened gypsum layer';
+  String get siteClayey =>
+      'Clayey: slow drainage; watch for standing water and salt';
 
   @override
-  String get pedonLegend => 'Documented soil profile (1990)';
+  String siteAlkaline(String v) {
+    return 'Alkaline soil (pH $v): iron, zinc and phosphorus uptake may fall';
+  }
 
   @override
-  String get pedonSource =>
-      'Source: General Soil Map of the Sultanate of Oman, Ministry of Agriculture and Fisheries with FAO, 1990.';
+  String siteMountainous(String v) {
+    return 'Mountainous ($v m of relief around): slopes and shallow soil';
+  }
+
+  @override
+  String siteRolling(String v) {
+    return 'Rolling land ($v m of relief around)';
+  }
+
+  @override
+  String siteHighland(String v) {
+    return 'Highland ($v m): cooler summers';
+  }
+
+  @override
+  String siteSummerHeat(String v, String month) {
+    return 'Severe summer heat: mean maximum $v° in $month';
+  }
+
+  @override
+  String siteWinterCold(String v, String month) {
+    return 'Cold winters: mean minimum $v° in $month, a risk to sensitive crops';
+  }
+
+  @override
+  String siteMildWinter(String v, String month) {
+    return 'Mild winter (mean minimum $v° in $month) suits the vegetable season';
+  }
+
+  @override
+  String siteCropsNow(String month, String crops) {
+    return 'Crops whose temperature suits planting in $month: $crops';
+  }
+
+  @override
+  String get listSeparator => ', ';
 }

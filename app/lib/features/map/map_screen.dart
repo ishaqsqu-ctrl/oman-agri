@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -10,7 +13,8 @@ import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/crop_art.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
-import 'package:oman_agri/features/map/pedons.dart';
+import 'package:oman_agri/features/map/land_class.dart';
+import 'package:oman_agri/features/map/site_assessment.dart';
 import 'package:oman_agri/features/map/soil.dart';
 import 'package:oman_agri/features/map/suitability.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
@@ -52,8 +56,19 @@ class MapData {
     return best;
   }
 
-  Offset lonLatToPx(double lon, double lat, double cw, double ch) =>
-      Offset((lon - originLon) / cellDeg * cw, (originLat - lat) / cellDeg * ch);
+  /// Elevation range (m) of [c] and its eight neighbours: a terrain roughness.
+  int relief(EnvCell c) {
+    var lo = c.elev, hi = c.elev;
+    for (var dr = -1; dr <= 1; dr++) {
+      for (var dc = -1; dc <= 1; dc++) {
+        final n = at(c.col + dc, c.row + dr);
+        if (n == null) continue;
+        lo = math.min(lo, n.elev);
+        hi = math.max(hi, n.elev);
+      }
+    }
+    return hi - lo;
+  }
 
   static MapData parse(Map<String, dynamic> header, List<dynamic> outline) {
     final cells = <EnvCell>[];
@@ -94,7 +109,7 @@ Color suitColor(int score, {required bool dark}) {
   return dark ? const Color(0xFF39433D) : const Color(0xFFE2E5E0);
 }
 
-enum MapLayer { suitability, texture, ph, salinity }
+enum MapLayer { suitability, land, texture, ph, salinity }
 
 Color textureColor(String? t, {required bool dark}) => switch (t) {
       'sand' => const Color(0xFFE9D29A),
@@ -119,6 +134,14 @@ Color salinityColor(double? ec, {required bool dark}) => switch (salinityClass(e
       3 => const Color(0xFFC9583F),
       4 => const Color(0xFF7E2B3A),
       _ => dark ? const Color(0xFF39433D) : const Color(0xFFE2E5E0),
+    };
+
+/// Atlas 1990 land classes: greens as printed, so the map reads like the atlas.
+Color landColor(LandClass c, {required bool dark}) => switch (c) {
+      LandClass.s1 => dark ? const Color(0xFF3E9A57) : const Color(0xFF2F7D3F),
+      LandClass.s2 => dark ? const Color(0xFF8FCB8F) : const Color(0xFF9ACD8A),
+      LandClass.n => dark ? const Color(0xFF8A7F55) : const Color(0xFFEAD9A0),
+      LandClass.noSheet => dark ? const Color(0xFF3B423E) : const Color(0xFFD9DBD6),
     };
 
 String suitLabel(AppLocalizations l, int score) => score >= 80
@@ -149,7 +172,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   String _cropId = 'tomato';
   late int _month = ref.read(todayProvider).month;
   EnvCell? _picked;
-  Pedon? _pedon;
+  LandClass? _pickedLand;
   MapLayer _layer = MapLayer.suitability;
 
   @override
@@ -164,9 +187,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final req = crop?.requirements;
     final usable = req != null && req.tMin != null && req.tOptLow != null && req.tOptHigh != null && req.tMax != null;
     final picked = _picked;
-    final soilLayer = _layer != MapLayer.suitability;
-    final pedons = soilLayer ? (ref.watch(pedonsProvider).asData?.value ?? const <Pedon>[]) : const <Pedon>[];
-    final pedon = soilLayer ? _pedon : null;
+    final land = ref.watch(landRasterProvider).asData?.value;
     final pickedSuit = (picked != null && usable) ? suitabilityOf(req, picked, plantMonth: _month) : null;
 
     return ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 32), children: [
@@ -246,17 +267,28 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         ],
       ),
       const SizedBox(height: 12),
-      SegmentedButton<MapLayer>(
+      // Layers scroll sideways so every name stays whole on a narrow phone.
+      SingleChildScrollView(
         key: const ValueKey('map-layer'),
-        showSelectedIcon: false,
-        segments: [
-          ButtonSegment(value: MapLayer.suitability, label: Text(l10n.mapLayerSuit)),
-          ButtonSegment(value: MapLayer.texture, label: Text(l10n.mapLayerTexture)),
-          ButtonSegment(value: MapLayer.ph, label: Text(l10n.mapLayerPh)),
-          ButtonSegment(value: MapLayer.salinity, label: Text(l10n.mapLayerSalinity)),
-        ],
-        selected: {_layer},
-        onSelectionChanged: (v) => setState(() => _layer = v.first),
+        scrollDirection: Axis.horizontal,
+        child: Row(children: [
+          for (final (l, label) in [
+            (MapLayer.suitability, l10n.mapLayerSuit),
+            (MapLayer.land, l10n.mapLayerLand),
+            (MapLayer.texture, l10n.mapLayerTexture),
+            (MapLayer.ph, l10n.mapLayerPh),
+            (MapLayer.salinity, l10n.mapLayerSalinity),
+          ])
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: ChoiceChip(
+                label: Text(label),
+                selected: _layer == l,
+                showCheckmark: false,
+                onSelected: (_) => setState(() => _layer = l),
+              ),
+            ),
+        ]),
       ),
       const SizedBox(height: 12),
       if (!usable && _layer == MapLayer.suitability)
@@ -276,24 +308,33 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             layer: _layer,
             req: usable ? req : null,
             month: _month,
+            land: land,
             picked: picked,
-            pedons: pedons,
-            pedon: pedon,
-            onPick: (c, p) => setState(() {
+            onPick: (c, lon, lat) => setState(() {
               _picked = c;
-              _pedon = p;
+              _pickedLand = land?.at(lon, lat);
             }),
           ),
         ),
       const SizedBox(height: 8),
-      if (usable || _layer != MapLayer.suitability) _Legend(layer: _layer, pedons: pedons.isNotEmpty),
+      if (usable || _layer != MapLayer.suitability) _Legend(layer: _layer),
       const SizedBox(height: 12),
-      if (pedon != null) ...[
-        PedonCard(pedon: pedon),
-        const SizedBox(height: 12),
-      ],
       if (picked != null)
-        _PlaceCard(cell: picked, suit: pickedSuit, req: req, month: _month, lang: lang)
+        _PlaceCard(
+          cell: picked,
+          suit: pickedSuit,
+          req: req,
+          month: _month,
+          lang: lang,
+          assessment: assessSite(
+            cell: picked,
+            land: _pickedLand,
+            relief: data.asData?.value.relief(picked),
+            crops: crops,
+            month: _month,
+          ),
+          cropNames: {for (final c in crops) c.id: c.localizedName(locale)},
+        )
       else if (usable || _layer != MapLayer.suitability)
         Text(l10n.mapTapHint, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.outline)),
       const SizedBox(height: 12),
@@ -306,45 +347,42 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   }
 }
 
-class _MapCanvas extends StatelessWidget {
+class _MapCanvas extends StatefulWidget {
   const _MapCanvas(
       {required this.data,
+      required this.land,
       required this.layer,
       required this.req,
       required this.month,
       required this.picked,
-      required this.pedons,
-      required this.pedon,
       required this.onPick});
   final MapData data;
+  final LandRaster? land;
   final MapLayer layer;
   final CropRequirements? req;
   final int month;
   final EnvCell? picked;
-  final List<Pedon> pedons;
-  final Pedon? pedon;
-  final void Function(EnvCell? cell, Pedon? pedon) onPick;
+  final void Function(EnvCell? cell, double lon, double lat) onPick;
+
+  @override
+  State<_MapCanvas> createState() => _MapCanvasState();
+}
+
+class _MapCanvasState extends State<_MapCanvas> {
+  final _cache = _RenderCache();
 
   @override
   Widget build(BuildContext context) {
+    final w = widget;
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
-    final colors = <EnvCell, Color>{
-      for (final c in data.cells)
-        c: switch (layer) {
-          MapLayer.suitability => suitColor(
-              req == null ? 0 : (suitabilityOf(req!, c, plantMonth: month)?.score ?? 0), dark: dark),
-          MapLayer.texture => textureColor(textureClass(c.sand, c.clay), dark: dark),
-          MapLayer.ph => phColor(c.ph, dark: dark),
-          MapLayer.salinity => salinityColor(c.ec, dark: dark),
-        },
-    };
+    final data = w.data;
     // Geography never mirrors: keep north up and east on the right in Arabic too.
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Container(
         decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
+          color: dark ? const Color(0xFF1B2A30) : const Color(0xFFE3EEF2),
           borderRadius: BorderRadius.circular(24),
           boxShadow: softShadow(context),
         ),
@@ -354,31 +392,29 @@ class _MapCanvas extends StatelessWidget {
           child: LayoutBuilder(builder: (context, box) {
             final cw = box.maxWidth / data.cols, ch = box.maxHeight / data.rows;
             return InteractiveViewer(
-              maxScale: 8,
+              maxScale: 10,
               child: GestureDetector(
                 onTapUp: (e) {
                   final at = e.localPosition;
-                  // A documented pedon wins when the tap lands on its marker.
-                  Pedon? hit;
-                  var best = double.infinity;
-                  for (final p in pedons) {
-                    final d = (data.lonLatToPx(p.lon, p.lat, cw, ch) - at).distance;
-                    if (d < 14 && d < best) (hit, best) = (p, d);
-                  }
-                  final px = hit == null ? at : data.lonLatToPx(hit.lon, hit.lat, cw, ch);
-                  onPick(data.nearestLand((px.dx / cw).floor(), (px.dy / ch).floor()), hit);
+                  final lon = data.originLon + at.dx / cw * data.cellDeg;
+                  final lat = data.originLat - at.dy / ch * data.cellDeg;
+                  w.onPick(data.nearestLand((at.dx / cw).floor(), (at.dy / ch).floor()), lon, lat);
                 },
-                child: CustomPaint(
-                  size: Size(box.maxWidth, box.maxHeight),
-                  painter: _MapPainter(
-                    data: data,
-                    colors: colors,
-                    picked: picked,
-                    pedons: pedons,
-                    pedon: pedon,
-                    dark: dark,
-                    outlineColor: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-                    pickColor: theme.colorScheme.onSurface,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    size: Size(box.maxWidth, box.maxHeight),
+                    painter: _MapPainter(
+                      data: data,
+                      land: w.land,
+                      layer: w.layer,
+                      req: w.req,
+                      month: w.month,
+                      picked: w.picked,
+                      dark: dark,
+                      cache: _cache,
+                      outlineColor: theme.colorScheme.onSurface.withValues(alpha: 0.55),
+                      pickColor: theme.colorScheme.onSurface,
+                    ),
                   ),
                 ),
               ),
@@ -390,56 +426,200 @@ class _MapCanvas extends StatelessWidget {
   }
 }
 
+/// Built geometry for one layer at one size; rebuilt only when either changes.
+class _RenderCache {
+  Object? key;
+  ui.Vertices? mesh, shade;
+  Map<int, Path>? landPaths;
+  Path? outline;
+}
+
 class _MapPainter extends CustomPainter {
   _MapPainter({
     required this.data,
-    required this.colors,
+    required this.land,
+    required this.layer,
+    required this.req,
+    required this.month,
     required this.picked,
-    required this.pedons,
-    required this.pedon,
     required this.dark,
+    required this.cache,
     required this.outlineColor,
     required this.pickColor,
   });
   final MapData data;
-  final Map<EnvCell, Color> colors;
+  final LandRaster? land;
+  final MapLayer layer;
+  final CropRequirements? req;
+  final int month;
   final EnvCell? picked;
-  final List<Pedon> pedons;
-  final Pedon? pedon;
   final bool dark;
+  final _RenderCache cache;
   final Color outlineColor, pickColor;
+
+  Color? _cellColor(EnvCell c) => switch (layer) {
+        MapLayer.suitability =>
+          suitColor(req == null ? 0 : (suitabilityOf(req!, c, plantMonth: month)?.score ?? 0), dark: dark),
+        MapLayer.land => null,
+        MapLayer.texture => textureColor(textureClass(c.sand, c.clay), dark: dark),
+        MapLayer.ph => phColor(c.ph, dark: dark),
+        MapLayer.salinity => salinityColor(c.ec, dark: dark),
+      };
+
+  /// A grid of values with land cells filled in and two rings of
+  /// neighbours copied outwards, so the coastline clip never shows a gap.
+  List<T?> _grid<T>(T? Function(EnvCell c) f) {
+    final g = List<T?>.filled(data.cols * data.rows, null);
+    for (final c in data.cells) {
+      g[c.row * data.cols + c.col] = f(c);
+    }
+    for (var pass = 0; pass < 2; pass++) {
+      final src = List<T?>.of(g);
+      for (var r = 0; r < data.rows; r++) {
+        for (var c = 0; c < data.cols; c++) {
+          if (src[r * data.cols + c] != null) continue;
+          for (final (dr, dc) in const [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)]) {
+            final rr = r + dr, cc = c + dc;
+            if (rr < 0 || cc < 0 || rr >= data.rows || cc >= data.cols) continue;
+            final v = src[rr * data.cols + cc];
+            if (v != null) {
+              g[r * data.cols + c] = v;
+              break;
+            }
+          }
+        }
+      }
+    }
+    return g;
+  }
+
+  /// Triangles between cell centres, coloured per vertex: smooth shading.
+  ui.Vertices _meshOf(List<int?> argb, double cw, double ch) {
+    final pos = <double>[], col = <int>[];
+    void v(int r, int c) {
+      pos..add((c + 0.5) * cw)..add((r + 0.5) * ch);
+      col.add(argb[r * data.cols + c]!);
+    }
+
+    for (var r = 0; r + 1 < data.rows; r++) {
+      for (var c = 0; c + 1 < data.cols; c++) {
+        final a = argb[r * data.cols + c], b = argb[r * data.cols + c + 1];
+        final d = argb[(r + 1) * data.cols + c], e = argb[(r + 1) * data.cols + c + 1];
+        if (a == null || b == null || d == null || e == null) continue;
+        v(r, c); v(r, c + 1); v(r + 1, c);
+        v(r, c + 1); v(r + 1, c + 1); v(r + 1, c);
+      }
+    }
+    return ui.Vertices.raw(ui.VertexMode.triangles, Float32List.fromList(pos), colors: Int32List.fromList(col));
+  }
+
+  void _build(Size size) {
+    final cw = size.width / data.cols, ch = size.height / data.rows;
+    cache.mesh?.dispose();
+    cache.shade?.dispose();
+    cache.mesh = null;
+    cache.landPaths = null;
+    if (layer == MapLayer.land) {
+      final l = land;
+      if (l != null) {
+        final paths = <int, Path>{};
+        final sx = l.deg / data.cellDeg * cw, sy = l.deg / data.cellDeg * ch;
+        final x0 = (l.originLon - data.originLon) / data.cellDeg * cw;
+        final y0 = (data.originLat - l.originLat) / data.cellDeg * ch;
+        for (var r = 0; r < l.height; r++) {
+          var c = 0;
+          while (c < l.width) {
+            final v = l.values[r * l.width + c];
+            var e = c + 1;
+            while (e < l.width && l.values[r * l.width + e] == v) {
+              e++;
+            }
+            if (v != 0) {
+              (paths[v] ??= Path()).addRect(Rect.fromLTWH(x0 + c * sx, y0 + r * sy, (e - c) * sx + 0.3, sy + 0.3));
+            }
+            c = e;
+          }
+        }
+        cache.landPaths = paths;
+      }
+    } else {
+      cache.mesh = _meshOf([for (final c in _grid<Color>(_cellColor)) c?.toARGB32()], cw, ch);
+    }
+    // Hill shading from elevation: light from the north-west, shadows only.
+    final z = _grid<int>((c) => c.elev);
+    final kmX = data.cellDeg * 111.32 * math.cos(21 * math.pi / 180) * 1000, kmY = data.cellDeg * 110.57 * 1000;
+    final shadeArgb = List<int?>.filled(z.length, null);
+    for (var r = 0; r < data.rows; r++) {
+      for (var c = 0; c < data.cols; c++) {
+        if (z[r * data.cols + c] == null) continue;
+        int at(int rr, int cc) =>
+            z[rr.clamp(0, data.rows - 1) * data.cols + cc.clamp(0, data.cols - 1)] ?? z[r * data.cols + c]!;
+        final dzdx = (at(r, c + 1) - at(r, c - 1)) / (2 * kmX) * 3;
+        final dzdy = (at(r + 1, c) - at(r - 1, c)) / (2 * kmY) * 3;
+        final slope = math.atan(math.sqrt(dzdx * dzdx + dzdy * dzdy));
+        final aspect = math.atan2(dzdy, -dzdx);
+        const zen = 45 * math.pi / 180, az = 135 * math.pi / 180;
+        final lum = math.cos(zen) * math.cos(slope) + math.sin(zen) * math.sin(slope) * math.cos(az - aspect);
+        final g = (255 * (1 - (math.cos(zen) - lum).clamp(0.0, 0.45) * 1.1)).round().clamp(0, 255);
+        shadeArgb[r * data.cols + c] = 0xFF000000 | (g << 16) | (g << 8) | g;
+      }
+    }
+    cache.shade = _meshOf(shadeArgb, cw, ch);
+    Offset toPx(Offset p) =>
+        Offset((p.dx - data.originLon) / data.cellDeg * cw, (data.originLat - p.dy) / data.cellDeg * ch);
+    final outline = Path()..fillType = PathFillType.nonZero;
+    for (final ring in data.outline) {
+      if (ring.isEmpty) continue;
+      final f = toPx(ring.first);
+      outline.moveTo(f.dx, f.dy);
+      for (final p in ring.skip(1)) {
+        final q = toPx(p);
+        outline.lineTo(q.dx, q.dy);
+      }
+      outline.close();
+    }
+    cache.outline = outline;
+  }
+
+  Color _landColor(int v) => switch (LandRaster.decode(v)) {
+        LandClass.s1 => landColor(LandClass.s1, dark: dark),
+        LandClass.s2 => landColor(LandClass.s2, dark: dark),
+        LandClass.n => landColor(LandClass.n, dark: dark),
+        _ => landColor(LandClass.noSheet, dark: dark),
+      };
 
   @override
   void paint(Canvas canvas, Size size) {
-    final cw = size.width / data.cols, ch = size.height / data.rows;
-    final paint = Paint()..isAntiAlias = false;
-    colors.forEach((c, color) {
-      paint.color = color;
-      canvas.drawRect(Rect.fromLTWH(c.col * cw, c.row * ch, cw + 0.5, ch + 0.5), paint);
-    });
-    Offset toPx(Offset p) =>
-        Offset((p.dx - data.originLon) / data.cellDeg * cw, (data.originLat - p.dy) / data.cellDeg * ch);
-    final stroke = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = outlineColor;
-    for (final ring in data.outline) {
-      if (ring.isEmpty) continue;
-      final path = Path()..moveTo(toPx(ring.first).dx, toPx(ring.first).dy);
-      for (final p in ring.skip(1)) {
-        final q = toPx(p);
-        path.lineTo(q.dx, q.dy);
-      }
-      canvas.drawPath(path..close(), stroke);
+    final key = (size, layer, month, req, dark, identical(land, null), data);
+    if (cache.key != key) {
+      _build(size);
+      cache.key = key;
     }
-    for (final pd in pedons) {
-      final c = data.lonLatToPx(pd.lon, pd.lat, cw, ch);
-      final r = pd == pedon ? 6.5 : 4.5;
-      canvas.drawCircle(c, r + 1.5, Paint()..color = Colors.white);
-      canvas.drawCircle(c, r, Paint()..color = pedonColor);
+    final outline = cache.outline!;
+    final hasOutline = data.outline.isNotEmpty;
+    canvas.save();
+    if (hasOutline) canvas.clipPath(outline);
+    canvas.drawColor(dark ? const Color(0xFF2A332E) : const Color(0xFFF3F1EA), BlendMode.src);
+    final mesh = cache.mesh;
+    if (mesh != null) canvas.drawVertices(mesh, BlendMode.dst, Paint());
+    cache.landPaths?.forEach((v, path) => canvas.drawPath(path, Paint()..color = _landColor(v)));
+    final shade = cache.shade;
+    if (shade != null) {
+      canvas.drawVertices(shade, BlendMode.dst, Paint()..blendMode = BlendMode.multiply);
     }
-    final p = pedon == null ? picked : null;
+    canvas.restore();
+    if (hasOutline) {
+      canvas.drawPath(
+          outline,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.2
+            ..strokeJoin = StrokeJoin.round
+            ..color = outlineColor);
+    }
+    final p = picked;
     if (p != null) {
+      final cw = size.width / data.cols, ch = size.height / data.rows;
       final center = Offset((p.col + 0.5) * cw, (p.row + 0.5) * ch);
       canvas.drawCircle(center, 7, Paint()..color = Colors.white);
       canvas.drawCircle(center, 7, Paint()
@@ -451,13 +631,18 @@ class _MapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MapPainter old) =>
-      old.colors != colors || old.picked != picked || old.dark != dark || old.pedons != pedons || old.pedon != pedon;
+      old.layer != layer ||
+      old.month != month ||
+      old.req != req ||
+      old.picked != picked ||
+      old.dark != dark ||
+      old.land != land ||
+      old.data != data;
 }
 
 class _Legend extends StatelessWidget {
-  const _Legend({required this.layer, this.pedons = false});
+  const _Legend({required this.layer});
   final MapLayer layer;
-  final bool pedons;
 
   @override
   Widget build(BuildContext context) {
@@ -481,6 +666,12 @@ class _Legend extends StatelessWidget {
           item(suitColor(20, dark: dark), l10n.suitLow),
           item(suitColor(0, dark: dark), l10n.suitNone),
         ],
+      MapLayer.land => [
+          item(landColor(LandClass.s1, dark: dark), l10n.landS1),
+          item(landColor(LandClass.s2, dark: dark), l10n.landS2),
+          item(landColor(LandClass.n, dark: dark), l10n.landN),
+          item(landColor(LandClass.noSheet, dark: dark), l10n.landNoSheet),
+        ],
       MapLayer.texture => [
           item(textureColor('sand', dark: dark), l10n.textureSand),
           item(textureColor('loam', dark: dark), l10n.textureLoam),
@@ -502,23 +693,22 @@ class _Legend extends StatelessWidget {
           item(salinityColor(null, dark: dark), l10n.soilUnknown),
         ],
       },
-      if (pedons)
-        Row(mainAxisSize: MainAxisSize.min, children: [
-          Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(
-                color: pedonColor, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1.5)),
-          ),
-          const SizedBox(width: 6),
-          Text(l10n.pedonLegend, style: theme.textTheme.bodySmall),
-        ]),
     ]);
   }
 }
 
 class _PlaceCard extends StatelessWidget {
-  const _PlaceCard({required this.cell, required this.suit, required this.req, required this.month, required this.lang});
+  const _PlaceCard({
+    required this.cell,
+    required this.suit,
+    required this.req,
+    required this.month,
+    required this.lang,
+    required this.assessment,
+    required this.cropNames,
+  });
+  final SiteAssessment assessment;
+  final Map<String, String> cropNames;
   final EnvCell cell;
   final Suitability? suit;
   final CropRequirements? req;
@@ -562,6 +752,10 @@ class _PlaceCard extends StatelessWidget {
           Text(limitText(l10n, suit!, lang), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 12),
         ],
+        _SiteSection(assessment: assessment, cropNames: cropNames, lang: lang),
+        const Divider(height: 24),
+        Text(l10n.siteClimateTitle, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 6),
         Row(children: [
           fact(l10n.envElevation, '${cell.elev} m'),
           fact('${l10n.envTavg} (${_monthName(month, lang)})', '${fmtNum(cell.tavg[i])}°'),
@@ -625,5 +819,73 @@ class _PlaceCard extends StatelessWidget {
           ]),
         ),
     ];
+  }
+}
+
+/// Potential and challenges of the place, each a short line with its value.
+class _SiteSection extends StatelessWidget {
+  const _SiteSection({required this.assessment, required this.cropNames, required this.lang});
+  final SiteAssessment assessment;
+  final Map<String, String> cropNames;
+  final String lang;
+
+  static String _n(double v, [int digits = 1]) => '\u2066${v.toStringAsFixed(digits)}\u2069';
+
+  String _text(AppLocalizations l, SiteFinding f) {
+    final v = f.value;
+    final m = f.month == null ? '' : _monthName(f.month!, lang);
+    return switch (f.note) {
+      SiteNote.landS1 => l.siteLandS1,
+      SiteNote.landS2 => l.siteLandS2,
+      SiteNote.landN => l.siteLandN,
+      SiteNote.landNoSheet => l.siteLandNoSheet,
+      SiteNote.nonSaline => l.siteNonSaline(_PlaceCard._ds(v!.toStringAsFixed(1))),
+      SiteNote.salineSlight => l.siteSalineSlight(_PlaceCard._ds(v!.toStringAsFixed(1))),
+      SiteNote.salineModerate => l.siteSalineModerate(_PlaceCard._ds(v!.toStringAsFixed(1))),
+      SiteNote.salineStrong => l.siteSalineStrong(_PlaceCard._ds(v!.toStringAsFixed(1))),
+      SiteNote.loam => l.siteLoam,
+      SiteNote.sandy => l.siteSandy,
+      SiteNote.clayey => l.siteClayey,
+      SiteNote.alkaline => l.siteAlkaline(_n(v!)),
+      SiteNote.mountainous => l.siteMountainous(_n(v!, 0)),
+      SiteNote.rolling => l.siteRolling(_n(v!, 0)),
+      SiteNote.highland => l.siteHighland(_n(v!, 0)),
+      SiteNote.summerHeat => l.siteSummerHeat(_n(v!, 0), m),
+      SiteNote.winterCold => l.siteWinterCold(_n(v!, 0), m),
+      SiteNote.mildWinter => l.siteMildWinter(_n(v!, 0), m),
+      SiteNote.cropsNow => l.siteCropsNow(m, [for (final id in f.crops) cropNames[id] ?? id].join(l.listSeparator)),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final good = dark ? const Color(0xFF7CC79A) : const Color(0xFF2E7D4F);
+    final hard = dark ? const Color(0xFFE5B85C) : const Color(0xFFB7791F);
+    Widget group(String title, IconData icon, Color color, List<SiteFinding> items) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(icon, size: 18, color: color),
+              const SizedBox(width: 6),
+              Text(title, style: theme.textTheme.labelLarge?.copyWith(color: color)),
+            ]),
+            for (final f in items)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 24, top: 4),
+                child: Text(_text(l10n, f), style: theme.textTheme.bodyMedium),
+              ),
+          ],
+        );
+    return Column(key: const ValueKey('map-site'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(l10n.siteTitle, style: theme.textTheme.titleMedium),
+      const SizedBox(height: 8),
+      if (assessment.potential.isNotEmpty) group(l10n.sitePotential, Icons.eco_outlined, good, assessment.potential),
+      if (assessment.potential.isNotEmpty && assessment.challenges.isNotEmpty) const SizedBox(height: 10),
+      if (assessment.challenges.isNotEmpty)
+        group(l10n.siteChallenges, Icons.warning_amber_rounded, hard, assessment.challenges),
+    ]);
   }
 }

@@ -779,7 +779,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapSources =>
-      'المناخ والارتفاع: WorldClim 2.1 (Fick & Hijmans 2017). القوام والحموضة: SoilGrids 2.0 (Poggio وآخرون 2021، ISRIC). الملوحة: HWSD v2.0 (FAO و IIASA 2023، CC BY-NC-SA 3.0 IGO). قطاعات التربة الموثّقة: الخريطة العامة للتربة في سلطنة عُمان (وزارة الزراعة والثروة السمكية والفاو، 1990). حدود عُمان: © مساهمو OpenStreetMap.';
+      'المناخ والارتفاع: WorldClim 2.1 (Fick & Hijmans 2017). القوام والحموضة: SoilGrids 2.0 (Poggio وآخرون 2021، ISRIC). الملوحة: HWSD v2.0 (FAO و IIASA 2023، CC BY-NC-SA 3.0 IGO). صلاحية الأرض: الخريطة العامة للتربة في سلطنة عُمان (وزارة الزراعة والثروة السمكية والفاو، 1990)، رُقمنت من صور الأطلس. حدود عُمان: © مساهمو OpenStreetMap.';
 
   @override
   String get mapLoading => 'جارٍ تحميل الخريطة…';
@@ -1020,37 +1020,117 @@ class AppLocalizationsAr extends AppLocalizations {
       'المعايير: نشرة الفاو للري والصرف رقم 29 (أيرز وويستكوت، 1985). يُقدَّر الإنتاج بمعادلة ماس وهوفمان على افتراض أن ملوحة التربة تبلغ مرة ونصف ملوحة الماء (غسيل 15–20%). يبقى الفحص على جهازك فقط.';
 
   @override
-  String pedonTitle(int n) {
-    return 'قطاع تربة موثّق رقم $n';
+  String get mapLayerLand => 'صلاحية الأرض';
+
+  @override
+  String get landS1 => 'صالحة (S1)';
+
+  @override
+  String get landS2 => 'صالحة بقيود (S2)';
+
+  @override
+  String get landN => 'غير صالحة للري (N)';
+
+  @override
+  String get landNoSheet => 'لوحة غير متوفرة';
+
+  @override
+  String get siteTitle => 'تقييم الموقع';
+
+  @override
+  String get sitePotential => 'الإمكانيات';
+
+  @override
+  String get siteChallenges => 'التحديات';
+
+  @override
+  String get siteClimateTitle => 'المناخ والارتفاع';
+
+  @override
+  String get siteLandS1 =>
+      'أرض صالحة للزراعة المروية بدرجة عالية إلى متوسطة (أطلس التربة 1990)';
+
+  @override
+  String get siteLandS2 =>
+      'أرض صالحة للزراعة المروية بقيود تحتاج معالجة (أطلس التربة 1990)';
+
+  @override
+  String get siteLandN =>
+      'أرض غير صالحة للزراعة المروية الواسعة (أطلس التربة 1990)؛ قد تصلح مساحات صغيرة بعد فحص التربة';
+
+  @override
+  String get siteLandNoSheet => 'لوحة أطلس التربة لهذه المنطقة غير متوفرة بعد';
+
+  @override
+  String siteNonSaline(String v) {
+    return 'تربة غير مالحة ($v)';
   }
 
   @override
-  String get pedonMeasured => 'حُفر ووُصف وحُلّل في المختبر لأطلس التربة 1990';
-
-  @override
-  String pedonLandSlope(String land, String slope) {
-    return '$land، انحدار $slope';
+  String siteSalineSlight(String v) {
+    return 'ملوحة خفيفة ($v): تتأثر المحاصيل الحساسة';
   }
 
   @override
-  String get pedonSaline => 'ملحية';
+  String siteSalineModerate(String v) {
+    return 'ملوحة متوسطة ($v): اختر محاصيل متحملة واغسل الأملاح بالري';
+  }
 
   @override
-  String get pedonSodic => 'صودية';
+  String siteSalineStrong(String v) {
+    return 'ملوحة شديدة ($v): لا يصلح إلا القليل من المحاصيل المتحملة';
+  }
 
   @override
-  String get pedonShallow => 'صخر قريب من السطح';
+  String get siteLoam => 'قوام طميي: احتفاظ جيد بالماء والعناصر';
 
   @override
-  String get pedonGravelly => 'كثيرة الحصى';
+  String get siteSandy =>
+      'تربة رملية: تحتفظ بالماء والسماد قليلًا، والري بالتنقيط أنسب';
 
   @override
-  String get pedonGypsumPan => 'طبقة جبس متصلّبة';
+  String get siteClayey => 'تربة طينية: صرف بطيء، احذر تجمع الماء والأملاح';
 
   @override
-  String get pedonLegend => 'قطاع تربة موثّق (1990)';
+  String siteAlkaline(String v) {
+    return 'تربة قلوية (pH $v): قد يقل امتصاص الحديد والزنك والفوسفور';
+  }
 
   @override
-  String get pedonSource =>
-      'المصدر: الخريطة العامة للتربة في سلطنة عُمان، وزارة الزراعة والثروة السمكية بالتعاون مع الفاو، 1990.';
+  String siteMountainous(String v) {
+    return 'تضاريس جبلية (فرق ارتفاع $v م في المحيط): منحدرات وتربة ضحلة';
+  }
+
+  @override
+  String siteRolling(String v) {
+    return 'أرض متموجة (فرق ارتفاع $v م في المحيط)';
+  }
+
+  @override
+  String siteHighland(String v) {
+    return 'مرتفعات ($v م): صيف أقل حرارة';
+  }
+
+  @override
+  String siteSummerHeat(String v, String month) {
+    return 'حرارة صيف شديدة: متوسط العظمى $v° في $month';
+  }
+
+  @override
+  String siteWinterCold(String v, String month) {
+    return 'برودة شتاء: متوسط الصغرى $v° في $month، خطر على المحاصيل الحساسة';
+  }
+
+  @override
+  String siteMildWinter(String v, String month) {
+    return 'شتاء معتدل (متوسط الصغرى $v° في $month) مناسب لموسم الخضار';
+  }
+
+  @override
+  String siteCropsNow(String month, String crops) {
+    return 'محاصيل تناسب حرارتها الزراعة في $month: $crops';
+  }
+
+  @override
+  String get listSeparator => '، ';
 }

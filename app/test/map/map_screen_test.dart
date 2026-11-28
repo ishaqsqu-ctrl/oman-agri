@@ -8,7 +8,9 @@ import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/features/map/map_screen.dart';
-import 'package:oman_agri/features/map/pedons.dart';
+import 'dart:typed_data';
+
+import 'package:oman_agri/features/map/land_class.dart';
 import 'package:oman_agri/features/map/suitability.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,7 +28,7 @@ final _map = MapData(
 );
 
 Future<void> _pump(WidgetTester tester, {List<Crop>? crops}) async {
-  tester.view.physicalSize = const Size(600, 1400);
+  tester.view.physicalSize = const Size(600, 2600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({localePrefKey: 'ar'});
@@ -36,12 +38,9 @@ Future<void> _pump(WidgetTester tester, {List<Crop>? crops}) async {
       sharedPreferencesProvider.overrideWithValue(sp),
       todayProvider.overrideWithValue(DateTime(2026, 11, 5)),
       mapDataProvider.overrideWith((ref) async => _map),
-      pedonsProvider.overrideWith((ref) async => const [
-            Pedon(
-                n: 9, lat: 23.5, lon: 56.5, soilAr: 'تربة ملحية (سبخة)', soilEn: 'Salt soil (sabkha)',
-                landAr: 'سبخة', landEn: 'sabkha', slope: '0-1', usda: 'Sandy, mixed, hyperthermic Typic Salorthids',
-                fao: 'Sodic Solonchaks', traits: ['saline', 'sodic'], useAr: '', useEn: ''),
-          ]),
+      // 3 x 1 degrees at 1 degree per pixel: S1, N, no data.
+      landRasterProvider.overrideWith((ref) async => LandRaster(
+          width: 3, height: 1, originLon: 56, originLat: 24, deg: 1, values: Uint8List.fromList([3, 1, 0]))),
       knowledgeProvider.overrideWith((ref) async => KnowledgeSnapshot(
             generatedAt: DateTime.utc(2026),
             sources: const {},
@@ -126,29 +125,29 @@ void main() {
     await tester.tap(find.text('الحموضة'));
     await tester.pumpAndSettle();
     expect(find.text('أعلى من 8.0'), findsOneWidget);
+    await tester.ensureVisible(find.text('الملوحة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('الملوحة'));
     await tester.pumpAndSettle();
     expect(find.text('خفيفة (2–4)'), findsOneWidget);
     expect(find.text('شديدة جدًا (أكثر من 16)'), findsOneWidget);
   });
 
-  testWidgets('a documented pedon shows on soil layers and opens its card', (tester) async {
+  testWidgets('land layer shows the atlas classes; the place card assesses the site', (tester) async {
     await _pump(tester);
-    expect(find.text('قطاع تربة موثّق (1990)'), findsNothing); // not on the suitability layer
-    await tester.tap(find.text('الملوحة'));
+    await tester.tap(find.text('صلاحية الأرض'));
     await tester.pumpAndSettle();
-    expect(find.text('قطاع تربة موثّق (1990)'), findsOneWidget);
+    expect(find.text('صالحة (S1)'), findsOneWidget);
+    expect(find.text('غير صالحة للري (N)'), findsOneWidget);
     final map = tester.getRect(find.byType(CustomPaint).last);
-    await tester.tapAt(Offset(map.left + map.width / 6 + 3, map.center.dy));
+    await tester.tapAt(Offset(map.left + map.width / 6, map.center.dy));
     await tester.pumpAndSettle();
-    expect(find.text('قطاع تربة موثّق رقم 9'), findsOneWidget);
-    expect(find.text('تربة ملحية (سبخة)'), findsOneWidget);
-    expect(find.text('ملحية'), findsOneWidget);
-    expect(find.text('صودية'), findsOneWidget);
-    expect(find.byKey(const ValueKey('map-place')), findsOneWidget); // the cell under it too
-    // Away from the marker: the pedon card goes.
-    await tester.tapAt(Offset(map.right - map.width / 6, map.center.dy));
+    expect(find.text('تقييم الموقع'), findsOneWidget);
+    expect(find.text('الإمكانيات'), findsOneWidget);
+    expect(find.text('أرض صالحة للزراعة المروية بدرجة عالية إلى متوسطة (أطلس التربة 1990)'), findsOneWidget);
+    expect(find.textContaining('ملوحة خفيفة'), findsOneWidget);
+    await tester.tapAt(Offset(map.left + map.width / 2, map.center.dy));
     await tester.pumpAndSettle();
-    expect(find.text('قطاع تربة موثّق رقم 9'), findsNothing);
+    expect(find.textContaining('أرض غير صالحة للزراعة المروية الواسعة'), findsOneWidget);
   });
 }
