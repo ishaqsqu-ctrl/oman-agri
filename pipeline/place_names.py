@@ -79,18 +79,22 @@ def main():
             m = difflib.get_close_matches(ADM2_ALIASES.get(w["id"], norm(w["name_en"])), list(names), n=1, cutoff=0.75)
             if m:
                 pt = shape(names[m[0]]["geometry"]).representative_point()
-                adm2[w["id"]] = (pt.y, pt.x, names[m[0]]["properties"]["shapeName"])
+                adm2[w["id"]] = (pt.y, pt.x, names[m[0]]["properties"]["shapeName"], shape(names[m[0]]["geometry"]))
     rows, missing = [], []
     for w in wil:
         key = ALIASES.get(w["id"], norm(w["name_en"]))
-        if key in geo:
+        from shapely.geometry import Point
+        poly = adm2.get(w["id"], (None,) * 4)[3]
+        def inside(la, lo):  # a seat town must lie in its own wilayat
+            return poly is None or poly.distance(Point(lo, la)) < 0.01
+        if key in geo and inside(float(geo[key]["lat"]), float(geo[key]["lng"])):
             g = geo[key]
             lat, lon, src, page = float(g["lat"]), float(g["lng"]), "geonames", f"cities1000: {g['name']}"
-        elif key in ne:
+        elif key in ne and inside(*centroid(ne[key]["geometry"])):
             lat, lon = centroid(ne[key]["geometry"])
             src, page = "natural_earth", f"ne_10m_populated_places: {ne[key]['properties']['name']}"
         elif w["id"] in adm2:
-            lat, lon, nm = adm2[w["id"]]
+            lat, lon, nm, _ = adm2[w["id"]]
             src, page = "geoboundaries_adm2", f"OMN ADM2 {nm}: a point inside the wilayat (not its seat town)"
         else:
             missing.append(w["name_en"])

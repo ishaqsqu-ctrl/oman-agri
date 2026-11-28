@@ -1,5 +1,5 @@
 kind,id,name_ar,name_en,lat,lon,rank,elevation,source_id,source_page
-wilayat,muscat,مسقط,Muscat,23.5841,58.4078,1,,geonames,cities1000: Muscat
+wilayat,muscat,مسقط,Muscat,23.4932,58.7157,1,,geoboundaries_adm2,OMN ADM2 WILAYAT MUSCAT: a point inside the wilayat (not its seat town)
 wilayat,mutrah,مطرح,Mutrah,23.5848,58.5552,2,,geoboundaries_adm2,OMN ADM2 WILAYAT MUTRAH: a point inside the wilayat (not its seat town)
 wilayat,al_amrat,العامرات,Al Amrat,23.3718,58.4802,2,,geoboundaries_adm2,OMN ADM2 WILAYAT AL AMRAT: a point inside the wilayat (not its seat town)
 wilayat,bawshar,بوشر,Bawshar,23.5777,58.3998,2,,geonames,cities1000: Bawshar
