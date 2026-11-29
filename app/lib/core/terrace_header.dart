@@ -107,7 +107,7 @@ class TerraceHeader extends StatelessWidget {
               ),
               // Title: large over the terraces, small in the bar once collapsed.
               PositionedDirectional(
-                start: 20,
+                start: 20 + (leading != null ? (1 - t) * 44 : 0),
                 end: 20 + (1 - t) * 96,
                 bottom: 12,
                 child: Column(

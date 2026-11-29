@@ -255,6 +255,7 @@ LICENSES = [  # wikitext template -> licence name; anything else is refused
     (r"cc-by-sa-4\.0", "CC BY-SA 4.0"), (r"cc-by-sa-3\.0", "CC BY-SA 3.0"), (r"cc-by-sa-2\.5", "CC BY-SA 2.5"),
     (r"cc-by-sa-2\.0", "CC BY-SA 2.0"), (r"cc-by-4\.0", "CC BY 4.0"), (r"cc-by-3\.0", "CC BY 3.0"),
     (r"cc-by-2\.5", "CC BY 2.5"), (r"cc-by-2\.0", "CC BY 2.0"),
+    (r"\{\{\s*attribution\b", "Attribution"),  # Commons {{Attribution}}: any use, credit required
 ]
 
 

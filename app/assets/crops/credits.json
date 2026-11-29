@@ -1,1 +1,940 @@
-[]
+[
+{
+"crop_id": "alfalfa",
+"slot": "flowering",
+"author": "Philmarin",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Alfalfa-12a.JPG"
+},
+{
+"crop_id": "alfalfa",
+"slot": "harvest",
+"author": "Chris English",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:2013_-_Land_of_the_Aha_Macav_-_View_S%2C_Alfalfa_Field_-_panoramio.jpg"
+},
+{
+"crop_id": "alfalfa",
+"slot": "main",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20120921Medicago_-_Feld1.jpg"
+},
+{
+"crop_id": "alfalfa",
+"slot": "seedling",
+"author": "Krzysztof Ziarnek, Kenraiz",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Medicago_sativa_kz01.jpg"
+},
+{
+"crop_id": "alfalfa",
+"slot": "vegetative",
+"author": "Victor M. Vicente Selvas",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:Alfals_de_Mallola.jpg"
+},
+{
+"crop_id": "banana",
+"slot": "main",
+"author": "Centro Aceros",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Amarre_Aereo_para_banano.jpg"
+},
+{
+"crop_id": "banana",
+"slot": "vegetative",
+"author": "Gorlapraveen123",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:AIT_FARM_FILEDS.jpg"
+},
+{
+"crop_id": "bougainvillea",
+"slot": "flowering",
+"author": "Adityamadhav83",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:%28Bougainvillea_glabra%29_cultivators_at_Kailasagiri_01.JPG"
+},
+{
+"crop_id": "bougainvillea",
+"slot": "main",
+"author": "Horacio Cambeiro",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Flor_de_Santa_Rita_%28Bougainvillea_glabra%29_una_especie_de_planta_trepadora_de_la_familia_de_las_Nyctaginaceae_%28sobre_Ruta_Provincial_7%2C_municipio_de_Ruiz_de_Montoya%2C_Provincia_de_Misiones%2C_Rep%C3%BAblica_Argentina%29.jpg"
+},
+{
+"crop_id": "bougainvillea",
+"slot": "vegetative",
+"author": "松岡明芳",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:2015-03-16_Bougainvillaea_in_Lumbini%EF%BC%88Sri_Lanka_temple%EF%BC%89%E3%83%AB%E3%83%B3%E3%83%93%E3%83%8B%E3%83%BB%E3%82%B9%E3%83%AA%E3%83%A9%E3%83%B3%E3%82%AB%E5%AF%BA_DSCF1316.jpg"
+},
+{
+"crop_id": "carrot",
+"slot": "main",
+"author": "Robert Couse-Baker",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bunches_of_carrots.jpg"
+},
+{
+"crop_id": "carrot",
+"slot": "seedling",
+"author": "Victor M. Vicente Selvas",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:Pastanagues_joves.JPG"
+},
+{
+"crop_id": "carrot",
+"slot": "vegetative",
+"author": "Shuhrataxmedov",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Carrot_field_%28Uzbekistan%29.JPG"
+},
+{
+"crop_id": "coconut",
+"slot": "flowering",
+"author": "Carol souza Santos",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cacho_do_coqueiro.jpg"
+},
+{
+"crop_id": "coconut",
+"slot": "main",
+"author": "Thamizhpparithi Maari",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:%22Bunch_of_coconut%22.JPG"
+},
+{
+"crop_id": "coconut",
+"slot": "seedling",
+"author": "Judgefloro",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:3024Poblacion%2C_Baliuag%2C_Bulacan_09.jpg"
+},
+{
+"crop_id": "coconut",
+"slot": "vegetative",
+"author": "Thamizhpparithi Maari",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:%22Coconut_tree_of_Salem%22.JPG"
+},
+{
+"crop_id": "cowpea",
+"slot": "flowering",
+"author": "Dr.S.Soundarapandian",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:1_%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AE%BE%E0%AE%AE%E0%AE%A3%E0%AE%BF-Vigna_unguiculata..jpg"
+},
+{
+"crop_id": "cowpea",
+"slot": "harvest",
+"author": "Dr.S.Soundarapandian",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:5_%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AE%BE%E0%AE%AE%E0%AE%A3%E0%AE%BF-Vigna_unguiculata.jpg"
+},
+{
+"crop_id": "cowpea",
+"slot": "main",
+"author": "Wikimedia Commons user",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lobia.jpg"
+},
+{
+"crop_id": "cowpea",
+"slot": "vegetative",
+"author": "Dr.S.Soundarapandian",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:7_%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AE%BE%E0%AE%AE%E0%AE%A3%E0%AE%BF-Vigna_unguiculata.jpg"
+},
+{
+"crop_id": "cucumber",
+"slot": "flowering",
+"author": "Arivumathi",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:%22cucumber_flower.jpg"
+},
+{
+"crop_id": "cucumber",
+"slot": "harvest",
+"author": "Vikiçizer",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:-korni%C5%9Fon.JPG"
+},
+{
+"crop_id": "cucumber",
+"slot": "main",
+"author": "Bff",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus20090812_497.jpg"
+},
+{
+"crop_id": "cucumber",
+"slot": "seedling",
+"author": "Peter Chastain",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:Cucumber_Seedling.jpg"
+},
+{
+"crop_id": "cucumber",
+"slot": "vegetative",
+"author": "Bincymb",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cucumber_Leaf.JPG"
+},
+{
+"crop_id": "damask_rose",
+"slot": "flowering",
+"author": "Shams948",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bamask_Rose2.jpg"
+},
+{
+"crop_id": "damask_rose",
+"slot": "main",
+"author": "Shams948",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bamask_Rose3.jpg"
+},
+{
+"crop_id": "damask_rose",
+"slot": "vegetative",
+"author": "Shams948",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bamask_Rose.jpg"
+},
+{
+"crop_id": "date_palm",
+"slot": "flowering",
+"author": "Md. Anisur Rahman",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Date_Flowers.JPG"
+},
+{
+"crop_id": "date_palm",
+"slot": "harvest",
+"author": "FASTILY",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Palm_2_2013-07-10.jpg"
+},
+{
+"crop_id": "date_palm",
+"slot": "main",
+"author": "Mahmoudfajjour",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:101A0054.jpg"
+},
+{
+"crop_id": "date_palm",
+"slot": "seedling",
+"author": "Rolf Dieter - alias eRDe, wohnhaft in Thailand",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:04_nach_8_Wochen.jpg"
+},
+{
+"crop_id": "date_palm",
+"slot": "vegetative",
+"author": "EJ Burns",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Phoenix_dactylifera_-_EJ_Burns_-_606494286.jpeg"
+},
+{
+"crop_id": "eggplant",
+"slot": "flowering",
+"author": "Chosovi",
+"license": "CC BY-SA 2.5",
+"source": "https://commons.wikimedia.org/wiki/File:Berenjena_flor.jpg"
+},
+{
+"crop_id": "eggplant",
+"slot": "harvest",
+"author": "Joydeep",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_%281%29.JPG"
+},
+{
+"crop_id": "eggplant",
+"slot": "main",
+"author": "Unknown",
+"license": "Attribution",
+"source": "https://commons.wikimedia.org/wiki/File:-2017-06-21_Aubergine%2C_Trimingham.JPG"
+},
+{
+"crop_id": "eggplant",
+"slot": "seedling",
+"author": "Unknown",
+"license": "Attribution",
+"source": "https://commons.wikimedia.org/wiki/File:-2020-07-11_Aubergine_seedlings_%28Solanum_melongena%29%2C_Trimingham%2C_Norfolk.JPG"
+},
+{
+"crop_id": "eggplant",
+"slot": "vegetative",
+"author": "MHM55",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:20200620-Cocagne-S%C3%A9zegnin-08.jpg"
+},
+{
+"crop_id": "faba_bean",
+"slot": "flowering",
+"author": "Paul Dixon",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Broad_beans_near_Wallington_-_geograph.org.uk_-_16360.jpg"
+},
+{
+"crop_id": "faba_bean",
+"slot": "harvest",
+"author": "Unknown",
+"license": "Attribution",
+"source": "https://commons.wikimedia.org/wiki/File:-2019-06-20_Broad_beans%2C_Trimingham.JPG"
+},
+{
+"crop_id": "faba_bean",
+"slot": "main",
+"author": "Harrak.a",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:1403201213729_%D8%A7%D9%84%D8%AD%D9%88%D8%B6_%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D9%8A.JPG"
+},
+{
+"crop_id": "faba_bean",
+"slot": "seedling",
+"author": "Unknown",
+"license": "Attribution",
+"source": "https://commons.wikimedia.org/wiki/File:-2020-10-27_Young_Broad_bean_plant_%28Vicia_faba%29%2C_Trimingham_%282%29.JPG"
+},
+{
+"crop_id": "faba_bean",
+"slot": "vegetative",
+"author": "Acabashi",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Abbess_Beauchamp_and_Berners_Roding%2C_Essex_England_-_field_crop.JPG"
+},
+{
+"crop_id": "fenugreek",
+"slot": "harvest",
+"author": "Parvathisri",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_view_of_Vendhayam.jpg"
+},
+{
+"crop_id": "fenugreek",
+"slot": "main",
+"author": "Dguendel",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Blankenburg%2C_Kloster_Michaelstein%2C_der_Klostergarten%2C_Bockshornklee.jpg"
+},
+{
+"crop_id": "fenugreek",
+"slot": "seedling",
+"author": "Krzysztof Ziarnek, Kenraiz",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Trigonella_foenum-graecum_kz02.jpg"
+},
+{
+"crop_id": "fenugreek",
+"slot": "vegetative",
+"author": "Thamizhpparithi Maari",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Aesthetic_bunch_of_fenugreek_greens.jpg"
+},
+{
+"crop_id": "garlic",
+"slot": "flowering",
+"author": "Hedwig Storch",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:1024_Knoblauch-0736.jpg"
+},
+{
+"crop_id": "garlic",
+"slot": "harvest",
+"author": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg"
+},
+{
+"crop_id": "garlic",
+"slot": "main",
+"author": "Veinticuatro de Jahén",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Campo_de_ajos_Las_Infantas.jpg"
+},
+{
+"crop_id": "garlic",
+"slot": "seedling",
+"author": "Perito Francesco",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Aglio_aprile.jpg"
+},
+{
+"crop_id": "garlic",
+"slot": "vegetative",
+"author": "John Hardy",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Garlic_crop_at_Bathingbourne_Farm_-_geograph.org.uk_-_500775.jpg"
+},
+{
+"crop_id": "grape",
+"slot": "flowering",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20150509Vitis_vinifera1.jpg"
+},
+{
+"crop_id": "grape",
+"slot": "harvest",
+"author": "Hermann Luyken",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:2011.09.16.121353_Vitis_vinifera_restaurant_Rhodt.jpg"
+},
+{
+"crop_id": "grape",
+"slot": "main",
+"author": "Marek Ślusarczyk (Tupungato) Photo portfolio",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:007_Douro_vineyards_in_Peso_da_R%C3%A9gua%2C_Portugal_-_wine_region_photo_Creative_Commons_Attribution.jpg"
+},
+{
+"crop_id": "grape",
+"slot": "seedling",
+"author": "Wikimedia Commons user",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:001_2010_04_26_Blattadern.jpg"
+},
+{
+"crop_id": "grape",
+"slot": "vegetative",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20160911Vitis_vinifera1.jpg"
+},
+{
+"crop_id": "henna",
+"slot": "flowering",
+"author": "Dinesh Valke from Thane, India",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lawsonia_inermis_%283709419835%29.jpg"
+},
+{
+"crop_id": "henna",
+"slot": "harvest",
+"author": "Vijayanrajapuram",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lawsonia_inermis_henna_Egyptian_privet_Vijayanrajapuram_07.jpg"
+},
+{
+"crop_id": "henna",
+"slot": "main",
+"author": "കാക്കര",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Henna_-_Mehendi_-_%E0%B4%AE%E0%B5%88%E0%B4%B2%E0%B4%BE%E0%B4%9E%E0%B5%8D%E0%B4%9A%E0%B4%BF-2.JPG"
+},
+{
+"crop_id": "henna",
+"slot": "vegetative",
+"author": "Thamizhpparithi Maari",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_closeup_of_Lawsonia_inermis.JPG"
+},
+{
+"crop_id": "lime_omani",
+"slot": "flowering",
+"author": "Ayla Gwizdak",
+"license": "CC BY 4.0",
+"source": "https://www.inaturalist.org/observations/231379919"
+},
+{
+"crop_id": "lime_omani",
+"slot": "harvest",
+"author": "Dave Richardson",
+"license": "CC BY 4.0",
+"source": "https://www.inaturalist.org/observations/175200538"
+},
+{
+"crop_id": "lime_omani",
+"slot": "main",
+"author": "Maria Janeiro",
+"license": "CC BY 4.0",
+"source": "https://www.inaturalist.org/observations/193642257"
+},
+{
+"crop_id": "lime_omani",
+"slot": "vegetative",
+"author": "The Great Walter",
+"license": "CC BY 4.0",
+"source": "https://www.inaturalist.org/observations/387938272"
+},
+{
+"crop_id": "mango",
+"slot": "flowering",
+"author": "Dinesh Valke from Thane, India",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Aam_%28Hindi-_%E0%A4%86%E0%A4%AE%29_%285399962063%29.jpg"
+},
+{
+"crop_id": "mango",
+"slot": "harvest",
+"author": "Susan Slater",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:187_-_IMG_20170202_184405.jpg"
+},
+{
+"crop_id": "mango",
+"slot": "main",
+"author": "Asit K. Ghosh  Thaumaturgist",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Alphonso01_Asit.jpg"
+},
+{
+"crop_id": "mango",
+"slot": "seedling",
+"author": "Aathavan jaffna",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_mango_tree.JPG"
+},
+{
+"crop_id": "mango",
+"slot": "vegetative",
+"author": "Billjones94",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Leaves_of_Mangifera_indica_%28Indian_mango_tree%29.jpg"
+},
+{
+"crop_id": "muskmelon",
+"slot": "flowering",
+"author": "Forest & Kim Starr",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Starr_080914-9943_Cucumis_melo.jpg"
+},
+{
+"crop_id": "muskmelon",
+"slot": "harvest",
+"author": "JohanBSA",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Makataan_grown_along_maize_in_South_Africa.jpg"
+},
+{
+"crop_id": "muskmelon",
+"slot": "main",
+"author": "Ely Alma",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Benih_tanaman_melon.jpg"
+},
+{
+"crop_id": "muskmelon",
+"slot": "seedling",
+"author": "Judgefloro",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:01692jfSebastian_Santa_Catalina_Cruz_Pambilog_Farm_Market_Road_San_Luis_Pampanga_Roadsfvf_06.JPG"
+},
+{
+"crop_id": "muskmelon",
+"slot": "vegetative",
+"author": "Gobierno de Castilla-La Mancha",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Visita_a_la_Sociedad_Agraria_de_Transformaci%C3%B3n_Campos%2C_2.jpg"
+},
+{
+"crop_id": "okra",
+"slot": "flowering",
+"author": "Judgefloro",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:01905jfPaddy_fields_Arterial_Road_Bypass_Tambubong_Caingin%2C_San_Rafael%2C_Bulacanfvf_17.jpg"
+},
+{
+"crop_id": "okra",
+"slot": "harvest",
+"author": "Judgefloro",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:01905jfPaddy_fields_Arterial_Road_Bypass_Tambubong_Caingin%2C_San_Rafael%2C_Bulacanfvf_20.jpg"
+},
+{
+"crop_id": "okra",
+"slot": "main",
+"author": "Earth100",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG"
+},
+{
+"crop_id": "okra",
+"slot": "seedling",
+"author": "لا روسا",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Okrapaper.jpg"
+},
+{
+"crop_id": "okra",
+"slot": "vegetative",
+"author": "Judgefloro",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:0273jfOkra_Aduas_Centro_Cabanatuan_City%2C_Nueva_Ecijafvf_18.JPG"
+},
+{
+"crop_id": "onion",
+"slot": "flowering",
+"author": "Abraham",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20250818_Allium_cepa_Cebula_zwyczajna_buds_Panewniki.jpg"
+},
+{
+"crop_id": "onion",
+"slot": "harvest",
+"author": "Silar",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:20181201_144814_Gem%C3%BCsemarkt.jpg"
+},
+{
+"crop_id": "onion",
+"slot": "main",
+"author": "明芳 松岡",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:2026-05-04_The_onion_field_located_at_344-1_Jindo_Shake%2C_Minamiawaji_City%E3%80%81DSCF7070.jpg"
+},
+{
+"crop_id": "onion",
+"slot": "seedling",
+"author": "Dwight Sipler from Stow, MA, USA",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Plugs_120329_002_%287027255941%29.jpg"
+},
+{
+"crop_id": "onion",
+"slot": "vegetative",
+"author": "ליזי שאנן",
+"license": "CC BY 2.5",
+"source": "https://commons.wikimedia.org/wiki/File:106954_moshav_yated_-_onion_field_PikiWiki_Israel.jpg"
+},
+{
+"crop_id": "papaya",
+"slot": "flowering",
+"author": "Antya Anantari",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bunga_pepaya_jantan_%28Carica_papaya_L.%29.jpg"
+},
+{
+"crop_id": "papaya",
+"slot": "harvest",
+"author": "Marcin Konsek",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:2016_Singapur%2C_Ogrody_botaniczne_%28160%29.jpg"
+},
+{
+"crop_id": "papaya",
+"slot": "main",
+"author": "Александровы АГ",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:0121Fc._Carica_papaya.jpg"
+},
+{
+"crop_id": "papaya",
+"slot": "vegetative",
+"author": "Joan Simon from Barcelona, España",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Carica_papaya_%2811032907696%29.jpg"
+},
+{
+"crop_id": "pepper",
+"slot": "flowering",
+"author": "Judgefloro",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:09803jfSan_Rafael_Bulacan_Maasim_River_Diliman_Paddy_Vegetable_Fields_Roadsfvf_25.JPG"
+},
+{
+"crop_id": "pepper",
+"slot": "harvest",
+"author": "Periodismodepaz",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Aj%C3%AD_dulce_venezolano_01.jpg"
+},
+{
+"crop_id": "pepper",
+"slot": "main",
+"author": "AgroFidanishtjaHavolli",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:AgroFidanishtja_Havolli_peppers.jpg"
+},
+{
+"crop_id": "pepper",
+"slot": "seedling",
+"author": "AgroFidanishtjaHavolli",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:AgroFidanishtja_Havolli_pepper_seedling.jpg"
+},
+{
+"crop_id": "pepper",
+"slot": "vegetative",
+"author": "Billjones94",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_plant_of_Capsicum_annuum_in_West_Bengal%2C_India.jpg"
+},
+{
+"crop_id": "pomegranate",
+"slot": "harvest",
+"author": "M.t.lifshits",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_Punica_granatum.JPG"
+},
+{
+"crop_id": "pomegranate",
+"slot": "main",
+"author": "Jean-Pol GRANDMONT",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:0_Torcello%2C_Punica_granatum_-_Fruits_et_feuillage_d%27un_grenadier_commun_poussant_dans_l%27%C3%AEle_%281%29.JPG"
+},
+{
+"crop_id": "pomegranate",
+"slot": "seedling",
+"author": "Eiku",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Punica_granatum_-_seedlings.jpg"
+},
+{
+"crop_id": "pomegranate",
+"slot": "vegetative",
+"author": "Aniol",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Brot_de_fulles_de_magraner_IMGP0504.JPG"
+},
+{
+"crop_id": "potato",
+"slot": "flowering",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20120526Kartoffeln_Reilingen1.jpg"
+},
+{
+"crop_id": "potato",
+"slot": "harvest",
+"author": "Roman A. Lagazyuk (Роман А. Лагазюк)",
+"license": "CC BY 4.0",
+"source": "https://www.inaturalist.org/observations/237245523"
+},
+{
+"crop_id": "potato",
+"slot": "main",
+"author": "Philmarin",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:100_0861a.jpg"
+},
+{
+"crop_id": "potato",
+"slot": "vegetative",
+"author": "Schilling Thomas",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:10526_Kartoffeln.jpg"
+},
+{
+"crop_id": "rhodes_grass",
+"slot": "flowering",
+"author": "Arthur Chapman",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chloris_gayana_1.jpg"
+},
+{
+"crop_id": "rhodes_grass",
+"slot": "main",
+"author": "John Tann from Sydney, Australia",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_paddock_of_Rhodes_grass_%283235363257%29.jpg"
+},
+{
+"crop_id": "rhodes_grass",
+"slot": "vegetative",
+"author": "Juan Carlos Fonseca Mata",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Chloris_gayana_%28Poaceae%29%2C_Mexico.jpg"
+},
+{
+"crop_id": "sorghum",
+"slot": "flowering",
+"author": "Wikimedia Commons user",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sorghum_bicolor03.jpg"
+},
+{
+"crop_id": "sorghum",
+"slot": "harvest",
+"author": "Dorcas Atule",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Guinea_corn_at_monday_market_kaduna_state_02.jpg"
+},
+{
+"crop_id": "sorghum",
+"slot": "main",
+"author": "Hannahlongole",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Drought_resistant_crops.jpg"
+},
+{
+"crop_id": "sorghum",
+"slot": "seedling",
+"author": "Miquel Pujol Palol",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:LPCC-926-Pl%C3%A0ntules_de_sorgo.jpg"
+},
+{
+"crop_id": "sorghum",
+"slot": "vegetative",
+"author": "Omarprence2",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Egyptian_countryside.jpg"
+},
+{
+"crop_id": "tomato",
+"slot": "flowering",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20160729Solanum_lycopersicum1.jpg"
+},
+{
+"crop_id": "tomato",
+"slot": "harvest",
+"author": "Vikiçizer",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:-tomates.JPG"
+},
+{
+"crop_id": "tomato",
+"slot": "main",
+"author": "Luigi Chiesa",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Pomodorini_sulla_pianta.jpg"
+},
+{
+"crop_id": "tomato",
+"slot": "seedling",
+"author": "AgroFidanishtjaHavolli",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:AgroFidanishtja_Havolli_tomato_seedling.jpg"
+},
+{
+"crop_id": "tomato",
+"slot": "vegetative",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20180518Solanum_lycopersicum1.jpg"
+},
+{
+"crop_id": "turmeric",
+"slot": "flowering",
+"author": "AjayDas",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_detailed_side_view_of_a_Curcuma_longa_inflorescence%2C_locally_known_as_Haldhi_Phool_in_Assam%2C_showcasing_the_delicate_yellow_blossoms_beneath_the_colorful_bracts._01.jpg"
+},
+{
+"crop_id": "turmeric",
+"slot": "main",
+"author": "Thamizhpparithi Maari",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:%22amazing_Turmeric_field%22.jpg"
+},
+{
+"crop_id": "turmeric",
+"slot": "vegetative",
+"author": "Manojk",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Curcuma_longa_DSCN0555.jpg"
+},
+{
+"crop_id": "walnut",
+"slot": "flowering",
+"author": "Kakoula10",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Feuilles_et_fleur_de_noyer.jpg"
+},
+{
+"crop_id": "walnut",
+"slot": "harvest",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20180612Juglans_regia2.jpg"
+},
+{
+"crop_id": "walnut",
+"slot": "main",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20140615Juglans_regia.jpg"
+},
+{
+"crop_id": "walnut",
+"slot": "seedling",
+"author": "Maurice Flesier",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Juglans_regia_seedlings.jpg"
+},
+{
+"crop_id": "walnut",
+"slot": "vegetative",
+"author": "surrealpenguin",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Walnut_forest_in_Arslanbab.jpg"
+},
+{
+"crop_id": "watermelon",
+"slot": "flowering",
+"author": "Judgefloro",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:06909jfWater_melon_in_Philippines_gardenfvf_01.JPG"
+},
+{
+"crop_id": "watermelon",
+"slot": "harvest",
+"author": "Judgefloro",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:09242jfSan_Rafael_Bulacan_Sampaloc_Highway_Paddy_Fields_Halls_Roadsfvf_06.JPG"
+},
+{
+"crop_id": "watermelon",
+"slot": "main",
+"author": "Kumon",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Watermelon-garden.jpg"
+},
+{
+"crop_id": "watermelon",
+"slot": "seedling",
+"author": "Krzysztof Ziarnek, Kenraiz",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Citrullus_lanatus_%27Zloto_Wolicy%27_kz01.jpg"
+},
+{
+"crop_id": "watermelon",
+"slot": "vegetative",
+"author": "Famartin",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:2023-09-17_16_15_00_An_overgrown_watermelon_vine_growing_out_of_the_crack_in_a_concrete_patio_along_Mercer_County_Route_526_%28Robbinsville-Edinburg_Road%29_in_Robbinsville_Township%2C_Mercer_County%2C_New_Jersey.jpg"
+},
+{
+"crop_id": "wheat_omani",
+"slot": "flowering",
+"author": "*:File:Les_plantes_cultivades._Cereals_(2008).djvu: Miquel Pujol Palol",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Les_Plantes_Cultivades._Cereals._Imatge_1801.jpg"
+},
+{
+"crop_id": "wheat_omani",
+"slot": "harvest",
+"author": "INRA DIST from France",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bl%C3%A9_tendre_%28Picardie%29Cl_J_Weber03_%2824000531181%29.jpg"
+},
+{
+"crop_id": "wheat_omani",
+"slot": "main",
+"author": "Artezeth",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Svla%C4%8Dec_roln%C3%AD_Obep%C3%ADnaj%C3%ADc%C3%AD_p%C5%A1enici.jpg"
+},
+{
+"crop_id": "wheat_omani",
+"slot": "seedling",
+"author": "Victor M. Vicente Selvas",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Blat_tres_fulles.JPG"
+},
+{
+"crop_id": "wheat_omani",
+"slot": "vegetative",
+"author": "*:File:Les_plantes_cultivades._Cereals_(2008).djvu: Miquel Pujol Palol",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Les_Plantes_Cultivades._Cereals._Imatge_1791.jpg"
+}
+]
