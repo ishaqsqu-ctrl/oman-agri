@@ -13,6 +13,7 @@ import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/crop_art.dart';
 import 'package:oman_agri/features/crops/ui/draft_banner.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
+import 'package:oman_agri/features/calendar/durur_ui.dart';
 import 'package:oman_agri/features/calendar/farm_events.dart';
 import 'package:oman_agri/features/farm/farm_location.dart';
 import 'package:oman_agri/features/farm/farm_location_ui.dart';
@@ -330,6 +331,8 @@ class _Today extends ConsumerWidget {
     final events = upcoming(farmEvents(ref.watch(farmProvider), cropsById), _d(today)).take(3).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const FarmLocationCard(),
+      const SizedBox(height: 12),
+      DarrCard(date: today, compact: true),
       if (loc != null) ...[
         const SizedBox(height: 20),
         Text(l10n.homePlantNow(month), style: theme.textTheme.headlineSmall),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/core/theme.dart';
+import 'package:oman_agri/features/calendar/durur_ui.dart';
 import 'package:oman_agri/features/calendar/farm_events.dart';
 import 'package:oman_agri/features/calendar/omani_hijri.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
@@ -66,6 +67,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       header: TerraceHeader(title: l10n.calendarTitle, subtitle: l10n.calendarSubtitle, seed: 2),
       children: [
         _TodayCard(today: today, lang: lang, starts: starts),
+        const SizedBox(height: 16),
+        DarrCard(date: _selected),
         const SizedBox(height: 16),
         _MonthGrid(
           month: _month,

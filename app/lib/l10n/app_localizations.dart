@@ -2347,6 +2347,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حُفظ موقع مزرعتك'**
   String get mapFarmSaved;
+
+  /// No description provided for @dururLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدرّ الآن'**
+  String get dururLabel;
+
+  /// No description provided for @dururNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي: {name} يبدأ {date}'**
+  String dururNext(String name, String date);
+
+  /// No description provided for @dururBatinah.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسبة مسقط والباطنة'**
+  String get dururBatinah;
+
+  /// No description provided for @dururInterior.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسبة الداخلية والظاهرة'**
+  String get dururInterior;
+
+  /// No description provided for @dururOutside.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكتاب يوثّق حسبتي مسقط والباطنة، والداخلية والظاهرة (ومعها الرستاق والعوابي ونخل ووادي المعاول). مزرعتك خارجهما، فاختر الأقرب لمنطقتك.'**
+  String get dururOutside;
+
+  /// No description provided for @dururSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: المويتي (2012)، «الحساب المأثور في مواسم الدرور»، هيئة الوثائق والمحفوظات الوطنية.'**
+  String get dururSource;
 }
 
 class _AppLocalizationsDelegate

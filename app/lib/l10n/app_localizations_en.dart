@@ -1317,4 +1317,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapFarmSaved => 'Your farm\'s location is saved';
+
+  @override
+  String get dururLabel => 'Current darr';
+
+  @override
+  String dururNext(String name, String date) {
+    return 'Next: $name starts $date';
+  }
+
+  @override
+  String get dururBatinah => 'Muscat and Batinah count';
+
+  @override
+  String get dururInterior => 'Interior and Dhahirah count';
+
+  @override
+  String get dururOutside =>
+      'The book documents two counts: Muscat and the Batinah, and the Interior and Dhahirah (with Rustaq, Awabi, Nakhal and Wadi Al Maawil). Your farm is outside both, so pick the nearer one.';
+
+  @override
+  String get dururSource =>
+      'Source: Al-Muwaiti (2012), Al-Hisab al-Ma\'thur fi Mawasim al-Durur, National Records and Archives Authority.';
 }

@@ -1305,4 +1305,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapFarmSaved => 'حُفظ موقع مزرعتك';
+
+  @override
+  String get dururLabel => 'الدرّ الآن';
+
+  @override
+  String dururNext(String name, String date) {
+    return 'التالي: $name يبدأ $date';
+  }
+
+  @override
+  String get dururBatinah => 'حسبة مسقط والباطنة';
+
+  @override
+  String get dururInterior => 'حسبة الداخلية والظاهرة';
+
+  @override
+  String get dururOutside =>
+      'الكتاب يوثّق حسبتي مسقط والباطنة، والداخلية والظاهرة (ومعها الرستاق والعوابي ونخل ووادي المعاول). مزرعتك خارجهما، فاختر الأقرب لمنطقتك.';
+
+  @override
+  String get dururSource =>
+      'المصدر: المويتي (2012)، «الحساب المأثور في مواسم الدرور»، هيئة الوثائق والمحفوظات الوطنية.';
 }

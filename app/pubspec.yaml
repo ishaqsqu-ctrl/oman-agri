@@ -88,6 +88,7 @@ flutter:
 
   assets:
     - assets/seed/knowledge.json
+    - assets/seed/durur.json
     - assets/emoji/
     - assets/map/
 

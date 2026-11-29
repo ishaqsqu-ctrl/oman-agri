@@ -30,7 +30,7 @@ final _snap = KnowledgeSnapshot(
 );
 
 Future<void> _pump(WidgetTester tester, {String? farm, List<HijriStart> starts = const []}) async {
-  tester.view.physicalSize = const Size(420, 1600);
+  tester.view.physicalSize = const Size(420, 2600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({localePrefKey: 'ar', farmPrefKey: ?farm});
