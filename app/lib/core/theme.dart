@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart';
 
 /// «المدرجات والفلج»: the palette of a Jabal Akhdar terrace farm.
-/// Cool limestone ground, deep terrace green for structure, falaj turquoise
-/// reserved for water, sarooj (the burnt-clay mortar of falaj walls) for heat,
-/// pomegranate red for challenges. Each crop still brings its own tint.
+/// Warm limestone ground (it sits under real photographs of sunlit farms),
+/// deep terrace green for structure, falaj turquoise reserved for water,
+/// sarooj (the burnt-clay mortar of falaj walls) for heat, pomegranate red for
+/// challenges. Each crop still brings its own tint.
+///
+/// Every colour used for text meets WCAG AA (4.5:1) on the surfaces it sits
+/// on: [textMuted] 5.6 on white, [falajText] 5.7, [saroojText] 6.0.
 abstract final class Palette {
-  static const stone = Color(0xFFEDF0EA);
-  static const stoneDeep = Color(0xFFE1E6DE);
+  static const stone = Color(0xFFF3EFE7);
+  static const stoneDeep = Color(0xFFE9E3D7);
   static const terrace = Color(0xFF0E3A2F);
   static const terraceMid = Color(0xFF2F6B4F);
   static const terraceSoft = Color(0xFFD6E5DA);
   static const falaj = Color(0xFF168A88);
   static const falajSoft = Color(0xFFD3ECEA);
+  static const falajText = Color(0xFF0F7270);
   static const sarooj = Color(0xFFB8894A);
   static const saroojSoft = Color(0xFFF3E6D1);
+  static const saroojText = Color(0xFF845B29);
   static const pomegranate = Color(0xFFA83240);
   static const ink = Color(0xFF12231C);
-  static const line = Color(0xFFD3DAD1);
+  static const line = Color(0xFFE2DCD0);
+  static const textMuted = Color(0xFF5E6B63);
 
   static const darkBg = Color(0xFF0C1714);
   static const darkSurface = Color(0xFF13211C);
@@ -97,8 +104,15 @@ TextStyle _d(double size, double weight, {double height = 1.2}) => TextStyle(
     fontWeight: _w(weight),
     fontVariations: [FontVariation('wght', weight)]);
 
-TextStyle _t(double size, double weight, {double height = 1.5, double spacing = 0}) => TextStyle(
-    fontFamily: bodyFont, fontSize: size, height: height, fontWeight: _w(weight), letterSpacing: spacing);
+/// Body and interface type. Arabic is never letter-spaced (it breaks the
+/// joins); figures are tabular so numbers line up in tables and counters.
+TextStyle _t(double size, double weight, {double height = 1.5}) => TextStyle(
+    fontFamily: bodyFont,
+    fontSize: size,
+    height: height,
+    fontWeight: _w(weight),
+    letterSpacing: 0,
+    fontFeatures: const [FontFeature.tabularFigures()]);
 
 ThemeData buildTheme({Brightness brightness = Brightness.light}) {
   final dark = brightness == Brightness.dark;
@@ -123,7 +137,7 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
           surfaceContainer: Palette.darkRaised,
           surfaceContainerHigh: Color(0xFF203330),
           surfaceContainerHighest: Color(0xFF253A33),
-          outline: Color(0xFF6E8279),
+          outline: Color(0xFF8FA096),
           outlineVariant: Palette.darkLine,
         )
       : const ColorScheme.light(
@@ -131,40 +145,43 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
           onPrimary: Colors.white,
           primaryContainer: Palette.terraceSoft,
           onPrimaryContainer: Palette.ink,
-          secondary: Palette.falaj,
+          secondary: Palette.falajText,
           onSecondary: Colors.white,
           secondaryContainer: Palette.falajSoft,
           onSecondaryContainer: Color(0xFF07332F),
-          tertiary: Palette.sarooj,
+          tertiary: Palette.saroojText,
           tertiaryContainer: Palette.saroojSoft,
           onTertiaryContainer: Color(0xFF3B2809),
           error: Palette.pomegranate,
           surface: Colors.white,
           onSurface: Palette.ink,
           surfaceContainerLowest: Colors.white,
-          surfaceContainerLow: Color(0xFFF5F7F3),
-          surfaceContainer: Color(0xFFF0F3EE),
+          surfaceContainerLow: Color(0xFFF9F7F2),
+          surfaceContainer: Color(0xFFF4F0E8),
           surfaceContainerHigh: Palette.stoneDeep,
-          surfaceContainerHighest: Color(0xFFDCE2D9),
-          outline: Color(0xFF7D8C83),
+          surfaceContainerHighest: Color(0xFFE2DBCD),
+          outline: Palette.textMuted,
           outlineVariant: Palette.line,
         );
   final ink = scheme.onSurface;
+  // One scale, ratio ~1.2 from a 15 px body: 12 · 13 · 15 · 18 · 21 · 25 · 30 · 36.
+  // Arabic needs taller lines than Latin for its ascenders, descenders and
+  // dots: body 1.7, titles 1.4, display 1.2. Nothing smaller than 12 px.
   final text = TextTheme(
-    displayLarge: _d(40, 700, height: 1.15),
-    displayMedium: _d(34, 700, height: 1.15),
+    displayLarge: _d(44, 700, height: 1.15),
+    displayMedium: _d(36, 700, height: 1.15),
     displaySmall: _d(30, 650, height: 1.2),
-    headlineMedium: _d(26, 650),
-    headlineSmall: _t(21, 700, height: 1.35),
+    headlineMedium: _d(25, 650, height: 1.3),
+    headlineSmall: _t(21, 700, height: 1.4),
     titleLarge: _t(18, 700, height: 1.4),
-    titleMedium: _t(16, 600, height: 1.4),
-    titleSmall: _t(14, 600, height: 1.4),
-    labelLarge: _t(14, 600, height: 1.35),
-    labelMedium: _t(12.5, 600, height: 1.35),
-    labelSmall: _t(11.5, 500, height: 1.35),
-    bodyLarge: _t(16.5, 400, height: 1.65),
-    bodyMedium: _t(15, 400, height: 1.6),
-    bodySmall: _t(13, 400, height: 1.55),
+    titleMedium: _t(16, 600, height: 1.45),
+    titleSmall: _t(14.5, 600, height: 1.45),
+    labelLarge: _t(14, 600, height: 1.4),
+    labelMedium: _t(13, 600, height: 1.4),
+    labelSmall: _t(12, 500, height: 1.4),
+    bodyLarge: _t(17, 400, height: 1.7),
+    bodyMedium: _t(15, 400, height: 1.7),
+    bodySmall: _t(13, 400, height: 1.6),
   ).apply(bodyColor: ink, displayColor: ink);
   final bg = dark ? Palette.darkBg : Palette.stone;
   final surface = dark ? Palette.darkSurface : Colors.white;
@@ -186,7 +203,7 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
               heat: Palette.darkSarooj,
               heatSoft: Color(0xFF45331A),
               alert: Palette.darkPomegranate)
-          : const DataColors(water: Palette.falaj, waterSoft: Palette.falajSoft, heat: Palette.sarooj),
+          : const DataColors(water: Palette.falaj, waterSoft: Palette.falajSoft, heat: Palette.saroojText),
     ],
     appBarTheme: AppBarTheme(
       backgroundColor: bg,

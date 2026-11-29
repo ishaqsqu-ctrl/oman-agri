@@ -1,0 +1,550 @@
+{
+"alfalfa/flowering": [
+"flowering",
+0
+],
+"alfalfa/harvest": [
+"vegetative",
+4
+],
+"alfalfa/main": [
+"vegetative",
+1
+],
+"alfalfa/seedling": [
+"seedling",
+0
+],
+"alfalfa/vegetative": [
+"species",
+1
+],
+"banana/main": [
+"vegetative",
+4
+],
+"banana/vegetative": [
+"vegetative",
+3
+],
+"bougainvillea/flowering": [
+"species",
+2
+],
+"bougainvillea/main": [
+"species",
+0
+],
+"bougainvillea/vegetative": [
+"species",
+3
+],
+"carrot/harvest": [
+"vegetative",
+1
+],
+"carrot/main": [
+"species",
+0
+],
+"carrot/seedling": [
+"seedling",
+1
+],
+"carrot/vegetative": [
+"vegetative",
+4
+],
+"coconut/flowering": [
+"flowering",
+2
+],
+"coconut/main": [
+"species",
+2
+],
+"coconut/seedling": [
+"seedling",
+1
+],
+"coconut/vegetative": [
+"species",
+3
+],
+"cowpea/flowering": [
+"species",
+1
+],
+"cowpea/harvest": [
+"harvest",
+0
+],
+"cowpea/main": [
+"species",
+0
+],
+"cowpea/vegetative": [
+"species",
+3
+],
+"cucumber/flowering": [
+"species",
+1
+],
+"cucumber/harvest": [
+"species",
+3
+],
+"cucumber/main": [
+"species",
+0
+],
+"cucumber/seedling": [
+"seedling",
+4
+],
+"cucumber/vegetative": [
+"vegetative",
+1
+],
+"damask_rose/flowering": [
+"species",
+2
+],
+"damask_rose/main": [
+"species",
+0
+],
+"damask_rose/vegetative": [
+"species",
+1
+],
+"date_palm/flowering": [
+"flowering",
+3
+],
+"date_palm/harvest": [
+"vegetative",
+2
+],
+"date_palm/main": [
+"species",
+4
+],
+"date_palm/seedling": [
+"seedling",
+3
+],
+"date_palm/vegetative": [
+"species",
+0
+],
+"eggplant/flowering": [
+"flowering",
+4
+],
+"eggplant/harvest": [
+"species",
+0
+],
+"eggplant/main": [
+"species",
+1
+],
+"eggplant/seedling": [
+"seedling",
+2
+],
+"eggplant/vegetative": [
+"vegetative",
+0
+],
+"faba_bean/flowering": [
+"flowering",
+2
+],
+"faba_bean/harvest": [
+"species",
+3
+],
+"faba_bean/main": [
+"vegetative",
+0
+],
+"faba_bean/seedling": [
+"seedling",
+1
+],
+"faba_bean/vegetative": [
+"vegetative",
+1
+],
+"fenugreek/harvest": [
+"harvest",
+1
+],
+"fenugreek/main": [
+"species",
+2
+],
+"fenugreek/seedling": [
+"seedling",
+4
+],
+"fenugreek/vegetative": [
+"species",
+1
+],
+"garlic/flowering": [
+"species",
+2
+],
+"garlic/harvest": [
+"species",
+0
+],
+"garlic/main": [
+"vegetative",
+0
+],
+"garlic/seedling": [
+"species",
+4
+],
+"garlic/vegetative": [
+"vegetative",
+4
+],
+"grape/flowering": [
+"flowering",
+3
+],
+"grape/harvest": [
+"species",
+4
+],
+"grape/main": [
+"vegetative",
+2
+],
+"grape/seedling": [
+"vegetative",
+1
+],
+"grape/vegetative": [
+"vegetative",
+4
+],
+"henna/flowering": [
+"species",
+0
+],
+"henna/harvest": [
+"harvest",
+3
+],
+"henna/main": [
+"vegetative",
+4
+],
+"henna/vegetative": [
+"species",
+1
+],
+"lime_omani/flowering": [
+"inat",
+3
+],
+"lime_omani/harvest": [
+"inat",
+6
+],
+"lime_omani/main": [
+"inat",
+9
+],
+"lime_omani/vegetative": [
+"inat",
+16
+],
+"mango/flowering": [
+"flowering",
+2
+],
+"mango/harvest": [
+"harvest",
+2
+],
+"mango/main": [
+"vegetative",
+0
+],
+"mango/seedling": [
+"seedling",
+0
+],
+"mango/vegetative": [
+"vegetative",
+2
+],
+"muskmelon/flowering": [
+"species",
+0
+],
+"muskmelon/harvest": [
+"vegetative",
+1
+],
+"muskmelon/main": [
+"vegetative",
+0
+],
+"muskmelon/seedling": [
+"seedling",
+2
+],
+"muskmelon/vegetative": [
+"vegetative",
+4
+],
+"okra/flowering": [
+"flowering",
+2
+],
+"okra/harvest": [
+"harvest",
+4
+],
+"okra/main": [
+"species",
+0
+],
+"okra/seedling": [
+"seedling",
+4
+],
+"okra/vegetative": [
+"species",
+4
+],
+"onion/flowering": [
+"flowering",
+1
+],
+"onion/harvest": [
+"species",
+4
+],
+"onion/main": [
+"vegetative",
+3
+],
+"onion/seedling": [
+"seedling",
+2
+],
+"onion/vegetative": [
+"vegetative",
+1
+],
+"papaya/flowering": [
+"flowering",
+4
+],
+"papaya/harvest": [
+"harvest",
+4
+],
+"papaya/main": [
+"species",
+3
+],
+"papaya/seedling": [
+"seedling",
+0
+],
+"papaya/vegetative": [
+"vegetative",
+4
+],
+"pepper/flowering": [
+"flowering",
+1
+],
+"pepper/harvest": [
+"species",
+4
+],
+"pepper/main": [
+"species",
+2
+],
+"pepper/seedling": [
+"seedling",
+1
+],
+"pepper/vegetative": [
+"species",
+1
+],
+"pomegranate/flowering": [
+"flowering",
+1
+],
+"pomegranate/harvest": [
+"harvest",
+4
+],
+"pomegranate/main": [
+"vegetative",
+0
+],
+"pomegranate/seedling": [
+"seedling",
+2
+],
+"pomegranate/vegetative": [
+"vegetative",
+4
+],
+"potato/flowering": [
+"flowering",
+1
+],
+"potato/harvest": [
+"inat",
+10
+],
+"potato/main": [
+"species",
+2
+],
+"potato/vegetative": [
+"species",
+3
+],
+"rhodes_grass/flowering": [
+"species",
+4
+],
+"rhodes_grass/main": [
+"species",
+1
+],
+"rhodes_grass/vegetative": [
+"species",
+0
+],
+"sorghum/flowering": [
+"species",
+0
+],
+"sorghum/harvest": [
+"species",
+4
+],
+"sorghum/main": [
+"vegetative",
+3
+],
+"sorghum/seedling": [
+"seedling",
+0
+],
+"sorghum/vegetative": [
+"vegetative",
+4
+],
+"tomato/flowering": [
+"flowering",
+2
+],
+"tomato/harvest": [
+"harvest",
+3
+],
+"tomato/main": [
+"species",
+0
+],
+"tomato/seedling": [
+"seedling",
+2
+],
+"tomato/vegetative": [
+"species",
+1
+],
+"turmeric/flowering": [
+"flowering",
+0
+],
+"turmeric/main": [
+"species",
+1
+],
+"turmeric/vegetative": [
+"vegetative",
+0
+],
+"walnut/flowering": [
+"flowering",
+4
+],
+"walnut/harvest": [
+"harvest",
+4
+],
+"walnut/main": [
+"harvest",
+2
+],
+"walnut/seedling": [
+"seedling",
+4
+],
+"walnut/vegetative": [
+"species",
+0
+],
+"watermelon/flowering": [
+"flowering",
+4
+],
+"watermelon/harvest": [
+"harvest",
+4
+],
+"watermelon/main": [
+"species",
+0
+],
+"watermelon/seedling": [
+"seedling",
+0
+],
+"watermelon/vegetative": [
+"species",
+4
+],
+"wheat_omani/flowering": [
+"species",
+2
+],
+"wheat_omani/harvest": [
+"vegetative",
+3
+],
+"wheat_omani/main": [
+"vegetative",
+0
+],
+"wheat_omani/seedling": [
+"seedling",
+0
+],
+"wheat_omani/vegetative": [
+"seedling",
+4
+]
+}

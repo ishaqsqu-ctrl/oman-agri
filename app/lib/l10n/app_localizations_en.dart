@@ -1359,4 +1359,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String photoCreditLine(String author, String license) {
     return 'Photo: $author — $license — Wikimedia Commons';
   }
+
+  @override
+  String get lifeCycleTitle => 'Life cycle';
+
+  @override
+  String get stageSeedling => 'Germination and seedling';
+
+  @override
+  String get stageYoungPlant => 'Young plant';
+
+  @override
+  String get stageVegetative => 'Vegetative growth';
+
+  @override
+  String get stageFlowering => 'Flowering and fruit set';
+
+  @override
+  String get stageHarvest => 'Maturity and harvest';
+
+  @override
+  String get stageInitialText =>
+      'From planting until the crop covers about 10% of the ground. Roots are short and most water evaporates from the soil surface, so irrigate lightly and often.';
+
+  @override
+  String get stageDevelopmentText =>
+      'From 10% cover until the crop covers the ground fully, often around the start of flowering. Water use rises quickly as the leaves spread.';
+
+  @override
+  String get stageMidText =>
+      'From full cover to the start of maturity, including flowering and fruit set. The season\'s highest water use, and for many crops its longest stage.';
+
+  @override
+  String get stageLateText =>
+      'From the start of maturity to harvest or full senescence. Water use falls; how much to irrigate now differs from crop to crop.';
+
+  @override
+  String lifeCycleTotal(int days) {
+    return 'About $days days from planting to harvest';
+  }
+
+  @override
+  String lifeCyclePlantedAgo(int days) {
+    return 'Planted on your farm $days days ago';
+  }
+
+  @override
+  String get lifeCycleNow => 'Now';
+
+  @override
+  String lifeCycleDays(int from, int to) {
+    return 'Day $from – $to';
+  }
+
+  @override
+  String get lifeCycleSource =>
+      'Stage lengths and meaning: FAO Paper 56 (Allen et al., 1998), chapter 6. Photos: Wikimedia Commons.';
+
+  @override
+  String get photoMain => 'Main photo';
 }

@@ -16,14 +16,18 @@ class Scene {
     required this.license,
     required this.source,
     this.focusY = 0.5,
+    this.path,
   });
+
+  /// A photo stored outside assets/photos (a crop's own picture).
+  final String? path;
 
   final String id, placeAr, placeEn, author, license, source;
 
   /// Vertical focus of the photo (0 top .. 1 bottom) when cropped into the header.
   final double focusY;
 
-  String get asset => 'assets/photos/$id.jpg';
+  String get asset => path ?? 'assets/photos/$id.jpg';
 
   /// A small, pre-blurred copy used as the page background behind the cards.
   String get blurAsset => 'assets/photos/${id}_blur.jpg';
@@ -43,15 +47,15 @@ const scenes = <Scene>[
     source: 'https://commons.wikimedia.org/wiki/File:View_of_Bald_Sayt_11-2025.jpg',
     focusY: 0.62,
   ),
-  // 1 Map: the land itself, mountains over an oasis.
+  // 1 Map: walled farms across a wadi floor, the land read from above.
   Scene(
-    id: 'misfat',
-    placeAr: 'مسفاة العبريين، الحمراء',
-    placeEn: 'Misfat Al Abriyeen, Al Hamra',
-    author: 'Broc',
-    license: 'CC0 1.0',
-    source: 'https://commons.wikimedia.org/wiki/File:Misfat_Al_Abriyeen_Village,_Oman.jpg',
-    focusY: 0.72,
+    id: 'riwaygh_fields',
+    placeAr: 'مزارع في رويغ',
+    placeEn: 'Farms at Riwaygh',
+    author: 'dconvertini',
+    license: 'CC BY-SA 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Riwaygh,_Oman_-_2024-11_10.jpg',
+    focusY: 0.6,
   ),
   // 2 Calendar: dates ripening, the season made visible.
   Scene(
@@ -63,15 +67,15 @@ const scenes = <Scene>[
     source: 'https://commons.wikimedia.org/wiki/File:Date_palm_oasis_in_Bidiyah_Oman_by_Mohammed_Al_Hajri.jpg',
     focusY: 0.4,
   ),
-  // 3 My farm: water, a falaj under the palms.
+  // 3 My farm: planted beds and a stand of maize, a working farm.
   Scene(
-    id: 'wadi_bani_khalid',
-    placeAr: 'فلج في وادي بني خالد',
-    placeEn: 'Falaj in Wadi Bani Khalid',
-    author: 'Christoph Strässler',
-    license: 'CC BY-SA 2.0',
-    source: 'https://commons.wikimedia.org/wiki/File:Falaj_in_Wadi_Bani_Khalid,_Oman.jpg',
-    focusY: 0.55,
+    id: 'farm_plots',
+    placeAr: 'حقول في العين، الجبل الأخضر',
+    placeEn: 'Fields at Al Ain, Jebel Akhdar',
+    author: 'dconvertini',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Al_Ain,_Jabel_Akhdar,_Oman_2024_6.jpg',
+    focusY: 0.7,
   ),
   // 4 Store: the terraced gardens that feed the markets.
   Scene(
@@ -83,15 +87,15 @@ const scenes = <Scene>[
     source: 'https://commons.wikimedia.org/wiki/File:Step_Gardens_of_Jebel_Akhdar_-_Oman.jpg',
     focusY: 0.4,
   ),
-  // 5 Settings.
+  // 5 Settings: green fields under date palms.
   Scene(
-    id: 'al_ayn_village',
-    placeAr: 'قرية العين، الجبل الأخضر',
-    placeEn: 'Al-Ayn village, Jebel Akhdar',
-    author: 'albinfo',
-    license: 'CC BY-SA 4.0',
-    source: 'https://commons.wikimedia.org/wiki/File:Jebel_Akhdar_%E2%80%93_Al-Ayn_village.jpg',
-    focusY: 0.55,
+    id: 'nizwa_fields',
+    placeAr: 'حقول خضراء في نزوى',
+    placeEn: 'Green fields, Nizwa',
+    author: 'hotshoe!',
+    license: 'CC BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Nizwa_flickr02.jpg',
+    focusY: 0.5,
   ),
 ];
 
@@ -272,7 +276,8 @@ class SceneBackdrop extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(scene.blurAsset, fit: BoxFit.cover, alignment: Alignment(0, scene.focusY * 2 - 1)),
-          ColoredBox(color: theme.scaffoldBackgroundColor.withValues(alpha: dark ? 0.80 : 0.70)),
+          // A light wash keeps text calm while the farm stays clearly visible.
+          ColoredBox(color: theme.scaffoldBackgroundColor.withValues(alpha: dark ? 0.62 : 0.48)),
         ],
       ),
     );

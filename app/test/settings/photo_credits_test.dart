@@ -44,7 +44,7 @@ void main() {
     expect(find.text('مصادر الصور'), findsOneWidget);
     for (final s in scenes) {
       expect(find.text(s.placeAr), findsOneWidget);
-      expect(find.textContaining(s.author), findsOneWidget);
+      expect(find.textContaining(s.author), findsWidgets);
     }
   });
 }

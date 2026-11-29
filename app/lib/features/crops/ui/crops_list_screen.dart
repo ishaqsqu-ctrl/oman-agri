@@ -11,6 +11,7 @@ import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/crop_art.dart';
+import 'package:oman_agri/features/crops/ui/crop_photos.dart';
 import 'package:oman_agri/features/crops/ui/draft_banner.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/calendar/durur_ui.dart';
@@ -54,22 +55,28 @@ class _CropsListScreenState extends ConsumerState<CropsListScreen> {
         const SliverToBoxAdapter(child: DraftBanner()),
         ...snap.when(
           loading: () => [
-            centered(Column(mainAxisSize: MainAxisSize.min, children: [
-              const CircularProgressIndicator(),
-              const SizedBox(height: 12),
-              Text(l10n.loading),
-            ])),
+            centered(
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [const CircularProgressIndicator(), const SizedBox(height: 12), Text(l10n.loading)],
+              ),
+            ),
           ],
           error: (e, _) => [
-            centered(Column(mainAxisSize: MainAxisSize.min, children: [
-              Text(l10n.loadError),
-              const SizedBox(height: 8),
-              FilledButton.tonalIcon(
-                onPressed: () => ref.invalidate(knowledgeProvider),
-                icon: const Icon(Icons.refresh_rounded),
-                label: Text(l10n.retry),
+            centered(
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l10n.loadError),
+                  const SizedBox(height: 8),
+                  FilledButton.tonalIcon(
+                    onPressed: () => ref.invalidate(knowledgeProvider),
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: Text(l10n.retry),
+                  ),
+                ],
               ),
-            ])),
+            ),
           ],
           data: (s) => _body(context, l10n, s.crops),
         ),
@@ -106,17 +113,17 @@ class _CropsListScreenState extends ConsumerState<CropsListScreen> {
       SliverPadding(
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
         sliver: SliverToBoxAdapter(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l10n.homeAllCrops, style: theme.textTheme.headlineSmall),
-            const SizedBox(height: 12),
-            TextField(
-              decoration: InputDecoration(
-                hintText: l10n.searchCrops,
-                prefixIcon: const Icon(Icons.search_rounded),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.homeAllCrops, style: theme.textTheme.headlineSmall),
+              const SizedBox(height: 12),
+              TextField(
+                decoration: InputDecoration(hintText: l10n.searchCrops, prefixIcon: const Icon(Icons.search_rounded)),
+                onChanged: (v) => setState(() => _query = v),
               ),
-              onChanged: (v) => setState(() => _query = v),
-            ),
-          ]),
+            ],
+          ),
         ),
       ),
       SliverToBoxAdapter(
@@ -138,8 +145,12 @@ class _CropsListScreenState extends ConsumerState<CropsListScreen> {
                 _chip(l10n.allCategories, null, _category == null, () => setState(() => _category = null)),
                 for (final c in CropCategory.values)
                   if (present.contains(c))
-                    _chip(categoryLabel(l10n, c), categoryArtAsset(c), _category == c,
-                        () => setState(() => _category = _category == c ? null : c)),
+                    _chip(
+                      categoryLabel(l10n, c),
+                      categoryArtAsset(c),
+                      _category == c,
+                      () => setState(() => _category = _category == c ? null : c),
+                    ),
               ],
             ),
           ),
@@ -148,19 +159,24 @@ class _CropsListScreenState extends ConsumerState<CropsListScreen> {
       SliverPadding(
         padding: const EdgeInsets.fromLTRB(20, 2, 20, 10),
         sliver: SliverToBoxAdapter(
-          child: Text(l10n.cropsHeading(shown.length),
-              style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.outline)),
+          child: Text(
+            l10n.cropsHeading(shown.length),
+            style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.outline),
+          ),
         ),
       ),
       if (shown.isEmpty)
         SliverFillRemaining(
           hasScrollBody: false,
           child: Center(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.search_off_rounded, size: 40, color: theme.colorScheme.outline),
-              const SizedBox(height: 8),
-              Text(l10n.noMatches, style: theme.textTheme.titleMedium),
-            ]),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.search_off_rounded, size: 40, color: theme.colorScheme.outline),
+                const SizedBox(height: 8),
+                Text(l10n.noMatches, style: theme.textTheme.titleMedium),
+              ],
+            ),
           ),
         )
       else
@@ -173,7 +189,7 @@ class _CropsListScreenState extends ConsumerState<CropsListScreen> {
               maxCrossAxisExtent: 220,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              mainAxisExtent: 100 + MediaQuery.textScalerOf(context).scale(104),
+              mainAxisExtent: 150 + MediaQuery.textScalerOf(context).scale(104),
             ),
             delegate: SliverChildBuilderDelegate(
               (context, i) => CropTile(crop: shown[i], locale: locale),
@@ -185,25 +201,26 @@ class _CropsListScreenState extends ConsumerState<CropsListScreen> {
   }
 
   Widget _chip(String label, String? art, bool selected, VoidCallback onTap) => Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: FilterChip(
-          avatar: art == null ? null : CropArt(art, size: 20),
-          label: Text(label, style: selected ? TextStyle(color: Theme.of(context).colorScheme.onPrimary) : null),
-          selected: selected,
-          onSelected: (_) => onTap(),
-        ),
-      );
+    padding: const EdgeInsetsDirectional.only(end: 8),
+    child: FilterChip(
+      avatar: art == null ? null : CropArt(art, size: 20),
+      label: Text(label, style: selected ? TextStyle(color: Theme.of(context).colorScheme.onPrimary) : null),
+      selected: selected,
+      onSelected: (_) => onTap(),
+    ),
+  );
 }
 
 /// A crop: its picture on a small plot of its colour, both names, and its
 /// temperature band (absolute range light, optimum dark) on a 0-50 °C scale.
-class CropTile extends StatelessWidget {
+class CropTile extends ConsumerWidget {
   const CropTile({super.key, required this.crop, required this.locale});
   final Crop crop;
   final Locale locale;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hasPhoto = ref.watch(cropPhotoSetProvider(crop.id)).containsKey('main');
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final tint = cropTint(crop, dark: theme.brightness == Brightness.dark);
@@ -222,47 +239,91 @@ class CropTile extends StatelessWidget {
           splashFactory: NoSplash.splashFactory,
           highlightColor: tint.soft.withValues(alpha: 0.5),
           onTap: () => context.push('/crops/${crop.id}'),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 62,
-                  height: 62,
-                  decoration: BoxDecoration(color: tint.soft, shape: BoxShape.circle),
-                  alignment: Alignment.center,
-                  child: Hero(tag: 'crop-art-${crop.id}', child: CropArt(cropArtAsset(crop), size: 40)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // The crop as it grows: a real photograph across the top, its
+              // drawn emblem on a disc where photo meets card.
+              SizedBox(
+                height: 112,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned.fill(
+                      bottom: 18,
+                      child: hasPhoto
+                          ? Image.asset(cropPhotoAsset(crop.id, 'thumb'), fit: BoxFit.cover, gaplessPlayback: true)
+                          // No photograph yet: a band of the crop's own colour.
+                          : DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [tint.soft, tint.soft.withValues(alpha: 0.35)],
+                                ),
+                              ),
+                            ),
+                    ),
+                    PositionedDirectional(
+                      start: 12,
+                      bottom: 0,
+                      child: Container(
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: tint.soft,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: theme.colorScheme.surface, width: 3),
+                        ),
+                        alignment: Alignment.center,
+                        child: Hero(tag: 'crop-art-${crop.id}', child: CropArt(cropArtAsset(crop), size: 30)),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  crop.localizedName(locale),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium?.copyWith(height: 1.3),
-                ),
-                Text(
-                  isAr ? crop.nameEn : crop.nameAr,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textDirection: isAr ? TextDirection.ltr : TextDirection.rtl,
-                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
-                ),
-                const Spacer(),
-                if (temp != null)
-                  Semantics(
-                    label: l10n.tempBand(temp),
-                    excludeSemantics: true,
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('$temp°',
-                          textDirection: TextDirection.ltr,
-                          style: theme.textTheme.labelMedium?.copyWith(color: DataColors.of(context).heat)),
-                      const SizedBox(height: 4),
-                      TempBand(req: r!),
-                    ]),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        crop.localizedName(locale),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(height: 1.3),
+                      ),
+                      Text(
+                        isAr ? crop.nameEn : crop.nameAr,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textDirection: isAr ? TextDirection.ltr : TextDirection.rtl,
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+                      ),
+                      const Spacer(),
+                      if (temp != null)
+                        Semantics(
+                          label: l10n.tempBand(temp),
+                          excludeSemantics: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '$temp°',
+                                textDirection: TextDirection.ltr,
+                                style: theme.textTheme.labelMedium?.copyWith(color: DataColors.of(context).heat),
+                              ),
+                              const SizedBox(height: 4),
+                              TempBand(req: r!),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
-              ],
-            ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -287,26 +348,34 @@ class TempBand extends StatelessWidget {
     final o0 = f(req.tOptLow, 0), o1 = f(req.tOptHigh, 0);
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: LayoutBuilder(builder: (context, box) {
-        final w = box.maxWidth;
-        Widget seg(double from, double to, Color c) => Positioned(
-              left: w * from,
-              width: math.max(w * (to - from), height),
-              top: 0,
-              bottom: 0,
-              child: DecoratedBox(decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(height))),
-            );
-        return SizedBox(
-          height: height,
-          child: Stack(children: [
-            Positioned.fill(
-              child: DecoratedBox(decoration: BoxDecoration(color: track, borderRadius: BorderRadius.circular(height))),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final w = box.maxWidth;
+          Widget seg(double from, double to, Color c) => Positioned(
+            left: w * from,
+            width: math.max(w * (to - from), height),
+            top: 0,
+            bottom: 0,
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(height)),
             ),
-            seg(a0, a1, heat.heatSoft),
-            seg(o0, o1, heat.heat),
-          ]),
-        );
-      }),
+          );
+          return SizedBox(
+            height: height,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: track, borderRadius: BorderRadius.circular(height)),
+                  ),
+                ),
+                seg(a0, a1, heat.heatSoft),
+                seg(o0, o1, heat.heat),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -325,58 +394,63 @@ class _Today extends ConsumerWidget {
     final month = latinDigits(DateFormat.MMMM(locale.languageCode).format(today));
     final loc = ref.watch(farmLocationProvider);
     final fits = ref.watch(plantNowProvider(today.month));
-    final cropsById = {
-      for (final c in ref.watch(knowledgeProvider).asData?.value.crops ?? const <Crop>[]) c.id: c
-    };
+    final cropsById = {for (final c in ref.watch(knowledgeProvider).asData?.value.crops ?? const <Crop>[]) c.id: c};
     final events = upcoming(farmEvents(ref.watch(farmProvider), cropsById), _d(today)).take(3).toList();
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const FarmLocationCard(),
-      const SizedBox(height: 12),
-      DarrCard(date: today, compact: true),
-      if (loc != null) ...[
-        const SizedBox(height: 20),
-        Text(l10n.homePlantNow(month), style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 4),
-        Text(l10n.homePlantNowNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const FarmLocationCard(),
         const SizedBox(height: 12),
-        if (fits.isEmpty)
-          Text(l10n.homePlantNone, style: theme.textTheme.bodyMedium)
-        else
-          SizedBox(
-            key: const ValueKey('plant-now'),
-            height: 100 + MediaQuery.textScalerOf(context).scale(36),
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: math.min(fits.length, 12),
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
-              itemBuilder: (context, i) => _FitTile(fit: fits[i], locale: locale),
+        DarrCard(date: today, compact: true),
+        if (loc != null) ...[
+          const SizedBox(height: 20),
+          Text(l10n.homePlantNow(month), style: theme.textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          Text(l10n.homePlantNowNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+          const SizedBox(height: 12),
+          if (fits.isEmpty)
+            Text(l10n.homePlantNone, style: theme.textTheme.bodyMedium)
+          else
+            SizedBox(
+              key: const ValueKey('plant-now'),
+              height: 100 + MediaQuery.textScalerOf(context).scale(36),
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: math.min(fits.length, 12),
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                itemBuilder: (context, i) => _FitTile(fit: fits[i], locale: locale),
+              ),
+            ),
+        ],
+        if (events.isNotEmpty) ...[
+          const SizedBox(height: 20),
+          Text(l10n.homeTasks, style: theme.textTheme.headlineSmall),
+          const SizedBox(height: 8),
+          Container(
+            decoration: sectionDecoration(context),
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              children: [
+                for (final e in events)
+                  ListTile(
+                    onTap: () => context.push('/crops/${e.crop.id}'),
+                    leading: CropArt(cropArtAsset(e.crop), size: 28),
+                    title: Text(switch (e.kind) {
+                      FarmEventKind.planted => l10n.eventPlanted(e.crop.localizedName(locale)),
+                      FarmEventKind.stageStarts => l10n.eventStageStarts(
+                        e.crop.localizedName(locale),
+                        stageLabel(l10n, e.stage!),
+                      ),
+                      FarmEventKind.harvest => l10n.eventHarvest(e.crop.localizedName(locale)),
+                    }),
+                    subtitle: Text(l10n.inDays(e.date.difference(_d(today)).inDays)),
+                  ),
+              ],
             ),
           ),
+        ],
       ],
-      if (events.isNotEmpty) ...[
-        const SizedBox(height: 20),
-        Text(l10n.homeTasks, style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 8),
-        Container(
-          decoration: sectionDecoration(context),
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Column(children: [
-            for (final e in events)
-              ListTile(
-                onTap: () => context.push('/crops/${e.crop.id}'),
-                leading: CropArt(cropArtAsset(e.crop), size: 28),
-                title: Text(switch (e.kind) {
-                  FarmEventKind.planted => l10n.eventPlanted(e.crop.localizedName(locale)),
-                  FarmEventKind.stageStarts =>
-                    l10n.eventStageStarts(e.crop.localizedName(locale), stageLabel(l10n, e.stage!)),
-                  FarmEventKind.harvest => l10n.eventHarvest(e.crop.localizedName(locale)),
-                }),
-                subtitle: Text(l10n.inDays(e.date.difference(_d(today)).inDays)),
-              ),
-          ]),
-        ),
-      ],
-    ]);
+    );
   }
 
   static DateTime _d(DateTime x) => DateTime(x.year, x.month, x.day);
@@ -406,37 +480,49 @@ class _FitTile extends StatelessWidget {
             width: 112,
             child: Padding(
               padding: const EdgeInsets.all(10),
-              child: Column(children: [
-                Stack(clipBehavior: Clip.none, children: [
-                  Container(
-                    width: 58,
-                    height: 58,
-                    decoration: BoxDecoration(color: tint.soft, shape: BoxShape.circle),
-                    alignment: Alignment.center,
-                    child: CropArt(cropArtAsset(fit.crop), size: 36),
-                  ),
-                  PositionedDirectional(
-                    end: -10,
-                    top: -4,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                      decoration: BoxDecoration(
-                        color: suitColor(fit.score, dark: dark),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: theme.colorScheme.surface, width: 1.5),
+              child: Column(
+                children: [
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Container(
+                        width: 58,
+                        height: 58,
+                        decoration: BoxDecoration(color: tint.soft, shape: BoxShape.circle),
+                        alignment: Alignment.center,
+                        child: CropArt(cropArtAsset(fit.crop), size: 36),
                       ),
-                      child: Text('${fit.score}',
-                          style: theme.textTheme.labelSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
-                    ),
+                      PositionedDirectional(
+                        end: -10,
+                        top: -4,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                          decoration: BoxDecoration(
+                            color: suitColor(fit.score, dark: dark),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: theme.colorScheme.surface, width: 1.5),
+                          ),
+                          child: Text(
+                            '${fit.score}',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ]),
-                const SizedBox(height: 8),
-                Text(fit.crop.localizedName(locale),
+                  const SizedBox(height: 8),
+                  Text(
+                    fit.crop.localizedName(locale),
                     maxLines: 2,
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall?.copyWith(height: 1.25)),
-              ]),
+                    style: theme.textTheme.titleSmall?.copyWith(height: 1.25),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

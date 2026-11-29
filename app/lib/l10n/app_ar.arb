@@ -778,5 +778,45 @@
         "type": "String"
       }
     }
-  }
+  },
+  "lifeCycleTitle": "دورة حياة المحصول",
+  "stageSeedling": "الإنبات والشتلة",
+  "stageYoungPlant": "الغرسة الصغيرة",
+  "stageVegetative": "النمو الخضري",
+  "stageFlowering": "الإزهار والعقد",
+  "stageHarvest": "النضج والحصاد",
+  "stageInitialText": "من الزراعة حتى يغطي النبات نحو 10% من سطح الأرض. الجذور قصيرة ومعظم الماء يتبخر من سطح التربة، فالري خفيف ومتقارب.",
+  "stageDevelopmentText": "من 10% تغطية حتى يغطي النبات الأرض تغطية كاملة، وغالباً مع بدء الإزهار. يزداد استهلاك الماء بسرعة كلما اتسعت الأوراق.",
+  "stageMidText": "من التغطية الكاملة حتى بداية النضج، وفيها الإزهار وعقد الثمار. هي أعلى مراحل الموسم استهلاكاً للماء وأطولها في كثير من المحاصيل.",
+  "stageLateText": "من بداية النضج حتى الحصاد أو جفاف النبات. يقل استهلاك الماء، ويختلف مقدار الري في هذه المرحلة من محصول لآخر.",
+  "lifeCycleTotal": "الدورة كاملة نحو {days} يوماً من الزراعة إلى الحصاد",
+  "@lifeCycleTotal": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "lifeCyclePlantedAgo": "زرعته في مزرعتك منذ {days} يوماً",
+  "@lifeCyclePlantedAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "lifeCycleNow": "الآن",
+  "lifeCycleDays": "اليوم {from} – {to}",
+  "@lifeCycleDays": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "lifeCycleSource": "مدة المراحل ومعناها: الفاو، النشرة 56 (Allen وآخرون، 1998)، الفصل 6. الصور: ويكيميديا كومنز.",
+  "photoMain": "الصورة الرئيسية"
 }

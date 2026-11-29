@@ -27,7 +27,11 @@ class TerraceHeader extends StatelessWidget {
     this.leading,
     this.tint,
     this.expandedHeight = 200,
+    this.photoAsset,
   });
+
+  /// A photograph for this header (asset path); overrides the tab's scene.
+  final String? photoAsset;
 
   final String title;
   final String? subtitle;
@@ -46,7 +50,12 @@ class TerraceHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
     // A real photograph needs more room than the drawn terraces.
-    final photo = tint == null;
+    // A crop page passes its own photograph; tabs use their scene; a tinted
+    // header without a photograph keeps the drawn terraces.
+    final scene = photoAsset != null
+        ? Scene(id: photoAsset!, placeAr: '', placeEn: '', author: '', license: '', source: '', path: photoAsset, focusY: 0.5)
+        : (tint == null ? sceneFor(seed) : null);
+    final photo = scene != null;
     final expanded = (photo ? expandedHeight + 70 : expandedHeight) + 34 * (scale - 1);
     final collapsed = kToolbarHeight + 4;
     return SliverAppBar(
@@ -93,7 +102,7 @@ class TerraceHeader extends StatelessWidget {
               Opacity(
                 opacity: Curves.easeOut.transform(t),
                 child: photo
-                    ? ScenePhotoHero(scene: sceneFor(seed), collapse: 1 - t)
+                    ? ScenePhotoHero(scene: scene, collapse: 1 - t)
                     : _TerraceScene(seed: seed, tint: tint, collapse: 1 - t),
               ),
               // Title: large over the terraces, small in the bar once collapsed.

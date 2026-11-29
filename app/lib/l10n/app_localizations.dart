@@ -2419,6 +2419,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تصوير {author} — رخصة {license} — ويكيميديا كومنز'**
   String photoCreditLine(String author, String license);
+
+  /// No description provided for @lifeCycleTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورة حياة المحصول'**
+  String get lifeCycleTitle;
+
+  /// No description provided for @stageSeedling.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنبات والشتلة'**
+  String get stageSeedling;
+
+  /// No description provided for @stageYoungPlant.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرسة الصغيرة'**
+  String get stageYoungPlant;
+
+  /// No description provided for @stageVegetative.
+  ///
+  /// In ar, this message translates to:
+  /// **'النمو الخضري'**
+  String get stageVegetative;
+
+  /// No description provided for @stageFlowering.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإزهار والعقد'**
+  String get stageFlowering;
+
+  /// No description provided for @stageHarvest.
+  ///
+  /// In ar, this message translates to:
+  /// **'النضج والحصاد'**
+  String get stageHarvest;
+
+  /// No description provided for @stageInitialText.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الزراعة حتى يغطي النبات نحو 10% من سطح الأرض. الجذور قصيرة ومعظم الماء يتبخر من سطح التربة، فالري خفيف ومتقارب.'**
+  String get stageInitialText;
+
+  /// No description provided for @stageDevelopmentText.
+  ///
+  /// In ar, this message translates to:
+  /// **'من 10% تغطية حتى يغطي النبات الأرض تغطية كاملة، وغالباً مع بدء الإزهار. يزداد استهلاك الماء بسرعة كلما اتسعت الأوراق.'**
+  String get stageDevelopmentText;
+
+  /// No description provided for @stageMidText.
+  ///
+  /// In ar, this message translates to:
+  /// **'من التغطية الكاملة حتى بداية النضج، وفيها الإزهار وعقد الثمار. هي أعلى مراحل الموسم استهلاكاً للماء وأطولها في كثير من المحاصيل.'**
+  String get stageMidText;
+
+  /// No description provided for @stageLateText.
+  ///
+  /// In ar, this message translates to:
+  /// **'من بداية النضج حتى الحصاد أو جفاف النبات. يقل استهلاك الماء، ويختلف مقدار الري في هذه المرحلة من محصول لآخر.'**
+  String get stageLateText;
+
+  /// No description provided for @lifeCycleTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدورة كاملة نحو {days} يوماً من الزراعة إلى الحصاد'**
+  String lifeCycleTotal(int days);
+
+  /// No description provided for @lifeCyclePlantedAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'زرعته في مزرعتك منذ {days} يوماً'**
+  String lifeCyclePlantedAgo(int days);
+
+  /// No description provided for @lifeCycleNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآن'**
+  String get lifeCycleNow;
+
+  /// No description provided for @lifeCycleDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم {from} – {to}'**
+  String lifeCycleDays(int from, int to);
+
+  /// No description provided for @lifeCycleSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة المراحل ومعناها: الفاو، النشرة 56 (Allen وآخرون، 1998)، الفصل 6. الصور: ويكيميديا كومنز.'**
+  String get lifeCycleSource;
+
+  /// No description provided for @photoMain.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة الرئيسية'**
+  String get photoMain;
 }
 
 class _AppLocalizationsDelegate

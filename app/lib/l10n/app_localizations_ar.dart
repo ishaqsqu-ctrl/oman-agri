@@ -1347,4 +1347,63 @@ class AppLocalizationsAr extends AppLocalizations {
   String photoCreditLine(String author, String license) {
     return 'تصوير $author — رخصة $license — ويكيميديا كومنز';
   }
+
+  @override
+  String get lifeCycleTitle => 'دورة حياة المحصول';
+
+  @override
+  String get stageSeedling => 'الإنبات والشتلة';
+
+  @override
+  String get stageYoungPlant => 'الغرسة الصغيرة';
+
+  @override
+  String get stageVegetative => 'النمو الخضري';
+
+  @override
+  String get stageFlowering => 'الإزهار والعقد';
+
+  @override
+  String get stageHarvest => 'النضج والحصاد';
+
+  @override
+  String get stageInitialText =>
+      'من الزراعة حتى يغطي النبات نحو 10% من سطح الأرض. الجذور قصيرة ومعظم الماء يتبخر من سطح التربة، فالري خفيف ومتقارب.';
+
+  @override
+  String get stageDevelopmentText =>
+      'من 10% تغطية حتى يغطي النبات الأرض تغطية كاملة، وغالباً مع بدء الإزهار. يزداد استهلاك الماء بسرعة كلما اتسعت الأوراق.';
+
+  @override
+  String get stageMidText =>
+      'من التغطية الكاملة حتى بداية النضج، وفيها الإزهار وعقد الثمار. هي أعلى مراحل الموسم استهلاكاً للماء وأطولها في كثير من المحاصيل.';
+
+  @override
+  String get stageLateText =>
+      'من بداية النضج حتى الحصاد أو جفاف النبات. يقل استهلاك الماء، ويختلف مقدار الري في هذه المرحلة من محصول لآخر.';
+
+  @override
+  String lifeCycleTotal(int days) {
+    return 'الدورة كاملة نحو $days يوماً من الزراعة إلى الحصاد';
+  }
+
+  @override
+  String lifeCyclePlantedAgo(int days) {
+    return 'زرعته في مزرعتك منذ $days يوماً';
+  }
+
+  @override
+  String get lifeCycleNow => 'الآن';
+
+  @override
+  String lifeCycleDays(int from, int to) {
+    return 'اليوم $from – $to';
+  }
+
+  @override
+  String get lifeCycleSource =>
+      'مدة المراحل ومعناها: الفاو، النشرة 56 (Allen وآخرون، 1998)، الفصل 6. الصور: ويكيميديا كومنز.';
+
+  @override
+  String get photoMain => 'الصورة الرئيسية';
 }

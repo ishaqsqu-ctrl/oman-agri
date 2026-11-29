@@ -400,5 +400,21 @@
   "map3dHint": "Drag to turn the model",
   "map3dReset": "Reset view",
   "photoCredits": "Photo credits",
-  "photoCreditLine": "Photo: {author} — {license} — Wikimedia Commons"
+  "photoCreditLine": "Photo: {author} — {license} — Wikimedia Commons",
+  "lifeCycleTitle": "Life cycle",
+  "stageSeedling": "Germination and seedling",
+  "stageYoungPlant": "Young plant",
+  "stageVegetative": "Vegetative growth",
+  "stageFlowering": "Flowering and fruit set",
+  "stageHarvest": "Maturity and harvest",
+  "stageInitialText": "From planting until the crop covers about 10% of the ground. Roots are short and most water evaporates from the soil surface, so irrigate lightly and often.",
+  "stageDevelopmentText": "From 10% cover until the crop covers the ground fully, often around the start of flowering. Water use rises quickly as the leaves spread.",
+  "stageMidText": "From full cover to the start of maturity, including flowering and fruit set. The season's highest water use, and for many crops its longest stage.",
+  "stageLateText": "From the start of maturity to harvest or full senescence. Water use falls; how much to irrigate now differs from crop to crop.",
+  "lifeCycleTotal": "About {days} days from planting to harvest",
+  "lifeCyclePlantedAgo": "Planted on your farm {days} days ago",
+  "lifeCycleNow": "Now",
+  "lifeCycleDays": "Day {from} – {to}",
+  "lifeCycleSource": "Stage lengths and meaning: FAO Paper 56 (Allen et al., 1998), chapter 6. Photos: Wikimedia Commons.",
+  "photoMain": "Main photo"
 }

@@ -8,6 +8,7 @@ import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/crop_art.dart';
+import 'package:oman_agri/features/crops/ui/crop_photos.dart';
 import 'package:oman_agri/features/crops/ui/draft_banner.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/crops/ui/source_button.dart';
@@ -44,12 +45,13 @@ class CropDetailScreen extends ConsumerWidget {
   }
 }
 
-class _Body extends StatelessWidget {
+class _Body extends ConsumerWidget {
   const _Body({required this.crop});
   final Crop crop;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final photos = ref.watch(cropPhotoSetProvider(crop.id));
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
@@ -64,6 +66,7 @@ class _Body extends StatelessWidget {
         subtitle: other,
         seed: crop.id.hashCode % 7,
         tint: tint.deep,
+        photoAsset: photos.containsKey('main') ? cropPhotoAsset(crop.id, 'main') : null,
         showSettings: false,
         expandedHeight: 190,
         leading: const _BackCircle(),
@@ -83,6 +86,13 @@ class _Body extends StatelessWidget {
               child: Text(notes, style: theme.textTheme.bodyLarge),
             ),
           const SizedBox(height: 16),
+          if (photos.isNotEmpty || crop.stages.length == 4)
+            _Section(
+              title: l10n.lifeCycleTitle,
+              icon: Icons.spa_outlined,
+              accent: tint.deep,
+              child: LifeCycleSection(crop: crop, accent: tint.deep),
+            ),
           _Section(
             title: l10n.waterNeedTitle,
             icon: Icons.water_drop_outlined,
@@ -106,6 +116,7 @@ class _Body extends StatelessWidget {
             plain: true,
             child: _Requirements(r: crop.requirements, isAr: isAr),
           ),
+          CropPhotoCredits(crop: crop),
           const SizedBox(height: 24),
         ]),
       ),
