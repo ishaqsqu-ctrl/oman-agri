@@ -700,5 +700,51 @@
       }
     }
   },
-  "mapZoomHint": "كبّر الخريطة بإصبعين لترى أسماء كل الولايات."
+  "mapZoomHint": "كبّر الخريطة بإصبعين لترى أسماء كل الولايات.",
+  "homeSetLocationTitle": "أين مزرعتك؟",
+  "homeSetLocationBody": "اختر ولايتك ليقترح التطبيق ما يناسب الزراعة الآن في منطقتك ومواعيده.",
+  "homePickWilayat": "اختر ولايتك",
+  "homeOrMap": "أو حدّد الموقع بدقة على الخريطة",
+  "homeFarmIn": "مزرعتك في {place}",
+  "homeChange": "تغيير",
+  "wilayatSearch": "ابحث عن ولاية",
+  "homePlantNow": "يناسب الزراعة في {month} في منطقتك",
+  "homePlantNowNote": "حسب حرارة منطقتك فقط؛ افحص التربة والماء قبل الزراعة.",
+  "homePlantNone": "لا محاصيل موثّقة تناسب حرارة منطقتك للزراعة في هذا الشهر.",
+  "homeTasks": "القادم في مزرعتك",
+  "homeAllCrops": "كل المحاصيل",
+  "cropMonthsTitle": "أفضل أشهر الزراعة في {place}",
+  "cropMonthsNoLocation": "حدّد موقع مزرعتك لترى أفضل أشهر زراعة هذا المحصول في منطقتك.",
+  "cropMonthsBest": "أفضل بدء للزراعة: {months}",
+  "cropMonthsNone": "حرارة منطقتك لا تناسب هذا المحصول في أي شهر حسب النموذج.",
+  "mapSetFarm": "اجعل هذا موقع مزرعتي",
+  "mapFarmSaved": "حُفظ موقع مزرعتك",
+  "@homeFarmIn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@homePlantNow": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@cropMonthsTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@cropMonthsBest": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  }
 }

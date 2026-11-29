@@ -1250,4 +1250,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapZoomHint => 'Pinch to zoom in and see every wilayat\'s name.';
+
+  @override
+  String get homeSetLocationTitle => 'Where is your farm?';
+
+  @override
+  String get homeSetLocationBody =>
+      'Pick your wilayat and the app suggests what suits planting now in your area, and when.';
+
+  @override
+  String get homePickWilayat => 'Pick your wilayat';
+
+  @override
+  String get homeOrMap => 'Or set the exact spot on the map';
+
+  @override
+  String homeFarmIn(String place) {
+    return 'Your farm is in $place';
+  }
+
+  @override
+  String get homeChange => 'Change';
+
+  @override
+  String get wilayatSearch => 'Search wilayats';
+
+  @override
+  String homePlantNow(String month) {
+    return 'Suits planting in $month in your area';
+  }
+
+  @override
+  String get homePlantNowNote =>
+      'By your area\'s temperature only; test soil and water before planting.';
+
+  @override
+  String get homePlantNone =>
+      'No documented crop suits your area\'s temperature for planting this month.';
+
+  @override
+  String get homeTasks => 'Coming up on your farm';
+
+  @override
+  String get homeAllCrops => 'All crops';
+
+  @override
+  String cropMonthsTitle(String place) {
+    return 'Best planting months in $place';
+  }
+
+  @override
+  String get cropMonthsNoLocation =>
+      'Set your farm\'s location to see the best months to plant this crop in your area.';
+
+  @override
+  String cropMonthsBest(String months) {
+    return 'Best months to start: $months';
+  }
+
+  @override
+  String get cropMonthsNone =>
+      'By the model, your area\'s temperature does not suit this crop in any month.';
+
+  @override
+  String get mapSetFarm => 'Make this my farm\'s location';
+
+  @override
+  String get mapFarmSaved => 'Your farm\'s location is saved';
 }

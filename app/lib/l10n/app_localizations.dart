@@ -2239,6 +2239,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كبّر الخريطة بإصبعين لترى أسماء كل الولايات.'**
   String get mapZoomHint;
+
+  /// No description provided for @homeSetLocationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين مزرعتك؟'**
+  String get homeSetLocationTitle;
+
+  /// No description provided for @homeSetLocationBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر ولايتك ليقترح التطبيق ما يناسب الزراعة الآن في منطقتك ومواعيده.'**
+  String get homeSetLocationBody;
+
+  /// No description provided for @homePickWilayat.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر ولايتك'**
+  String get homePickWilayat;
+
+  /// No description provided for @homeOrMap.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو حدّد الموقع بدقة على الخريطة'**
+  String get homeOrMap;
+
+  /// No description provided for @homeFarmIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزرعتك في {place}'**
+  String homeFarmIn(String place);
+
+  /// No description provided for @homeChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير'**
+  String get homeChange;
+
+  /// No description provided for @wilayatSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن ولاية'**
+  String get wilayatSearch;
+
+  /// No description provided for @homePlantNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'يناسب الزراعة في {month} في منطقتك'**
+  String homePlantNow(String month);
+
+  /// No description provided for @homePlantNowNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب حرارة منطقتك فقط؛ افحص التربة والماء قبل الزراعة.'**
+  String get homePlantNowNote;
+
+  /// No description provided for @homePlantNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا محاصيل موثّقة تناسب حرارة منطقتك للزراعة في هذا الشهر.'**
+  String get homePlantNone;
+
+  /// No description provided for @homeTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'القادم في مزرعتك'**
+  String get homeTasks;
+
+  /// No description provided for @homeAllCrops.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المحاصيل'**
+  String get homeAllCrops;
+
+  /// No description provided for @cropMonthsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفضل أشهر الزراعة في {place}'**
+  String cropMonthsTitle(String place);
+
+  /// No description provided for @cropMonthsNoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد موقع مزرعتك لترى أفضل أشهر زراعة هذا المحصول في منطقتك.'**
+  String get cropMonthsNoLocation;
+
+  /// No description provided for @cropMonthsBest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفضل بدء للزراعة: {months}'**
+  String cropMonthsBest(String months);
+
+  /// No description provided for @cropMonthsNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرارة منطقتك لا تناسب هذا المحصول في أي شهر حسب النموذج.'**
+  String get cropMonthsNone;
+
+  /// No description provided for @mapSetFarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجعل هذا موقع مزرعتي'**
+  String get mapSetFarm;
+
+  /// No description provided for @mapFarmSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ موقع مزرعتك'**
+  String get mapFarmSaved;
 }
 
 class _AppLocalizationsDelegate

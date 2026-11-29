@@ -13,6 +13,12 @@ import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/crop_art.dart';
 import 'package:oman_agri/features/crops/ui/draft_banner.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
+import 'package:oman_agri/features/calendar/farm_events.dart';
+import 'package:oman_agri/features/farm/farm_location.dart';
+import 'package:oman_agri/features/farm/farm_location_ui.dart';
+import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
+import 'package:oman_agri/features/farm/farm_store.dart';
+import 'package:oman_agri/features/map/map_screen.dart' show suitColor;
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 class CropsListScreen extends ConsumerStatefulWidget {
@@ -92,11 +98,15 @@ class _CropsListScreenState extends ConsumerState<CropsListScreen> {
     ];
     final present = {for (final c in all) ...c.categories};
     return [
+      const SliverPadding(
+        padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
+        sliver: SliverToBoxAdapter(child: _Today()),
+      ),
       SliverPadding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+        padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
         sliver: SliverToBoxAdapter(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(l10n.homeHeadline, style: theme.textTheme.headlineSmall),
+            Text(l10n.homeAllCrops, style: theme.textTheme.headlineSmall),
             const SizedBox(height: 12),
             TextField(
               decoration: InputDecoration(
@@ -296,6 +306,138 @@ class TempBand extends StatelessWidget {
           ]),
         );
       }),
+    );
+  }
+}
+
+/// The farmer's day: where the farm is, what suits planting now there, and
+/// what is coming up on the farm.
+class _Today extends ConsumerWidget {
+  const _Today();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context);
+    final today = ref.watch(todayProvider);
+    final month = latinDigits(DateFormat.MMMM(locale.languageCode).format(today));
+    final loc = ref.watch(farmLocationProvider);
+    final fits = ref.watch(plantNowProvider(today.month));
+    final cropsById = {
+      for (final c in ref.watch(knowledgeProvider).asData?.value.crops ?? const <Crop>[]) c.id: c
+    };
+    final events = upcoming(farmEvents(ref.watch(farmProvider), cropsById), _d(today)).take(3).toList();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const FarmLocationCard(),
+      if (loc != null) ...[
+        const SizedBox(height: 20),
+        Text(l10n.homePlantNow(month), style: theme.textTheme.headlineSmall),
+        const SizedBox(height: 4),
+        Text(l10n.homePlantNowNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+        const SizedBox(height: 12),
+        if (fits.isEmpty)
+          Text(l10n.homePlantNone, style: theme.textTheme.bodyMedium)
+        else
+          SizedBox(
+            key: const ValueKey('plant-now'),
+            height: 100 + MediaQuery.textScalerOf(context).scale(36),
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: math.min(fits.length, 12),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              itemBuilder: (context, i) => _FitTile(fit: fits[i], locale: locale),
+            ),
+          ),
+      ],
+      if (events.isNotEmpty) ...[
+        const SizedBox(height: 20),
+        Text(l10n.homeTasks, style: theme.textTheme.headlineSmall),
+        const SizedBox(height: 8),
+        Container(
+          decoration: sectionDecoration(context),
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(children: [
+            for (final e in events)
+              ListTile(
+                onTap: () => context.push('/crops/${e.crop.id}'),
+                leading: CropArt(cropArtAsset(e.crop), size: 28),
+                title: Text(switch (e.kind) {
+                  FarmEventKind.planted => l10n.eventPlanted(e.crop.localizedName(locale)),
+                  FarmEventKind.stageStarts =>
+                    l10n.eventStageStarts(e.crop.localizedName(locale), stageLabel(l10n, e.stage!)),
+                  FarmEventKind.harvest => l10n.eventHarvest(e.crop.localizedName(locale)),
+                }),
+                subtitle: Text(l10n.inDays(e.date.difference(_d(today)).inDays)),
+              ),
+          ]),
+        ),
+      ],
+    ]);
+  }
+
+  static DateTime _d(DateTime x) => DateTime(x.year, x.month, x.day);
+}
+
+class _FitTile extends StatelessWidget {
+  const _FitTile({required this.fit, required this.locale});
+  final CropFit fit;
+  final Locale locale;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final tint = cropTint(fit.crop, dark: dark);
+    return Pressable(
+      child: Material(
+        color: theme.colorScheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.tile),
+          side: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.push('/crops/${fit.crop.id}'),
+          child: SizedBox(
+            width: 112,
+            child: Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(children: [
+                Stack(clipBehavior: Clip.none, children: [
+                  Container(
+                    width: 58,
+                    height: 58,
+                    decoration: BoxDecoration(color: tint.soft, shape: BoxShape.circle),
+                    alignment: Alignment.center,
+                    child: CropArt(cropArtAsset(fit.crop), size: 36),
+                  ),
+                  PositionedDirectional(
+                    end: -10,
+                    top: -4,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                      decoration: BoxDecoration(
+                        color: suitColor(fit.score, dark: dark),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: theme.colorScheme.surface, width: 1.5),
+                      ),
+                      child: Text('${fit.score}',
+                          style: theme.textTheme.labelSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                ]),
+                const SizedBox(height: 8),
+                Text(fit.crop.localizedName(locale),
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall?.copyWith(height: 1.25)),
+              ]),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

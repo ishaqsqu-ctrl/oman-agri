@@ -1,10 +1,8 @@
-import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:oman_agri/core/motion.dart';
@@ -15,95 +13,15 @@ import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/crop_art.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
+import 'package:oman_agri/features/farm/farm_location.dart';
 import 'package:oman_agri/features/map/land_class.dart';
+import 'package:oman_agri/features/map/map_data.dart';
+export 'package:oman_agri/features/map/map_data.dart';
 import 'package:oman_agri/features/map/map_labels.dart';
 import 'package:oman_agri/features/map/site_assessment.dart';
 import 'package:oman_agri/features/map/soil.dart';
 import 'package:oman_agri/features/map/suitability.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
-
-/// The bundled environment grid (pipeline/build_map.py).
-class MapData {
-  MapData({
-    required this.originLon,
-    required this.originLat,
-    required this.cellDeg,
-    required this.cols,
-    required this.rows,
-    required this.cells,
-    required this.outline,
-  }) : _byPos = {for (final c in cells) c.row * 100000 + c.col: c};
-
-  final double originLon, originLat, cellDeg;
-  final int cols, rows;
-  final List<EnvCell> cells;
-  final List<List<Offset>> outline; // (lon, lat)
-  final Map<int, EnvCell> _byPos;
-
-  EnvCell? at(int col, int row) => _byPos[row * 100000 + col];
-
-  /// The land cell at [col], [row], or the closest one within two cells
-  /// (a coastal point can fall just outside the coarse coastline).
-  EnvCell? nearestLand(int col, int row) {
-    final c = at(col, row);
-    if (c != null) return c;
-    EnvCell? best;
-    var bd = 1 << 30;
-    for (var dr = -2; dr <= 2; dr++) {
-      for (var dc = -2; dc <= 2; dc++) {
-        final n = at(col + dc, row + dr);
-        final d = dc * dc + dr * dr;
-        if (n != null && d < bd) (best, bd) = (n, d);
-      }
-    }
-    return best;
-  }
-
-  /// Elevation range (m) of [c] and its eight neighbours: a terrain roughness.
-  int relief(EnvCell c) {
-    var lo = c.elev, hi = c.elev;
-    for (var dr = -1; dr <= 1; dr++) {
-      for (var dc = -1; dc <= 1; dc++) {
-        final n = at(c.col + dc, c.row + dr);
-        if (n == null) continue;
-        lo = math.min(lo, n.elev);
-        hi = math.max(hi, n.elev);
-      }
-    }
-    return hi - lo;
-  }
-
-  static MapData parse(Map<String, dynamic> header, List<dynamic> outline) {
-    final cells = <EnvCell>[];
-    for (final r in header['cells'] as List) {
-      final v = r as List;
-      List<double> month(int from) => [for (var m = 0; m < 12; m++) (v[from + m] as num) / 10];
-      // Soil (optional fields): g/kg -> percent, pH x10 -> pH; -1 = no value.
-      double? soil(int k, double scale) => v.length > k && (v[k] as num) >= 0 ? (v[k] as num) / scale : null;
-      cells.add(EnvCell(
-          col: v[0] as int, row: v[1] as int, elev: v[2] as int, tavg: month(3), tmin: month(15), tmax: month(27),
-          sand: soil(39, 10), silt: soil(40, 10), clay: soil(41, 10), ph: soil(42, 10), ec: soil(43, 10)));
-    }
-    return MapData(
-      originLon: (header['origin_lon'] as num).toDouble(),
-      originLat: (header['origin_lat'] as num).toDouble(),
-      cellDeg: (header['cell_deg'] as num).toDouble(),
-      cols: header['cols'] as int,
-      rows: header['rows'] as int,
-      cells: cells,
-      outline: [
-        for (final ring in outline)
-          [for (final p in ring as List) Offset((p[0] as num).toDouble(), (p[1] as num).toDouble())]
-      ],
-    );
-  }
-}
-
-final mapDataProvider = FutureProvider<MapData>((ref) async {
-  final header = jsonDecode(await rootBundle.loadString('assets/map/oman_env.json')) as Map<String, dynamic>;
-  final outline = jsonDecode(await rootBundle.loadString('assets/map/oman_outline.json')) as List<dynamic>;
-  return MapData.parse(header, outline);
-});
 
 Color suitColor(int score, {required bool dark}) {
   if (score >= 80) return dark ? const Color(0xFF6FCF8F) : const Color(0xFF1E7B45);
@@ -345,6 +263,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             land: land,
             picked: picked,
             names: ref.watch(placeNamesProvider).asData?.value ?? const [],
+            farm: ref.watch(farmCellProvider),
             // Overlays read in the app's direction; the map itself stays north-up.
             hint: picked == null
                 ? Directionality(
@@ -380,7 +299,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       if (picked != null)
         KeyedSubtree(
           key: _cardKey,
-          child: _PlaceCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            _PlaceCard(
             cell: picked,
             suit: pickedSuit,
             req: req,
@@ -395,6 +315,24 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             ),
             cropNames: {for (final c in crops) c.id: c.localizedName(locale)},
           ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              key: const ValueKey('map-set-farm'),
+              onPressed: () async {
+                final d = data.asData?.value;
+                if (d == null) return;
+                final names = ref.read(placeNamesProvider).asData?.value ?? const <PlaceName>[];
+                final lat = d.latOf(picked), lon = d.lonOf(picked);
+                await ref.read(farmLocationProvider.notifier).set(
+                    FarmLocation(lat: lat, lon: lon, placeId: nearestWilayat(names, lat, lon)?.id));
+                if (context.mounted) {
+                  ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(l10n.mapFarmSaved)));
+                }
+              },
+              icon: const Icon(Icons.home_work_outlined),
+              label: Text(l10n.mapSetFarm),
+            ),
+          ]),
         ),
       const SizedBox(height: 12),
       Theme(
@@ -496,7 +434,9 @@ class _MapCanvas extends StatefulWidget {
       required this.picked,
       required this.onPick,
       this.hint,
+      this.farm,
       this.names = const []});
+  final EnvCell? farm;
   final Widget? hint;
   final List<PlaceName> names;
   final MapData data;
@@ -571,6 +511,8 @@ class _MapCanvasState extends State<_MapCanvas> {
                       req: w.req,
                       month: w.month,
                       picked: w.picked,
+                      farm: w.farm,
+                      water: DataColors.of(context).water,
                       dark: dark,
                       cache: _cache,
                       outlineColor: theme.colorScheme.onSurface.withValues(alpha: 0.55),
@@ -629,6 +571,8 @@ class _MapPainter extends CustomPainter {
     required this.picked,
     required this.dark,
     required this.cache,
+    this.farm,
+    this.water = Colors.teal,
     required this.outlineColor,
     required this.pickColor,
   });
@@ -637,7 +581,8 @@ class _MapPainter extends CustomPainter {
   final MapLayer layer;
   final CropRequirements? req;
   final int month;
-  final EnvCell? picked;
+  final EnvCell? picked, farm;
+  final Color water;
   final bool dark;
   final _RenderCache cache;
   final Color outlineColor, pickColor;
@@ -803,6 +748,24 @@ class _MapPainter extends CustomPainter {
             ..strokeJoin = StrokeJoin.round
             ..color = outlineColor);
     }
+    final f = farm;
+    if (f != null) {
+      final cw = size.width / data.cols, ch = size.height / data.rows;
+      final c = Offset((f.col + 0.5) * cw, (f.row + 0.5) * ch);
+      // A small pin: the farm.
+      final pin = Path()
+        ..moveTo(c.dx, c.dy)
+        ..quadraticBezierTo(c.dx - 7, c.dy - 9, c.dx - 7, c.dy - 14)
+        ..arcToPoint(Offset(c.dx + 7, c.dy - 14), radius: const Radius.circular(7))
+        ..quadraticBezierTo(c.dx + 7, c.dy - 9, c.dx, c.dy)
+        ..close();
+      canvas.drawPath(pin, Paint()..color = Colors.white);
+      canvas.drawPath(pin, Paint()
+        ..color = water
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2);
+      canvas.drawCircle(c.translate(0, -14), 3.2, Paint()..color = water);
+    }
     final p = picked;
     if (p != null) {
       final cw = size.width / data.cols, ch = size.height / data.rows;
@@ -821,6 +784,7 @@ class _MapPainter extends CustomPainter {
       old.month != month ||
       old.req != req ||
       old.picked != picked ||
+      old.farm != farm ||
       old.dark != dark ||
       old.land != land ||
       old.data != data;

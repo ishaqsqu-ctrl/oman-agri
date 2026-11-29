@@ -11,6 +11,10 @@ import 'package:oman_agri/features/crops/ui/crop_art.dart';
 import 'package:oman_agri/features/crops/ui/draft_banner.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/crops/ui/source_button.dart';
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:oman_agri/features/farm/farm_location.dart';
+import 'package:oman_agri/features/farm/farm_location_ui.dart';
+import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 class CropDetailScreen extends ConsumerWidget {
@@ -72,6 +76,7 @@ class _Body extends StatelessWidget {
         delegate: SliverChildListDelegate([
           _Header(crop: crop, tint: tint),
           if (crop.requirements != null) _Glance(r: crop.requirements!) else const SizedBox(height: 8),
+          if (crop.requirements?.tMin != null) _PlantingMonths(crop: crop),
           if (notes != null && notes.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
@@ -736,4 +741,68 @@ class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) =>
       AnimatedBuilder(animation: _a, builder: (_, _) => widget.builder(_a.value));
+}
+
+/// When to plant this crop at the farm: twelve months from the temperature model.
+class _PlantingMonths extends ConsumerWidget {
+  const _PlantingMonths({required this.crop});
+  final Crop crop;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final scores = ref.watch(cropYearProvider(crop.id));
+    final place = ref.watch(farmPlaceProvider);
+    final month = ref.watch(todayProvider).month;
+    final hasLocation = ref.watch(farmLocationProvider) != null;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Container(
+        key: const ValueKey('crop-months'),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        decoration: sectionDecoration(context),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(Icons.event_available_outlined, color: theme.colorScheme.primary, size: 22),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                hasLocation ? l10n.cropMonthsTitle(placeLabel(place, lang)) : l10n.homeSetLocationTitle,
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+          ]),
+          const SizedBox(height: 10),
+          if (!hasLocation) ...[
+            Text(l10n.cropMonthsNoLocation, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 10),
+            FilledButton.tonalIcon(
+              onPressed: () => showWilayatPicker(context, ref),
+              icon: const Icon(Icons.place_outlined),
+              label: Text(l10n.homePickWilayat),
+            ),
+          ] else if (scores == null)
+            const LinearProgressIndicator()
+          else ...[
+            PlantingMonthsStrip(scores: scores, month: month),
+            const SizedBox(height: 10),
+            Builder(builder: (context) {
+              final best = [
+                for (var m = 1; m <= 12; m++)
+                  if (scores[m - 1] >= 80) latinDigits(DateFormat.MMMM(lang).format(DateTime(2026, m)))
+              ];
+              return Text(
+                best.isEmpty ? l10n.cropMonthsNone : l10n.cropMonthsBest(best.join(lang == 'ar' ? '، ' : ', ')),
+                style: theme.textTheme.bodyMedium,
+              );
+            }),
+            const SizedBox(height: 4),
+            Text(l10n.homePlantNowNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+          ],
+        ]),
+      ),
+    );
+  }
 }

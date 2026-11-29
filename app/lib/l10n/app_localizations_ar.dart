@@ -1238,4 +1238,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapZoomHint => 'كبّر الخريطة بإصبعين لترى أسماء كل الولايات.';
+
+  @override
+  String get homeSetLocationTitle => 'أين مزرعتك؟';
+
+  @override
+  String get homeSetLocationBody =>
+      'اختر ولايتك ليقترح التطبيق ما يناسب الزراعة الآن في منطقتك ومواعيده.';
+
+  @override
+  String get homePickWilayat => 'اختر ولايتك';
+
+  @override
+  String get homeOrMap => 'أو حدّد الموقع بدقة على الخريطة';
+
+  @override
+  String homeFarmIn(String place) {
+    return 'مزرعتك في $place';
+  }
+
+  @override
+  String get homeChange => 'تغيير';
+
+  @override
+  String get wilayatSearch => 'ابحث عن ولاية';
+
+  @override
+  String homePlantNow(String month) {
+    return 'يناسب الزراعة في $month في منطقتك';
+  }
+
+  @override
+  String get homePlantNowNote =>
+      'حسب حرارة منطقتك فقط؛ افحص التربة والماء قبل الزراعة.';
+
+  @override
+  String get homePlantNone =>
+      'لا محاصيل موثّقة تناسب حرارة منطقتك للزراعة في هذا الشهر.';
+
+  @override
+  String get homeTasks => 'القادم في مزرعتك';
+
+  @override
+  String get homeAllCrops => 'كل المحاصيل';
+
+  @override
+  String cropMonthsTitle(String place) {
+    return 'أفضل أشهر الزراعة في $place';
+  }
+
+  @override
+  String get cropMonthsNoLocation =>
+      'حدّد موقع مزرعتك لترى أفضل أشهر زراعة هذا المحصول في منطقتك.';
+
+  @override
+  String cropMonthsBest(String months) {
+    return 'أفضل بدء للزراعة: $months';
+  }
+
+  @override
+  String get cropMonthsNone =>
+      'حرارة منطقتك لا تناسب هذا المحصول في أي شهر حسب النموذج.';
+
+  @override
+  String get mapSetFarm => 'اجعل هذا موقع مزرعتي';
+
+  @override
+  String get mapFarmSaved => 'حُفظ موقع مزرعتك';
 }
