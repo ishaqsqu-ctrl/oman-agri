@@ -394,5 +394,9 @@
   "dururBatinah": "Muscat and Batinah count",
   "dururInterior": "Interior and Dhahirah count",
   "dururOutside": "The book documents two counts: Muscat and the Batinah, and the Interior and Dhahirah (with Rustaq, Awabi, Nakhal and Wadi Al Maawil). Your farm is outside both, so pick the nearer one.",
-  "dururSource": "Source: Al-Muwaiti (2012), Al-Hisab al-Ma'thur fi Mawasim al-Durur, National Records and Archives Authority."
+  "dururSource": "Source: Al-Muwaiti (2012), Al-Hisab al-Ma'thur fi Mawasim al-Durur, National Records and Archives Authority.",
+  "map2d": "Map",
+  "map3d": "3D relief",
+  "map3dHint": "Drag to turn the model",
+  "map3dReset": "Reset view"
 }

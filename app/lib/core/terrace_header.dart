@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/motion.dart';
@@ -64,53 +65,64 @@ class TerraceHeader extends StatelessWidget {
           ),
         const SizedBox(width: 4),
       ],
-      flexibleSpace: LayoutBuilder(builder: (context, box) {
-        final t = ((box.maxHeight - collapsed) / (expanded - collapsed)).clamp(0.0, 1.0);
-        return Stack(fit: StackFit.expand, children: [
-          Opacity(opacity: Curves.easeOut.transform(t), child: _TerraceScene(seed: seed, tint: tint)),
-          // Title: large over the terraces, small in the bar once collapsed.
-          PositionedDirectional(
-            start: 20,
-            end: 20 + (1 - t) * 96,
-            bottom: 12,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.displaySmall?.copyWith(
-                    fontSize: 22 + 12 * t,
-                    color: theme.colorScheme.primary,
-                  ),
-                ),
-                if (subtitle != null && t > 0.35)
-                  Opacity(
-                    opacity: ((t - 0.35) / 0.65).clamp(0.0, 1.0),
-                    child: Text(
-                      subtitle!,
-                      maxLines: 2,
+      flexibleSpace: LayoutBuilder(
+        builder: (context, box) {
+          final t = ((box.maxHeight - collapsed) / (expanded - collapsed)).clamp(0.0, 1.0);
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Opacity(
+                opacity: Curves.easeOut.transform(t),
+                child: _TerraceScene(seed: seed, tint: tint, collapse: 1 - t),
+              ),
+              // Title: large over the terraces, small in the bar once collapsed.
+              PositionedDirectional(
+                start: 20,
+                end: 20 + (1 - t) * 96,
+                bottom: 12,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        fontSize: 22 + 12 * t,
+                        color: theme.colorScheme.primary,
                       ),
                     ),
-                  ),
-              ],
-            ),
-          ),
-        ]);
-      }),
+                    if (subtitle != null && t > 0.35)
+                      Opacity(
+                        opacity: ((t - 0.35) / 0.65).clamp(0.0, 1.0),
+                        child: Text(
+                          subtitle!,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
 
 class _TerraceScene extends StatefulWidget {
-  const _TerraceScene({required this.seed, this.tint});
+  const _TerraceScene({required this.seed, this.tint, this.collapse = 0});
   final int seed;
   final Color? tint;
+
+  /// 0 fully open .. 1 collapsed: nearer terraces slide further (parallax).
+  final double collapse;
 
   @override
   State<_TerraceScene> createState() => _TerraceSceneState();
@@ -120,6 +132,9 @@ class _TerraceSceneState extends State<_TerraceScene> with SingleTickerProviderS
   /// The rise plays once per launch; later screens appear already settled.
   static bool _played = false;
   late final AnimationController _c;
+
+  /// Mouse position over the header, -1..1: the layers drift apart with depth.
+  final _look = ValueNotifier<Offset>(Offset.zero);
 
   @override
   void initState() {
@@ -143,24 +158,45 @@ class _TerraceSceneState extends State<_TerraceScene> with SingleTickerProviderS
   @override
   void dispose() {
     _c.dispose();
+    _look.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (context, _) => CustomPaint(
-          painter: TerracePainter(
-            seed: widget.seed,
-            progress: _c.value,
-            hour: DateTime.now().hour + DateTime.now().minute / 60,
-            dark: theme.brightness == Brightness.dark,
-            ground: theme.scaffoldBackgroundColor,
-            water: DataColors.of(context).water,
-            tint: widget.tint,
+    final reduced = Motion.reduced(context);
+    return MouseRegion(
+      onHover: (e) {
+        if (reduced || e.kind != PointerDeviceKind.mouse) return;
+        final box = context.findRenderObject() as RenderBox?;
+        if (box == null || !box.hasSize) return;
+        _look.value = Offset(e.localPosition.dx / box.size.width * 2 - 1, e.localPosition.dy / box.size.height * 2 - 1);
+      },
+      onExit: (_) => _look.value = Offset.zero,
+      child: RepaintBoundary(
+        child: ValueListenableBuilder<Offset>(
+          valueListenable: _look,
+          builder: (context, look, _) => TweenAnimationBuilder<Offset>(
+            tween: Tween(end: look),
+            duration: const Duration(milliseconds: 600),
+            curve: Motion.easeOut,
+            builder: (context, lookNow, _) => AnimatedBuilder(
+              animation: _c,
+              builder: (context, _) => CustomPaint(
+                painter: TerracePainter(
+                  seed: widget.seed,
+                  progress: _c.value,
+                  collapse: reduced ? 0 : widget.collapse,
+                  look: lookNow,
+                  hour: DateTime.now().hour + DateTime.now().minute / 60,
+                  dark: theme.brightness == Brightness.dark,
+                  ground: theme.scaffoldBackgroundColor,
+                  water: DataColors.of(context).water,
+                  tint: widget.tint,
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -177,10 +213,13 @@ class TerracePainter extends CustomPainter {
     required this.ground,
     required this.water,
     this.tint,
+    this.collapse = 0,
+    this.look = Offset.zero,
   });
 
   final int seed;
-  final double progress, hour;
+  final double progress, hour, collapse;
+  final Offset look;
   final bool dark;
   final Color ground, water;
   final Color? tint;
@@ -200,10 +239,10 @@ class TerracePainter extends CustomPainter {
     final skyTop = dark
         ? const Color(0xFF12302A)
         : night
-            ? const Color(0xFFC9D5DD)
-            : dusk
-                ? const Color(0xFFF0DEC6)
-                : const Color(0xFFD3E7E1);
+        ? const Color(0xFFC9D5DD)
+        : dusk
+        ? const Color(0xFFF0DEC6)
+        : const Color(0xFFD3E7E1);
     canvas.drawRect(
       Offset.zero & size,
       Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, h * 0.62), [skyTop, ground]),
@@ -233,15 +272,17 @@ class TerracePainter extends CustomPainter {
     for (var i = 0; i < bands; i++) {
       final depth = i / (bands - 1); // 0 back .. 1 front
       final rise = _part(0.06 * i, 0.55 + 0.1 * i);
-      final dy = (1 - rise) * (24 + 12 * i);
+      final dy = (1 - rise) * (24 + 12 * i) + collapse * (10 + 22 * depth) + look.dy * (2 + 5 * depth);
+      final px = look.dx * (3 + 12 * depth); // nearer terraces drift further
       final foot = h * (0.47 + 0.07 * i) + dy; // where the band meets the plain
       final height = h * (0.25 - 0.06 * i); // how far the band climbs at the peak
       final steps = 10 + i * 3;
+      final w = size.width + 32; // a little wider than the screen, so drifting never shows an edge
       final path = Path()..moveTo(0, h);
       final edge = <Offset>[];
       double? prev;
       for (var s = 0; s <= steps; s++) {
-        final x0 = w * s / steps, x1 = w * (s + 1) / steps;
+        final x0 = w * s / steps - 16 + px, x1 = w * (s + 1) / steps - 16 + px;
         final xm = (x0 + x1) / 2;
         final g = math.exp(-math.pow((xm - peak) / spread, 2));
         // Quantise the climb into benches 6-9 px tall.
@@ -258,6 +299,7 @@ class TerracePainter extends CustomPainter {
       path
         ..lineTo(w, h)
         ..close();
+      final ww = size.width;
       final Color fill;
       if (i == bands - 1) {
         fill = ground;
@@ -266,16 +308,36 @@ class TerracePainter extends CustomPainter {
         fill = Color.lerp(base, mixTo, dark ? 0.45 + 0.15 * (2 - i) : 0.70 - 0.18 * i)!;
       }
       canvas.drawPath(path, Paint()..color = fill.withValues(alpha: rise));
+      if (i < bands - 1 && rise > 0) {
+        // Each bench has a face: a band of shadow under its lip and a lit
+        // edge on top, so the terraces read as built steps, not stripes.
+        final faceColor = Color.lerp(fill, dark ? Colors.black : Palette.terrace, dark ? 0.35 : 0.28)!;
+        canvas.drawPath(
+          Path()..addPolygon([for (final p in edge) p.translate(0, 2.2)], false),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 3.4
+            ..color = faceColor.withValues(alpha: 0.55 * rise),
+        );
+        canvas.drawPath(
+          Path()..addPolygon([for (final p in edge) p.translate(0, -0.6)], false),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1
+            ..color = Colors.white.withValues(alpha: (dark ? 0.10 : 0.55) * rise),
+        );
+      }
       if (i < bands - 1) {
         canvas.drawPath(
-            Path()..addPolygon(edge, false),
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 1
-              ..color = (dark ? Colors.white : Palette.terrace).withValues(alpha: 0.12 * rise));
+          Path()..addPolygon(edge, false),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1
+            ..color = (dark ? Colors.white : Palette.terrace).withValues(alpha: 0.12 * rise),
+        );
       }
       if (i == 1) falajPath = Path()..addPolygon([for (final p in edge) p.translate(0, 6)], false);
-      if (i == 2) _palms(canvas, edge, w, rise);
+      if (i == 2) _palms(canvas, edge, ww, rise);
     }
 
     // The falaj: water running along a terrace, drawn in as it flows downhill.
@@ -307,26 +369,34 @@ class TerracePainter extends CustomPainter {
       final top = Offset(x + 3, base.dy - 26);
       p.strokeWidth = 1.8;
       canvas.drawPath(
-          Path()
-            ..moveTo(x, base.dy)
-            ..quadraticBezierTo(x + 3, base.dy - 12, top.dx, top.dy),
-          p);
+        Path()
+          ..moveTo(x, base.dy)
+          ..quadraticBezierTo(x + 3, base.dy - 12, top.dx, top.dy),
+        p,
+      );
       p.strokeWidth = 1.5;
       for (final ang in [-2.6, -2.0, -1.2, -0.5, 0.1]) {
         final end = top + Offset(math.cos(ang) * 11, math.sin(ang) * 6 + 5);
         final mid = top + Offset(math.cos(ang) * 6, math.sin(ang) * 6 - 2);
         canvas.drawPath(
-            Path()
-              ..moveTo(top.dx, top.dy)
-              ..quadraticBezierTo(mid.dx, mid.dy, end.dx, end.dy),
-            p);
+          Path()
+            ..moveTo(top.dx, top.dy)
+            ..quadraticBezierTo(mid.dx, mid.dy, end.dx, end.dy),
+          p,
+        );
       }
     }
   }
 
   @override
   bool shouldRepaint(covariant TerracePainter o) =>
-      o.progress != progress || o.seed != seed || o.dark != dark || o.ground != ground || o.tint != tint;
+      o.progress != progress ||
+      o.collapse != collapse ||
+      o.look != look ||
+      o.seed != seed ||
+      o.dark != dark ||
+      o.ground != ground ||
+      o.tint != tint;
 }
 
 /// The bottom bar: a falaj channel slides along the top edge to the chosen tab.
@@ -348,62 +418,76 @@ class TerraceNavBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Container(
-          decoration: BoxDecoration(border: Border(top: BorderSide(color: s.outlineVariant))),
-          child: LayoutBuilder(builder: (context, box) {
-            final slot = box.maxWidth / n;
-            final rtl = Directionality.of(context) == TextDirection.rtl;
-            final x = (rtl ? (n - 1 - index) : index) * slot;
-            return Stack(children: [
-              Row(children: [
-                for (var i = 0; i < n; i++)
-                  Expanded(
-                    child: Semantics(
-                      selected: i == index,
-                      button: true,
-                      label: items[i].$3,
-                      excludeSemantics: true,
-                      child: InkResponse(
-                        onTap: () => onSelect(i),
-                        radius: 34,
-                        child: SizedBox(
-                          height: 66,
-                          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            AnimatedScale(
-                              scale: i == index ? 1.08 : 1,
-                              duration: reduced ? Duration.zero : Motion.page,
-                              curve: Motion.easeOut,
-                              child: Icon(i == index ? items[i].$2 : items[i].$1,
-                                  size: 24, color: i == index ? s.primary : s.outline),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              items[i].$3,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: i == index ? s.primary : s.outline,
-                                fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: s.outlineVariant)),
+          ),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final slot = box.maxWidth / n;
+              final rtl = Directionality.of(context) == TextDirection.rtl;
+              final x = (rtl ? (n - 1 - index) : index) * slot;
+              return Stack(
+                children: [
+                  Row(
+                    children: [
+                      for (var i = 0; i < n; i++)
+                        Expanded(
+                          child: Semantics(
+                            selected: i == index,
+                            button: true,
+                            label: items[i].$3,
+                            excludeSemantics: true,
+                            child: InkResponse(
+                              onTap: () => onSelect(i),
+                              radius: 34,
+                              child: SizedBox(
+                                height: 66,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    AnimatedScale(
+                                      scale: i == index ? 1.08 : 1,
+                                      duration: reduced ? Duration.zero : Motion.page,
+                                      curve: Motion.easeOut,
+                                      child: Icon(
+                                        i == index ? items[i].$2 : items[i].$1,
+                                        size: 24,
+                                        color: i == index ? s.primary : s.outline,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      items[i].$3,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.labelSmall?.copyWith(
+                                        color: i == index ? s.primary : s.outline,
+                                        fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ]),
+                          ),
                         ),
-                      ),
+                    ],
+                  ),
+                  AnimatedPositioned(
+                    duration: reduced ? Duration.zero : const Duration(milliseconds: 320),
+                    curve: Motion.easeOut,
+                    top: 0,
+                    left: x + slot / 2 - 16,
+                    child: Container(
+                      width: 32,
+                      height: 3.5,
+                      decoration: BoxDecoration(color: water, borderRadius: BorderRadius.circular(4)),
                     ),
                   ),
-              ]),
-              AnimatedPositioned(
-                duration: reduced ? Duration.zero : const Duration(milliseconds: 320),
-                curve: Motion.easeOut,
-                top: 0,
-                left: x + slot / 2 - 16,
-                child: Container(
-                  width: 32,
-                  height: 3.5,
-                  decoration: BoxDecoration(color: water, borderRadius: BorderRadius.circular(4)),
-                ),
-              ),
-            ]);
-          }),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
@@ -411,7 +495,8 @@ class TerraceNavBar extends StatelessWidget {
 }
 
 /// A tab's page: the terrace header, then the content as a scrolling list.
-class TabPage extends StatelessWidget {
+/// The first screenful settles in one item after another when the page opens.
+class TabPage extends StatefulWidget {
   const TabPage({
     super.key,
     required this.header,
@@ -428,9 +513,30 @@ class TabPage extends StatelessWidget {
   final List<Widget> before;
 
   @override
-  Widget build(BuildContext context) => CustomScrollView(slivers: [
-        header,
-        ...before,
-        SliverPadding(padding: padding, sliver: SliverList(delegate: SliverChildListDelegate(children))),
-      ]);
+  State<TabPage> createState() => _TabPageState();
+}
+
+class _TabPageState extends State<TabPage> {
+  final _born = DateTime.now();
+
+  @override
+  Widget build(BuildContext context) {
+    // Spacers do not count as steps in the stagger.
+    var step = 0;
+    return CustomScrollView(
+      slivers: [
+        widget.header,
+        ...widget.before,
+        SliverPadding(
+          padding: widget.padding,
+          sliver: SliverList(
+            delegate: SliverChildListDelegate([
+              for (final c in widget.children)
+                c is SizedBox && c.child == null ? c : Reveal(index: step++, born: _born, child: c),
+            ]),
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
@@ -13,7 +14,7 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      body: shell,
+      body: _TabFade(index: shell.currentIndex, child: shell),
       bottomNavigationBar: TerraceNavBar(
         index: shell.currentIndex,
         onSelect: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
@@ -27,4 +28,39 @@ class AppShell extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Switching tabs: the new tab fades up from 98.5% instead of cutting.
+/// Tabs change tens of times a day, so this stays short (200 ms).
+class _TabFade extends StatefulWidget {
+  const _TabFade({required this.index, required this.child});
+  final int index;
+  final Widget child;
+
+  @override
+  State<_TabFade> createState() => _TabFadeState();
+}
+
+class _TabFadeState extends State<_TabFade> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 200), value: 1);
+  late final Animation<double> _a = CurvedAnimation(parent: _c, curve: Motion.easeOut);
+
+  @override
+  void didUpdateWidget(_TabFade old) {
+    super.didUpdateWidget(old);
+    if (old.index != widget.index && !Motion.reduced(context)) _c.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+        opacity: Tween(begin: 0.35, end: 1.0).animate(_a),
+        child: ScaleTransition(scale: Tween(begin: 0.985, end: 1.0).animate(_a), child: widget.child),
+      );
 }

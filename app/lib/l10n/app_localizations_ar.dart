@@ -1327,4 +1327,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dururSource =>
       'المصدر: المويتي (2012)، «الحساب المأثور في مواسم الدرور»، هيئة الوثائق والمحفوظات الوطنية.';
+
+  @override
+  String get map2d => 'خريطة';
+
+  @override
+  String get map3d => 'مجسّم ثلاثي الأبعاد';
+
+  @override
+  String get map3dHint => 'اسحب لتدوير المجسّم';
+
+  @override
+  String get map3dReset => 'إعادة الزاوية';
 }

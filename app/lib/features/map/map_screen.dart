@@ -21,6 +21,7 @@ import 'package:oman_agri/features/map/map_labels.dart';
 import 'package:oman_agri/features/map/site_assessment.dart';
 import 'package:oman_agri/features/map/soil.dart';
 import 'package:oman_agri/features/map/suitability.dart';
+import 'package:oman_agri/features/map/terrain3d.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 Color suitColor(int score, {required bool dark}) {
@@ -65,6 +66,30 @@ Color landColor(LandClass c, {required bool dark}) => switch (c) {
       LandClass.noSheet => dark ? const Color(0xFF3B423E) : const Color(0xFFD9DBD6),
     };
 
+/// Colour of one cell on [layer]; shared by the flat map's land layer and the 3D model.
+Color layerColor(MapLayer layer, EnvCell c,
+    {required CropRequirements? req,
+    required int month,
+    required LandRaster? land,
+    required MapData data,
+    required bool dark}) {
+  switch (layer) {
+    case MapLayer.suitability:
+      return suitColor(req == null ? 0 : (suitabilityOf(req, c, plantMonth: month)?.score ?? 0), dark: dark);
+    case MapLayer.terrain:
+      return terrainColor(c.elev, dark: dark);
+    case MapLayer.texture:
+      return textureColor(textureClass(c.sand, c.clay), dark: dark);
+    case MapLayer.ph:
+      return phColor(c.ph, dark: dark);
+    case MapLayer.salinity:
+      return salinityColor(c.ec, dark: dark);
+    case MapLayer.land:
+      final v = land?.at(data.lonOf(c), data.latOf(c));
+      return v == null ? terrainColor(c.elev, dark: dark) : landColor(v, dark: dark);
+  }
+}
+
 String suitLabel(AppLocalizations l, int score) => score >= 80
     ? l.suitHigh
     : score >= 50
@@ -95,6 +120,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   EnvCell? _picked;
   LandClass? _pickedLand;
   MapLayer _layer = MapLayer.suitability;
+  bool _threeD = false;
 
   @override
   Widget build(BuildContext context) {
@@ -228,6 +254,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             ),
         ]),
       ),
+      const SizedBox(height: 10),
+      SegmentedButton<bool>(
+        key: const ValueKey('map-view'),
+        showSelectedIcon: false,
+        segments: [
+          ButtonSegment(value: false, icon: const Icon(Icons.map_outlined), label: Text(l10n.map2d)),
+          ButtonSegment(value: true, icon: const Icon(Icons.view_in_ar_rounded), label: Text(l10n.map3d)),
+        ],
+        selected: {_threeD},
+        onSelectionChanged: (v) => setState(() => _threeD = v.first),
+      ),
       const SizedBox(height: 12),
       if (_layer == MapLayer.suitability && share != null)
         Padding(
@@ -255,7 +292,26 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             child: Column(children: [const CircularProgressIndicator(), const SizedBox(height: 8), Text(l10n.mapLoading)]),
           ),
           error: (_, _) => Text(l10n.loadError),
-          data: (d) => _MapCanvas(
+          data: (d) => _threeD
+              ? Terrain3DView(
+                  data: d,
+                  colorKey: (_layer, _month, usable ? req : null, land != null),
+                  colorOf: (c) => layerColor(_layer, c,
+                      req: usable ? req : null, month: _month, land: land, data: d,
+                      dark: theme.brightness == Brightness.dark),
+                  picked: picked,
+                  farm: ref.watch(farmCellProvider),
+                  names: ref.watch(placeNamesProvider).asData?.value ?? const [],
+                  resetLabel: l10n.map3dReset,
+                  hint: picked == null
+                      ? Directionality(
+                          textDirection: mapDir,
+                          child: _Pill(icon: Icons.threed_rotation_rounded, text: l10n.map3dHint),
+                        )
+                      : null,
+                  onPick: (c, lon, lat) => _onPick(c, lon, lat, land),
+                )
+              : _MapCanvas(
             data: d,
             layer: _layer,
             req: usable ? req : null,
@@ -271,22 +327,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     child: _Pill(icon: Icons.touch_app_outlined, text: l10n.mapTapHintShort),
                   )
                 : null,
-            onPick: (c, lon, lat) {
-              setState(() {
-                _picked = c;
-                _pickedLand = land?.at(lon, lat);
-              });
-              // Bring the answer into view without moving the map away.
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                final ctx = _cardKey.currentContext;
-                if (ctx != null && ctx.mounted) {
-                  Scrollable.ensureVisible(ctx,
-                      duration: Motion.reduced(ctx) ? Duration.zero : const Duration(milliseconds: 420),
-                      curve: Motion.easeOut,
-                      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd);
-                }
-              });
-            },
+            onPick: (c, lon, lat) => _onPick(c, lon, lat, land),
           ),
         ),
       const SizedBox(height: 10),
@@ -351,6 +392,23 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         )),
       ),
     ]);
+  }
+
+  void _onPick(EnvCell? c, double lon, double lat, LandRaster? land) {
+    setState(() {
+      _picked = c;
+      _pickedLand = land?.at(lon, lat);
+    });
+    // Bring the answer into view without moving the map away.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _cardKey.currentContext;
+      if (ctx != null && ctx.mounted) {
+        Scrollable.ensureVisible(ctx,
+            duration: Motion.reduced(ctx) ? Duration.zero : const Duration(milliseconds: 420),
+            curve: Motion.easeOut,
+            alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd);
+      }
+    });
   }
 
   final _cardKey = GlobalKey();

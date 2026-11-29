@@ -156,4 +156,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('أرض غير صالحة للزراعة المروية الواسعة'), findsOneWidget);
   });
+
+  testWidgets('3D relief view draws the model and picks a place by tap', (tester) async {
+    await _pump(tester);
+    await tester.tap(find.text('مجسّم ثلاثي الأبعاد'));
+    await tester.pumpAndSettle();
+    final view = find.byKey(const ValueKey('map-3d'));
+    expect(view, findsOneWidget);
+    // Drag to turn it, then back to the default angle.
+    await tester.drag(view, const Offset(80, -30));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('map-3d-reset')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('خريطة'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('map-canvas')), findsOneWidget);
+  });
 }

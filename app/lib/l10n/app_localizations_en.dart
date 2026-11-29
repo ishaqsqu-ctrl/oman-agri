@@ -1339,4 +1339,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dururSource =>
       'Source: Al-Muwaiti (2012), Al-Hisab al-Ma\'thur fi Mawasim al-Durur, National Records and Archives Authority.';
+
+  @override
+  String get map2d => 'Map';
+
+  @override
+  String get map3d => '3D relief';
+
+  @override
+  String get map3dHint => 'Drag to turn the model';
+
+  @override
+  String get map3dReset => 'Reset view';
 }

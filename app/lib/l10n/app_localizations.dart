@@ -2383,6 +2383,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المصدر: المويتي (2012)، «الحساب المأثور في مواسم الدرور»، هيئة الوثائق والمحفوظات الوطنية.'**
   String get dururSource;
+
+  /// No description provided for @map2d.
+  ///
+  /// In ar, this message translates to:
+  /// **'خريطة'**
+  String get map2d;
+
+  /// No description provided for @map3d.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجسّم ثلاثي الأبعاد'**
+  String get map3d;
+
+  /// No description provided for @map3dHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحب لتدوير المجسّم'**
+  String get map3dHint;
+
+  /// No description provided for @map3dReset.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الزاوية'**
+  String get map3dReset;
 }
 
 class _AppLocalizationsDelegate
