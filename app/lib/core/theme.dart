@@ -288,10 +288,21 @@ List<BoxShadow> softShadow(BuildContext context) => const [];
 
 /// The section surface: white (raised in dark mode) with a hairline border.
 BoxDecoration sectionDecoration(BuildContext context, {double radius = Radii.section, Color? color}) {
-  final s = Theme.of(context).colorScheme;
+  final theme = Theme.of(context);
+  final s = theme.colorScheme;
+  final dark = theme.brightness == Brightness.dark;
+  // Cards are frosted panes over the page's photograph: nearly opaque so text
+  // stays crisp, with a bright upper edge where light catches the glass.
   return BoxDecoration(
-    color: color ?? s.surface,
+    color: color ?? s.surface.withValues(alpha: dark ? 0.88 : 0.90),
     borderRadius: BorderRadius.circular(radius),
-    border: Border.all(color: s.outlineVariant),
+    border: Border.all(color: dark ? s.outlineVariant : Colors.white.withValues(alpha: 0.85)),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withValues(alpha: dark ? 0.28 : 0.06),
+        blurRadius: 18,
+        offset: const Offset(0, 6),
+      ),
+    ],
   );
 }

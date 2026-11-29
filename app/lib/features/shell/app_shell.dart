@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/motion.dart';
+import 'package:oman_agri/core/scene_photo.dart';
 import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
@@ -14,7 +15,14 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      body: _TabFade(index: shell.currentIndex, child: shell),
+      backgroundColor: Colors.transparent,
+      // Pages scroll on under the frosted bar.
+      extendBody: true,
+      // The tab's photograph, blurred, sits behind everything; cards float on it.
+      body: Stack(fit: StackFit.expand, children: [
+        SceneBackdrop(seed: shell.currentIndex),
+        _TabFade(index: shell.currentIndex, child: shell),
+      ]),
       bottomNavigationBar: TerraceNavBar(
         index: shell.currentIndex,
         onSelect: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),

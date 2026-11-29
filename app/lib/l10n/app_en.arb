@@ -398,5 +398,7 @@
   "map2d": "Map",
   "map3d": "3D relief",
   "map3dHint": "Drag to turn the model",
-  "map3dReset": "Reset view"
+  "map3dReset": "Reset view",
+  "photoCredits": "Photo credits",
+  "photoCreditLine": "Photo: {author} — {license} — Wikimedia Commons"
 }

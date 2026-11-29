@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/locale_controller.dart';
+import 'package:oman_agri/core/scene_photo.dart';
 import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
@@ -80,6 +81,32 @@ class SettingsScreen extends ConsumerWidget {
                 Text(l10n.settingsAboutBody, style: theme.textTheme.bodySmall),
               ]),
             ),
+          ),
+          section(
+            title: l10n.photoCredits,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              for (final sc in scenes)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: Image.asset(sc.asset, width: 64, height: 48, fit: BoxFit.cover),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(Localizations.localeOf(context).languageCode == 'ar' ? sc.placeAr : sc.placeEn,
+                            style: theme.textTheme.titleSmall),
+                        Text(l10n.photoCreditLine(sc.author, sc.license),
+                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+                        SelectableText(sc.source,
+                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.secondary)),
+                      ]),
+                    ),
+                  ]),
+                ),
+            ]),
           ),
         ],
       ),

@@ -2407,6 +2407,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إعادة الزاوية'**
   String get map3dReset;
+
+  /// No description provided for @photoCredits.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصادر الصور'**
+  String get photoCredits;
+
+  /// No description provided for @photoCreditLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصوير {author} — رخصة {license} — ويكيميديا كومنز'**
+  String photoCreditLine(String author, String license);
 }
 
 class _AppLocalizationsDelegate

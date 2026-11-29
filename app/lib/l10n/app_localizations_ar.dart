@@ -1339,4 +1339,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get map3dReset => 'إعادة الزاوية';
+
+  @override
+  String get photoCredits => 'مصادر الصور';
+
+  @override
+  String photoCreditLine(String author, String license) {
+    return 'تصوير $author — رخصة $license — ويكيميديا كومنز';
+  }
 }

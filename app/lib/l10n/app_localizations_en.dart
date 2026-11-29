@@ -1351,4 +1351,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get map3dReset => 'Reset view';
+
+  @override
+  String get photoCredits => 'Photo credits';
+
+  @override
+  String photoCreditLine(String author, String license) {
+    return 'Photo: $author — $license — Wikimedia Commons';
+  }
 }

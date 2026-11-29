@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/motion.dart';
+import 'package:oman_agri/core/scene_photo.dart';
 import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
@@ -44,7 +45,9 @@ class TerraceHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
-    final expanded = expandedHeight + 34 * (scale - 1);
+    // A real photograph needs more room than the drawn terraces.
+    final photo = tint == null;
+    final expanded = (photo ? expandedHeight + 70 : expandedHeight) + 34 * (scale - 1);
     final collapsed = kToolbarHeight + 4;
     return SliverAppBar(
       pinned: true,
@@ -53,14 +56,19 @@ class TerraceHeader extends StatelessWidget {
       toolbarHeight: collapsed,
       automaticallyImplyLeading: false,
       leading: leading,
-      backgroundColor: theme.scaffoldBackgroundColor,
+      backgroundColor: photo ? Colors.transparent : theme.scaffoldBackgroundColor,
       surfaceTintColor: Colors.transparent,
+      shadowColor: Colors.transparent,
       actions: [
         ...actions,
         if (showSettings)
           IconButton(
             tooltip: l10n.settings,
             icon: const Icon(Icons.tune_rounded),
+            // Over a photograph the icon sits on a small frosted disc.
+            style: photo
+                ? IconButton.styleFrom(backgroundColor: theme.colorScheme.surface.withValues(alpha: 0.72))
+                : null,
             onPressed: () => context.push('/settings'),
           ),
         const SizedBox(width: 4),
@@ -71,9 +79,22 @@ class TerraceHeader extends StatelessWidget {
           return Stack(
             fit: StackFit.expand,
             children: [
+              // Collapsed: a frosted bar the content scrolls under.
+              if (photo && t < 1)
+                Opacity(
+                  opacity: 1 - t,
+                  child: ClipRect(
+                    child: BackdropFilter(
+                      filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                      child: ColoredBox(color: theme.scaffoldBackgroundColor.withValues(alpha: 0.72)),
+                    ),
+                  ),
+                ),
               Opacity(
                 opacity: Curves.easeOut.transform(t),
-                child: _TerraceScene(seed: seed, tint: tint, collapse: 1 - t),
+                child: photo
+                    ? ScenePhotoHero(scene: sceneFor(seed), collapse: 1 - t)
+                    : _TerraceScene(seed: seed, tint: tint, collapse: 1 - t),
               ),
               // Title: large over the terraces, small in the bar once collapsed.
               PositionedDirectional(
@@ -413,80 +434,86 @@ class TerraceNavBar extends StatelessWidget {
     final water = DataColors.of(context).water;
     final reduced = Motion.reduced(context);
     final n = items.length;
-    return Material(
-      color: theme.brightness == Brightness.dark ? Palette.darkSurface : Colors.white,
-      child: SafeArea(
-        top: false,
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border(top: BorderSide(color: s.outlineVariant)),
-          ),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final slot = box.maxWidth / n;
-              final rtl = Directionality.of(context) == TextDirection.rtl;
-              final x = (rtl ? (n - 1 - index) : index) * slot;
-              return Stack(
-                children: [
-                  Row(
+    // Frosted glass over the page's photograph, as the header bar is.
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        child: Material(
+          color: (theme.brightness == Brightness.dark ? Palette.darkSurface : Colors.white).withValues(alpha: 0.80),
+          child: SafeArea(
+            top: false,
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: s.outlineVariant)),
+              ),
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final slot = box.maxWidth / n;
+                  final rtl = Directionality.of(context) == TextDirection.rtl;
+                  final x = (rtl ? (n - 1 - index) : index) * slot;
+                  return Stack(
                     children: [
-                      for (var i = 0; i < n; i++)
-                        Expanded(
-                          child: Semantics(
-                            selected: i == index,
-                            button: true,
-                            label: items[i].$3,
-                            excludeSemantics: true,
-                            child: InkResponse(
-                              onTap: () => onSelect(i),
-                              radius: 34,
-                              child: SizedBox(
-                                height: 66,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    AnimatedScale(
-                                      scale: i == index ? 1.08 : 1,
-                                      duration: reduced ? Duration.zero : Motion.page,
-                                      curve: Motion.easeOut,
-                                      child: Icon(
-                                        i == index ? items[i].$2 : items[i].$1,
-                                        size: 24,
-                                        color: i == index ? s.primary : s.outline,
-                                      ),
+                      Row(
+                        children: [
+                          for (var i = 0; i < n; i++)
+                            Expanded(
+                              child: Semantics(
+                                selected: i == index,
+                                button: true,
+                                label: items[i].$3,
+                                excludeSemantics: true,
+                                child: InkResponse(
+                                  onTap: () => onSelect(i),
+                                  radius: 34,
+                                  child: SizedBox(
+                                    height: 66,
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        AnimatedScale(
+                                          scale: i == index ? 1.08 : 1,
+                                          duration: reduced ? Duration.zero : Motion.page,
+                                          curve: Motion.easeOut,
+                                          child: Icon(
+                                            i == index ? items[i].$2 : items[i].$1,
+                                            size: 24,
+                                            color: i == index ? s.primary : s.outline,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          items[i].$3,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.labelSmall?.copyWith(
+                                            color: i == index ? s.primary : s.outline,
+                                            fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      items[i].$3,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.labelSmall?.copyWith(
-                                        color: i == index ? s.primary : s.outline,
-                                        fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
+                        ],
+                      ),
+                      AnimatedPositioned(
+                        duration: reduced ? Duration.zero : const Duration(milliseconds: 320),
+                        curve: Motion.easeOut,
+                        top: 0,
+                        left: x + slot / 2 - 16,
+                        child: Container(
+                          width: 32,
+                          height: 3.5,
+                          decoration: BoxDecoration(color: water, borderRadius: BorderRadius.circular(4)),
                         ),
+                      ),
                     ],
-                  ),
-                  AnimatedPositioned(
-                    duration: reduced ? Duration.zero : const Duration(milliseconds: 320),
-                    curve: Motion.easeOut,
-                    top: 0,
-                    left: x + slot / 2 - 16,
-                    child: Container(
-                      width: 32,
-                      height: 3.5,
-                      decoration: BoxDecoration(color: water, borderRadius: BorderRadius.circular(4)),
-                    ),
-                  ),
-                ],
-              );
-            },
+                  );
+                },
+              ),
+            ),
           ),
         ),
       ),
@@ -528,7 +555,8 @@ class _TabPageState extends State<TabPage> {
         widget.header,
         ...widget.before,
         SliverPadding(
-          padding: widget.padding,
+          // Room for the bottom bar the page scrolls under.
+          padding: widget.padding + EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
           sliver: SliverList(
             delegate: SliverChildListDelegate([
               for (final c in widget.children)

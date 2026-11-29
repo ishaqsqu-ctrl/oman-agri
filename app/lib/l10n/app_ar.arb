@@ -766,5 +766,17 @@
   "map2d": "خريطة",
   "map3d": "مجسّم ثلاثي الأبعاد",
   "map3dHint": "اسحب لتدوير المجسّم",
-  "map3dReset": "إعادة الزاوية"
+  "map3dReset": "إعادة الزاوية",
+  "photoCredits": "مصادر الصور",
+  "photoCreditLine": "تصوير {author} — رخصة {license} — ويكيميديا كومنز",
+  "@photoCreditLine": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "license": {
+        "type": "String"
+      }
+    }
+  }
 }
