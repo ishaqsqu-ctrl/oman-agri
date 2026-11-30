@@ -416,5 +416,22 @@
   "lifeCycleNow": "Now",
   "lifeCycleDays": "Day {from} – {to}",
   "lifeCycleSource": "Stage lengths and meaning: FAO Paper 56 (Allen et al., 1998), chapter 6. Photos: Wikimedia Commons.",
-  "photoMain": "Main photo"
+  "photoMain": "Main photo",
+  "tabDiagnose": "Diagnose",
+  "tabAdvisor": "Advisor",
+  "diagnoseTitle": "Diagnose",
+  "diagnoseSubtitle": "Photograph a plant to find what is wrong and how to treat it",
+  "diagnoseComingTitle": "Pests and diseases from a photo",
+  "diagnosePoint1": "Take two or three photos of the plant; the app suggests the most likely cause with its confidence.",
+  "diagnosePoint2": "A treatment plan in order: immediate steps, growing practice, biological, then a pesticide registered in Oman.",
+  "diagnosePoint3": "Below 70% confidence, or for a quarantine pest, the case goes to an agricultural engineer.",
+  "advisorTitle": "Advisor",
+  "advisorSubtitle": "Ask about your farm, or ask for an engineer",
+  "advisorComingTitle": "Farm advisor and consultations",
+  "advisorPoint1": "A smart advisor that knows your farm and answers from cited, approved sources.",
+  "advisorPoint2": "Chat with an agricultural engineer, or request a field visit.",
+  "advisorPoint3": "Soil, water and leaf tests explained, and the farming library.",
+  "comingInPhase": "Coming · phase {phase}",
+  "homeShortcutMap": "Suitability map",
+  "homeShortcutCalendar": "Calendar and durur"
 }

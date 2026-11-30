@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/features/admin/admin_screen.dart';
+import 'package:oman_agri/features/advisor/advisor_screen.dart';
+import 'package:oman_agri/features/diagnose/diagnose_screen.dart';
 import 'package:oman_agri/features/calendar/calendar_screen.dart';
 import 'package:oman_agri/features/crops/ui/crop_detail_screen.dart';
 import 'package:oman_agri/features/crops/ui/crops_list_screen.dart';
@@ -21,30 +23,34 @@ GoRouter buildRouter() => GoRouter(
         StatefulShellRoute.indexedStack(
           builder: (context, state, shell) => AppShell(shell: shell),
           branches: [
+            // The five sections of SPEC §3, in order.
             StatefulShellBranch(routes: [
               GoRoute(path: '/', builder: (c, s) => const CropsListScreen()),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(
-                  path: '/map',
-                  builder: (c, s) => const MapScreen()),
+              GoRoute(path: '/farm', builder: (c, s) => const FarmScreen()),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(
-                  path: '/calendar',
-                  builder: (c, s) => const CalendarScreen()),
+              GoRoute(path: '/diagnose', builder: (c, s) => const DiagnoseScreen()),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(
-                  path: '/farm',
-                  builder: (c, s) => const FarmScreen()),
+              GoRoute(path: '/store', builder: (c, s) => const StoreScreen()),
             ]),
             StatefulShellBranch(routes: [
-              GoRoute(
-                  path: '/store',
-                  builder: (c, s) => const StoreScreen()),
+              GoRoute(path: '/advisor', builder: (c, s) => const AdvisorScreen()),
             ]),
           ],
+        ),
+        // Map and calendar open over the tabs, with a way back.
+        GoRoute(
+          path: '/map',
+          parentNavigatorKey: _rootKey,
+          pageBuilder: (c, s) => fadeScalePage(s, const Scaffold(body: MapScreen())),
+        ),
+        GoRoute(
+          path: '/calendar',
+          parentNavigatorKey: _rootKey,
+          pageBuilder: (c, s) => fadeScalePage(s, const Scaffold(body: CalendarScreen())),
         ),
         GoRoute(
           path: '/settings',

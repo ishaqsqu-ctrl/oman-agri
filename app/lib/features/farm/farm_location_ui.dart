@@ -97,8 +97,10 @@ class _WilayatSheetState extends State<_WilayatSheet> {
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
             child: TextButton.icon(
               onPressed: () {
+                // Take the router before this sheet closes and its context goes.
+                final router = GoRouter.of(context);
                 Navigator.pop(context);
-                context.go('/map');
+                router.push('/map');
               },
               icon: const Icon(Icons.map_outlined),
               label: Text(l10n.homeOrMap),

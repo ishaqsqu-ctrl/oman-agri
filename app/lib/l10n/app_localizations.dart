@@ -2515,6 +2515,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الصورة الرئيسية'**
   String get photoMain;
+
+  /// No description provided for @tabDiagnose.
+  ///
+  /// In ar, this message translates to:
+  /// **'شخّص'**
+  String get tabDiagnose;
+
+  /// No description provided for @tabAdvisor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد'**
+  String get tabAdvisor;
+
+  /// No description provided for @diagnoseTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شخّص'**
+  String get diagnoseTitle;
+
+  /// No description provided for @diagnoseSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر النبات واعرف ما به وكيف تعالجه'**
+  String get diagnoseSubtitle;
+
+  /// No description provided for @diagnoseComingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشخيص الآفات والأمراض بالصورة'**
+  String get diagnoseComingTitle;
+
+  /// No description provided for @diagnosePoint1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصوّر النبات من زاويتين أو ثلاث، فيقترح التطبيق التشخيص الأرجح مع نسبة الثقة.'**
+  String get diagnosePoint1;
+
+  /// No description provided for @diagnosePoint2.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول علاجي بالترتيب: إجراءات فورية، ثم زراعية، ثم حيوية، ثم مبيد مسجل في عُمان.'**
+  String get diagnosePoint2;
+
+  /// No description provided for @diagnosePoint3.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كانت الثقة أقل من 70% أو الآفة حجرية، يُحوَّل التشخيص إلى مهندس زراعي.'**
+  String get diagnosePoint3;
+
+  /// No description provided for @advisorTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد'**
+  String get advisorTitle;
+
+  /// No description provided for @advisorSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل عن مزرعتك واطلب مهندساً'**
+  String get advisorSubtitle;
+
+  /// No description provided for @advisorComingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد الزراعي والاستشارات'**
+  String get advisorComingTitle;
+
+  /// No description provided for @advisorPoint1.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرشد ذكي يعرف مزرعتك ويجيب بالعربية من مصادر معتمدة يذكرها.'**
+  String get advisorPoint1;
+
+  /// No description provided for @advisorPoint2.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة مع مهندس زراعي، وطلب زيارة ميدانية.'**
+  String get advisorPoint2;
+
+  /// No description provided for @advisorPoint3.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحاليل التربة والمياه والأوراق وتفسيرها، والمكتبة الزراعية.'**
+  String get advisorPoint3;
+
+  /// No description provided for @comingInPhase.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريباً · المرحلة {phase}'**
+  String comingInPhase(int phase);
+
+  /// No description provided for @homeShortcutMap.
+  ///
+  /// In ar, this message translates to:
+  /// **'خريطة الملاءمة'**
+  String get homeShortcutMap;
+
+  /// No description provided for @homeShortcutCalendar.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقويم والدرور'**
+  String get homeShortcutCalendar;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:oman_agri/features/advisor/advisor_screen.dart';
+import 'package:oman_agri/features/calendar/calendar_screen.dart';
+import 'package:oman_agri/features/diagnose/diagnose_screen.dart';
 import 'package:oman_agri/features/map/map_screen.dart';
 import 'package:oman_agri/app.dart';
 import 'package:oman_agri/core/locale_controller.dart';
@@ -54,18 +58,40 @@ void main() {
     expect(find.text('Oman Farmer'), findsOneWidget);
   });
 
-  testWidgets('five tabs in order', (tester) async {
+  testWidgets('five tabs in SPEC §3 order, camera in the middle', (tester) async {
     await pumpApp(tester);
-    final labels = ['الرئيسية', 'الخريطة', 'التقويم', 'مزرعتي', 'المتجر'];
+    final labels = ['الرئيسية', 'مزرعتي', 'شخّص', 'المتجر', 'المرشد'];
     final xs = [
-      for (final l in labels) tester.getCenter(find.text(l)).dx,
+      for (final l in labels) tester.getCenter(find.text(l).last).dx,
     ];
     // RTL: first tab is rightmost.
     for (var i = 1; i < xs.length; i++) {
       expect(xs[i], lessThan(xs[i - 1]));
     }
-    await tester.tap(find.text('الخريطة'));
+    expect(find.byIcon(Icons.photo_camera), findsOneWidget);
+    await tester.tap(find.text('شخّص').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(DiagnoseScreen), findsOneWidget);
+    await tester.tap(find.text('المرشد').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(AdvisorScreen), findsOneWidget);
+  });
+
+  testWidgets('map and calendar open from home and go back', (tester) async {
+    tester.view.physicalSize = const Size(390, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpApp(tester);
+    // The home shortcuts need crops; with none loaded, open the routes directly.
+    final ctx = tester.element(find.byType(Scaffold).first);
+    GoRouter.of(ctx).push('/map');
     await tester.pumpAndSettle();
     expect(find.byType(MapScreen), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(MapScreen), findsNothing);
+    GoRouter.of(ctx).push('/calendar');
+    await tester.pumpAndSettle();
+    expect(find.byType(CalendarScreen), findsOneWidget);
   });
 }

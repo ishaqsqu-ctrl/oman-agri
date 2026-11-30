@@ -93,7 +93,7 @@ class _DarrCardState extends ConsumerState<DarrCard> {
       color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(Radii.section),
-        onTap: () => context.go('/calendar'),
+        onTap: () => context.push('/calendar'),
         child: box,
       ),
     );

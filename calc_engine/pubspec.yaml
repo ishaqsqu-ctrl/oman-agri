@@ -1,0 +1,13 @@
+name: calc_engine
+description: >
+  Agricultural calculation engine for the Oman farming app: irrigation,
+  suitability, fertiliser and spray quantities. Pure Dart, no user interface,
+  no network, so every number can be tested on its own (CLAUDE.md rule 1).
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.0
+
+dev_dependencies:
+  test: ^1.25.0

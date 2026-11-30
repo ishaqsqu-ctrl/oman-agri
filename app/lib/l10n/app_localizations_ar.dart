@@ -1406,4 +1406,62 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get photoMain => 'الصورة الرئيسية';
+
+  @override
+  String get tabDiagnose => 'شخّص';
+
+  @override
+  String get tabAdvisor => 'المرشد';
+
+  @override
+  String get diagnoseTitle => 'شخّص';
+
+  @override
+  String get diagnoseSubtitle => 'صوّر النبات واعرف ما به وكيف تعالجه';
+
+  @override
+  String get diagnoseComingTitle => 'تشخيص الآفات والأمراض بالصورة';
+
+  @override
+  String get diagnosePoint1 =>
+      'تصوّر النبات من زاويتين أو ثلاث، فيقترح التطبيق التشخيص الأرجح مع نسبة الثقة.';
+
+  @override
+  String get diagnosePoint2 =>
+      'جدول علاجي بالترتيب: إجراءات فورية، ثم زراعية، ثم حيوية، ثم مبيد مسجل في عُمان.';
+
+  @override
+  String get diagnosePoint3 =>
+      'إذا كانت الثقة أقل من 70% أو الآفة حجرية، يُحوَّل التشخيص إلى مهندس زراعي.';
+
+  @override
+  String get advisorTitle => 'المرشد';
+
+  @override
+  String get advisorSubtitle => 'اسأل عن مزرعتك واطلب مهندساً';
+
+  @override
+  String get advisorComingTitle => 'المرشد الزراعي والاستشارات';
+
+  @override
+  String get advisorPoint1 =>
+      'مرشد ذكي يعرف مزرعتك ويجيب بالعربية من مصادر معتمدة يذكرها.';
+
+  @override
+  String get advisorPoint2 => 'محادثة مع مهندس زراعي، وطلب زيارة ميدانية.';
+
+  @override
+  String get advisorPoint3 =>
+      'تحاليل التربة والمياه والأوراق وتفسيرها، والمكتبة الزراعية.';
+
+  @override
+  String comingInPhase(int phase) {
+    return 'قريباً · المرحلة $phase';
+  }
+
+  @override
+  String get homeShortcutMap => 'خريطة الملاءمة';
+
+  @override
+  String get homeShortcutCalendar => 'التقويم والدرور';
 }

@@ -382,6 +382,43 @@ class TempBand extends StatelessWidget {
 
 /// The farmer's day: where the farm is, what suits planting now there, and
 /// what is coming up on the farm.
+/// A large, plain button to a section that is not in the bottom bar.
+class _Shortcut extends StatelessWidget {
+  const _Shortcut({super.key, required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Pressable(
+      child: Material(
+        color: theme.colorScheme.surface.withValues(alpha: 0.9),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.tile),
+          side: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Radii.tile),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: Row(children: [
+                Icon(icon, color: theme.colorScheme.primary),
+                const SizedBox(width: 10),
+                Expanded(child: Text(label, style: theme.textTheme.titleSmall)),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Today extends ConsumerWidget {
   const _Today();
 
@@ -400,6 +437,27 @@ class _Today extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const FarmLocationCard(),
+        const SizedBox(height: 12),
+        // Map and calendar left the bottom bar (SPEC §3); they open from here.
+        Row(children: [
+          Expanded(
+            child: _Shortcut(
+              key: const ValueKey('home-map'),
+              icon: Icons.map_outlined,
+              label: l10n.homeShortcutMap,
+              onTap: () => context.push('/map'),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _Shortcut(
+              key: const ValueKey('home-calendar'),
+              icon: Icons.calendar_month_outlined,
+              label: l10n.homeShortcutCalendar,
+              onTap: () => context.push('/calendar'),
+            ),
+          ),
+        ]),
         const SizedBox(height: 12),
         DarrCard(date: today, compact: true),
         if (loc != null) ...[

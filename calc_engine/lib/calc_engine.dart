@@ -1,0 +1,7 @@
+/// The app's single source of agricultural numbers.
+///
+/// Every quantity a farmer sees (litres, minutes, kilograms, cost) is computed
+/// here, with tests, and never in the interface or by the AI advisor.
+library;
+
+export 'src/units.dart';

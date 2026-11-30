@@ -64,7 +64,8 @@ class TerraceHeader extends StatelessWidget {
       collapsedHeight: collapsed,
       toolbarHeight: collapsed,
       automaticallyImplyLeading: false,
-      leading: leading,
+      // Pages opened over the tabs (map, calendar) get a way back.
+      leading: leading ?? (Navigator.of(context).canPop() ? const _HeaderBack() : null),
       backgroundColor: photo ? Colors.transparent : theme.scaffoldBackgroundColor,
       surfaceTintColor: Colors.transparent,
       shadowColor: Colors.transparent,
@@ -144,6 +145,19 @@ class TerraceHeader extends StatelessWidget {
       ),
     );
   }
+}
+
+class _HeaderBack extends StatelessWidget {
+  const _HeaderBack();
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(6),
+    child: Material(
+      color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.75),
+      shape: const CircleBorder(),
+      child: const BackButton(),
+    ),
+  );
 }
 
 class _TerraceScene extends StatefulWidget {
@@ -431,8 +445,17 @@ class TerracePainter extends CustomPainter {
 
 /// The bottom bar: a falaj channel slides along the top edge to the chosen tab.
 class TerraceNavBar extends StatelessWidget {
-  const TerraceNavBar({super.key, required this.index, required this.onSelect, required this.items});
+  const TerraceNavBar({
+    super.key,
+    required this.index,
+    required this.onSelect,
+    required this.items,
+    this.centerIndex,
+  });
   final int index;
+
+  /// The tab drawn as a raised round button (Diagnose: the camera, SPEC §3).
+  final int? centerIndex;
   final ValueChanged<int> onSelect;
   final List<(IconData, IconData, String)> items;
 
@@ -475,26 +498,45 @@ class TerraceNavBar extends StatelessWidget {
                                   onTap: () => onSelect(i),
                                   radius: 34,
                                   child: SizedBox(
-                                    height: 66,
+                                    height: 72,
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        AnimatedScale(
-                                          scale: i == index ? 1.08 : 1,
-                                          duration: reduced ? Duration.zero : Motion.page,
-                                          curve: Motion.easeOut,
-                                          child: Icon(
-                                            i == index ? items[i].$2 : items[i].$1,
-                                            size: 24,
-                                            color: i == index ? s.primary : s.outline,
+                                        if (i == centerIndex)
+                                          // The camera: always a filled disc, so it reads as the
+                                          // app's main action from any tab.
+                                          AnimatedContainer(
+                                            duration: reduced ? Duration.zero : Motion.page,
+                                            curve: Motion.easeOut,
+                                            width: 44,
+                                            height: 44,
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              color: i == index ? s.primary : s.primaryContainer,
+                                            ),
+                                            child: Icon(
+                                              items[i].$2,
+                                              size: 24,
+                                              color: i == index ? s.onPrimary : s.primary,
+                                            ),
+                                          )
+                                        else
+                                          AnimatedScale(
+                                            scale: i == index ? 1.08 : 1,
+                                            duration: reduced ? Duration.zero : Motion.page,
+                                            curve: Motion.easeOut,
+                                            child: Icon(
+                                              i == index ? items[i].$2 : items[i].$1,
+                                              size: 24,
+                                              color: i == index ? s.primary : s.outline,
+                                            ),
                                           ),
-                                        ),
                                         const SizedBox(height: 4),
                                         Text(
                                           items[i].$3,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: theme.textTheme.labelSmall?.copyWith(
+                                          style: theme.textTheme.labelMedium?.copyWith(
                                             color: i == index ? s.primary : s.outline,
                                             fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
                                           ),

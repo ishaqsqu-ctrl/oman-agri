@@ -1418,4 +1418,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoMain => 'Main photo';
+
+  @override
+  String get tabDiagnose => 'Diagnose';
+
+  @override
+  String get tabAdvisor => 'Advisor';
+
+  @override
+  String get diagnoseTitle => 'Diagnose';
+
+  @override
+  String get diagnoseSubtitle =>
+      'Photograph a plant to find what is wrong and how to treat it';
+
+  @override
+  String get diagnoseComingTitle => 'Pests and diseases from a photo';
+
+  @override
+  String get diagnosePoint1 =>
+      'Take two or three photos of the plant; the app suggests the most likely cause with its confidence.';
+
+  @override
+  String get diagnosePoint2 =>
+      'A treatment plan in order: immediate steps, growing practice, biological, then a pesticide registered in Oman.';
+
+  @override
+  String get diagnosePoint3 =>
+      'Below 70% confidence, or for a quarantine pest, the case goes to an agricultural engineer.';
+
+  @override
+  String get advisorTitle => 'Advisor';
+
+  @override
+  String get advisorSubtitle => 'Ask about your farm, or ask for an engineer';
+
+  @override
+  String get advisorComingTitle => 'Farm advisor and consultations';
+
+  @override
+  String get advisorPoint1 =>
+      'A smart advisor that knows your farm and answers from cited, approved sources.';
+
+  @override
+  String get advisorPoint2 =>
+      'Chat with an agricultural engineer, or request a field visit.';
+
+  @override
+  String get advisorPoint3 =>
+      'Soil, water and leaf tests explained, and the farming library.';
+
+  @override
+  String comingInPhase(int phase) {
+    return 'Coming · phase $phase';
+  }
+
+  @override
+  String get homeShortcutMap => 'Suitability map';
+
+  @override
+  String get homeShortcutCalendar => 'Calendar and durur';
 }
