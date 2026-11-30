@@ -33,8 +33,9 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
     kc_monthly: dict[str, list] = {}
     for m in sorted(d["crop_kc_monthly"], key=lambda m: m["month"]):
         kc_monthly.setdefault(m["crop_id"], []).append(_row(m, "crop_id"))
+    water = {r["crop_id"]: _row(r, "crop_id") for r in d.get("crop_water_params", [])}
     crops = [{**_row(c), "requirements": reqs.get(c["id"]), "stages": stages.get(c["id"], []),
-              "kc_monthly": kc_monthly.get(c["id"], [])}
+              "kc_monthly": kc_monthly.get(c["id"], []), "water": water.get(c["id"])}
              for c in d["crops"]]
     return {
         "schema_version": 1,

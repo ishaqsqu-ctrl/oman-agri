@@ -1,0 +1,125 @@
+group,crop,subtype,footnotes,kc_ini,kc_ini_from,kc_mid,kc_end,printed_kc_mid,printed_kc_end,max_height_m
+a. Small Vegetables,Broccoli,,,0.7,group,1.05,0.95,1.05,0.95,0.3
+a. Small Vegetables,Brussel Sprouts,,,0.7,group,1.05,0.95,1.05,0.95,0.4
+a. Small Vegetables,Cabbage,,,0.7,group,1.05,0.95,1.05,0.95,0.4
+a. Small Vegetables,Carrots,,,0.7,group,1.05,0.95,1.05,0.95,0.3
+a. Small Vegetables,Cauliflower,,,0.7,group,1.05,0.95,1.05,0.95,0.4
+a. Small Vegetables,Celery,,,0.7,group,1.05,1.0,1.05,1.00,0.6
+a. Small Vegetables,Garlic,,,0.7,group,1.0,0.7,1.00,0.70,0.3
+a. Small Vegetables,Lettuce,,,0.7,group,1.0,0.95,1.00,0.95,0.3
+a. Small Vegetables,Onions,dry,,0.7,group,1.05,0.75,1.05,0.75,0.4
+a. Small Vegetables,Onions,green,,0.7,group,1.0,1.0,1.00,1.00,0.3
+a. Small Vegetables,Onions,seed,,0.7,group,1.05,0.8,1.05,0.80,0.5
+a. Small Vegetables,Spinach,,,0.7,group,1.0,0.95,1.00,0.95,0.3
+a. Small Vegetables,Radish,,,0.7,group,0.9,0.85,0.90,0.85,0.3
+b. Vegetables - Solanum Family (Solanaceae),Egg Plant,,,0.6,group,1.05,0.9,1.05,0.90,0.8
+b. Vegetables - Solanum Family (Solanaceae),Sweet Peppers (bell),,2,0.6,group,1.05,0.9,1.05,0.90,0.7
+b. Vegetables - Solanum Family (Solanaceae),Tomato,,2,0.6,group,1.15,,1.15,0.70-0.90,0.6
+c. Vegetables - Cucumber Family (Cucurbitaceae),Cantaloupe,,,0.5,row,0.85,0.6,0.85,0.60,0.3
+c. Vegetables - Cucumber Family (Cucurbitaceae),Cucumber,Fresh Market,2,0.6,row,1.0,0.75,1.00,0.75,0.3
+c. Vegetables - Cucumber Family (Cucurbitaceae),Cucumber,Machine harvest,,0.5,row,1.0,0.9,1.00,0.90,0.3
+c. Vegetables - Cucumber Family (Cucurbitaceae),"Pumpkin, Winter Squash",,,0.5,group,1.0,0.8,1.00,0.80,0.4
+c. Vegetables - Cucumber Family (Cucurbitaceae),"Squash, Zucchini",,,0.5,group,0.95,0.75,0.95,0.75,0.3
+c. Vegetables - Cucumber Family (Cucurbitaceae),Sweet Melons,,,0.5,group,1.05,0.75,1.05,0.75,0.4
+c. Vegetables - Cucumber Family (Cucurbitaceae),Watermelon,,,0.4,row,1.0,0.75,1.00,0.75,0.4
+d. Roots and Tubers,"Beets, table",,,0.5,group,1.05,0.95,1.05,0.95,0.4
+d. Roots and Tubers,Cassava,year 1,3,0.3,row,0.8,0.3,0.80,0.30,1.0
+d. Roots and Tubers,Cassava,year 2,,0.3,row,1.1,0.5,1.10,0.50,1.5
+d. Roots and Tubers,Parsnip,,,0.5,row,1.05,0.95,1.05,0.95,0.4
+d. Roots and Tubers,Potato,,4,0.5,group,1.15,0.75,1.15,0.75,0.6
+d. Roots and Tubers,Sweet Potato,,,0.5,group,1.15,0.65,1.15,0.65,0.4
+d. Roots and Tubers,Turnip (and Rutabaga),,,0.5,group,1.1,0.95,1.10,0.95,0.6
+d. Roots and Tubers,Sugar Beet,,5,0.35,row,1.2,0.7,1.20,0.70,0.5
+e. Legumes (Leguminosae),"Beans, green",,2,0.5,row,1.05,0.9,1.05,0.90,0.4
+e. Legumes (Leguminosae),"Beans, dry and Pulses",,2,0.4,row,1.15,0.35,1.15,0.35,0.4
+e. Legumes (Leguminosae),Chick pea,,,0.4,group,1.0,0.35,1.00,0.35,0.4
+e. Legumes (Leguminosae),Fababean (broad bean),Fresh,2,0.5,row,1.15,1.1,1.15,1.10,0.8
+e. Legumes (Leguminosae),Fababean (broad bean),Dry/Seed,2,0.5,row,1.15,0.3,1.15,0.30,0.8
+e. Legumes (Leguminosae),Grabanzo,,,0.4,row,1.15,0.35,1.15,0.35,0.8
+e. Legumes (Leguminosae),Green Gram and Cowpeas,,6,0.4,group,1.05,,1.05,0.60-0.35,0.4
+e. Legumes (Leguminosae),Groundnut (Peanut),,,0.4,group,1.15,0.6,1.15,0.60,0.4
+e. Legumes (Leguminosae),Lentil,,,0.4,group,1.1,0.3,1.10,0.30,0.5
+e. Legumes (Leguminosae),Peas,Fresh,2,0.5,row,1.15,1.1,1.15,1.10,0.5
+e. Legumes (Leguminosae),Peas,Dry/Seed,,0.4,group,1.15,0.3,1.15,0.30,0.5
+e. Legumes (Leguminosae),Soybeans,,,0.4,group,1.15,0.5,1.15,0.50,0.5-1.0
+f. Perennial Vegetables (with winter dormancy and initially bare or mulched soil),Artichokes,,,0.5,row,1.0,0.95,1.00,0.95,0.7
+f. Perennial Vegetables (with winter dormancy and initially bare or mulched soil),Asparagus,,7,0.5,row,0.95,0.3,0.95,0.30,0.2-0.8
+f. Perennial Vegetables (with winter dormancy and initially bare or mulched soil),Mint,,,0.6,row,1.15,1.1,1.15,1.10,0.6-0.8
+f. Perennial Vegetables (with winter dormancy and initially bare or mulched soil),Strawberries,,,0.4,row,0.85,0.75,0.85,0.75,0.2
+g. Fibre Crops,Cotton,,,0.35,group,,,1.15-1.20,0.70-0.50,1.2-1.5
+g. Fibre Crops,Flax,,,0.35,group,1.1,0.25,1.10,0.25,1.2
+g. Fibre Crops,Sisal,,8,0.35,group,,,0.4-0.7,0.4-0.7,1.5
+h. Oil Crops,Castorbean (Ricinus),,,0.35,group,1.15,0.55,1.15,0.55,0.3
+h. Oil Crops,"Rapeseed, Canola",,9,0.35,group,,0.35,1.0-1.15,0.35,0.6
+h. Oil Crops,Safflower,,9,0.35,group,,0.25,1.0-1.15,0.25,0.8
+h. Oil Crops,Sesame,,,0.35,group,1.1,0.25,1.10,0.25,1.0
+h. Oil Crops,Sunflower,,9,0.35,group,,0.35,1.0-1.15,0.35,2.0
+i. Cereals,Barley,,,0.3,group,1.15,0.25,1.15,0.25,1
+i. Cereals,Oats,,,0.3,group,1.15,0.25,1.15,0.25,1
+i. Cereals,Spring Wheat,,10,0.3,group,1.15,,1.15,0.25-0.4,1
+i. Cereals,Winter Wheat,with frozen soils,10,0.4,row,1.15,,1.15,0.25-0.4,1
+i. Cereals,Winter Wheat,with non-frozen soils,10,0.7,row,1.15,,1.15,0.25-0.4,
+i. Cereals,"Maize, Field (grain) (field corn)",,11,0.3,group,1.2,,1.20,0.60-0.35,2
+i. Cereals,"Maize, Sweet (sweet corn)",,12,0.3,group,1.15,1.05,1.15,1.05,1.5
+i. Cereals,Millet,,,0.3,group,1.0,0.3,1.00,0.30,1.5
+i. Cereals,Sorghum,grain,,0.3,group,,0.55,1.00-1.10,0.55,1-2
+i. Cereals,Sorghum,sweet,,0.3,group,1.2,1.05,1.20,1.05,2-4
+i. Cereals,Rice,,,1.05,row,1.2,,1.20,0.90-0.60,1
+j. Forages,Alfalfa Hay,averaged cutting effects,13,0.4,row,0.95,0.9,0.95,0.90,0.7
+j. Forages,Alfalfa Hay,individual cutting periods,"14,14,14",0.4,row,1.2,1.15,1.20,1.15,0.7
+j. Forages,Alfalfa Hay,for seed,,0.4,row,0.5,0.5,0.50,0.50,0.7
+j. Forages,Bermuda hay,averaged cutting effects,13,0.55,row,1.0,0.85,1.00,0.85,0.35
+j. Forages,Bermuda hay,Spring crop for seed,,0.35,row,0.9,0.65,0.90,0.65,0.4
+j. Forages,"Clover hay, Berseem",averaged cutting effects,13,0.4,row,0.9,0.85,0.90,0.85,0.6
+j. Forages,"Clover hay, Berseem",individual cutting periods,"14,14,14",0.4,row,1.15,1.1,1.15,1.10,0.6
+j. Forages,Rye Grass hay,averaged cutting effects,,0.95,row,1.05,1.0,1.05,1.00,0.3
+j. Forages,Sudan Grass hay (annual),averaged cutting effects,14,0.5,row,0.9,0.85,0.90,0.85,1.2
+j. Forages,Sudan Grass hay (annual),individual cutting periods,"14,14,14",0.5,row,1.15,1.1,1.15,1.10,1.2
+j. Forages,Grazing Pasture,Rotated Grazing,,0.4,row,,0.85,0.85-1.05,0.85,0.15-0.30
+j. Forages,Grazing Pasture,Extensive Grazing,,0.3,row,0.75,0.75,0.75,0.75,0.10
+j. Forages,Turf grass,cool season,15,0.9,row,0.95,0.95,0.95,0.95,0.10
+j. Forages,Turf grass,warm season,15,0.8,row,0.85,0.85,0.85,0.85,0.10
+l. Tropical Fruits and Trees,Banana,1st year,,0.5,row,1.1,1.0,1.10,1.00,3
+l. Tropical Fruits and Trees,Banana,2nd year,,1.0,row,1.2,1.1,1.20,1.10,4
+l. Tropical Fruits and Trees,Cacao,,,1.0,row,1.05,1.05,1.05,1.05,3
+l. Tropical Fruits and Trees,Coffee,bare ground cover,,0.9,row,0.95,0.95,0.95,0.95,2-3
+l. Tropical Fruits and Trees,Coffee,with weeds,,1.05,row,1.1,1.1,1.10,1.10,2-3
+l. Tropical Fruits and Trees,Date Palms,,,0.9,row,0.95,0.95,0.95,0.95,8
+l. Tropical Fruits and Trees,Palm Trees,,,0.95,row,1.0,1.0,1.00,1.00,8
+l. Tropical Fruits and Trees,Pineapple,bare soil,,0.5,row,0.3,0.3,0.30,0.30,0.6-1.2
+l. Tropical Fruits and Trees,Pineapple,with grass cover,,0.5,row,0.5,0.5,0.50,0.50,0.6-1.2
+l. Tropical Fruits and Trees,Rubber Trees,,,0.95,row,1.0,1.0,1.00,1.00,10
+l. Tropical Fruits and Trees,Tea,non-shaded,,0.95,row,1.0,1.0,1.00,1.00,1.5
+l. Tropical Fruits and Trees,Tea,shaded,17,1.1,row,1.15,1.15,1.15,1.15,2
+m. Grapes and Berries,Berries (bushes),,,0.3,row,1.05,0.5,1.05,0.50,1.5
+m. Grapes and Berries,Grapes,Table or Raisin,,0.3,row,0.85,0.45,0.85,0.45,2
+m. Grapes and Berries,Grapes,Wine,,0.3,row,0.7,0.45,0.70,0.45,1.5-2
+m. Grapes and Berries,Hops,,,0.3,row,1.05,0.85,1.05,0.85,5
+n. Fruit Trees,"Almonds, no ground cover",,18,0.4,row,0.9,0.65,0.90,0.65,5
+n. Fruit Trees,"Apples, Cherries, Pears","no ground cover, killing frost",18,0.45,row,0.95,0.7,0.95,0.70,4
+n. Fruit Trees,"Apples, Cherries, Pears","no ground cover, no frosts",18,0.6,row,0.95,0.75,0.95,0.75,4
+n. Fruit Trees,"Apples, Cherries, Pears","active ground cover, killing frost",18,0.5,row,1.2,0.95,1.20,0.95,4
+n. Fruit Trees,"Apples, Cherries, Pears","active ground cover, no frosts",18,0.8,row,1.2,0.85,1.20,0.85,4
+n. Fruit Trees,"Apricots, Peaches, Stone Fruit","no ground cover, killing frost",18,0.45,row,0.9,0.65,0.90,0.65,3
+n. Fruit Trees,"Apricots, Peaches, Stone Fruit","no ground cover, no frosts",18,0.55,row,0.9,0.65,0.90,0.65,3
+n. Fruit Trees,"Apricots, Peaches, Stone Fruit","active ground cover, killing frost",18,0.5,row,1.15,0.9,1.15,0.90,3
+n. Fruit Trees,"Apricots, Peaches, Stone Fruit","active ground cover, no frosts",18,0.8,row,1.15,0.85,1.15,0.85,3
+n. Fruit Trees,"Avocado, no ground cover",,,0.6,row,0.85,0.75,0.85,0.75,3
+n. Fruit Trees,"Citrus, no ground cover",70% canopy,,0.7,row,0.65,0.7,0.65,0.70,4
+n. Fruit Trees,"Citrus, no ground cover",50% canopy,,0.65,row,0.6,0.65,0.60,0.65,3
+n. Fruit Trees,"Citrus, no ground cover",20% canopy,,0.5,row,0.45,0.55,0.45,0.55,2
+n. Fruit Trees,"Citrus, with active ground cover or weeds",70% canopy,,0.75,row,0.7,0.75,0.70,0.75,4
+n. Fruit Trees,"Citrus, with active ground cover or weeds",50% canopy,,0.8,row,0.8,0.8,0.80,0.80,3
+n. Fruit Trees,"Citrus, with active ground cover or weeds",20% canopy,,0.85,row,0.85,0.85,0.85,0.85,2
+n. Fruit Trees,Conifer Trees,,23,1.0,row,1.0,1.0,1.00,1.00,10
+n. Fruit Trees,Kiwi,,,0.4,row,1.05,1.05,1.05,1.05,3
+n. Fruit Trees,Olives (40 to 60% ground coverage by canopy),,24,0.65,row,0.7,0.7,0.70,0.70,3-5
+n. Fruit Trees,"Pistachios, no ground cover",,,0.4,row,1.1,0.45,1.10,0.45,3-5
+n. Fruit Trees,Walnut Orchard,,19,0.5,row,1.1,0.6518,1.10,0.6518,4-5
+o. Wetlands - temperate climate,"Cattails, Bulrushes, killing frost",,,0.3,row,1.2,0.3,1.20,0.30,2
+o. Wetlands - temperate climate,"Cattails, Bulrushes, no frost",,,0.6,row,1.2,0.6,1.20,0.60,2
+o. Wetlands - temperate climate,"Short Veg., no frost",,,1.05,row,1.1,1.1,1.10,1.10,0.3
+o. Wetlands - temperate climate,"Reed Swamp, standing water",,,1.0,row,1.2,1.0,1.20,1.00,1-3
+o. Wetlands - temperate climate,"Reed Swamp, moist soil",,,0.9,row,1.2,0.7,1.20,0.70,1-3
+p. Special,"Open Water, < 2 m depth or in subhumid climates or tropics",,,,,1.05,1.05,1.05,1.05,
+p. Special,"Open Water, > 5 m depth, clear of turbidity, temperate climate",,,,,0.6525,1.2525,0.6525,1.2525,

@@ -87,7 +87,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.4,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 0.7,
+        "source_id": "fao56",
+        "source_page": "Table 22: Tomato (Zr 0.7-1.5 m, p 0.40)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -176,7 +186,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.2,
+        "root_depth_min_m": 0.7,
+        "source_id": "fao56",
+        "source_page": "Table 22: Cucumber - Fresh Market (Zr 0.7-1.2 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -265,7 +285,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.6,
+        "root_depth_min_m": 0.3,
+        "source_id": "fao56",
+        "source_page": "Table 22: Onions - dry (Zr 0.3-0.6 m, p 0.30)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -354,7 +384,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.35,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.6,
+        "root_depth_min_m": 0.4,
+        "source_id": "fao56",
+        "source_page": "Table 22: Potato (Zr 0.4-0.6 m, p 0.35)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -441,7 +481,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.4,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 0.8,
+        "source_id": "fao56",
+        "source_page": "Table 22: Watermelon (Zr 0.8-1.5 m, p 0.40)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -485,7 +535,17 @@
       "source_id": "ecocrop_openclim",
       "source_page": "EcoCrop EcoPortCode 367 (ScientificName; biennial, grown as annual — owner review 2026-11-04 decision 8); crop list §5.3",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.5,
+        "root_depth_min_m": 0.3,
+        "source_id": "fao56",
+        "source_page": "Table 22: Garlic (Zr 0.3-0.5 m, p 0.30)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -574,7 +634,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Green Gram and Cowpeas (Zr 0.6-1.0 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -662,7 +732,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.55,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Spring Wheat (Zr 1.0-1.5 m, p 0.55)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -750,7 +830,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.55,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 2,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Alfalfa - for hay (Zr 1.0-2.0 m, p 0.55)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -903,7 +993,17 @@
       "source_id": "fao29",
       "source_page": "Table 4 (scientific_name); EcoCrop EcoPortCode 1673 (LIFO/LISPA → lifecycle)",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 2.5,
+        "root_depth_min_m": 1.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Date Palms (Zr 1.5-2.5 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -992,7 +1092,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1.2,
+        "source_id": "fao56",
+        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -1081,7 +1191,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.35,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.9,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Banana - 1st year (Zr 0.5-0.9 m, p 0.35)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -1180,7 +1300,8 @@
       "source_id": "fao29",
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 1829 (LIFO/LISPA → lifecycle)",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -1223,7 +1344,8 @@
       "source_id": "ecocrop_openclim",
       "source_page": "EcoCrop EcoPortCode 828 (ScientificName, LIFO/LISPA); crop list §5.3",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -1264,7 +1386,8 @@
       "source_id": "project_spec",
       "source_page": "§5.3 #15; scientific name and lifecycle per owner review 2026-11-04 decision 4",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -1308,7 +1431,8 @@
       "source_id": "fao29",
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 289 (LIFO/LISPA → lifecycle)",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -1397,7 +1521,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.2,
+        "root_depth_min_m": 0.7,
+        "source_id": "fao56",
+        "source_page": "Table 22: Egg Plant (Zr 0.7-1.2 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -1485,7 +1619,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Sweet Peppers (bell) (Zr 0.5-1.0 m, p 0.30)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -1574,7 +1718,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.35,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Carrots (Zr 0.5-1.0 m, p 0.35)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -1663,7 +1817,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.4,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 0.8,
+        "source_id": "fao56",
+        "source_page": "Table 22: Sweet Melons (Zr 0.8-1.5 m, p 0.40)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -1752,7 +1916,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.7,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Fababean (broad bean) - Fresh (Zr 0.5-0.7 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -1796,7 +1970,8 @@
       "source_id": "ecocrop_openclim",
       "source_page": "EcoCrop EcoPortCode 10554 (ScientificName, LIFO/LISPA); crop list §5.3",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -1886,7 +2061,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.55,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 2,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Sorghum - grain (Zr 1.0-2.0 m, p 0.55)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -1930,7 +2115,8 @@
       "source_id": "fao29",
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 681 (annual, perennial → perennial per owner review 2026-11-04 decision 8)",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -2083,7 +2269,8 @@
       "source_id": "fao29",
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 1416 (LIFO/LISPA → lifecycle)",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -2236,7 +2423,8 @@
       "source_id": "ecocrop_openclim",
       "source_page": "EcoCrop EcoPortCode 744 (ScientificName, LIFO/LISPA); crop list §5.3",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -2389,7 +2577,8 @@
       "source_id": "fao29",
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 630 (LIFO/LISPA → lifecycle)",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -2478,7 +2667,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.35,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 2,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Grapes - Table or Raisin (Zr 1.0-2.0 m, p 0.35)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -2567,7 +2766,17 @@
           "status": "published"
         }
       ],
-      "status": "published"
+      "status": "published",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 2.4,
+        "root_depth_min_m": 1.7,
+        "source_id": "fao56",
+        "source_page": "Table 22: Walnut Orchard (Zr 1.7-2.4 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -2608,7 +2817,8 @@
       "source_id": "project_spec",
       "source_page": "§5.3 #30; scientific name and lifecycle per owner review 2026-11-04 decision 4 (not EcoCrop's Boswellia serrata)",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -2653,7 +2863,8 @@
       "source_id": "ecocrop_openclim",
       "source_page": "EcoCrop EcoPortCode 1334 (ScientificName, LIFO/LISPA); crop list §5.3",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -2696,7 +2907,8 @@
       "source_id": "ecocrop_openclim",
       "source_page": "EcoCrop EcoPortCode 3795 (Bougainvillea glabra; garden hybrids B. × buttiana also occur) — owner review 2026-11-04 decision 3",
       "stages": [],
-      "status": "published"
+      "status": "published",
+      "water": null
     },
     {
       "categories": [
@@ -2739,7 +2951,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 991; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.6,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Rye Grass hay (Zr 0.6-1.0 m, p 0.60)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -2783,7 +3005,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group بقوليات علفية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.9,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Clover hay, Berseem (Zr 0.6-0.9 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -2827,8 +3059,63 @@
       "scientific_name": "Beta vulgaris",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 81, sub-group بنجر سكري; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)); also covers: سلق، شمندر علفي، بنجر سكري (علف)",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 25,
+          "kc": 0.5,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Beets, table, Feb/Mar, Mediterranean & Arid; Table 12: Beets, table (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 1.05,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Beets, table, Feb/Mar, Mediterranean & Arid; Table 12: Beets, table (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 25,
+          "kc": 1.05,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Beets, table, Feb/Mar, Mediterranean & Arid; Table 12: Beets, table (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 10,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Beets, table, Feb/Mar, Mediterranean & Arid; Table 12: Beets, table (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Beets, table (Zr 0.6-1.0 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -2872,7 +3159,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 79, sub-group بقوليات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 6 السهول الغربية (البريمي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -2916,7 +3204,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group نجيليات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -2960,7 +3249,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 922; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3004,7 +3294,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group نجيليات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3048,7 +3339,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group نجيليات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3092,8 +3384,63 @@
       "scientific_name": "Glycine max",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 41, sub-group فول الصويا; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: دريس فول الصويا",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 15,
+          "kc": 0.4,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Soybeans, Dec, Tropics; Table 12: Soybeans (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 15,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Soybeans, Dec, Tropics; Table 12: Soybeans (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Soybeans, Dec, Tropics; Table 12: Soybeans (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 15,
+          "kc": 0.5,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Soybeans, Dec, Tropics; Table 12: Soybeans (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.3,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Soybeans (Zr 0.6-1.3 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -3137,7 +3484,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 438, sub-group زيتية حولية أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3178,7 +3526,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 12, sub-group ذرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: ذرة عادية، ذرة هجينة، ذرة حلوة (خضار)، ذرة صفراء (سيلاج)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.55,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.7,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Maize, Field (grain) (field corn) (Zr 1.0-1.7 m, p 0.55)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -3222,7 +3580,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3266,7 +3625,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group شجيرات علفية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3310,7 +3670,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 229, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3354,7 +3715,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3398,7 +3760,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 226, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3438,7 +3801,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 82, sub-group قصب السكر; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3481,7 +3845,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group علف ملحي; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3526,7 +3891,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: لفت سويدي (علف)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Turnip (and Rutabaga) (Zr 0.5-1.0 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -3570,7 +3945,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 232, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي)); also covers: لفت علفي",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Turnip (and Rutabaga) (Zr 0.5-1.0 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -3614,7 +3999,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group شجيرات علفية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3657,7 +4043,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3701,7 +4088,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 213, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3745,7 +4133,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 991; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3789,7 +4178,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 86.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3833,7 +4223,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 84.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي)); also covers: برسيم (بذور)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3877,7 +4268,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 84.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -3921,8 +4313,63 @@
       "scientific_name": "Avena sativa",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 17, sub-group شوفان; Arabic/English names and category from the research package; temperature suitability ≥75 (best 81.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي)); also covers: شوفان (علف)",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 20,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Barley/Oats/Wheat, Dec, Calif. Desert, USA; Table 12: Oats (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 50,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Barley/Oats/Wheat, Dec, Calif. Desert, USA; Table 12: Oats (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 60,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Barley/Oats/Wheat, Dec, Calif. Desert, USA; Table 12: Oats (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 0.25,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Barley/Oats/Wheat, Dec, Calif. Desert, USA; Table 12: Oats (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.55,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Oats (Zr 1.0-1.5 m, p 0.55)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -3966,7 +4413,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أشجار علفية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4010,7 +4458,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 78, sub-group بازلاء الحمام; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4053,8 +4502,63 @@
       "scientific_name": "Pisum sativum",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 77, sub-group بازلاء; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: بازلاء خضراء",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 20,
+          "kc": 0.4,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Peas, Mar/Apr, Mediterranean; Table 12: Peas - Dry/Seed (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Peas, Mar/Apr, Mediterranean; Table 12: Peas - Dry/Seed (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 35,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Peas, Mar/Apr, Mediterranean; Table 12: Peas - Dry/Seed (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 15,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Peas, Mar/Apr, Mediterranean; Table 12: Peas - Dry/Seed (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.4,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Peas - Dry/Seed (Zr 0.6-1.0 m, p 0.40)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -4098,7 +4602,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 76, sub-group ترمس; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 6 السهول الغربية (البريمي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4142,7 +4647,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 73, sub-group حمص; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Chick pea (Zr 0.6-1.0 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -4185,8 +4700,63 @@
       "scientific_name": "Lens culinaris",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 75, sub-group عدس; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 25,
+          "kc": 0.4,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Lentil, Oct/Nov, Arid Region; Table 12: Lentil (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 35,
+          "kc": 1.1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Lentil, Oct/Nov, Arid Region; Table 12: Lentil (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 70,
+          "kc": 1.1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Lentil, Oct/Nov, Arid Region; Table 12: Lentil (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Lentil, Oct/Nov, Arid Region; Table 12: Lentil (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.8,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Lentil (Zr 0.6-0.8 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -4229,8 +4799,63 @@
       "scientific_name": "Phaseolus vulgaris",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 71, sub-group فاصوليا; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: فاصوليا خضراء",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 20,
+          "kc": 0.4,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Beans (dry), May/June, Continental Climates; Table 12: Beans, dry and Pulses (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Beans (dry), May/June, Continental Climates; Table 12: Beans, dry and Pulses (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Beans (dry), May/June, Continental Climates; Table 12: Beans, dry and Pulses (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 20,
+          "kc": 0.35,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Beans (dry), May/June, Continental Climates; Table 12: Beans, dry and Pulses (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.9,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Beans, dry and Pulses (Zr 0.6-0.9 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -4273,7 +4898,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 1 المرتفعات الباردة (سيق)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4317,7 +4943,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4360,7 +4987,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6222, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4404,7 +5032,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group ثمار; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4448,7 +5077,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group بذور; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4492,7 +5122,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4535,7 +5166,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 6 السهول الغربية (البريمي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4579,7 +5211,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6225, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4622,7 +5255,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6226, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4666,7 +5300,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6221, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4710,7 +5345,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group بذور وأوراق; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4753,7 +5389,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group بذور; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4797,7 +5434,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6229, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4841,7 +5479,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6219, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.4,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.8,
+        "root_depth_min_m": 0.4,
+        "source_id": "fao56",
+        "source_page": "Table 22: Mint (Zr 0.4-0.8 m, p 0.40)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -4885,7 +5533,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6222, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4927,7 +5576,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6212, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -4970,7 +5620,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6223, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 84.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5014,7 +5665,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6224, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 76.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5053,8 +5705,63 @@
       "scientific_name": "Ipomoea batatas",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 52, sub-group بطاطا حلوة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: بطاطا حلوة",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 20,
+          "kc": 0.5,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Sweet potato, April, Mediterranean; Table 12: Sweet Potato (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Sweet potato, April, Mediterranean; Table 12: Sweet Potato (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 60,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Sweet potato, April, Mediterranean; Table 12: Sweet Potato (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 0.65,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Sweet potato, April, Mediterranean; Table 12: Sweet Potato (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.65,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Sweet Potato (Zr 1.0-1.5 m, p 0.65)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -5097,7 +5804,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 59, sub-group جذور ودرنات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: قلقاس (تانيا)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5140,7 +5848,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 59, sub-group جذور ودرنات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5183,8 +5892,63 @@
       "scientific_name": "Manihot esculenta",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 53, sub-group كسافا; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 20,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Cassava: year 1, Rainy, Tropical regions; Table 12: Cassava - year 1 (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 0.8,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Cassava: year 1, Rainy, Tropical regions; Table 12: Cassava - year 1 (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 90,
+          "kc": 0.8,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Cassava: year 1, Rainy, Tropical regions; Table 12: Cassava - year 1 (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 60,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Cassava: year 1, Rainy, Tropical regions; Table 12: Cassava - year 1 (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.35,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.8,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Cassava - year 1 (Zr 0.5-0.8 m, p 0.35)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -5227,7 +5991,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 54, sub-group يام; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5271,7 +6036,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 59, sub-group جذور ودرنات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 80.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5314,7 +6080,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 59, sub-group جذور ودرنات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 77.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5354,7 +6121,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 13, sub-group أرز; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Rice (Zr 0.5-1.0 m, p 0.20)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -5398,7 +6175,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 192, sub-group حبوب أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5441,7 +6219,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 192, sub-group حبوب أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5485,7 +6264,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5527,8 +6307,63 @@
       "scientific_name": "Pennisetum americanum",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: دخن الرماح",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 15,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Millet, June, Pakistan; Table 12: Millet (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 25,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Millet, June, Pakistan; Table 12: Millet (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Millet, June, Pakistan; Table 12: Millet (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 25,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Millet, June, Pakistan; Table 12: Millet (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.55,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 2,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Millet (Zr 1.0-2.0 m, p 0.55)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -5572,7 +6407,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5616,7 +6452,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5660,7 +6497,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5703,7 +6541,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 192, sub-group حبوب أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5746,7 +6585,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 11, sub-group قمح; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5789,8 +6629,63 @@
       "scientific_name": "Hordeum vulgare",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 15, sub-group شعير; Arabic/English names and category from the research package; temperature suitability ≥75 (best 92.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 20,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Barley/Oats/Wheat, Dec, Calif. Desert, USA; Table 12: Barley (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 50,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Barley/Oats/Wheat, Dec, Calif. Desert, USA; Table 12: Barley (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 60,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Barley/Oats/Wheat, Dec, Calif. Desert, USA; Table 12: Barley (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 0.25,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Barley/Oats/Wheat, Dec, Calif. Desert, USA; Table 12: Barley (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.55,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Barley (Zr 1.0-1.5 m, p 0.55)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -5834,7 +6729,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 16, sub-group شيلم; Arabic/English names and category from the research package; temperature suitability ≥75 (best 81.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5878,7 +6774,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 192, sub-group حبوب أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -5921,8 +6818,63 @@
       "scientific_name": "Brassica oleracea var. botrytis",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 214, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: كرنب أبو ركبة",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 35,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Broccoli, Sept, Calif. Desert, USA; Table 12: Broccoli (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 45,
+          "kc": 1.05,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Broccoli, Sept, Calif. Desert, USA; Table 12: Broccoli (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 1.05,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Broccoli, Sept, Calif. Desert, USA; Table 12: Broccoli (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 15,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Broccoli, Sept, Calif. Desert, USA; Table 12: Broccoli (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.6,
+        "root_depth_min_m": 0.4,
+        "source_id": "fao56",
+        "source_page": "Table 22: Broccoli (Zr 0.4-0.6 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -5966,7 +6918,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6009,7 +6962,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6053,7 +7007,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.4,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Parsnip (Zr 0.5-1.0 m, p 0.40)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6096,8 +7060,63 @@
       "scientific_name": "Cynara scolymus",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 211, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 40,
+          "kc": 0.5,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Artichoke, Apr (1st yr), California; Table 12: Artichokes (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Artichoke, Apr (1st yr), California; Table 12: Artichokes (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 250,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Artichoke, Apr (1st yr), California; Table 12: Artichokes (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Artichoke, Apr (1st yr), California; Table 12: Artichokes (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.9,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Artichokes (Zr 0.6-0.9 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6140,8 +7159,63 @@
       "scientific_name": "Lactuca sativa var. capitata",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 215, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 25,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Lettuce, Oct/Nov, Arid Region; Table 12: Lettuce (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 35,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Lettuce, Oct/Nov, Arid Region; Table 12: Lettuce (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Lettuce, Oct/Nov, Arid Region; Table 12: Lettuce (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 10,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Lettuce, Oct/Nov, Arid Region; Table 12: Lettuce (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.5,
+        "root_depth_min_m": 0.3,
+        "source_id": "fao56",
+        "source_page": "Table 22: Lettuce (Zr 0.3-0.5 m, p 0.30)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6185,7 +7259,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6229,7 +7304,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6272,8 +7348,63 @@
       "scientific_name": "Spinacia oleracea",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 216, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 20,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Spinach, November, Arid Region; Table 12: Spinach (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Spinach, November, Arid Region; Table 12: Spinach (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Spinach, November, Arid Region; Table 12: Spinach (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 10,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Spinach, November, Arid Region; Table 12: Spinach (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.5,
+        "root_depth_min_m": 0.3,
+        "source_id": "fao56",
+        "source_page": "Table 22: Spinach (Zr 0.3-0.5 m, p 0.20)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6317,7 +7448,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6361,7 +7493,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 211, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6404,8 +7537,63 @@
       "scientific_name": "Raphanus sativus (inc. Cochlearia armoracia)",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 10,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Radish, Winter, Arid Region; Table 12: Radish (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 10,
+          "kc": 0.9,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Radish, Winter, Arid Region; Table 12: Radish (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 15,
+          "kc": 0.9,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Radish, Winter, Arid Region; Table 12: Radish (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 5,
+          "kc": 0.85,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Radish, Winter, Arid Region; Table 12: Radish (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.5,
+        "root_depth_min_m": 0.3,
+        "source_id": "fao56",
+        "source_page": "Table 22: Radishes (Zr 0.3-0.5 m, p 0.30)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6448,8 +7636,63 @@
       "scientific_name": "Cucurbita moschata",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 226, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 20,
+          "kc": 0.5,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Pumpkin, Winter squash, Mar, Aug, Mediterranean; Table 12: Pumpkin, Winter Squash (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Pumpkin, Winter squash, Mar, Aug, Mediterranean; Table 12: Pumpkin, Winter Squash (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Pumpkin, Winter squash, Mar, Aug, Mediterranean; Table 12: Pumpkin, Winter Squash (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 20,
+          "kc": 0.8,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Pumpkin, Winter squash, Mar, Aug, Mediterranean; Table 12: Pumpkin, Winter Squash (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.35,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Pumpkin, Winter Squash (Zr 1.0-1.5 m, p 0.35)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6492,7 +7735,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6536,7 +7780,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6580,7 +7825,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 235, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6621,8 +7867,63 @@
       "scientific_name": "Apium graveolens",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 25,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Celery, Oct, (Semi) Arid; Table 12: Celery (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 40,
+          "kc": 1.05,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Celery, Oct, (Semi) Arid; Table 12: Celery (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 95,
+          "kc": 1.05,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Celery, Oct, (Semi) Arid; Table 12: Celery (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 20,
+          "kc": 1,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Celery, Oct, (Semi) Arid; Table 12: Celery (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.5,
+        "root_depth_min_m": 0.3,
+        "source_id": "fao56",
+        "source_page": "Table 22: Celery (Zr 0.3-0.5 m, p 0.20)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6666,7 +7967,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6710,7 +8012,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6753,7 +8056,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.6,
+        "root_depth_min_m": 0.4,
+        "source_id": "fao56",
+        "source_page": "Table 22: Brussel Sprouts (Zr 0.4-0.6 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6796,8 +8109,63 @@
       "scientific_name": "Cucurbita pepo",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 226, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 25,
+          "kc": 0.5,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Squash, Zucchini, Apr; Dec., Medit.; Arid Reg.; Table 12: Squash, Zucchini (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 35,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Squash, Zucchini, Apr; Dec., Medit.; Arid Reg.; Table 12: Squash, Zucchini (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 25,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Squash, Zucchini, Apr; Dec., Medit.; Arid Reg.; Table 12: Squash, Zucchini (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 15,
+          "kc": 0.75,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Squash, Zucchini, Apr; Dec., Medit.; Arid Reg.; Table 12: Squash, Zucchini (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.6,
+        "source_id": "fao56",
+        "source_page": "Table 22: Squash, Zucchini (Zr 0.6-1.0 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6840,8 +8208,63 @@
       "scientific_name": "Brassica oleracea var. capitata",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 213, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 40,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Cabbage, Sept, Calif. Desert, USA; Table 12: Cabbage (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 60,
+          "kc": 1.05,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Cabbage, Sept, Calif. Desert, USA; Table 12: Cabbage (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 50,
+          "kc": 1.05,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Cabbage, Sept, Calif. Desert, USA; Table 12: Cabbage (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 15,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Cabbage, Sept, Calif. Desert, USA; Table 12: Cabbage (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.8,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Cabbage (Zr 0.5-0.8 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6885,7 +8308,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 213, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -6927,8 +8351,63 @@
       "scientific_name": "Asparagus officinalis",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 212, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 90,
+          "kc": 0.5,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Asparagus, Feb, Mediterranean; Table 12: Asparagus (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 30,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Asparagus, Feb, Mediterranean; Table 12: Asparagus (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 200,
+          "kc": 0.95,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Asparagus, Feb, Mediterranean; Table 12: Asparagus (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 45,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Asparagus, Feb, Mediterranean; Table 12: Asparagus (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.45,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.8,
+        "root_depth_min_m": 1.2,
+        "source_id": "fao56",
+        "source_page": "Table 22: Asparagus (Zr 1.2-1.8 m, p 0.45)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -6971,7 +8450,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 217, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: هندباء ورقية",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7015,7 +8495,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7059,7 +8540,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 226, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7103,7 +8585,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7147,7 +8630,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أشجار زينة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7190,7 +8674,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أشجار زينة وأسيجة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7233,7 +8718,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 931; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7277,7 +8763,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 1 المرتفعات الباردة (سيق)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7321,7 +8808,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 931; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7365,7 +8853,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group مشروب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7408,7 +8897,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7452,7 +8942,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —; Arabic/English names and category from the research package; temperature suitability ≥75 (best 89.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7495,7 +8986,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group محلٍّ طبيعي; Arabic/English names and category from the research package; temperature suitability ≥75 (best 89.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7539,7 +9031,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group مبيد طبيعي; Arabic/English names and category from the research package; temperature suitability ≥75 (best 75.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7582,8 +9075,63 @@
       "scientific_name": "Ananas comosus",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 317, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 60,
+          "kc": 0.5,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Pineapple, , Hawaii, USA; Table 12: Pineapple - bare soil (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 120,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Pineapple, , Hawaii, USA; Table 12: Pineapple - bare soil (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 600,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Pineapple, , Hawaii, USA; Table 12: Pineapple - bare soil (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 10,
+          "kc": 0.3,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Pineapple, , Hawaii, USA; Table 12: Pineapple - bare soil (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.6,
+        "root_depth_min_m": 0.3,
+        "source_id": "fao56",
+        "source_page": "Table 22: Pineapple (Zr 0.3-0.6 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -7626,8 +9174,63 @@
       "scientific_name": "Citrus sinensis",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 323, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 60,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 90,
+          "kc": 0.65,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 120,
+          "kc": 0.65,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 95,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1.2,
+        "source_id": "fao56",
+        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -7667,7 +9270,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 321, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7711,7 +9315,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 351, sub-group فواكه تفاحية ونواتية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 2,
+        "root_depth_min_m": 1,
+        "source_id": "fao56",
+        "source_page": "Table 22: Apples, Cherries, Pears (Zr 1.0-2.0 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -7755,7 +9369,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7799,7 +9414,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 314, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7843,7 +9459,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7886,8 +9503,63 @@
       "scientific_name": "Citrus paradisi",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 321, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 60,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 90,
+          "kc": 0.65,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 120,
+          "kc": 0.65,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 95,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1.2,
+        "source_id": "fao56",
+        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -7931,7 +9603,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 319, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -7974,7 +9647,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 369, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8018,7 +9692,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 369, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8061,7 +9736,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 39, sub-group فواكه أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8105,7 +9781,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 355, sub-group فواكه تفاحية ونواتية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8149,7 +9826,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 319, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8193,7 +9871,17 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 345, sub-group توت; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 0.3,
+        "root_depth_min_m": 0.2,
+        "source_id": "fao56",
+        "source_page": "Table 22: Strawberries (Zr 0.2-0.3 m, p 0.20)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -8237,7 +9925,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 362, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8281,7 +9970,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 324, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8325,7 +10015,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 319, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8368,8 +10059,63 @@
       "scientific_name": "Citrus limon",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 322, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 60,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 90,
+          "kc": 0.65,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 120,
+          "kc": 0.65,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 95,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Citrus, Jan, Mediterranean; Table 12: Citrus, no ground cover - 70% canopy (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.5,
+        "root_depth_min_m": 1.2,
+        "source_id": "fao56",
+        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -8413,7 +10159,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 369, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8453,7 +10200,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group فواكه أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 89.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8493,7 +10241,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group فواكه أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 89.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8537,7 +10286,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 39, sub-group فواكه أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 82.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة); also covers: توت (لدودة القز)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8581,7 +10331,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 364, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 81.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8621,7 +10372,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 312, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 80.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8665,7 +10417,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 329, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8709,7 +10462,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 323, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8753,7 +10507,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group زيتية معمرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8797,7 +10552,8 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group زيتية معمرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     },
     {
       "categories": [
@@ -8836,8 +10592,63 @@
       "scientific_name": "Olea europaea",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 442, sub-group زيتية معمرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 30,
+          "kc": 0.65,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Olives, March, Mediterranean; Table 12: Olives (40 to 60% ground coverage by canopy) (Kc ini)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 90,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Olives, March, Mediterranean; Table 12: Olives (40 to 60% ground coverage by canopy) (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 60,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Olives, March, Mediterranean; Table 12: Olives (40 to 60% ground coverage by canopy) (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 90,
+          "kc": 0.7,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Olives, March, Mediterranean; Table 12: Olives (40 to 60% ground coverage by canopy) (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.65,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1.7,
+        "root_depth_min_m": 1.2,
+        "source_id": "fao56",
+        "source_page": "Table 22: Olives (40 to 60% ground coverage by canopy) (Zr 1.2-1.7 m, p 0.65)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -8880,8 +10691,63 @@
       "scientific_name": "Arachis hypogaea",
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 42, sub-group فول سوداني; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
-      "stages": [],
-      "status": "draft"
+      "stages": [
+        {
+          "duration_days": 35,
+          "kc": 0.4,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 1,
+          "source_id": "fao56",
+          "source_page": "Table 11: Groundnut, May May/June, Mediterranean; Table 12: Groundnut (Peanut) (Kc ini, from the group heading row)",
+          "stage": "initial",
+          "status": "draft"
+        },
+        {
+          "duration_days": 45,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 2,
+          "source_id": "fao56",
+          "source_page": "Table 11: Groundnut, May May/June, Mediterranean; Table 12: Groundnut (Peanut) (Kc mid (end of development))",
+          "stage": "development",
+          "status": "draft"
+        },
+        {
+          "duration_days": 35,
+          "kc": 1.15,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 3,
+          "source_id": "fao56",
+          "source_page": "Table 11: Groundnut, May May/June, Mediterranean; Table 12: Groundnut (Peanut) (Kc mid)",
+          "stage": "mid",
+          "status": "draft"
+        },
+        {
+          "duration_days": 25,
+          "kc": 0.6,
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "seq": 4,
+          "source_id": "fao56",
+          "source_page": "Table 11: Groundnut, May May/June, Mediterranean; Table 12: Groundnut (Peanut) (Kc end)",
+          "stage": "late",
+          "status": "draft"
+        }
+      ],
+      "status": "draft",
+      "water": {
+        "depletion_p": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "root_depth_max_m": 1,
+        "root_depth_min_m": 0.5,
+        "source_id": "fao56",
+        "source_page": "Table 22: Groundnut (Peanut) (Zr 0.5-1.0 m, p 0.50)",
+        "status": "draft"
+      }
     },
     {
       "categories": [
@@ -8925,10 +10791,11 @@
       "source_id": "fao_wca2010",
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 443, sub-group زيتية معمرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
-      "status": "draft"
+      "status": "draft",
+      "water": null
     }
   ],
-  "generated_at": "2026-11-30T16:30:35+00:00",
+  "generated_at": "2026-11-30T17:06:28+00:00",
   "governorates": [
     {
       "id": "muscat",

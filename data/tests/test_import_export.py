@@ -14,7 +14,7 @@ from data.import_db import import_dir
 
 FIX = Path(__file__).parent / "fixtures"
 ROOT = Path(__file__).resolve().parents[2]
-TABLES = ["sources", "governorates", "wilayats", "crops", "crop_requirements", "crop_stages", "crop_kc_monthly"]
+TABLES = ["sources", "governorates", "wilayats", "crops", "crop_requirements", "crop_stages", "crop_kc_monthly", "crop_water_params"]
 
 
 def copy_valid(tmp_path):
