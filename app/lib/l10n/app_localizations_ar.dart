@@ -1637,4 +1637,84 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get designHeatBody =>
       'مثال توضيحي: ارتفاع الحرارة يزيد حاجة النبات للماء.';
+
+  @override
+  String get accountTitle => 'حسابي';
+
+  @override
+  String get accountEntry => 'حسابي';
+
+  @override
+  String get accountEntrySignedOut =>
+      'غير مسجّل: بياناتك محفوظة على هذا الجهاز';
+
+  @override
+  String accountEntrySignedIn(String email) {
+    return 'مسجّل باسم $email';
+  }
+
+  @override
+  String get accountOffline =>
+      'الحساب يحتاج اتصالاً بخادم التطبيق، وهو غير مفعّل في هذه النسخة. كل ما تدخله محفوظ على جهازك ويعمل دون إنترنت.';
+
+  @override
+  String get accountSignedInAs => 'أنت مسجّل الدخول بالبريد';
+
+  @override
+  String get accountWhatIsSaved =>
+      'عند إضافة مزرعتك تُحفظ في حسابك، فتجدها على أي جهاز تسجّل منه. لا يرى أحد غيرك بيانات مزرعتك.';
+
+  @override
+  String get accountWhy =>
+      'سجّل الدخول لتحفظ مزرعتك وجداولها في حسابك. التطبيق يعمل أيضاً دون حساب، وتبقى بياناتك على هذا الجهاز.';
+
+  @override
+  String get accountCreate => 'حساب جديد';
+
+  @override
+  String get accountPhoneLater =>
+      'الدخول برقم الهاتف العُماني ورمز التحقق سيُضاف لاحقاً.';
+
+  @override
+  String get authWrongCredentials => 'البريد أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get authEmailTaken => 'هذا البريد مسجّل من قبل. اختر «تسجيل الدخول».';
+
+  @override
+  String authWeakPassword(int min) {
+    return 'كلمة المرور يجب أن تكون $min أحرف على الأقل.';
+  }
+
+  @override
+  String get authInvalidEmail =>
+      'اكتب بريداً إلكترونياً صحيحاً، مثل name@example.com';
+
+  @override
+  String get authNotConfirmed =>
+      'أكّد بريدك أولاً من الرسالة التي أرسلناها لك.';
+
+  @override
+  String get authNetwork => 'تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get authOther => 'حدث خطأ غير متوقع. حاول مرة أخرى.';
+
+  @override
+  String authCheckEmail(String email) {
+    return 'أرسلنا رسالة تأكيد إلى $email. افتحها ثم سجّل الدخول.';
+  }
+
+  @override
+  String authResetSent(String email) {
+    return 'أرسلنا رابط تغيير كلمة المرور إلى $email.';
+  }
+
+  @override
+  String get authForgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String authPasswordHelp(int min) {
+    return '$min أحرف على الأقل';
+  }
 }

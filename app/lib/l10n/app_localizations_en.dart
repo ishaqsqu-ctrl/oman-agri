@@ -1652,4 +1652,86 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get designHeatBody =>
       'Example only: higher heat raises the plant\'s water need.';
+
+  @override
+  String get accountTitle => 'My account';
+
+  @override
+  String get accountEntry => 'My account';
+
+  @override
+  String get accountEntrySignedOut =>
+      'Not signed in: your data is kept on this device';
+
+  @override
+  String accountEntrySignedIn(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get accountOffline =>
+      'The account needs the app\'s server, which is not enabled in this build. Everything you enter is kept on your device and works offline.';
+
+  @override
+  String get accountSignedInAs => 'You are signed in with';
+
+  @override
+  String get accountWhatIsSaved =>
+      'When you add your farm it is saved to your account, so you find it on any device you sign in from. No one else can see your farm\'s data.';
+
+  @override
+  String get accountWhy =>
+      'Sign in to keep your farm and its schedules in your account. The app also works without an account, keeping your data on this device.';
+
+  @override
+  String get accountCreate => 'New account';
+
+  @override
+  String get accountPhoneLater =>
+      'Signing in with an Omani phone number and a code will be added later.';
+
+  @override
+  String get authWrongCredentials => 'The email or password is not correct.';
+
+  @override
+  String get authEmailTaken =>
+      'This email is already registered. Choose “Sign in”.';
+
+  @override
+  String authWeakPassword(int min) {
+    return 'The password must be at least $min characters.';
+  }
+
+  @override
+  String get authInvalidEmail =>
+      'Enter a valid email address, like name@example.com';
+
+  @override
+  String get authNotConfirmed =>
+      'Confirm your email first, from the message we sent you.';
+
+  @override
+  String get authNetwork =>
+      'Could not connect. Check the internet and try again.';
+
+  @override
+  String get authOther => 'Something unexpected went wrong. Try again.';
+
+  @override
+  String authCheckEmail(String email) {
+    return 'We sent a confirmation message to $email. Open it, then sign in.';
+  }
+
+  @override
+  String authResetSent(String email) {
+    return 'We sent a password reset link to $email.';
+  }
+
+  @override
+  String get authForgotPassword => 'Forgot your password?';
+
+  @override
+  String authPasswordHelp(int min) {
+    return 'At least $min characters';
+  }
 }

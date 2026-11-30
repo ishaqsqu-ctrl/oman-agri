@@ -2953,6 +2953,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مثال توضيحي: ارتفاع الحرارة يزيد حاجة النبات للماء.'**
   String get designHeatBody;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get accountTitle;
+
+  /// No description provided for @accountEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get accountEntry;
+
+  /// No description provided for @accountEntrySignedOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مسجّل: بياناتك محفوظة على هذا الجهاز'**
+  String get accountEntrySignedOut;
+
+  /// No description provided for @accountEntrySignedIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسجّل باسم {email}'**
+  String accountEntrySignedIn(String email);
+
+  /// No description provided for @accountOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب يحتاج اتصالاً بخادم التطبيق، وهو غير مفعّل في هذه النسخة. كل ما تدخله محفوظ على جهازك ويعمل دون إنترنت.'**
+  String get accountOffline;
+
+  /// No description provided for @accountSignedInAs.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت مسجّل الدخول بالبريد'**
+  String get accountSignedInAs;
+
+  /// No description provided for @accountWhatIsSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند إضافة مزرعتك تُحفظ في حسابك، فتجدها على أي جهاز تسجّل منه. لا يرى أحد غيرك بيانات مزرعتك.'**
+  String get accountWhatIsSaved;
+
+  /// No description provided for @accountWhy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول لتحفظ مزرعتك وجداولها في حسابك. التطبيق يعمل أيضاً دون حساب، وتبقى بياناتك على هذا الجهاز.'**
+  String get accountWhy;
+
+  /// No description provided for @accountCreate.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب جديد'**
+  String get accountCreate;
+
+  /// No description provided for @accountPhoneLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدخول برقم الهاتف العُماني ورمز التحقق سيُضاف لاحقاً.'**
+  String get accountPhoneLater;
+
+  /// No description provided for @authWrongCredentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد أو كلمة المرور غير صحيحة.'**
+  String get authWrongCredentials;
+
+  /// No description provided for @authEmailTaken.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا البريد مسجّل من قبل. اختر «تسجيل الدخول».'**
+  String get authEmailTaken;
+
+  /// No description provided for @authWeakPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور يجب أن تكون {min} أحرف على الأقل.'**
+  String authWeakPassword(int min);
+
+  /// No description provided for @authInvalidEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب بريداً إلكترونياً صحيحاً، مثل name@example.com'**
+  String get authInvalidEmail;
+
+  /// No description provided for @authNotConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّد بريدك أولاً من الرسالة التي أرسلناها لك.'**
+  String get authNotConfirmed;
+
+  /// No description provided for @authNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.'**
+  String get authNetwork;
+
+  /// No description provided for @authOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ غير متوقع. حاول مرة أخرى.'**
+  String get authOther;
+
+  /// No description provided for @authCheckEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلنا رسالة تأكيد إلى {email}. افتحها ثم سجّل الدخول.'**
+  String authCheckEmail(String email);
+
+  /// No description provided for @authResetSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلنا رابط تغيير كلمة المرور إلى {email}.'**
+  String authResetSent(String email);
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور؟'**
+  String get authForgotPassword;
+
+  /// No description provided for @authPasswordHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'{min} أحرف على الأقل'**
+  String authPasswordHelp(int min);
 }
 
 class _AppLocalizationsDelegate

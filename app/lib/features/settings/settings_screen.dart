@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:oman_agri/core/auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/locale_controller.dart';
 import 'package:oman_agri/core/scene_photo.dart';
@@ -15,6 +16,7 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final current = ref.watch(localeControllerProvider).languageCode;
+    final account = ref.watch(accountProvider).asData?.value;
     final controller = ref.read(localeControllerProvider.notifier);
     Widget section({required String title, required Widget child}) => Padding(
           padding: const EdgeInsets.only(bottom: 16),
@@ -45,6 +47,20 @@ class SettingsScreen extends ConsumerWidget {
           leading: const BackButton(),
         ),
         children: [
+          section(
+            title: l10n.accountTitle,
+            child: ListTile(
+              key: const ValueKey('settings-account'),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+              leading: const Icon(Icons.account_circle_outlined),
+              title: Text(l10n.accountEntry),
+              subtitle: Text(account?.email != null
+                  ? l10n.accountEntrySignedIn(account!.email!)
+                  : l10n.accountEntrySignedOut),
+              trailing: Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded),
+              onTap: () => context.push('/account'),
+            ),
+          ),
           section(
             title: l10n.language,
             child: SizedBox(

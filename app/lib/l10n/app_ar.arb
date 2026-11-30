@@ -905,5 +905,61 @@
   "designWarnTitle": "تحذير من الأرصاد",
   "designWarnBody": "مثال توضيحي: رياح نشطة غداً، أجّل الرش.",
   "designHeatTitle": "موجة حر",
-  "designHeatBody": "مثال توضيحي: ارتفاع الحرارة يزيد حاجة النبات للماء."
+  "designHeatBody": "مثال توضيحي: ارتفاع الحرارة يزيد حاجة النبات للماء.",
+  "accountTitle": "حسابي",
+  "accountEntry": "حسابي",
+  "accountEntrySignedOut": "غير مسجّل: بياناتك محفوظة على هذا الجهاز",
+  "accountEntrySignedIn": "مسجّل باسم {email}",
+  "@accountEntrySignedIn": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountOffline": "الحساب يحتاج اتصالاً بخادم التطبيق، وهو غير مفعّل في هذه النسخة. كل ما تدخله محفوظ على جهازك ويعمل دون إنترنت.",
+  "accountSignedInAs": "أنت مسجّل الدخول بالبريد",
+  "accountWhatIsSaved": "عند إضافة مزرعتك تُحفظ في حسابك، فتجدها على أي جهاز تسجّل منه. لا يرى أحد غيرك بيانات مزرعتك.",
+  "accountWhy": "سجّل الدخول لتحفظ مزرعتك وجداولها في حسابك. التطبيق يعمل أيضاً دون حساب، وتبقى بياناتك على هذا الجهاز.",
+  "accountCreate": "حساب جديد",
+  "accountPhoneLater": "الدخول برقم الهاتف العُماني ورمز التحقق سيُضاف لاحقاً.",
+  "authWrongCredentials": "البريد أو كلمة المرور غير صحيحة.",
+  "authEmailTaken": "هذا البريد مسجّل من قبل. اختر «تسجيل الدخول».",
+  "authWeakPassword": "كلمة المرور يجب أن تكون {min} أحرف على الأقل.",
+  "@authWeakPassword": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "authInvalidEmail": "اكتب بريداً إلكترونياً صحيحاً، مثل name@example.com",
+  "authNotConfirmed": "أكّد بريدك أولاً من الرسالة التي أرسلناها لك.",
+  "authNetwork": "تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.",
+  "authOther": "حدث خطأ غير متوقع. حاول مرة أخرى.",
+  "authCheckEmail": "أرسلنا رسالة تأكيد إلى {email}. افتحها ثم سجّل الدخول.",
+  "@authCheckEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authResetSent": "أرسلنا رابط تغيير كلمة المرور إلى {email}.",
+  "@authResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authForgotPassword": "نسيت كلمة المرور؟",
+  "authPasswordHelp": "{min} أحرف على الأقل",
+  "@authPasswordHelp": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  }
 }
