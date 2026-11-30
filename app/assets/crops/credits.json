@@ -36,6 +36,20 @@
 },
 {
 "crop_id": "banana",
+"slot": "flowering",
+"author": "Vengolis",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Banana_flower_154.jpg"
+},
+{
+"crop_id": "banana",
+"slot": "harvest",
+"author": "LASZLO ILYES from Cleveland, Ohio, USA",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Banana_%282057389401%29.jpg"
+},
+{
+"crop_id": "banana",
 "slot": "main",
 "author": "Centro Aceros",
 "license": "CC BY 3.0",
@@ -71,6 +85,13 @@
 },
 {
 "crop_id": "carrot",
+"slot": "flowering",
+"author": "AnRo0002",
+"license": "CC0 1.0",
+"source": "https://commons.wikimedia.org/wiki/File:20150721Daucus_carota2.jpg"
+},
+{
+"crop_id": "carrot",
 "slot": "main",
 "author": "Robert Couse-Baker",
 "license": "CC BY 2.0",
@@ -96,6 +117,13 @@
 "author": "Carol souza Santos",
 "license": "CC BY-SA 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Cacho_do_coqueiro.jpg"
+},
+{
+"crop_id": "coconut",
+"slot": "harvest",
+"author": "Adewi97",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Revendeuses_de_Noix_de_Coco_03.jpg"
 },
 {
 "crop_id": "coconut",
@@ -187,6 +215,13 @@
 "author": "Shams948",
 "license": "CC BY-SA 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Bamask_Rose2.jpg"
+},
+{
+"crop_id": "damask_rose",
+"slot": "harvest",
+"author": "Lukedm95",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Jurlique_Rose_Harvest.jpg"
 },
 {
 "crop_id": "damask_rose",
@@ -336,6 +371,34 @@
 "source": "https://commons.wikimedia.org/wiki/File:Aesthetic_bunch_of_fenugreek_greens.jpg"
 },
 {
+"crop_id": "frankincense",
+"slot": "flowering",
+"author": "Mauro Raffaelli",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:584-fiori_di_incenso.JPG"
+},
+{
+"crop_id": "frankincense",
+"slot": "harvest",
+"author": "Krzysztof Ziarnek, Kenraiz",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Boswellia_sacra_kz05.jpg"
+},
+{
+"crop_id": "frankincense",
+"slot": "main",
+"author": "Mauro Raffaelli",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Boswellia_sacra_in_Wadi_Dowkah_%28Dhofar%29.JPG"
+},
+{
+"crop_id": "frankincense",
+"slot": "vegetative",
+"author": "Krzysztof Ziarnek, Kenraiz",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Boswellia_sacra_kz04.jpg"
+},
+{
 "crop_id": "garlic",
 "slot": "flowering",
 "author": "Hedwig Storch",
@@ -425,6 +488,13 @@
 "author": "കാക്കര",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:Henna_-_Mehendi_-_%E0%B4%AE%E0%B5%88%E0%B4%B2%E0%B4%BE%E0%B4%9E%E0%B5%8D%E0%B4%9A%E0%B4%BF-2.JPG"
+},
+{
+"crop_id": "henna",
+"slot": "seedling",
+"author": "Thamizhpparithi Maari",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_field_of_Lawsonia_inermis.JPG"
 },
 {
 "crop_id": "henna",
@@ -666,6 +736,13 @@
 },
 {
 "crop_id": "pomegranate",
+"slot": "flowering",
+"author": "Dinesh Valke from Thane, India",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Anaar_%28Hindi-_%E0%A4%85%E0%A4%A8%E0%A4%BE%E0%A4%B0%29_%28481152066%29.jpg"
+},
+{
+"crop_id": "pomegranate",
 "slot": "harvest",
 "author": "M.t.lifshits",
 "license": "CC BY-SA 3.0",
@@ -712,6 +789,13 @@
 "author": "Philmarin",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:100_0861a.jpg"
+},
+{
+"crop_id": "potato",
+"slot": "seedling",
+"author": "Zoebufigahvex",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:HK_food_%E5%9C%9F%E8%B1%86_Potato_%E7%99%BC%E8%8A%BD_%E8%96%AF%E4%BB%94_November_2020_SS2_02.jpg"
 },
 {
 "crop_id": "potato",
@@ -820,10 +904,24 @@
 },
 {
 "crop_id": "turmeric",
+"slot": "harvest",
+"author": "Thamizhpparithi Maari",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:A_closeup_of_Turmeric.JPG"
+},
+{
+"crop_id": "turmeric",
 "slot": "main",
 "author": "Thamizhpparithi Maari",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:%22amazing_Turmeric_field%22.jpg"
+},
+{
+"crop_id": "turmeric",
+"slot": "seedling",
+"author": "Unknown",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:At_Singapore_Botanic_Gardens_2023_21.jpg"
 },
 {
 "crop_id": "turmeric",

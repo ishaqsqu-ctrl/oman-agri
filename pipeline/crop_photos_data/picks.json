@@ -19,6 +19,14 @@
 "species",
 1
 ],
+"banana/flowering": [
+"gap_flowering",
+0
+],
+"banana/harvest": [
+"gap_flowering",
+8
+],
 "banana/main": [
 "vegetative",
 4
@@ -39,6 +47,10 @@
 "species",
 3
 ],
+"carrot/flowering": [
+"gap_flowering",
+8
+],
 "carrot/harvest": [
 "vegetative",
 1
@@ -58,6 +70,10 @@
 "coconut/flowering": [
 "flowering",
 2
+],
+"coconut/harvest": [
+"gap_harvest",
+0
 ],
 "coconut/main": [
 "species",
@@ -110,6 +126,10 @@
 "damask_rose/flowering": [
 "species",
 2
+],
+"damask_rose/harvest": [
+"gap_harvest",
+0
 ],
 "damask_rose/main": [
 "species",
@@ -195,6 +215,22 @@
 "species",
 1
 ],
+"frankincense/flowering": [
+"gap_any",
+1
+],
+"frankincense/harvest": [
+"gap_any",
+9
+],
+"frankincense/main": [
+"gap_any",
+4
+],
+"frankincense/vegetative": [
+"gap_any",
+8
+],
 "garlic/flowering": [
 "species",
 2
@@ -246,6 +282,10 @@
 "henna/main": [
 "vegetative",
 4
+],
+"henna/seedling": [
+"gap_seedling",
+2
 ],
 "henna/vegetative": [
 "species",
@@ -360,7 +400,7 @@
 3
 ],
 "papaya/seedling": [
-"seedling",
+"gap_seedling",
 0
 ],
 "papaya/vegetative": [
@@ -388,8 +428,8 @@
 1
 ],
 "pomegranate/flowering": [
-"flowering",
-1
+"gap_flowering",
+4
 ],
 "pomegranate/harvest": [
 "harvest",
@@ -418,6 +458,10 @@
 "potato/main": [
 "species",
 2
+],
+"potato/seedling": [
+"gap_seedling",
+4
 ],
 "potato/vegetative": [
 "species",
@@ -479,9 +523,17 @@
 "flowering",
 0
 ],
+"turmeric/harvest": [
+"gap_harvest",
+0
+],
 "turmeric/main": [
 "species",
 1
+],
+"turmeric/seedling": [
+"gap_seedling",
+9
 ],
 "turmeric/vegetative": [
 "vegetative",
