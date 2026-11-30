@@ -1,0 +1,220 @@
+"""PLAN step 1.1: farms, plots and their data, and who may see them.
+
+Two farmers, A and B. Each must see and change only their own farm and
+everything under it (SPEC §2, CLAUDE.md), and the database must refuse data
+that is physically impossible.
+"""
+import uuid
+
+import psycopg
+import pytest
+from supabase.tests.conftest import as_role
+
+A = str(uuid.uuid4())
+B = str(uuid.uuid4())
+ADMIN = str(uuid.uuid4())
+
+# A 100 m × 100 m square near Nizwa (degrees per metre at 22.9° N).
+LAT, LON = 22.93, 57.53
+DLAT = 100 / 110_574
+DLON = 100 / 102_660
+SQUARE = (
+    f"SRID=4326;POLYGON(({LON} {LAT},{LON + DLON} {LAT},{LON + DLON} {LAT + DLAT},"
+    f"{LON} {LAT + DLAT},{LON} {LAT}))"
+)
+
+
+def _users(db):
+    for uid in (A, B, ADMIN):
+        db.execute("insert into auth.users(id) values (%s)", [uid])
+    db.execute("update profiles set role = 'admin' where id = %s", [ADMIN])
+
+
+def _farm(db, owner, name="مزرعة"):
+    """A farm with one plot, a soil profile, a water test, a schedule and a task."""
+    farm = db.execute(
+        "insert into farms(owner_id, name, location) values (%s, %s, %s) returning id",
+        [owner, name, f"SRID=4326;POINT({LON} {LAT})"],
+    ).fetchone()[0]
+    plot = db.execute(
+        "insert into plots(farm_id, name, boundary) values (%s, 'قطعة 1', %s) returning id",
+        [farm, SQUARE],
+    ).fetchone()[0]
+    db.execute("insert into irrigation_systems(plot_id, method) values (%s, 'drip')", [plot])
+    db.execute(
+        "insert into soil_profiles(plot_id, level, confidence, texture) values (%s, 'description', 'medium', 'loam')",
+        [plot],
+    )
+    db.execute("insert into water_tests(farm_id, source, ec_dsm) values (%s, 'well', 2.1)", [farm])
+    sched = db.execute(
+        "insert into schedules(plot_id, kind, confidence, engine_version) "
+        "values (%s, 'irrigation', 'estimate', '0.1.0') returning id",
+        [plot],
+    ).fetchone()[0]
+    db.execute(
+        "insert into schedule_items(schedule_id, period_start, period_end, litres_per_plant) "
+        "values (%s, '2026-12-01', '2026-12-07', 100)",
+        [sched],
+    )
+    db.execute(
+        "insert into tasks(owner_id, plot_id, kind, due_on) values (%s, %s, 'irrigation', '2026-12-01')",
+        [owner, plot],
+    )
+    return farm, plot
+
+
+OWNED_TABLES = [
+    "farms", "plots", "irrigation_systems", "soil_profiles",
+    "water_tests", "schedules", "schedule_items", "tasks",
+]
+
+
+def test_area_is_computed_from_the_drawn_boundary(db):
+    _users(db)
+    _, plot = _farm(db, A)
+    area = db.execute("select area_m2 from plots where id = %s", [plot]).fetchone()[0]
+    assert 9_800 < float(area) < 10_200  # 1 hectare, within 2%
+
+
+def test_a_plot_needs_a_boundary_or_an_area(db):
+    _users(db)
+    farm, _ = _farm(db, A)
+    with pytest.raises(psycopg.errors.CheckViolation):
+        db.execute("insert into plots(farm_id, name) values (%s, 'بلا مساحة')", [farm])
+
+
+def test_each_farmer_sees_only_their_own_data(db):
+    _users(db)
+    _farm(db, A, "مزرعة أ")
+    _farm(db, B, "مزرعة ب")
+    for who in (A, B):
+        with as_role(db, "authenticated", who):
+            for table in OWNED_TABLES:
+                n = db.execute(f"select count(*) from {table}").fetchone()[0]
+                assert n == 1, f"{table}: farmer sees {n} rows, expected only their own"
+            names = [r[0] for r in db.execute("select name from farms").fetchall()]
+            assert names == (["مزرعة أ"] if who == A else ["مزرعة ب"])
+
+
+def test_anonymous_visitors_see_no_farm_data(db):
+    _users(db)
+    _farm(db, A)
+    with as_role(db, "anon"):
+        for table in OWNED_TABLES:
+            assert db.execute(f"select count(*) from {table}").fetchone()[0] == 0
+
+
+def test_a_farmer_cannot_add_to_or_change_someone_elses_farm(db):
+    _users(db)
+    farm_a, plot_a = _farm(db, A)
+    with as_role(db, "authenticated", B):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into plots(farm_id, name, area_m2) values (%s, 'x', 10)", [farm_a])
+    with as_role(db, "authenticated", B):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into water_tests(farm_id, source, ec_dsm) values (%s, 'well', 1)", [farm_a])
+    with as_role(db, "authenticated", B):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute(
+                "insert into tasks(owner_id, plot_id, kind, due_on) values (%s, %s, 'irrigation', '2026-12-01')",
+                [B, plot_a],
+            )
+    with as_role(db, "authenticated", B):
+        # Invisible rows cannot be updated or deleted: nothing happens.
+        assert db.execute("update plots set name = 'مسروق' where id = %s", [plot_a]).rowcount == 0
+        assert db.execute("delete from farms where id = %s", [farm_a]).rowcount == 0
+    assert db.execute("select name from plots where id = %s", [plot_a]).fetchone()[0] == "قطعة 1"
+
+
+def test_a_farmer_cannot_create_a_farm_for_someone_else(db):
+    _users(db)
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into farms(owner_id, name) values (%s, 'لغيري')", [B])
+
+
+def test_a_plot_cannot_be_moved_into_someone_elses_farm(db):
+    _users(db)
+    _, plot_a = _farm(db, A)
+    farm_b, _ = _farm(db, B)
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("update plots set farm_id = %s where id = %s", [farm_b, plot_a])
+
+
+def test_owner_defaults_to_the_signed_in_farmer(db):
+    _users(db)
+    with as_role(db, "authenticated", A):
+        db.execute("insert into farms(name) values ('مزرعتي')")
+        owner = db.execute("select owner_id from farms").fetchone()[0]
+    assert str(owner) == A
+
+
+def test_impossible_soil_values_are_refused(db):
+    _users(db)
+    _, plot = _farm(db, A)
+    bad = [
+        # sand + silt + clay must add up to about 100%
+        "insert into soil_profiles(plot_id, level, confidence, sand_pct, silt_pct, clay_pct) "
+        "values (%s, 'lab', 'precise', 60, 30, 30)",
+        # field capacity must be above the wilting point
+        "insert into soil_profiles(plot_id, level, confidence, field_capacity, wilting_point) "
+        "values (%s, 'lab', 'precise', 0.10, 0.20)",
+        # pH is between 0 and 14
+        "insert into soil_profiles(plot_id, level, confidence, ph) values (%s, 'lab', 'precise', 15)",
+    ]
+    for sql in bad:
+        db.execute("savepoint s")
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(sql, [plot])
+        db.execute("rollback to savepoint s")
+
+
+def test_weather_is_read_by_farmers_but_written_only_by_the_server(db):
+    _users(db)
+    db.execute(
+        "insert into weather_cache(cell, day, source, tmax_c, et0_mm) values ('22.9,57.5', '2026-12-01', 'open-meteo', 28, 5.1)"
+    )
+    with as_role(db, "authenticated", A):
+        assert db.execute("select count(*) from weather_cache").fetchone()[0] == 1
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute(
+                "insert into weather_cache(cell, day, source) values ('x', '2026-12-01', 'fake')"
+            )
+
+
+def test_crop_water_parameters_follow_the_review_rule(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('fao56', 'FAO 56', 'FAO', 'fao')")
+    db.execute(
+        "insert into crops(id, name_ar, name_en, categories, source_id) values "
+        "('tomato', 'طماطم', 'Tomato', '{vegetable}', 'fao56')"
+    )
+    db.execute(
+        "insert into crop_water_params(crop_id, root_depth_min_m, root_depth_max_m, depletion_p, source_id, source_page) "
+        "values ('tomato', 0.7, 1.5, 0.40, 'fao56', 'Table 22')"
+    )
+    with as_role(db, "anon"):
+        assert db.execute("select count(*) from crop_water_params").fetchone()[0] == 0  # draft
+    with as_role(db, "authenticated", A):
+        # Farmers cannot see drafts, so they cannot change them...
+        assert db.execute("update crop_water_params set depletion_p = 0.9").rowcount == 0
+    with as_role(db, "authenticated", A):
+        # ...nor add scientific values of their own.
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into crop_water_params(crop_id, source_id) values ('tomato', 'fao56')")
+    # Publishing needs a named reviewer and date.
+    with pytest.raises(psycopg.errors.CheckViolation):
+        db.execute("update crop_water_params set status = 'published'")
+
+
+def test_settings_are_readable_and_only_admins_change_them(db):
+    _users(db)
+    with as_role(db, "anon"):
+        row = db.execute("select value from app_settings where key = 'feddan_m2'").fetchone()
+        assert row == (None,)  # still to be confirmed by the owner
+    with as_role(db, "authenticated", A):
+        assert db.execute("update app_settings set value = '4200' where key = 'feddan_m2'").rowcount == 0
+    with as_role(db, "authenticated", ADMIN):
+        assert db.execute("update app_settings set value = '4200' where key = 'feddan_m2'").rowcount == 1

@@ -8928,7 +8928,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-11-28T19:04:40+00:00",
+  "generated_at": "2026-11-30T16:30:35+00:00",
   "governorates": [
     {
       "id": "muscat",
@@ -9195,6 +9195,42 @@
       "type": "dataset",
       "url": "https://power.larc.nasa.gov/",
       "year": null
+    },
+    {
+      "id": "geonames",
+      "publisher": "GeoNames",
+      "reliability": 2,
+      "title": "GeoNames gazetteer, cities1000 extract (towns of 1000+ people) — read from the lutangar/cities.json mirror",
+      "type": "dataset",
+      "url": "https://www.geonames.org/",
+      "year": null
+    },
+    {
+      "id": "natural_earth",
+      "publisher": "Natural Earth",
+      "reliability": 2,
+      "title": "Natural Earth 1:10m Cultural and Physical vectors (populated places, geography regions)",
+      "type": "dataset",
+      "url": "https://www.naturalearthdata.com/",
+      "year": null
+    },
+    {
+      "id": "geoboundaries_adm2",
+      "publisher": "geoBoundaries (William & Mary geoLab)",
+      "reliability": 2,
+      "title": "geoBoundaries OMN ADM2 (wilayats, 2020) — from Oman National Geographic Structure, NCSI; licence: direct permission to geoBoundaries",
+      "type": "dataset",
+      "url": "https://www.geoboundaries.org/",
+      "year": 2020
+    },
+    {
+      "id": "muwaiti2012",
+      "publisher": "هيئة الوثائق والمحفوظات الوطنية",
+      "reliability": 3,
+      "title": "المويتي، خميس بن جمعة (2012). الحساب المأثور في مواسم الدرور. هيئة الوثائق والمحفوظات الوطنية، سلطنة عُمان",
+      "type": "ministry",
+      "url": null,
+      "year": 2012
     }
   ],
   "wilayats": [
