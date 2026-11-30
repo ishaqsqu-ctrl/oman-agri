@@ -1,44 +1,58 @@
 import 'package:flutter/material.dart';
 
-/// «المدرجات والفلج»: the palette of a Jabal Akhdar terrace farm.
-/// Warm limestone ground (it sits under real photographs of sunlit farms),
-/// deep terrace green for structure, falaj turquoise reserved for water,
-/// sarooj (the burnt-clay mortar of falaj walls) for heat, pomegranate red for
-/// challenges. Each crop still brings its own tint.
+/// The app's palette (SPEC §3): palm green for the main colour, sand beige
+/// for backgrounds, falaj turquoise for irrigation, a calm red for warnings,
+/// and sarooj (the burnt-clay mortar of falaj walls) for heat. Each crop still
+/// brings its own tint.
 ///
 /// Every colour used for text meets WCAG AA (4.5:1) on the surfaces it sits
-/// on: [textMuted] 5.6 on white, [falajText] 5.7, [saroojText] 6.0.
+/// on, in both themes; test/core/design_system_test.dart checks it. Measured
+/// on sand: [palmGreen] 6.7, [textMuted] 5.2, [falajText] 5.0, [alert] 5.6,
+/// [saroojText] 5.2.
 abstract final class Palette {
-  static const stone = Color(0xFFF3EFE7);
-  static const stoneDeep = Color(0xFFE9E3D7);
-  static const terrace = Color(0xFF0E3A2F);
-  static const terraceMid = Color(0xFF2F6B4F);
-  static const terraceSoft = Color(0xFFD6E5DA);
-  static const falaj = Color(0xFF168A88);
+  // Light theme.
+  static const palmGreen = Color(0xFF1F5E3B);
+  static const palmSoft = Color(0xFFD7E8DC);
+  static const sand = Color(0xFFF5EFE3);
+  static const sandDeep = Color(0xFFEBE3D3);
+  static const falaj = Color(0xFF168A88); // charts and icons only, not text
   static const falajSoft = Color(0xFFD3ECEA);
   static const falajText = Color(0xFF0F7270);
-  static const sarooj = Color(0xFFB8894A);
+  static const sarooj = Color(0xFFB8894A); // fills only
   static const saroojSoft = Color(0xFFF3E6D1);
   static const saroojText = Color(0xFF845B29);
-  static const pomegranate = Color(0xFFA83240);
-  static const ink = Color(0xFF12231C);
-  static const line = Color(0xFFE2DCD0);
-  static const textMuted = Color(0xFF5E6B63);
+  static const alert = Color(0xFFA8382F);
+  static const alertSoft = Color(0xFFF6DEDA);
+  static const ink = Color(0xFF14231B);
+  static const textMuted = Color(0xFF5A665E);
+  static const line = Color(0xFFE2D9C7);
 
-  static const darkBg = Color(0xFF0C1714);
-  static const darkSurface = Color(0xFF13211C);
-  static const darkRaised = Color(0xFF1A2B25);
-  static const darkTerrace = Color(0xFF8FD1B0);
+  // Dark theme ("night mode").
+  static const darkBg = Color(0xFF111712);
+  static const darkSurface = Color(0xFF18211B);
+  static const darkRaised = Color(0xFF1F2B23);
+  static const darkPalm = Color(0xFF8FD1A8);
+  static const darkInk = Color(0xFFE6EDE7);
+  static const darkMuted = Color(0xFF9AA89F);
   static const darkFalaj = Color(0xFF5CC6C2);
   static const darkSarooj = Color(0xFFD9AE6E);
-  static const darkPomegranate = Color(0xFFE07A82);
-  static const darkLine = Color(0xFF2A3B34);
+  static const darkAlert = Color(0xFFF08A80);
+  static const darkLine = Color(0xFF2C3A31);
 
-  // Kept names for older call sites.
-  static const palm = terrace;
-  static const palmSoft = terraceSoft;
-  static const limestone = stone;
+  // The drawn terraces keep their deeper greens.
+  static const terrace = Color(0xFF0E3A2F);
+  static const terraceMid = Color(0xFF2F6B4F);
+  static const terraceSoft = palmSoft;
+  static const darkTerrace = darkPalm;
+
+  // Older names, kept so existing call sites read the new palette.
+  static const stone = sand;
+  static const stoneDeep = sandDeep;
+  static const limestone = sand;
+  static const palm = palmGreen;
   static const dates = sarooj;
+  static const pomegranate = alert;
+  static const darkPomegranate = darkAlert;
 }
 
 /// Display: Reem Kufi, geometric Kufi like the inscriptions on Omani forts.
@@ -118,10 +132,10 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
   final dark = brightness == Brightness.dark;
   final scheme = dark
       ? const ColorScheme.dark(
-          primary: Palette.darkTerrace,
+          primary: Palette.darkPalm,
           onPrimary: Palette.darkBg,
-          primaryContainer: Color(0xFF1F4537),
-          onPrimaryContainer: Color(0xFFD5EEE0),
+          primaryContainer: Color(0xFF1F4532),
+          onPrimaryContainer: Color(0xFFD5EEDF),
           secondary: Palette.darkFalaj,
           onSecondary: Palette.darkBg,
           secondaryContainer: Color(0xFF123D3B),
@@ -129,21 +143,23 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
           tertiary: Palette.darkSarooj,
           tertiaryContainer: Color(0xFF45331A),
           onTertiaryContainer: Color(0xFFF3E1C4),
-          error: Palette.darkPomegranate,
+          error: Palette.darkAlert,
+          errorContainer: Color(0xFF4A1F1B),
+          onErrorContainer: Color(0xFFFFDAD5),
           surface: Palette.darkSurface,
-          onSurface: Color(0xFFE3ECE6),
+          onSurface: Palette.darkInk,
           surfaceContainerLowest: Palette.darkBg,
-          surfaceContainerLow: Color(0xFF111D19),
+          surfaceContainerLow: Color(0xFF151D17),
           surfaceContainer: Palette.darkRaised,
-          surfaceContainerHigh: Color(0xFF203330),
-          surfaceContainerHighest: Color(0xFF253A33),
-          outline: Color(0xFF8FA096),
+          surfaceContainerHigh: Color(0xFF243128),
+          surfaceContainerHighest: Color(0xFF2A382E),
+          outline: Palette.darkMuted,
           outlineVariant: Palette.darkLine,
         )
       : const ColorScheme.light(
-          primary: Palette.terrace,
+          primary: Palette.palmGreen,
           onPrimary: Colors.white,
-          primaryContainer: Palette.terraceSoft,
+          primaryContainer: Palette.palmSoft,
           onPrimaryContainer: Palette.ink,
           secondary: Palette.falajText,
           onSecondary: Colors.white,
@@ -152,36 +168,38 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
           tertiary: Palette.saroojText,
           tertiaryContainer: Palette.saroojSoft,
           onTertiaryContainer: Color(0xFF3B2809),
-          error: Palette.pomegranate,
+          error: Palette.alert,
+          errorContainer: Palette.alertSoft,
+          onErrorContainer: Color(0xFF5C1610),
           surface: Colors.white,
           onSurface: Palette.ink,
           surfaceContainerLowest: Colors.white,
-          surfaceContainerLow: Color(0xFFF9F7F2),
-          surfaceContainer: Color(0xFFF4F0E8),
-          surfaceContainerHigh: Palette.stoneDeep,
-          surfaceContainerHighest: Color(0xFFE2DBCD),
+          surfaceContainerLow: Color(0xFFFAF7F1),
+          surfaceContainer: Color(0xFFF5F0E6),
+          surfaceContainerHigh: Palette.sandDeep,
+          surfaceContainerHighest: Color(0xFFE3DACA),
           outline: Palette.textMuted,
           outlineVariant: Palette.line,
         );
   final ink = scheme.onSurface;
-  // One scale, ratio ~1.2 from a 15 px body: 12 · 13 · 15 · 18 · 21 · 25 · 30 · 36.
-  // Arabic needs taller lines than Latin for its ascenders, descenders and
-  // dots: body 1.7, titles 1.4, display 1.2. Nothing smaller than 12 px.
+  // SPEC §3: body text at least 16 px; secondary text (sources, dates,
+  // captions) 13-14 px by the owner's decision. Arabic needs taller lines than
+  // Latin for its ascenders, descenders and dots: body 1.7, titles 1.4.
   final text = TextTheme(
     displayLarge: _d(44, 700, height: 1.15),
     displayMedium: _d(36, 700, height: 1.15),
     displaySmall: _d(30, 650, height: 1.2),
-    headlineMedium: _d(25, 650, height: 1.3),
-    headlineSmall: _t(21, 700, height: 1.4),
-    titleLarge: _t(18, 700, height: 1.4),
-    titleMedium: _t(16, 600, height: 1.45),
-    titleSmall: _t(14.5, 600, height: 1.45),
-    labelLarge: _t(14, 600, height: 1.4),
-    labelMedium: _t(13, 600, height: 1.4),
-    labelSmall: _t(12, 500, height: 1.4),
+    headlineMedium: _d(26, 650, height: 1.3),
+    headlineSmall: _t(22, 700, height: 1.4),
+    titleLarge: _t(20, 700, height: 1.4),
+    titleMedium: _t(18, 600, height: 1.45),
+    titleSmall: _t(16, 600, height: 1.45),
+    labelLarge: _t(16, 600, height: 1.4), // buttons
+    labelMedium: _t(14, 600, height: 1.4), // secondary
+    labelSmall: _t(13, 500, height: 1.4), // secondary, smallest allowed
     bodyLarge: _t(17, 400, height: 1.7),
-    bodyMedium: _t(15, 400, height: 1.7),
-    bodySmall: _t(13, 400, height: 1.6),
+    bodyMedium: _t(16, 400, height: 1.7), // the base body size
+    bodySmall: _t(14, 400, height: 1.6), // secondary
   ).apply(bodyColor: ink, displayColor: ink);
   final bg = dark ? Palette.darkBg : Palette.stone;
   final surface = dark ? Palette.darkSurface : Colors.white;
@@ -202,7 +220,7 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
               waterSoft: Color(0xFF123D3B),
               heat: Palette.darkSarooj,
               heatSoft: Color(0xFF45331A),
-              alert: Palette.darkPomegranate)
+              alert: Palette.darkAlert)
           : const DataColors(water: Palette.falaj, waterSoft: Palette.falajSoft, heat: Palette.saroojText),
     ],
     appBarTheme: AppBarTheme(
@@ -220,8 +238,8 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.section), side: hairline),
     ),
     chipTheme: ChipThemeData(
-      labelStyle: _t(13.5, 600).copyWith(color: ink),
-      secondaryLabelStyle: _t(13.5, 600).copyWith(color: scheme.onPrimary),
+      labelStyle: _t(15, 600).copyWith(color: ink),
+      secondaryLabelStyle: _t(15, 600).copyWith(color: scheme.onPrimary),
       side: hairline,
       shape: const StadiumBorder(),
       backgroundColor: surface,
@@ -232,31 +250,37 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(64, 50),
-        textStyle: _t(15, 600),
+        minimumSize: const Size(64, 52),
+        textStyle: _t(16, 600),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(64, 48),
-        textStyle: _t(14.5, 600),
+        textStyle: _t(16, 600),
         side: hairline,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     ),
-    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(textStyle: _t(14.5, 600))),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(minimumSize: const Size(48, 48), textStyle: _t(16, 600)),
+    ),
+    // Every tappable thing is at least 48 × 48 (SPEC §3).
+    iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(minimumSize: const Size(48, 48))),
+    materialTapTargetSize: MaterialTapTargetSize.padded,
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: scheme.primary,
       foregroundColor: scheme.onPrimary,
       elevation: 2,
       highlightElevation: 4,
-      extendedTextStyle: _t(15, 600),
+      extendedTextStyle: _t(16, 600),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: SegmentedButton.styleFrom(
-        textStyle: _t(13.5, 600),
+        minimumSize: const Size(48, 48),
+        textStyle: _t(15, 600),
         side: hairline,
         selectedBackgroundColor: scheme.primary,
         selectedForegroundColor: scheme.onPrimary,
@@ -270,11 +294,11 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: hairline),
       focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: scheme.secondary, width: 2)),
-      hintStyle: _t(15, 400).copyWith(color: scheme.outline),
+      hintStyle: _t(16, 400).copyWith(color: scheme.outline),
     ),
     listTileTheme: ListTileThemeData(
-      titleTextStyle: _t(15.5, 600).copyWith(color: ink),
-      subtitleTextStyle: _t(13, 400).copyWith(color: scheme.outline),
+      titleTextStyle: _t(17, 600).copyWith(color: ink),
+      subtitleTextStyle: _t(14, 400).copyWith(color: scheme.outline),
       iconColor: scheme.primary,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.inner)),
     ),
@@ -288,12 +312,12 @@ ThemeData buildTheme({Brightness brightness = Brightness.light}) {
       backgroundColor: surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.section)),
       titleTextStyle: _t(18, 700).copyWith(color: ink),
-      contentTextStyle: _t(15, 400).copyWith(color: ink),
+      contentTextStyle: _t(16, 400).copyWith(color: ink),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: dark ? Palette.darkRaised : Palette.terrace,
-      contentTextStyle: _t(14.5, 500).copyWith(color: dark ? scheme.onSurface : Colors.white),
+      backgroundColor: dark ? Palette.darkRaised : Palette.palmGreen,
+      contentTextStyle: _t(16, 500).copyWith(color: dark ? scheme.onSurface : Colors.white),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
     ),
   );

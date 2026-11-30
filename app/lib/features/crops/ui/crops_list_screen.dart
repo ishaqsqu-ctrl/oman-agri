@@ -189,7 +189,7 @@ class _CropsListScreenState extends ConsumerState<CropsListScreen> {
               maxCrossAxisExtent: 220,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              mainAxisExtent: 150 + MediaQuery.textScalerOf(context).scale(104),
+              mainAxisExtent: 152 + MediaQuery.textScalerOf(context).scale(126),
             ),
             delegate: SliverChildBuilderDelegate(
               (context, i) => CropTile(crop: shown[i], locale: locale),

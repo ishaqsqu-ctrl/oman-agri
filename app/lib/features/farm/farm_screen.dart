@@ -285,14 +285,14 @@ class _KcPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(color: data.waterSoft, borderRadius: BorderRadius.circular(14)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
+      // Wraps on narrow screens and large text instead of overflowing.
+      // (The Kc figure leaves the farmer's view in PLAN step 1.7, CLAUDE.md rule 5.)
+      child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, runSpacing: 2, children: [
         Icon(Icons.water_drop_outlined, size: 18, color: data.water),
-        const SizedBox(width: 6),
-        Flexible(child: Text(label, style: theme.textTheme.bodySmall?.copyWith(color: data.water))),
-        const SizedBox(width: 8),
+        Text(label, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.secondary)),
         Text('Kc ${kc.toStringAsFixed(2)}',
             textDirection: TextDirection.ltr,
-            style: theme.textTheme.titleSmall?.copyWith(color: data.water)),
+            style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.secondary)),
       ]),
     );
   }
