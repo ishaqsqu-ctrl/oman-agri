@@ -3079,6 +3079,192 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{min} أحرف على الأقل'**
   String authPasswordHelp(int min);
+
+  /// No description provided for @landS1Label.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملائم جداً'**
+  String get landS1Label;
+
+  /// No description provided for @landS2Label.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملائم'**
+  String get landS2Label;
+
+  /// No description provided for @landS3Label.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملائم بشروط'**
+  String get landS3Label;
+
+  /// No description provided for @landNLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير ملائم'**
+  String get landNLabel;
+
+  /// No description provided for @suitYearTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاءمة على مدار السنة'**
+  String get suitYearTitle;
+
+  /// No description provided for @suitPeriodRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {from} إلى {to}'**
+  String suitPeriodRange(String from, String to);
+
+  /// No description provided for @suitPeriodSingle.
+  ///
+  /// In ar, this message translates to:
+  /// **'في {month}'**
+  String suitPeriodSingle(String month);
+
+  /// No description provided for @suitPeriodJoin.
+  ///
+  /// In ar, this message translates to:
+  /// **' و'**
+  String get suitPeriodJoin;
+
+  /// No description provided for @suitWhyAllYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'زراعة {crop} ملائمة هنا طوال السنة.'**
+  String suitWhyAllYear(String crop);
+
+  /// No description provided for @suitWhyAllYearBut.
+  ///
+  /// In ar, this message translates to:
+  /// **'زراعة {crop} ممكنة هنا طوال السنة، لكن {reason}.'**
+  String suitWhyAllYearBut(String crop, String reason);
+
+  /// No description provided for @suitWhyMonths.
+  ///
+  /// In ar, this message translates to:
+  /// **'زراعة {crop} ملائمة {period} فقط، لأن {reason}.'**
+  String suitWhyMonths(String crop, String period, String reason);
+
+  /// No description provided for @suitWhyConditional.
+  ///
+  /// In ar, this message translates to:
+  /// **'زراعة {crop} ملائمة بشروط {period}، لأن {reason}.'**
+  String suitWhyConditional(String crop, String period, String reason);
+
+  /// No description provided for @suitWhyNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'زراعة {crop} غير ملائمة هنا في أي موعد، لأن {reason}.'**
+  String suitWhyNever(String crop, String reason);
+
+  /// No description provided for @reasonHeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرارة {month} هنا ({value}°) تتجاوز حد المحصول ({limit}°)'**
+  String reasonHeat(String month, String value, String limit);
+
+  /// No description provided for @reasonCold.
+  ///
+  /// In ar, this message translates to:
+  /// **'برد {month} هنا ({value}°) أقل مما يتحمله المحصول ({limit}°)'**
+  String reasonCold(String month, String value, String limit);
+
+  /// No description provided for @reasonAltitude.
+  ///
+  /// In ar, this message translates to:
+  /// **'الارتفاع هنا ({value} م) أعلى من حد المحصول ({limit} م)'**
+  String reasonAltitude(String value, String limit);
+
+  /// No description provided for @reasonSalinity.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملوحة التربة أو الماء ({value}) تتجاوز ما يتحمله المحصول ({limit}) فينقص الإنتاج'**
+  String reasonSalinity(String value, String limit);
+
+  /// No description provided for @reasonPhHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلوية التربة (pH {value}) أعلى من حد المحصول ({limit})'**
+  String reasonPhHigh(String value, String limit);
+
+  /// No description provided for @reasonPhLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'حموضة التربة (pH {value}) أقل من حد المحصول ({limit})'**
+  String reasonPhLow(String value, String limit);
+
+  /// No description provided for @reasonTexture.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوام التربة هنا ليس من القوام المناسب للمحصول'**
+  String get reasonTexture;
+
+  /// No description provided for @reasonChill.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات البرودة في الشتاء هنا ({value}) أقل من حاجة المحصول ({limit})'**
+  String reasonChill(String value, String limit);
+
+  /// No description provided for @fieldTrialBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج تجربة ميدانية'**
+  String get fieldTrialBadge;
+
+  /// No description provided for @fieldTrialNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُنشر بعد تجارب عُمانية تثبت نجاح هذا المحصول؛ ابدأ بمساحة صغيرة واستشر مهندس الإرشاد.'**
+  String get fieldTrialNote;
+
+  /// No description provided for @suitUnknownFactors.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يدخل في الحكم لعدم توفر بياناته: {factors}'**
+  String suitUnknownFactors(String factors);
+
+  /// No description provided for @factorChill.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات البرودة'**
+  String get factorChill;
+
+  /// No description provided for @factorSalinity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملوحة'**
+  String get factorSalinity;
+
+  /// No description provided for @factorPh.
+  ///
+  /// In ar, this message translates to:
+  /// **'حموضة التربة'**
+  String get factorPh;
+
+  /// No description provided for @factorTexture.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوام التربة'**
+  String get factorTexture;
+
+  /// No description provided for @factorAltitude.
+  ///
+  /// In ar, this message translates to:
+  /// **'الارتفاع'**
+  String get factorAltitude;
+
+  /// No description provided for @factorTemperature.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحرارة'**
+  String get factorTemperature;
+
+  /// No description provided for @suitPeriodAllYear.
+  ///
+  /// In ar, this message translates to:
+  /// **'طوال السنة'**
+  String get suitPeriodAllYear;
 }
 
 class _AppLocalizationsDelegate

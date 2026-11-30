@@ -14,7 +14,7 @@ from data.import_db import import_dir
 
 FIX = Path(__file__).parent / "fixtures"
 ROOT = Path(__file__).resolve().parents[2]
-TABLES = ["sources", "governorates", "wilayats", "crops", "crop_requirements", "crop_stages", "crop_kc_monthly", "crop_water_params"]
+TABLES = ["sources", "governorates", "wilayats", "crops", "crop_requirements", "crop_stages", "crop_kc_monthly", "crop_water_params", "crop_field_trials"]
 
 
 def copy_valid(tmp_path):
@@ -231,3 +231,11 @@ def test_snapshot_kc_monthly_nested_sorted():
     assert all("crop_id" not in m for m in months)
     assert months[1]["kc"] == 0.72 and months[0]["status"] == "draft"
     assert by_id["lime"]["kc_monthly"] == []
+
+
+def test_snapshot_carries_the_field_trial_flag():
+    snap = build_snapshot(Path("data"), now="x")
+    by_id = {c["id"]: c for c in snap["crops"]}
+    assert by_id["strawberry"]["field_trial"]["note_ar"] == "الفراولة شتاءً"
+    assert by_id["thyme"]["field_trial"] is not None
+    assert by_id["tomato"]["field_trial"] is None

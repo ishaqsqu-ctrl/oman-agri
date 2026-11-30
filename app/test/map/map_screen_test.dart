@@ -84,6 +84,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('مناسب'), findsWidgets);
     expect(find.text('الحرارة مناسبة طوال الموسم'), findsOneWidget);
+    // The year-round class from the calc engine, with its one-sentence reason.
+    expect(find.byKey(const ValueKey('map-year')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('map-year-class')), matching: find.text('ملائم بشروط')),
+        findsOneWidget);
+    // The fixture soil is pH 8.2, above tomato's 7.5: manageable, so conditional.
+    expect(find.textContaining('زراعة طماطم ملائمة بشروط طوال السنة، لأن قلوية التربة (pH 8.2)'), findsOneWidget);
+    expect(find.byKey(const ValueKey('map-field-trial')), findsNothing);
 
     await tester.tapAt(Offset(map.center.dx, map.center.dy));
     await tester.pumpAndSettle();

@@ -1,6 +1,6 @@
 """Column specs per CSV file. Headers equal DB column names
 (supabase/migrations/20261103000001_core_knowledge.sql, 20261104000003_crop_kc_monthly.sql,
-20261130000006_farms.sql)."""
+20261130000006_farms.sql, 20261130000007_crop_field_trials.sql)."""
 
 STATUSES = ("draft", "reviewed", "published")
 CATEGORIES = ("vegetable", "fruit", "legume", "cereal", "forage", "ornamental", "medicinal_aromatic", "tree")
@@ -50,10 +50,12 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
         ("crop_id", "text", True), ("root_depth_min_m", "num", False), ("root_depth_max_m", "num", False),
         ("depletion_p", "num", False),
     ],
+    # Unfamiliar crops needing Omani field trials (SPEC §4), migration 20261130000007_crop_field_trials.sql.
+    "crop_field_trials.csv": [("crop_id", "text", True), ("note_ar", "text", False), ("note_en", "text", False)],
 }
 
 FILES = ["sources.csv", "governorates.csv", "wilayats.csv", "crops.csv", "crop_requirements.csv", "crop_stages.csv",
-         "crop_kc_monthly.csv", "crop_water_params.csv"]
+         "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv"]
 
 META_SPEC = [
     ("status", "enum:STATUSES", True), ("source_id", "text", True), ("source_page", "text", False),

@@ -961,5 +961,189 @@
         "type": "int"
       }
     }
-  }
+  },
+  "landS1Label": "ملائم جداً",
+  "landS2Label": "ملائم",
+  "landS3Label": "ملائم بشروط",
+  "landNLabel": "غير ملائم",
+  "suitYearTitle": "الملاءمة على مدار السنة",
+  "suitPeriodRange": "من {from} إلى {to}",
+  "@suitPeriodRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "suitPeriodSingle": "في {month}",
+  "@suitPeriodSingle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "suitPeriodJoin": " و",
+  "suitWhyAllYear": "زراعة {crop} ملائمة هنا طوال السنة.",
+  "@suitWhyAllYear": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "suitWhyAllYearBut": "زراعة {crop} ممكنة هنا طوال السنة، لكن {reason}.",
+  "@suitWhyAllYearBut": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "suitWhyMonths": "زراعة {crop} ملائمة {period} فقط، لأن {reason}.",
+  "@suitWhyMonths": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "suitWhyConditional": "زراعة {crop} ملائمة بشروط {period}، لأن {reason}.",
+  "@suitWhyConditional": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "suitWhyNever": "زراعة {crop} غير ملائمة هنا في أي موعد، لأن {reason}.",
+  "@suitWhyNever": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonHeat": "حرارة {month} هنا ({value}°) تتجاوز حد المحصول ({limit}°)",
+  "@reasonHeat": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonCold": "برد {month} هنا ({value}°) أقل مما يتحمله المحصول ({limit}°)",
+  "@reasonCold": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonAltitude": "الارتفاع هنا ({value} م) أعلى من حد المحصول ({limit} م)",
+  "@reasonAltitude": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonSalinity": "ملوحة التربة أو الماء ({value}) تتجاوز ما يتحمله المحصول ({limit}) فينقص الإنتاج",
+  "@reasonSalinity": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonPhHigh": "قلوية التربة (pH {value}) أعلى من حد المحصول ({limit})",
+  "@reasonPhHigh": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonPhLow": "حموضة التربة (pH {value}) أقل من حد المحصول ({limit})",
+  "@reasonPhLow": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonTexture": "قوام التربة هنا ليس من القوام المناسب للمحصول",
+  "reasonChill": "ساعات البرودة في الشتاء هنا ({value}) أقل من حاجة المحصول ({limit})",
+  "@reasonChill": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldTrialBadge": "يحتاج تجربة ميدانية",
+  "fieldTrialNote": "لم تُنشر بعد تجارب عُمانية تثبت نجاح هذا المحصول؛ ابدأ بمساحة صغيرة واستشر مهندس الإرشاد.",
+  "suitUnknownFactors": "لم يدخل في الحكم لعدم توفر بياناته: {factors}",
+  "@suitUnknownFactors": {
+    "placeholders": {
+      "factors": {
+        "type": "String"
+      }
+    }
+  },
+  "factorChill": "ساعات البرودة",
+  "factorSalinity": "الملوحة",
+  "factorPh": "حموضة التربة",
+  "factorTexture": "قوام التربة",
+  "factorAltitude": "الارتفاع",
+  "factorTemperature": "الحرارة",
+  "suitPeriodAllYear": "طوال السنة"
 }

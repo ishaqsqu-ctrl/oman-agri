@@ -222,6 +222,9 @@ class Crop {
     this.requirements,
     this.stages = const [],
     this.kcMonthly = const [],
+    this.fieldTrialNoteAr,
+    this.fieldTrialNoteEn,
+    this.needsFieldTrial = false,
     required this.meta,
   });
 
@@ -238,12 +241,18 @@ class Crop {
 
   /// Sorted by month; may cover only some months.
   final List<CropKcMonth> kcMonthly;
+
+  /// Unfamiliar in Oman: shown with «يحتاج تجربة ميدانية» until Omani field
+  /// trials are published (SPEC §4; data/crop_field_trials.csv).
+  final bool needsFieldTrial;
+  final String? fieldTrialNoteAr, fieldTrialNoteEn;
   final KnowledgeMeta meta;
 
   String localizedName(Locale l) => l.languageCode == 'ar' ? nameAr : nameEn;
 
   factory Crop.fromJson(Map<String, dynamic> j) {
     final req = j['requirements'];
+    final trial = j['field_trial'];
     return Crop(
       id: j['id'] as String,
       nameAr: j['name_ar'] as String? ?? '',
@@ -265,6 +274,9 @@ class Crop {
         for (final m in (j['kc_monthly'] as List? ?? const []))
           CropKcMonth.fromJson(m as Map<String, dynamic>)
       ]..sort((a, b) => a.month.compareTo(b.month)),
+      needsFieldTrial: trial is Map,
+      fieldTrialNoteAr: trial is Map ? trial['note_ar'] as String? : null,
+      fieldTrialNoteEn: trial is Map ? trial['note_en'] as String? : null,
       meta: KnowledgeMeta.fromJson(j),
     );
   }
@@ -285,6 +297,9 @@ class Crop {
         requirements: requirements != null ? requirements() : this.requirements,
         stages: stages ?? this.stages,
         kcMonthly: kcMonthly ?? this.kcMonthly,
+        needsFieldTrial: needsFieldTrial,
+        fieldTrialNoteAr: fieldTrialNoteAr,
+        fieldTrialNoteEn: fieldTrialNoteEn,
         meta: meta,
       );
 }

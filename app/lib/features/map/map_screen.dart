@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:calc_engine/calc_engine.dart' show SuitClass, SuitFactor, SuitabilityResult;
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/core/terrace_header.dart';
@@ -14,6 +15,7 @@ import 'package:oman_agri/features/crops/ui/crop_art.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/features/farm/farm_location.dart';
+import 'package:oman_agri/features/map/crop_suitability.dart';
 import 'package:oman_agri/features/map/land_class.dart';
 import 'package:oman_agri/features/map/map_data.dart';
 export 'package:oman_agri/features/map/map_data.dart';
@@ -344,6 +346,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             _PlaceCard(
             cell: picked,
             suit: pickedSuit,
+            crop: crop,
+            year: crop == null ? null : assessCrop(crop, picked),
             req: req,
             month: _month,
             lang: lang,
@@ -913,6 +917,8 @@ class _PlaceCard extends StatelessWidget {
   const _PlaceCard({
     required this.cell,
     required this.suit,
+    required this.crop,
+    required this.year,
     required this.req,
     required this.month,
     required this.lang,
@@ -923,6 +929,10 @@ class _PlaceCard extends StatelessWidget {
   final Map<String, String> cropNames;
   final EnvCell cell;
   final Suitability? suit;
+  final Crop? crop;
+
+  /// FAO class over all planting months (calc engine), null without data.
+  final SuitabilityResult? year;
   final CropRequirements? req;
   final int month;
   final String lang;
@@ -948,6 +958,10 @@ class _PlaceCard extends StatelessWidget {
         border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (crop != null && year != null) ...[
+          _YearVerdict(crop: crop!, result: year!, lang: lang),
+          const Divider(height: 24),
+        ],
         if (suit != null) ...[
           Row(children: [
             Container(
@@ -1031,6 +1045,78 @@ class _PlaceCard extends StatelessWidget {
           ]),
         ),
     ];
+  }
+}
+
+/// The crop's FAO class here over the whole year, the one-sentence reason,
+/// the field-trial flag and the factors left out for lack of data.
+class _YearVerdict extends StatelessWidget {
+  const _YearVerdict({required this.crop, required this.result, required this.lang});
+  final Crop crop;
+  final SuitabilityResult result;
+  final String lang;
+
+  static Color classColor(SuitClass k, bool dark) => switch (k) {
+        SuitClass.s1 => suitColor(100, dark: dark),
+        SuitClass.s2 => suitColor(65, dark: dark),
+        SuitClass.s3 => suitColor(30, dark: dark),
+        SuitClass.n => suitColor(0, dark: dark),
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final name = crop.localizedName(Localizations.localeOf(context));
+    final strong = result.klass == SuitClass.s1 || result.klass == SuitClass.s2;
+    String factor(SuitFactor f) => switch (f) {
+          SuitFactor.chill => l10n.factorChill,
+          SuitFactor.salinity => l10n.factorSalinity,
+          SuitFactor.ph => l10n.factorPh,
+          SuitFactor.texture => l10n.factorTexture,
+          SuitFactor.altitude => l10n.factorAltitude,
+          SuitFactor.temperature => l10n.factorTemperature,
+        };
+    return Column(key: const ValueKey('map-year'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(l10n.suitYearTitle, style: theme.textTheme.titleSmall),
+      const SizedBox(height: 8),
+      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Container(
+          key: const ValueKey('map-year-class'),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(color: classColor(result.klass, dark), borderRadius: BorderRadius.circular(12)),
+          child: Text(classLabel(l10n, result.klass),
+              style: theme.textTheme.titleMedium?.copyWith(color: strong ? Colors.white : theme.colorScheme.onSurface)),
+        ),
+        if (result.needsFieldTrial)
+          Container(
+            key: const ValueKey('map-field-trial'),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              border: Border.all(color: theme.colorScheme.tertiary),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.science_outlined, size: 18, color: theme.colorScheme.tertiary),
+              const SizedBox(width: 6),
+              Text(l10n.fieldTrialBadge, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.tertiary)),
+            ]),
+          ),
+      ]),
+      const SizedBox(height: 8),
+      Text(explainSuitability(l10n, result, name, lang),
+          key: const ValueKey('map-year-why'), style: theme.textTheme.bodyLarge),
+      if (result.needsFieldTrial) ...[
+        const SizedBox(height: 6),
+        Text(l10n.fieldTrialNote, style: theme.textTheme.bodySmall),
+      ],
+      if (result.unknown.isNotEmpty) ...[
+        const SizedBox(height: 6),
+        Text(l10n.suitUnknownFactors(result.unknown.map(factor).join('، ')),
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+      ],
+    ]);
   }
 }
 

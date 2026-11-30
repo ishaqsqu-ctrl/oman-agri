@@ -218,3 +218,25 @@ def test_settings_are_readable_and_only_admins_change_them(db):
         assert db.execute("update app_settings set value = '4200' where key = 'feddan_m2'").rowcount == 0
     with as_role(db, "authenticated", ADMIN):
         assert db.execute("update app_settings set value = '4200' where key = 'feddan_m2'").rowcount == 1
+
+
+def test_field_trial_flags_follow_the_review_rule(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('project_spec', 'Spec', 'Project', 'other')")
+    db.execute(
+        "insert into crops(id, name_ar, name_en, categories, source_id) values "
+        "('strawberry', 'فراولة', 'Strawberry', '{fruit}', 'project_spec')"
+    )
+    db.execute("insert into crop_field_trials(crop_id, note_ar, source_id) values ('strawberry', 'شتاءً', 'project_spec')")
+    with as_role(db, "anon"):
+        assert db.execute("select count(*) from crop_field_trials").fetchone()[0] == 0  # draft
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into crop_field_trials(crop_id, source_id) values ('strawberry', 'project_spec')")
+    db.execute("savepoint s")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        db.execute("update crop_field_trials set status = 'published'")
+    db.execute("rollback to savepoint s")
+    db.execute("update crop_field_trials set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
+    with as_role(db, "anon"):
+        assert db.execute("select note_ar from crop_field_trials").fetchone()[0] == 'شتاءً'

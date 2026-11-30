@@ -1734,4 +1734,129 @@ class AppLocalizationsEn extends AppLocalizations {
   String authPasswordHelp(int min) {
     return 'At least $min characters';
   }
+
+  @override
+  String get landS1Label => 'Highly suitable';
+
+  @override
+  String get landS2Label => 'Suitable';
+
+  @override
+  String get landS3Label => 'Suitable with conditions';
+
+  @override
+  String get landNLabel => 'Not suitable';
+
+  @override
+  String get suitYearTitle => 'Suitability through the year';
+
+  @override
+  String suitPeriodRange(String from, String to) {
+    return 'from $from to $to';
+  }
+
+  @override
+  String suitPeriodSingle(String month) {
+    return 'in $month';
+  }
+
+  @override
+  String get suitPeriodJoin => ' and ';
+
+  @override
+  String suitWhyAllYear(String crop) {
+    return '$crop suits this place all year.';
+  }
+
+  @override
+  String suitWhyAllYearBut(String crop, String reason) {
+    return '$crop can be grown here all year, but $reason.';
+  }
+
+  @override
+  String suitWhyMonths(String crop, String period, String reason) {
+    return '$crop suits this place $period only, because $reason.';
+  }
+
+  @override
+  String suitWhyConditional(String crop, String period, String reason) {
+    return '$crop suits this place with conditions $period, because $reason.';
+  }
+
+  @override
+  String suitWhyNever(String crop, String reason) {
+    return '$crop does not suit this place at any time, because $reason.';
+  }
+
+  @override
+  String reasonHeat(String month, String value, String limit) {
+    return 'the heat of $month here ($value°) passes the crop\'s limit ($limit°)';
+  }
+
+  @override
+  String reasonCold(String month, String value, String limit) {
+    return 'the cold of $month here ($value°) is below what the crop tolerates ($limit°)';
+  }
+
+  @override
+  String reasonAltitude(String value, String limit) {
+    return 'the altitude here ($value m) is above the crop\'s limit ($limit m)';
+  }
+
+  @override
+  String reasonSalinity(String value, String limit) {
+    return 'soil or water salinity ($value) passes what the crop tolerates ($limit), so yield drops';
+  }
+
+  @override
+  String reasonPhHigh(String value, String limit) {
+    return 'the soil is too alkaline (pH $value, limit $limit)';
+  }
+
+  @override
+  String reasonPhLow(String value, String limit) {
+    return 'the soil is too acid (pH $value, limit $limit)';
+  }
+
+  @override
+  String get reasonTexture =>
+      'the soil texture here is not one the crop is listed for';
+
+  @override
+  String reasonChill(String value, String limit) {
+    return 'winter chill here ($value hours) is below the crop\'s need ($limit)';
+  }
+
+  @override
+  String get fieldTrialBadge => 'Needs a field trial';
+
+  @override
+  String get fieldTrialNote =>
+      'No Omani trials proving this crop have been published yet; start small and ask an extension engineer.';
+
+  @override
+  String suitUnknownFactors(String factors) {
+    return 'Not judged for lack of data: $factors';
+  }
+
+  @override
+  String get factorChill => 'winter chill';
+
+  @override
+  String get factorSalinity => 'salinity';
+
+  @override
+  String get factorPh => 'soil pH';
+
+  @override
+  String get factorTexture => 'soil texture';
+
+  @override
+  String get factorAltitude => 'altitude';
+
+  @override
+  String get factorTemperature => 'temperature';
+
+  @override
+  String get suitPeriodAllYear => 'all year';
 }

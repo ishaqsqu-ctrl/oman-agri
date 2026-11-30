@@ -1717,4 +1717,128 @@ class AppLocalizationsAr extends AppLocalizations {
   String authPasswordHelp(int min) {
     return '$min أحرف على الأقل';
   }
+
+  @override
+  String get landS1Label => 'ملائم جداً';
+
+  @override
+  String get landS2Label => 'ملائم';
+
+  @override
+  String get landS3Label => 'ملائم بشروط';
+
+  @override
+  String get landNLabel => 'غير ملائم';
+
+  @override
+  String get suitYearTitle => 'الملاءمة على مدار السنة';
+
+  @override
+  String suitPeriodRange(String from, String to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String suitPeriodSingle(String month) {
+    return 'في $month';
+  }
+
+  @override
+  String get suitPeriodJoin => ' و';
+
+  @override
+  String suitWhyAllYear(String crop) {
+    return 'زراعة $crop ملائمة هنا طوال السنة.';
+  }
+
+  @override
+  String suitWhyAllYearBut(String crop, String reason) {
+    return 'زراعة $crop ممكنة هنا طوال السنة، لكن $reason.';
+  }
+
+  @override
+  String suitWhyMonths(String crop, String period, String reason) {
+    return 'زراعة $crop ملائمة $period فقط، لأن $reason.';
+  }
+
+  @override
+  String suitWhyConditional(String crop, String period, String reason) {
+    return 'زراعة $crop ملائمة بشروط $period، لأن $reason.';
+  }
+
+  @override
+  String suitWhyNever(String crop, String reason) {
+    return 'زراعة $crop غير ملائمة هنا في أي موعد، لأن $reason.';
+  }
+
+  @override
+  String reasonHeat(String month, String value, String limit) {
+    return 'حرارة $month هنا ($value°) تتجاوز حد المحصول ($limit°)';
+  }
+
+  @override
+  String reasonCold(String month, String value, String limit) {
+    return 'برد $month هنا ($value°) أقل مما يتحمله المحصول ($limit°)';
+  }
+
+  @override
+  String reasonAltitude(String value, String limit) {
+    return 'الارتفاع هنا ($value م) أعلى من حد المحصول ($limit م)';
+  }
+
+  @override
+  String reasonSalinity(String value, String limit) {
+    return 'ملوحة التربة أو الماء ($value) تتجاوز ما يتحمله المحصول ($limit) فينقص الإنتاج';
+  }
+
+  @override
+  String reasonPhHigh(String value, String limit) {
+    return 'قلوية التربة (pH $value) أعلى من حد المحصول ($limit)';
+  }
+
+  @override
+  String reasonPhLow(String value, String limit) {
+    return 'حموضة التربة (pH $value) أقل من حد المحصول ($limit)';
+  }
+
+  @override
+  String get reasonTexture => 'قوام التربة هنا ليس من القوام المناسب للمحصول';
+
+  @override
+  String reasonChill(String value, String limit) {
+    return 'ساعات البرودة في الشتاء هنا ($value) أقل من حاجة المحصول ($limit)';
+  }
+
+  @override
+  String get fieldTrialBadge => 'يحتاج تجربة ميدانية';
+
+  @override
+  String get fieldTrialNote =>
+      'لم تُنشر بعد تجارب عُمانية تثبت نجاح هذا المحصول؛ ابدأ بمساحة صغيرة واستشر مهندس الإرشاد.';
+
+  @override
+  String suitUnknownFactors(String factors) {
+    return 'لم يدخل في الحكم لعدم توفر بياناته: $factors';
+  }
+
+  @override
+  String get factorChill => 'ساعات البرودة';
+
+  @override
+  String get factorSalinity => 'الملوحة';
+
+  @override
+  String get factorPh => 'حموضة التربة';
+
+  @override
+  String get factorTexture => 'قوام التربة';
+
+  @override
+  String get factorAltitude => 'الارتفاع';
+
+  @override
+  String get factorTemperature => 'الحرارة';
+
+  @override
+  String get suitPeriodAllYear => 'طوال السنة';
 }
