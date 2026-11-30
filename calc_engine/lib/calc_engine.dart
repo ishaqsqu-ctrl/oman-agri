@@ -7,3 +7,4 @@ library;
 export 'src/et0.dart';
 export 'src/trace.dart';
 export 'src/units.dart';
+export 'src/water.dart';
