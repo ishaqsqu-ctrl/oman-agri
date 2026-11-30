@@ -61,6 +61,17 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           section(
+            title: l10n.designTitle,
+            child: ListTile(
+              key: const ValueKey('settings-design'),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+              leading: const Icon(Icons.palette_outlined),
+              title: Text(l10n.designEntry),
+              trailing: Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded),
+              onTap: () => context.push('/design'),
+            ),
+          ),
+          section(
             title: l10n.admin,
             child: ListTile(
               key: const ValueKey('settings-admin'),

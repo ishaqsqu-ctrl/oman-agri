@@ -1464,4 +1464,177 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeShortcutCalendar => 'التقويم والدرور';
+
+  @override
+  String get designTitle => 'نظام التصميم';
+
+  @override
+  String get designSubtitle =>
+      'كل عناصر الواجهة في صفحة واحدة للمراجعة: الألوان والخطوط والأزرار والبطاقات، نهاراً وليلاً.';
+
+  @override
+  String get designEntry => 'نظام التصميم (للمراجعة)';
+
+  @override
+  String get designDay => 'نهاري';
+
+  @override
+  String get designNight => 'ليلي';
+
+  @override
+  String get designColors => 'الألوان';
+
+  @override
+  String get designType => 'الخطوط';
+
+  @override
+  String get designButtons => 'الأزرار';
+
+  @override
+  String get designControls => 'أدوات الاختيار';
+
+  @override
+  String get designInputs => 'حقول الإدخال';
+
+  @override
+  String get designCards => 'البطاقات';
+
+  @override
+  String designContrast(String ratio) {
+    return 'التباين $ratio:1 على الخلفية';
+  }
+
+  @override
+  String get colorPalm => 'أخضر النخيل';
+
+  @override
+  String get colorPalmRole => 'اللون الرئيسي: الأزرار والعناوين المهمة';
+
+  @override
+  String get colorSand => 'بيج رملي';
+
+  @override
+  String get colorSandRole => 'خلفية الصفحات';
+
+  @override
+  String get colorFalaj => 'تركواز الأفلاج';
+
+  @override
+  String get colorFalajRole => 'كل ما يخص الري: نصوص وروابط';
+
+  @override
+  String get colorFalajGraphic => 'تركواز الأفلاج الفاتح';
+
+  @override
+  String get colorFalajGraphicRole => 'للأيقونات والرسوم البيانية فقط، لا للنص';
+
+  @override
+  String get colorRed => 'أحمر هادئ';
+
+  @override
+  String get colorRedRole => 'التحذيرات والأخطاء';
+
+  @override
+  String get colorSarooj => 'لون الصاروج';
+
+  @override
+  String get colorSaroojRole => 'الحرارة والتنبيهات الموسمية';
+
+  @override
+  String get colorInk => 'لون النص';
+
+  @override
+  String get colorInkRole => 'النص الأساسي';
+
+  @override
+  String get colorMuted => 'النص الثانوي';
+
+  @override
+  String get colorMutedRole => 'المصادر والتواريخ والملاحظات';
+
+  @override
+  String get designSampleScreenTitle => 'مزرعتي';
+
+  @override
+  String get designSampleSection => 'مهام اليوم';
+
+  @override
+  String get designSampleCardTitle => 'ري النخيل';
+
+  @override
+  String get designSampleBody =>
+      'مثال توضيحي: شغّل التنقيط 45 دقيقة صباحاً، ثم أعد الري بعد يومين.';
+
+  @override
+  String get designSampleButton => 'تم الري';
+
+  @override
+  String get designSampleSecondary => 'المصدر: الفاو، النشرة 56 · تقديري';
+
+  @override
+  String get designDoneWatering => 'تم الري';
+
+  @override
+  String get designSecondaryAction => 'صوّر النبات';
+
+  @override
+  String get designHowCalculated => 'كيف حُسبت؟';
+
+  @override
+  String get designCancel => 'إلغاء';
+
+  @override
+  String get designDisabled => 'غير متاح';
+
+  @override
+  String get designSaved => 'تم الحفظ';
+
+  @override
+  String get designChipVegetables => 'خضروات';
+
+  @override
+  String get designChipFruit => 'فواكه';
+
+  @override
+  String get designChipForage => 'أعلاف';
+
+  @override
+  String get designDrip => 'تنقيط';
+
+  @override
+  String get designFlood => 'غمر';
+
+  @override
+  String get designQuietHours => 'أوقات الهدوء للإشعارات';
+
+  @override
+  String get designDontKnow => 'لا أعرف';
+
+  @override
+  String get designAreaLabel => 'مساحة القطعة (م²)';
+
+  @override
+  String get designAreaHint => 'مثال: 2500';
+
+  @override
+  String get designAreaError => 'أدخل رقماً أكبر من صفر';
+
+  @override
+  String get designWaterTitle => 'ري اليوم';
+
+  @override
+  String get designWaterBody => 'مثال توضيحي لبطاقة الري.';
+
+  @override
+  String get designWarnTitle => 'تحذير من الأرصاد';
+
+  @override
+  String get designWarnBody => 'مثال توضيحي: رياح نشطة غداً، أجّل الرش.';
+
+  @override
+  String get designHeatTitle => 'موجة حر';
+
+  @override
+  String get designHeatBody =>
+      'مثال توضيحي: ارتفاع الحرارة يزيد حاجة النبات للماء.';
 }

@@ -9,6 +9,7 @@ import 'package:oman_agri/features/crops/ui/crop_detail_screen.dart';
 import 'package:oman_agri/features/crops/ui/crops_list_screen.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart';
 import 'package:oman_agri/features/map/map_screen.dart';
+import 'package:oman_agri/features/settings/design_showcase_screen.dart';
 import 'package:oman_agri/features/settings/settings_screen.dart';
 import 'package:oman_agri/features/store/store_repository.dart';
 import 'package:oman_agri/features/store/store_screens.dart';
@@ -51,6 +52,11 @@ GoRouter buildRouter() => GoRouter(
           path: '/calendar',
           parentNavigatorKey: _rootKey,
           pageBuilder: (c, s) => fadeScalePage(s, const Scaffold(body: CalendarScreen())),
+        ),
+        GoRoute(
+          path: '/design',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => const DesignShowcaseScreen(),
         ),
         GoRoute(
           path: '/settings',

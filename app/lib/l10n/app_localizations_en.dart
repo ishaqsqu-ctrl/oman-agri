@@ -1478,4 +1478,178 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeShortcutCalendar => 'Calendar and durur';
+
+  @override
+  String get designTitle => 'Design system';
+
+  @override
+  String get designSubtitle =>
+      'Every interface element on one page for review: colours, type, buttons and cards, in day and night mode.';
+
+  @override
+  String get designEntry => 'Design system (for review)';
+
+  @override
+  String get designDay => 'Day';
+
+  @override
+  String get designNight => 'Night';
+
+  @override
+  String get designColors => 'Colours';
+
+  @override
+  String get designType => 'Type';
+
+  @override
+  String get designButtons => 'Buttons';
+
+  @override
+  String get designControls => 'Selection controls';
+
+  @override
+  String get designInputs => 'Input fields';
+
+  @override
+  String get designCards => 'Cards';
+
+  @override
+  String designContrast(String ratio) {
+    return 'contrast $ratio:1 on the page';
+  }
+
+  @override
+  String get colorPalm => 'Palm green';
+
+  @override
+  String get colorPalmRole => 'Main colour: buttons and key headings';
+
+  @override
+  String get colorSand => 'Sand beige';
+
+  @override
+  String get colorSandRole => 'Page background';
+
+  @override
+  String get colorFalaj => 'Falaj turquoise';
+
+  @override
+  String get colorFalajRole => 'Everything about irrigation: text and links';
+
+  @override
+  String get colorFalajGraphic => 'Light falaj turquoise';
+
+  @override
+  String get colorFalajGraphicRole => 'Icons and charts only, never text';
+
+  @override
+  String get colorRed => 'Calm red';
+
+  @override
+  String get colorRedRole => 'Warnings and errors';
+
+  @override
+  String get colorSarooj => 'Sarooj';
+
+  @override
+  String get colorSaroojRole => 'Heat and seasonal notices';
+
+  @override
+  String get colorInk => 'Text';
+
+  @override
+  String get colorInkRole => 'Main text';
+
+  @override
+  String get colorMuted => 'Secondary text';
+
+  @override
+  String get colorMutedRole => 'Sources, dates and notes';
+
+  @override
+  String get designSampleScreenTitle => 'My farm';
+
+  @override
+  String get designSampleSection => 'Today\'s tasks';
+
+  @override
+  String get designSampleCardTitle => 'Watering the palms';
+
+  @override
+  String get designSampleBody =>
+      'Example only: run the drip 45 minutes in the morning, then water again in two days.';
+
+  @override
+  String get designSampleButton => 'Watered';
+
+  @override
+  String get designSampleSecondary => 'Source: FAO Paper 56 · estimated';
+
+  @override
+  String get designDoneWatering => 'Watered';
+
+  @override
+  String get designSecondaryAction => 'Photograph the plant';
+
+  @override
+  String get designHowCalculated => 'How was this calculated?';
+
+  @override
+  String get designCancel => 'Cancel';
+
+  @override
+  String get designDisabled => 'Unavailable';
+
+  @override
+  String get designSaved => 'Saved';
+
+  @override
+  String get designChipVegetables => 'Vegetables';
+
+  @override
+  String get designChipFruit => 'Fruit';
+
+  @override
+  String get designChipForage => 'Forage';
+
+  @override
+  String get designDrip => 'Drip';
+
+  @override
+  String get designFlood => 'Flood';
+
+  @override
+  String get designQuietHours => 'Quiet hours for notifications';
+
+  @override
+  String get designDontKnow => 'I don\'t know';
+
+  @override
+  String get designAreaLabel => 'Plot area (m²)';
+
+  @override
+  String get designAreaHint => 'e.g. 2500';
+
+  @override
+  String get designAreaError => 'Enter a number above zero';
+
+  @override
+  String get designWaterTitle => 'Today\'s watering';
+
+  @override
+  String get designWaterBody => 'Example of a watering card.';
+
+  @override
+  String get designWarnTitle => 'Weather warning';
+
+  @override
+  String get designWarnBody =>
+      'Example only: strong wind tomorrow, postpone spraying.';
+
+  @override
+  String get designHeatTitle => 'Heat wave';
+
+  @override
+  String get designHeatBody =>
+      'Example only: higher heat raises the plant\'s water need.';
 }

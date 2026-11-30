@@ -2617,6 +2617,342 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التقويم والدرور'**
   String get homeShortcutCalendar;
+
+  /// No description provided for @designTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظام التصميم'**
+  String get designTitle;
+
+  /// No description provided for @designSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل عناصر الواجهة في صفحة واحدة للمراجعة: الألوان والخطوط والأزرار والبطاقات، نهاراً وليلاً.'**
+  String get designSubtitle;
+
+  /// No description provided for @designEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظام التصميم (للمراجعة)'**
+  String get designEntry;
+
+  /// No description provided for @designDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'نهاري'**
+  String get designDay;
+
+  /// No description provided for @designNight.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليلي'**
+  String get designNight;
+
+  /// No description provided for @designColors.
+  ///
+  /// In ar, this message translates to:
+  /// **'الألوان'**
+  String get designColors;
+
+  /// No description provided for @designType.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوط'**
+  String get designType;
+
+  /// No description provided for @designButtons.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأزرار'**
+  String get designButtons;
+
+  /// No description provided for @designControls.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوات الاختيار'**
+  String get designControls;
+
+  /// No description provided for @designInputs.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقول الإدخال'**
+  String get designInputs;
+
+  /// No description provided for @designCards.
+  ///
+  /// In ar, this message translates to:
+  /// **'البطاقات'**
+  String get designCards;
+
+  /// No description provided for @designContrast.
+  ///
+  /// In ar, this message translates to:
+  /// **'التباين {ratio}:1 على الخلفية'**
+  String designContrast(String ratio);
+
+  /// No description provided for @colorPalm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخضر النخيل'**
+  String get colorPalm;
+
+  /// No description provided for @colorPalmRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللون الرئيسي: الأزرار والعناوين المهمة'**
+  String get colorPalmRole;
+
+  /// No description provided for @colorSand.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيج رملي'**
+  String get colorSand;
+
+  /// No description provided for @colorSandRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلفية الصفحات'**
+  String get colorSandRole;
+
+  /// No description provided for @colorFalaj.
+  ///
+  /// In ar, this message translates to:
+  /// **'تركواز الأفلاج'**
+  String get colorFalaj;
+
+  /// No description provided for @colorFalajRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل ما يخص الري: نصوص وروابط'**
+  String get colorFalajRole;
+
+  /// No description provided for @colorFalajGraphic.
+  ///
+  /// In ar, this message translates to:
+  /// **'تركواز الأفلاج الفاتح'**
+  String get colorFalajGraphic;
+
+  /// No description provided for @colorFalajGraphicRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'للأيقونات والرسوم البيانية فقط، لا للنص'**
+  String get colorFalajGraphicRole;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحمر هادئ'**
+  String get colorRed;
+
+  /// No description provided for @colorRedRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحذيرات والأخطاء'**
+  String get colorRedRole;
+
+  /// No description provided for @colorSarooj.
+  ///
+  /// In ar, this message translates to:
+  /// **'لون الصاروج'**
+  String get colorSarooj;
+
+  /// No description provided for @colorSaroojRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحرارة والتنبيهات الموسمية'**
+  String get colorSaroojRole;
+
+  /// No description provided for @colorInk.
+  ///
+  /// In ar, this message translates to:
+  /// **'لون النص'**
+  String get colorInk;
+
+  /// No description provided for @colorInkRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص الأساسي'**
+  String get colorInkRole;
+
+  /// No description provided for @colorMuted.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص الثانوي'**
+  String get colorMuted;
+
+  /// No description provided for @colorMutedRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر والتواريخ والملاحظات'**
+  String get colorMutedRole;
+
+  /// No description provided for @designSampleScreenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزرعتي'**
+  String get designSampleScreenTitle;
+
+  /// No description provided for @designSampleSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام اليوم'**
+  String get designSampleSection;
+
+  /// No description provided for @designSampleCardTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ري النخيل'**
+  String get designSampleCardTitle;
+
+  /// No description provided for @designSampleBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال توضيحي: شغّل التنقيط 45 دقيقة صباحاً، ثم أعد الري بعد يومين.'**
+  String get designSampleBody;
+
+  /// No description provided for @designSampleButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الري'**
+  String get designSampleButton;
+
+  /// No description provided for @designSampleSecondary.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: الفاو، النشرة 56 · تقديري'**
+  String get designSampleSecondary;
+
+  /// No description provided for @designDoneWatering.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الري'**
+  String get designDoneWatering;
+
+  /// No description provided for @designSecondaryAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر النبات'**
+  String get designSecondaryAction;
+
+  /// No description provided for @designHowCalculated.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف حُسبت؟'**
+  String get designHowCalculated;
+
+  /// No description provided for @designCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get designCancel;
+
+  /// No description provided for @designDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متاح'**
+  String get designDisabled;
+
+  /// No description provided for @designSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get designSaved;
+
+  /// No description provided for @designChipVegetables.
+  ///
+  /// In ar, this message translates to:
+  /// **'خضروات'**
+  String get designChipVegetables;
+
+  /// No description provided for @designChipFruit.
+  ///
+  /// In ar, this message translates to:
+  /// **'فواكه'**
+  String get designChipFruit;
+
+  /// No description provided for @designChipForage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعلاف'**
+  String get designChipForage;
+
+  /// No description provided for @designDrip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنقيط'**
+  String get designDrip;
+
+  /// No description provided for @designFlood.
+  ///
+  /// In ar, this message translates to:
+  /// **'غمر'**
+  String get designFlood;
+
+  /// No description provided for @designQuietHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقات الهدوء للإشعارات'**
+  String get designQuietHours;
+
+  /// No description provided for @designDontKnow.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أعرف'**
+  String get designDontKnow;
+
+  /// No description provided for @designAreaLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساحة القطعة (م²)'**
+  String get designAreaLabel;
+
+  /// No description provided for @designAreaHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: 2500'**
+  String get designAreaHint;
+
+  /// No description provided for @designAreaError.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رقماً أكبر من صفر'**
+  String get designAreaError;
+
+  /// No description provided for @designWaterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ري اليوم'**
+  String get designWaterTitle;
+
+  /// No description provided for @designWaterBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال توضيحي لبطاقة الري.'**
+  String get designWaterBody;
+
+  /// No description provided for @designWarnTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحذير من الأرصاد'**
+  String get designWarnTitle;
+
+  /// No description provided for @designWarnBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال توضيحي: رياح نشطة غداً، أجّل الرش.'**
+  String get designWarnBody;
+
+  /// No description provided for @designHeatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موجة حر'**
+  String get designHeatTitle;
+
+  /// No description provided for @designHeatBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال توضيحي: ارتفاع الحرارة يزيد حاجة النبات للماء.'**
+  String get designHeatBody;
 }
 
 class _AppLocalizationsDelegate
