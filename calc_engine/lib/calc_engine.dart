@@ -4,4 +4,6 @@
 /// here, with tests, and never in the interface or by the AI advisor.
 library;
 
+export 'src/et0.dart';
+export 'src/trace.dart';
 export 'src/units.dart';
