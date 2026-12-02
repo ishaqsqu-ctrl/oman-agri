@@ -58,7 +58,7 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: Text(account?.email != null
                   ? l10n.accountEntrySignedIn(account!.email!)
                   : l10n.accountEntrySignedOut),
-              trailing: Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded),
+              trailing: Icon(Icons.chevron_right_rounded /* mirrors itself in RTL */),
               onTap: () => context.push('/account'),
             ),
           ),
@@ -85,7 +85,7 @@ class SettingsScreen extends ConsumerWidget {
               contentPadding: const EdgeInsets.symmetric(horizontal: 8),
               leading: const Icon(Icons.palette_outlined),
               title: Text(l10n.designEntry),
-              trailing: Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded),
+              trailing: Icon(Icons.chevron_right_rounded /* mirrors itself in RTL */),
               onTap: () => context.push('/design'),
             ),
           ),
@@ -96,7 +96,7 @@ class SettingsScreen extends ConsumerWidget {
               contentPadding: const EdgeInsets.symmetric(horizontal: 8),
               leading: const Icon(Icons.admin_panel_settings_outlined),
               title: Text(l10n.admin),
-              trailing: Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded),
+              trailing: Icon(Icons.chevron_right_rounded /* mirrors itself in RTL */),
               onTap: () => context.push('/admin'),
             ),
           ),

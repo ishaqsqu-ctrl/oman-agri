@@ -4033,6 +4033,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف.'**
   String get rDenied;
+
+  /// No description provided for @unitM2.
+  ///
+  /// In ar, this message translates to:
+  /// **'م²'**
+  String get unitM2;
+
+  /// No description provided for @listSep.
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get listSep;
+
+  /// No description provided for @jForecastNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُسب من توقعات طقس اليوم لموقع مزرعتك.'**
+  String get jForecastNote;
 }
 
 class _AppLocalizationsDelegate

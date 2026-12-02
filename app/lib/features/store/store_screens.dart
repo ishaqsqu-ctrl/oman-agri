@@ -199,7 +199,7 @@ class _ShopCard extends StatelessWidget {
                     ]),
                 ]),
               ),
-              Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              Icon(Icons.chevron_right_rounded /* mirrors itself in RTL */,
                   color: theme.colorScheme.outline),
             ]),
           ),

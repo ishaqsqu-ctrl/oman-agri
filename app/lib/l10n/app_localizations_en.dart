@@ -2302,4 +2302,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rDenied =>
       'Notifications are not allowed. Turn them on in the phone settings.';
+
+  @override
+  String get unitM2 => 'm²';
+
+  @override
+  String get listSep => ', ';
+
+  @override
+  String get jForecastNote => 'Computed from today\'s forecast at your farm.';
 }

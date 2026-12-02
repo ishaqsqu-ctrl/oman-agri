@@ -1082,7 +1082,7 @@ class _YearVerdict extends StatelessWidget {
       ],
       if (result.unknown.isNotEmpty) ...[
         const SizedBox(height: 6),
-        Text(l10n.suitUnknownFactors(result.unknown.map(factor).join('، ')),
+        Text(l10n.suitUnknownFactors(result.unknown.map(factor).join(l10n.listSep)),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
       ],
     ]);

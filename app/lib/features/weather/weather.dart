@@ -280,9 +280,11 @@ class WeatherService {
     final cached = WeatherReport.tryParse(store.read(k));
     final now = _now();
     if (cached != null && now.difference(cached.fetchedAt) < fresh) return cached;
+    // Only the 0.05° cell (about 5 km) leaves the phone, not the farm's exact point.
+    final (qLat, qLon) = ((lat * 20).round() / 20, (lon * 20).round() / 20);
     for (final s in sources) {
       try {
-        final r = await s.forecast(lat: lat, lon: lon);
+        final r = await s.forecast(lat: qLat, lon: qLon);
         await store.write(k, r.toJson());
         return r;
       } on WeatherUnavailable {
@@ -329,3 +331,7 @@ final farmWeatherProvider = FutureProvider<WeatherReport?>((ref) async {
   if (loc == null) return null;
   return ref.watch(weatherServiceProvider).forecast(lat: loc.lat, lon: loc.lon);
 });
+
+/// The forecast at any point (the add-farm journey, before the farm exists).
+final pointWeatherProvider = FutureProvider.family<WeatherReport?, (double, double)>(
+    (ref, p) => ref.watch(weatherServiceProvider).forecast(lat: p.$1, lon: p.$2));

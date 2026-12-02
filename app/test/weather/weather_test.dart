@@ -29,6 +29,7 @@ class _MemStore implements WeatherStore {
 
 class _Fixed implements WeatherSource {
   _Fixed(this.origin, this.result);
+  double? askedLat, askedLon;
   @override
   final WeatherOrigin origin;
   final WeatherReport? result;
@@ -36,6 +37,8 @@ class _Fixed implements WeatherSource {
   @override
   Future<WeatherReport> forecast({required double lat, required double lon}) async {
     calls++;
+    askedLat = lat;
+    askedLon = lon;
     if (result == null) throw const WeatherUnavailable('down');
     return result!;
   }
@@ -95,6 +98,9 @@ void main() {
       final r = await s.forecast(lat: 24.35, lon: 56.7);
       expect(r!.origin, WeatherOrigin.openMeteo);
       expect(open.calls, 1);
+      final exact = _Fixed(WeatherOrigin.openMeteo, _report());
+      await WeatherService(sources: [exact], store: _MemStore()).forecast(lat: 24.3712, lon: 56.7268);
+      expect((exact.askedLat, exact.askedLon), (24.35, 56.75)); // only the 5 km cell leaves the phone
     });
 
     test('a fresh forecast is reused; offline, the last one serves for up to 7 days', () async {

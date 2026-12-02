@@ -21,6 +21,7 @@ import 'package:oman_agri/features/map/crop_suitability.dart';
 import 'package:oman_agri/features/map/map_data.dart';
 import 'package:oman_agri/features/map/map_labels.dart';
 import 'package:oman_agri/features/map/suitability.dart';
+import 'package:oman_agri/features/weather/weather.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 /// The add-farm journey (SPEC §3, PLAN 1.5): place → plot → crop →
@@ -422,7 +423,7 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
               controller: _areaText,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9٠-٩.,]'))],
-              decoration: InputDecoration(labelText: l.jAreaM2, suffixText: 'م²'),
+              decoration: InputDecoration(labelText: l.jAreaM2, suffixText: l.unitM2),
               onChanged: (_) => setState(() {}),
             ),
             const Spacer(),
@@ -694,11 +695,12 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
     final crops = ref.watch(knowledgeProvider).asData?.value.crops ?? const <Crop>[];
     final crop = crops.where((c) => c.id == _cropId).firstOrNull;
     final cell = _cell;
+    final weather = ref.watch(pointWeatherProvider((_point!.lat, _point!.lon))).asData?.value;
     final today = ref.read(todayProvider);
     final farm = _record(l);
     final first = crop == null || cell == null
         ? null
-        : firstIrrigation(farm: farm, crop: crop, cell: cell, today: today);
+        : firstIrrigation(farm: farm, crop: crop, cell: cell, today: today, weather: weather);
     final fmt = NumberFormat.decimalPattern('en');
     String conf(Confidence c) => switch (c) {
       Confidence.estimate => l.confEstimate,
@@ -746,7 +748,7 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
                       if (first.result.splitInTwo) _note(theme, l.jSplit),
                       const SizedBox(height: 6),
                       Text(l.jConfidence(conf(first.result.confidence)), style: theme.textTheme.labelLarge),
-                      _note(theme, l.jEstimateNote),
+                      _note(theme, weather?.on(today) != null ? l.jForecastNote : l.jEstimateNote),
                       ExpansionTile(
                         key: const ValueKey('j-how'),
                         tilePadding: EdgeInsets.zero,

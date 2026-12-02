@@ -2275,4 +2275,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rDenied => 'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف.';
+
+  @override
+  String get unitM2 => 'م²';
+
+  @override
+  String get listSep => '، ';
+
+  @override
+  String get jForecastNote => 'حُسب من توقعات طقس اليوم لموقع مزرعتك.';
 }

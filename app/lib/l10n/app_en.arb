@@ -669,5 +669,8 @@
   "rQuietTo": "Quiet until",
   "rMoved": "That time is in quiet hours; the reminder will arrive at {time}.",
   "rWebNote": "Reminders work in the phone app, not in the browser.",
-  "rDenied": "Notifications are not allowed. Turn them on in the phone settings."
+  "rDenied": "Notifications are not allowed. Turn them on in the phone settings.",
+  "unitM2": "m²",
+  "listSep": ", ",
+  "jForecastNote": "Computed from today's forecast at your farm."
 }
