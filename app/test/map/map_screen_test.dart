@@ -76,14 +76,17 @@ Future<void> _pump(WidgetTester tester, {List<Crop>? crops}) async {
 }
 
 void main() {
-  testWidgets('tapping a place shows its score, reason and environment', (tester) async {
+  testWidgets('tapping a place shows its class, reason and environment', (tester) async {
     await _pump(tester);
     final map = tester.getRect(find.byKey(const ValueKey('map-canvas')));
     // Left cell (ideal), middle cell (too hot in Nov: tmax 39 > 35), right cell (3000 m).
     await tester.tapAt(Offset(map.left + map.width / 6, map.center.dy));
     await tester.pumpAndSettle();
-    expect(find.text('مناسب'), findsWidgets);
-    expect(find.text('الحرارة مناسبة طوال الموسم'), findsOneWidget);
+    // Planting this month: the engine's class and the factor that sets it.
+    expect(find.text('الزراعة في نوفمبر'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('map-month-class')), matching: find.text('ملائم بشروط')),
+        findsOneWidget);
+    expect(find.text('قلوية التربة (pH 8.2) أعلى من حد المحصول (7.5)'), findsOneWidget);
     // The year-round class from the calc engine, with its one-sentence reason.
     expect(find.byKey(const ValueKey('map-year')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const ValueKey('map-year-class')), matching: find.text('ملائم بشروط')),
@@ -94,11 +97,13 @@ void main() {
 
     await tester.tapAt(Offset(map.center.dx, map.center.dy));
     await tester.pumpAndSettle();
-    expect(find.textContaining('حار جداً في نوفمبر'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('map-month-class')), matching: find.text('غير ملائم')),
+        findsOneWidget);
+    expect(find.text('حرارة نوفمبر هنا (39°) تتجاوز حد المحصول (35°)'), findsOneWidget);
 
     await tester.tapAt(Offset(map.right - map.width / 6, map.center.dy));
     await tester.pumpAndSettle();
-    expect(find.text('الارتفاع 3000 م أعلى من حد المحصول'), findsOneWidget);
+    expect(find.text('الارتفاع هنا (3000 م) أعلى من حد المحصول (2400 م)'), findsOneWidget);
     expect(find.textContaining('تقدير بالنموذج'), findsOneWidget);
   });
 

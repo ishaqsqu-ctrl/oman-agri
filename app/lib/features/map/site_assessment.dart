@@ -143,7 +143,7 @@ SiteAssessment assessSite({
       final r = c.requirements;
       if (r == null) continue;
       final s = suitabilityOf(r, cell, plantMonth: month);
-      if (s != null && s.score >= 80) scored.add((c.id, s.score));
+      if (s != null && s.klass == SuitClass.s1) scored.add((c.id, 0));
     }
     scored.sort((a, b) => b.$2.compareTo(a.$2));
     if (scored.isNotEmpty) {

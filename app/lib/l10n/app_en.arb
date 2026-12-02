@@ -224,14 +224,6 @@
   "mapTapHint": "Tap anywhere on the map to see details.",
   "mapModelNote": "Model estimate from monthly temperature and altitude only; soil, salinity and water are not included yet.",
   "mapNoRequirements": "This crop has no documented temperature requirements yet, so its suitability cannot be computed.",
-  "suitHigh": "Suitable",
-  "suitMedium": "Moderately suitable",
-  "suitLow": "Marginal",
-  "suitNone": "Unsuitable",
-  "limitCold": "Too cold in {month}: {value}° is below what the crop needs",
-  "limitHeat": "Too hot in {month}: {value}° is above the crop's limit",
-  "limitAltitude": "Altitude {value} m is above the crop's limit",
-  "limitNone": "Temperature suits the whole season",
   "envElevation": "Elevation",
   "envTavg": "Mean temperature",
   "envTmin": "Mean minimum",
@@ -352,7 +344,7 @@
   "retry": "Try again",
   "mapAboutData": "About the data and sources",
   "mapChangeCrop": "Change",
-  "mapSuitShare": "Highly suitable on {share} of Oman's land when planted in {month}",
+  "mapSuitShare": "Suitable or highly suitable on {share} of Oman's land when planted in {month}",
   "mapTapHintShort": "Tap any place to assess it",
   "farmOverviewCrops": "crops on your farm",
   "farmNextHarvest": "Next harvest",
@@ -541,5 +533,7 @@
   "factorTexture": "soil texture",
   "factorAltitude": "altitude",
   "factorTemperature": "temperature",
-  "suitPeriodAllYear": "all year"
+  "suitPeriodAllYear": "all year",
+  "suitPlantingIn": "Planting in {month}",
+  "suitMonthNoLimit": "Nothing limits planting in this month"
 }

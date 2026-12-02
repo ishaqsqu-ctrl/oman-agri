@@ -16,6 +16,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:oman_agri/features/farm/farm_location.dart';
 import 'package:oman_agri/features/farm/farm_location_ui.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
+import 'package:oman_agri/features/map/suitability.dart' show SuitClass;
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 class CropDetailScreen extends ConsumerWidget {
@@ -797,12 +798,12 @@ class _PlantingMonths extends ConsumerWidget {
           ] else if (scores == null)
             const LinearProgressIndicator()
           else ...[
-            PlantingMonthsStrip(scores: scores, month: month),
+            PlantingMonthsStrip(classes: scores, month: month),
             const SizedBox(height: 10),
             Builder(builder: (context) {
               final best = [
                 for (var m = 1; m <= 12; m++)
-                  if (scores[m - 1] >= 80) latinDigits(DateFormat.MMMM(lang).format(DateTime(2026, m)))
+                  if (scores[m - 1] == SuitClass.s1 || scores[m - 1] == SuitClass.s2) latinDigits(DateFormat.MMMM(lang).format(DateTime(2026, m)))
               ];
               return Text(
                 best.isEmpty ? l10n.cropMonthsNone : l10n.cropMonthsBest(best.join(lang == 'ar' ? '، ' : ', ')),

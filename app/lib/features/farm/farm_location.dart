@@ -74,9 +74,9 @@ final farmCellProvider = Provider<EnvCell?>((ref) {
 
 @immutable
 class CropFit {
-  const CropFit(this.crop, this.score);
+  const CropFit(this.crop, this.klass);
   final Crop crop;
-  final int score;
+  final SuitClass klass;
 }
 
 /// Crops ranked by the temperature model for planting in [month] at the farm.
@@ -89,19 +89,19 @@ final plantNowProvider = Provider.family<List<CropFit>, int>((ref, month) {
     final r = c.requirements;
     if (r == null) continue;
     final s = suitabilityOf(r, cell, plantMonth: month);
-    if (s != null && s.score >= 50) out.add(CropFit(c, s.score));
+    if (s != null && s.isGood) out.add(CropFit(c, s.klass));
   }
-  out.sort((a, b) => b.score.compareTo(a.score));
+  out.sort((a, b) => a.klass.index.compareTo(b.klass.index));
   return out;
 });
 
-/// A crop's score for each planting month (1..12) at the farm; null without a location.
-final cropYearProvider = Provider.family<List<int>?, String>((ref, cropId) {
+/// A crop's class for each planting month (1..12) at the farm; null without a location.
+final cropYearProvider = Provider.family<List<SuitClass>?, String>((ref, cropId) {
   final cell = ref.watch(farmCellProvider);
   final crop = (ref.watch(knowledgeProvider).asData?.value.crops ?? const <Crop>[])
       .where((c) => c.id == cropId)
       .firstOrNull;
   final r = crop?.requirements;
   if (cell == null || r == null || r.tMin == null) return null;
-  return [for (var m = 1; m <= 12; m++) suitabilityOf(r, cell, plantMonth: m)?.score ?? 0];
+  return [for (var m = 1; m <= 12; m++) suitabilityOf(r, cell, plantMonth: m)?.klass ?? SuitClass.n];
 });

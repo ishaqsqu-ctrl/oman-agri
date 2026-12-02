@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:calc_engine/calc_engine.dart' show SuitClass, SuitFactor, SuitabilityResult;
+import 'package:calc_engine/calc_engine.dart' show SuitabilityResult;
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/core/terrace_header.dart';
@@ -25,13 +25,6 @@ import 'package:oman_agri/features/map/soil.dart';
 import 'package:oman_agri/features/map/suitability.dart';
 import 'package:oman_agri/features/map/terrain3d.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
-
-Color suitColor(int score, {required bool dark}) {
-  if (score >= 80) return dark ? const Color(0xFF6FCF8F) : const Color(0xFF1E7B45);
-  if (score >= 50) return dark ? const Color(0xFF9BD8A9) : const Color(0xFF6DB37E);
-  if (score > 0) return dark ? const Color(0xFFE0C27A) : const Color(0xFFE6C36A);
-  return dark ? const Color(0xFF39433D) : const Color(0xFFE2E5E0);
-}
 
 enum MapLayer { suitability, terrain, land, texture, ph, salinity }
 
@@ -77,7 +70,7 @@ Color layerColor(MapLayer layer, EnvCell c,
     required bool dark}) {
   switch (layer) {
     case MapLayer.suitability:
-      return suitColor(req == null ? 0 : (suitabilityOf(req, c, plantMonth: month)?.score ?? 0), dark: dark);
+      return classColor(req == null ? SuitClass.n : (suitabilityOf(req, c, plantMonth: month)?.klass ?? SuitClass.n), dark: dark);
     case MapLayer.terrain:
       return terrainColor(c.elev, dark: dark);
     case MapLayer.texture:
@@ -92,22 +85,7 @@ Color layerColor(MapLayer layer, EnvCell c,
   }
 }
 
-String suitLabel(AppLocalizations l, int score) => score >= 80
-    ? l.suitHigh
-    : score >= 50
-        ? l.suitMedium
-        : score > 0
-            ? l.suitLow
-            : l.suitNone;
-
 String _monthName(int m, String lang) => latinDigits(DateFormat.MMMM(lang).format(DateTime(2026, m)));
-
-String limitText(AppLocalizations l, Suitability s, String lang) => switch (s.limit) {
-      Limit.none => l.limitNone,
-      Limit.cold => l.limitCold(_monthName(s.month!, lang), fmtNum(s.value)),
-      Limit.heat => l.limitHeat(_monthName(s.month!, lang), fmtNum(s.value)),
-      Limit.altitude => l.limitAltitude(fmtNum(s.value)),
-    };
 
 class MapScreen extends ConsumerStatefulWidget {
   const MapScreen({super.key});
@@ -418,11 +396,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   final _cardKey = GlobalKey();
   final _shareCache = <String, double>{};
 
-  /// Share of land cells scoring >= 80 for this crop and month (memoised).
+  /// Share of land cells highly suitable or suitable (S1, S2) for this crop and month (memoised).
   double _shareFor(String cropId, CropRequirements req, MapData d) => _shareCache.putIfAbsent('$cropId/$_month', () {
         var good = 0;
         for (final c in d.cells) {
-          if ((suitabilityOf(req, c, plantMonth: _month)?.score ?? 0) >= 80) good++;
+          if (suitabilityOf(req, c, plantMonth: _month)?.isGood ?? false) good++;
         }
         return d.cells.isEmpty ? 0 : good / d.cells.length;
       });
@@ -651,7 +629,7 @@ class _MapPainter extends CustomPainter {
 
   Color? _cellColor(EnvCell c) => switch (layer) {
         MapLayer.suitability =>
-          suitColor(req == null ? 0 : (suitabilityOf(req!, c, plantMonth: month)?.score ?? 0), dark: dark),
+          classColor(req == null ? SuitClass.n : (suitabilityOf(req!, c, plantMonth: month)?.klass ?? SuitClass.n), dark: dark),
         MapLayer.land => null,
         MapLayer.terrain => terrainColor(c.elev, dark: dark),
         MapLayer.texture => textureColor(textureClass(c.sand, c.clay), dark: dark),
@@ -873,10 +851,7 @@ class _Legend extends StatelessWidget {
     return Wrap(spacing: 14, runSpacing: 4, children: [
       ...switch (layer) {
       MapLayer.suitability => [
-          item(suitColor(100, dark: dark), l10n.suitHigh),
-          item(suitColor(60, dark: dark), l10n.suitMedium),
-          item(suitColor(20, dark: dark), l10n.suitLow),
-          item(suitColor(0, dark: dark), l10n.suitNone),
+          for (final k in SuitClass.values) item(classColor(k, dark: dark), classLabel(l10n, k)),
         ],
       MapLayer.terrain => [
           for (final (e, label) in [(2400, '> 2000'), (1600, '1200 – 2000'), (900, '600 – 1200'), (350, '200 – 600'), (60, '< 200')])
@@ -963,19 +938,20 @@ class _PlaceCard extends StatelessWidget {
           const Divider(height: 24),
         ],
         if (suit != null) ...[
+          Text(l10n.suitPlantingIn(_monthName(month, lang)), style: theme.textTheme.titleSmall),
+          const SizedBox(height: 8),
           Row(children: [
             Container(
+              key: const ValueKey('map-month-class'),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(color: suitColor(suit!.score, dark: dark), borderRadius: BorderRadius.circular(12)),
-              child: Text('${suit!.score}',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                      color: suit!.score >= 50 ? Colors.white : theme.colorScheme.onSurface)),
+              decoration: BoxDecoration(color: classColor(suit!.klass, dark: dark), borderRadius: BorderRadius.circular(12)),
+              child: Text(classLabel(l10n, suit!.klass),
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(color: onClassColor(suit!.klass, dark: dark, fallback: theme.colorScheme.onSurface))),
             ),
-            const SizedBox(width: 10),
-            Expanded(child: Text(suitLabel(l10n, suit!.score), style: theme.textTheme.titleLarge)),
           ]),
           const SizedBox(height: 8),
-          Text(limitText(l10n, suit!, lang), style: theme.textTheme.bodyMedium),
+          Text(monthReason(l10n, suit!, lang), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 12),
         ],
         _SiteSection(assessment: assessment, cropNames: cropNames, lang: lang),
@@ -1056,20 +1032,12 @@ class _YearVerdict extends StatelessWidget {
   final SuitabilityResult result;
   final String lang;
 
-  static Color classColor(SuitClass k, bool dark) => switch (k) {
-        SuitClass.s1 => suitColor(100, dark: dark),
-        SuitClass.s2 => suitColor(65, dark: dark),
-        SuitClass.s3 => suitColor(30, dark: dark),
-        SuitClass.n => suitColor(0, dark: dark),
-      };
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
     final name = crop.localizedName(Localizations.localeOf(context));
-    final strong = result.klass == SuitClass.s1 || result.klass == SuitClass.s2;
     String factor(SuitFactor f) => switch (f) {
           SuitFactor.chill => l10n.factorChill,
           SuitFactor.salinity => l10n.factorSalinity,
@@ -1085,9 +1053,10 @@ class _YearVerdict extends StatelessWidget {
         Container(
           key: const ValueKey('map-year-class'),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(color: classColor(result.klass, dark), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: classColor(result.klass, dark: dark), borderRadius: BorderRadius.circular(12)),
           child: Text(classLabel(l10n, result.klass),
-              style: theme.textTheme.titleMedium?.copyWith(color: strong ? Colors.white : theme.colorScheme.onSurface)),
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(color: onClassColor(result.klass, dark: dark, fallback: theme.colorScheme.onSurface))),
         ),
         if (result.needsFieldTrial)
           Container(

@@ -1,6 +1,9 @@
-import 'dart:math' as math;
-
+import 'package:calc_engine/calc_engine.dart'
+    show CropProfile, FactorRating, SiteData, SuitClass, assessPlantingMonth;
 import 'package:oman_agri/features/crops/data/models.dart';
+import 'package:oman_agri/features/map/soil.dart';
+
+export 'package:calc_engine/calc_engine.dart' show Direction, FactorRating, SuitClass, SuitFactor;
 
 /// One map cell's environment: elevation and monthly mean temperatures (°C).
 class EnvCell {
@@ -28,71 +31,52 @@ class EnvCell {
   final double? ec;
 }
 
-enum Limit { none, cold, heat, altitude }
+/// The crop's requirements as the calc engine reads them.
+CropProfile profileOf(CropRequirements? r, {bool needsFieldTrial = false}) => CropProfile(
+      tMin: r?.tMin,
+      tOptLow: r?.tOptLow,
+      tOptHigh: r?.tOptHigh,
+      tMax: r?.tMax,
+      seasonDays: r?.seasonDaysMin,
+      eceThreshold: r?.eceThreshold,
+      eceSlope: r?.eceSlope,
+      phMin: r?.phMin,
+      phMax: r?.phMax,
+      textures: {...?r?.textures},
+      altMax: r?.altMax?.toDouble(),
+      chillHoursMin: r?.chillHoursMin,
+      needsFieldTrial: needsFieldTrial,
+    );
 
-/// A model estimate for planting [plantMonth] in one place.
+/// A map cell as the calc engine reads it. Chill hours are not mapped yet, so
+/// chill-needing crops come back with chill listed as unknown.
+SiteData siteData(EnvCell cell, {double? waterEc}) => SiteData(
+      elevationM: cell.elev.toDouble(),
+      tavg: cell.tavg,
+      tmin: cell.tmin,
+      tmax: cell.tmax,
+      soilEce: cell.ec,
+      waterEc: waterEc,
+      ph: cell.ph,
+      texture: textureClass(cell.sand, cell.clay),
+    );
+
+/// FAO class for planting in one month at one place (calc engine).
 class Suitability {
-  const Suitability(this.score, this.limit, {this.month, this.value});
+  const Suitability(this.klass, this.limiting);
+  final SuitClass klass;
 
-  /// 0 (unsuitable) to 100.
-  final int score;
-  final Limit limit;
+  /// The factor that sets [klass]; null when nothing limits (S1).
+  final FactorRating? limiting;
 
-  /// The month (1–12) that limits the season, for cold/heat.
-  final int? month;
-
-  /// The temperature (°C) or elevation (m) behind [limit].
-  final double? value;
+  /// Highly suitable or suitable (S1, S2).
+  bool get isGood => klass == SuitClass.s1 || klass == SuitClass.s2;
 }
 
-/// Response of a crop to a monthly mean temperature: 0 at or beyond the
-/// absolute limits, 1 inside the optimum range, linear in between (the
-/// EcoCrop temperature response, Hijmans et al. 2001).
-double tempResponse(CropRequirements r, double t) {
-  final lo = r.tMin!, ol = r.tOptLow!, oh = r.tOptHigh!, hi = r.tMax!;
-  if (t <= lo || t >= hi) return 0;
-  if (t < ol) return (t - lo) / (ol - lo);
-  if (t > oh) return (hi - t) / (hi - oh);
-  return 1;
-}
-
-/// Limiting-factor estimate (FAO land evaluation: the weakest factor decides)
-/// for planting in [plantMonth]: every month of the minimum season must suit
-/// the crop. Uses temperature and altitude only — not soil, salinity or water.
-/// Returns null when the crop's temperature requirements are not known.
+/// The class of planting [r]'s crop in [plantMonth] at [c]: every factor is
+/// rated and the weakest decides (calc_engine/lib/src/suitability.dart).
+/// Null when the crop's temperature requirements are not known.
 Suitability? suitabilityOf(CropRequirements r, EnvCell c, {required int plantMonth}) {
-  if (r.tMin == null || r.tOptLow == null || r.tOptHigh == null || r.tMax == null) return null;
-  if (r.altMax != null && c.elev > r.altMax!) {
-    return Suitability(0, Limit.altitude, value: c.elev.toDouble());
-  }
-  final days = r.seasonDaysMin;
-  final months = days == null ? 1 : math.min(12, math.max(1, (days / 30).ceil()));
-  var best = 1.0;
-  var limit = Limit.none;
-  int? month;
-  double? value;
-  for (var k = 0; k < months; k++) {
-    final i = (plantMonth - 1 + k) % 12;
-    final avg = c.tavg[i];
-    var s = tempResponse(r, avg);
-    var why = avg < r.tOptLow! ? Limit.cold : Limit.heat;
-    var v = avg;
-    if (c.tmin[i] < r.tMin!) {
-      s = 0;
-      why = Limit.cold;
-      v = c.tmin[i];
-    } else if (c.tmax[i] > r.tMax!) {
-      s = 0;
-      why = Limit.heat;
-      v = c.tmax[i];
-    }
-    if (s < best) {
-      best = s;
-      limit = why;
-      month = i + 1;
-      value = v;
-    }
-  }
-  return Suitability((best * 100).round(), best >= 1 ? Limit.none : limit,
-      month: best >= 1 ? null : month, value: best >= 1 ? null : value);
+  final m = assessPlantingMonth(profileOf(r), siteData(c), plantMonth);
+  return m == null ? null : Suitability(m.klass, m.limiting);
 }

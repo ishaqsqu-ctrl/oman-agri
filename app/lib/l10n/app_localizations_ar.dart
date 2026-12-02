@@ -733,36 +733,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا توجد بعد متطلبات حرارة موثّقة لهذا المحصول، فلا يمكن حساب ملاءمته.';
 
   @override
-  String get suitHigh => 'مناسب';
-
-  @override
-  String get suitMedium => 'مناسب بدرجة متوسطة';
-
-  @override
-  String get suitLow => 'ضعيف الملاءمة';
-
-  @override
-  String get suitNone => 'غير مناسب';
-
-  @override
-  String limitCold(String month, String value) {
-    return 'بارد جداً في $month: $value° أقل من حاجة المحصول';
-  }
-
-  @override
-  String limitHeat(String month, String value) {
-    return 'حار جداً في $month: $value° أعلى من حد المحصول';
-  }
-
-  @override
-  String limitAltitude(String value) {
-    return 'الارتفاع $value م أعلى من حد المحصول';
-  }
-
-  @override
-  String get limitNone => 'الحرارة مناسبة طوال الموسم';
-
-  @override
   String get envElevation => 'الارتفاع';
 
   @override
@@ -1180,7 +1150,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String mapSuitShare(String share, String month) {
-    return 'ملاءمة عالية في $share من أراضي عُمان عند الزراعة في $month';
+    return 'ملائم أو ملائم جداً في $share من أراضي عُمان عند الزراعة في $month';
   }
 
   @override
@@ -1841,4 +1811,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get suitPeriodAllYear => 'طوال السنة';
+
+  @override
+  String suitPlantingIn(String month) {
+    return 'الزراعة في $month';
+  }
+
+  @override
+  String get suitMonthNoLimit => 'لا يوجد عامل يحدّ من الزراعة في هذا الشهر';
 }

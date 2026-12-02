@@ -47,13 +47,14 @@ void main() {
     });
   });
 
-  group('salinity by expected yield (Maas-Hoffman; FAO-29 bands)', () {
+  group('salinity by expected yield (Maas-Hoffman; FAO SB55 §6.6 bands)', () {
     SuitClass cls({double? ece, double? water}) => assessSuitability(tomato, site(ece: ece, water: water))!.klass;
     test('ECe 2 dS/m: full yield, S1', () => expect(cls(ece: 2), SuitClass.s1));
     test('ECe 5: yield 75 %, S2', () => expect(cls(ece: 5), SuitClass.s2));
     test('ECe 6: yield 65 %, S3', () => expect(cls(ece: 6), SuitClass.s3));
     test('ECe 9: yield 36 %, N', () => expect(cls(ece: 9), SuitClass.n));
-    test('only well water at 3 dS/m: root zone 4.5, yield 80 %, S2', () => expect(cls(water: 3), SuitClass.s2));
+    test('ECe 4.5: yield 80 %, still S1', () => expect(cls(ece: 4.5), SuitClass.s1));
+    test('only well water at 3.2 dS/m: root zone 4.8, yield 77 %, S2', () => expect(cls(water: 3.2), SuitClass.s2));
     test('salinity is the limiting factor, with the numbers', () {
       final r = assessSuitability(tomato, site(ece: 6))!;
       expect(r.limiting!.factor, SuitFactor.salinity);
@@ -109,6 +110,17 @@ void main() {
       const strawberry = CropProfile(tMin: 7, tOptLow: 20, tOptHigh: 27, tMax: 35, seasonDays: 70, needsFieldTrial: true);
       expect(assessSuitability(strawberry, site())!.needsFieldTrial, isTrue);
     });
+  });
+
+  test('one planting month alone agrees with the full-year assessment', () {
+    final full = assessSuitability(tomato, site(ece: 5))!;
+    for (var m = 1; m <= 12; m++) {
+      final one = assessPlantingMonth(tomato, site(ece: 5), m)!;
+      expect(one.klass, full.byPlantingMonth[m]!.klass, reason: 'month $m');
+      expect(one.limiting?.factor, full.byPlantingMonth[m]!.limiting?.factor);
+    }
+    expect(assessPlantingMonth(const CropProfile(), site(), 1), isNull);
+    expect(() => assessPlantingMonth(tomato, site(), 13), throwsA(isA<CalcInputError>()));
   });
 
   group('month runs', () {

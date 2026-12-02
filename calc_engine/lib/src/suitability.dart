@@ -148,14 +148,16 @@ double temperatureResponse(CropProfile c, double t) {
   return 1;
 }
 
-/// Response 0-1 to class: ≥ 0.8 S1, ≥ 0.5 S2, > 0 S3, 0 N.
-/// The cut points are the app's earlier map bands (high / medium / low).
-/// NEEDS OWNER REVIEW.
+/// A factor's relative productivity (0-1) to its class, after FAO Soils
+/// Bulletin 55 (Land evaluation for irrigated agriculture, 1985) §6.6:
+/// "s1 = 1.0-0.8, s2 = 0.8-0.7, s3 = 0.7-0.6"; below 0.6 is N. FAO adds "but
+/// not necessarily these values", so they stay open to local calibration.
+/// Used for the EcoCrop temperature response and the Maas-Hoffman yield.
 SuitClass classOfResponse(double r) => r >= 0.8
     ? SuitClass.s1
-    : r >= 0.5
+    : r >= 0.7
         ? SuitClass.s2
-        : r > 0
+        : r >= 0.6
             ? SuitClass.s3
             : SuitClass.n;
 
@@ -209,11 +211,11 @@ FactorRating? rateAltitude(CropProfile c, SiteData s) {
 }
 
 /// Salinity: expected yield from the Maas-Hoffman model (FAO-29 Table 4,
-/// FAO-61), Y = 100 − b (ECe − a). The class bands follow the yield levels
-/// FAO-29 Table 4 prints, 100/90/75/50 %: Y ≥ 90 S1, ≥ 75 S2, ≥ 50 S3,
-/// below 50 N. NEEDS OWNER REVIEW.
+/// FAO-61), Y = 100 − b (ECe − a), classed with FAO Soils Bulletin 55 §6.6
+/// bands (see [classOfResponse]): Y ≥ 80 % S1, ≥ 70 S2, ≥ 60 S3, below N.
 /// With only the irrigation water's salinity known, the root-zone ECe is
-/// taken as 1.5 ECw, FAO-29's rule for a 15-20 % leaching fraction.
+/// taken as 1.5 ECw: FAO-29 Rev.1 Table 4, footnote 2 ("assumes a 15-20
+/// percent leaching fraction").
 FactorRating? rateSalinity(CropProfile c, SiteData s) {
   if (c.eceThreshold == null || c.eceSlope == null) return null;
   final fromWater = s.waterEc == null ? null : 1.5 * s.waterEc!;
@@ -221,13 +223,7 @@ FactorRating? rateSalinity(CropProfile c, SiteData s) {
   if (ece == null) return null;
   if (ece < 0 || ece > 200) throw CalcInputError('ece', 'salinity $ece dS/m is not plausible');
   final yieldPct = (100 - c.eceSlope! * math.max(0, ece - c.eceThreshold!)).clamp(0.0, 100.0);
-  final k = yieldPct >= 90
-      ? SuitClass.s1
-      : yieldPct >= 75
-          ? SuitClass.s2
-          : yieldPct >= 50
-              ? SuitClass.s3
-              : SuitClass.n;
+  final k = classOfResponse(yieldPct / 100);
   return k == SuitClass.s1
       ? const FactorRating(SuitFactor.salinity, SuitClass.s1)
       : FactorRating(SuitFactor.salinity, k, direction: Direction.tooHigh, value: ece, limit: c.eceThreshold);
@@ -237,7 +233,8 @@ FactorRating? rateSalinity(CropProfile c, SiteData s) {
 /// Soil pH is a manageable limitation (acidifying fertilisers, chelated
 /// micronutrients) and EcoCrop's ranges are coarse: tomato's PHMAX is 7.5, yet
 /// tomato is grown widely on Oman's calcareous soils at pH 8 and above, so a
-/// pH-based N would condemn most of the country. NEEDS OWNER REVIEW.
+/// pH-based N would condemn most of the country. Approved by the owner,
+/// 2 December 2026.
 FactorRating? ratePh(CropProfile c, SiteData s) {
   final ph = s.ph;
   if (ph == null || (c.phMin == null && c.phMax == null)) return null;
@@ -252,7 +249,9 @@ FactorRating? ratePh(CropProfile c, SiteData s) {
 }
 
 /// Texture the crop is listed for S1; otherwise S3 (workable with soil
-/// management, not ruled out). NEEDS OWNER REVIEW.
+/// management, not ruled out). FAO Land and Water Bulletin 4 (1997) ch. 3
+/// downgrades a soil unit "by a factor which takes account of its texture"
+/// but prints no class step. NEEDS OWNER REVIEW (no sourced step found).
 FactorRating? rateTexture(CropProfile c, SiteData s) {
   if (s.texture == null || c.textures.isEmpty) return null;
   return c.textures.contains(s.texture)
@@ -261,7 +260,9 @@ FactorRating? rateTexture(CropProfile c, SiteData s) {
 }
 
 /// Winter chill: enough hours S1; at least three quarters S3; fewer N.
-/// NEEDS OWNER REVIEW (the three-quarter margin).
+/// NEEDS OWNER REVIEW (the three-quarter margin): no published fraction of
+/// the chill requirement was found below which yield fails; extension
+/// sources describe delayed, erratic budbreak and reduced or no yield.
 FactorRating? rateChill(CropProfile c, SiteData s) {
   final need = c.chillHoursMin;
   if (need == null || need <= 0 || s.chillHours == null) return null;
@@ -296,20 +297,39 @@ FactorRating? _limiting(Iterable<FactorRating> rs) {
   return worst;
 }
 
-/// Rates a crop for a place. Returns null when the crop has no temperature
-/// requirements (nothing reliable can be said).
-SuitabilityResult? assessSuitability(CropProfile crop, SiteData site) {
-  if (!crop.hasTemperature) return null;
+/// The factors that do not depend on the planting month.
+Map<SuitFactor, FactorRating?> _fixedFactors(CropProfile crop, SiteData site) {
   if (site.tavg.length != 12 || site.tmin.length != 12 || site.tmax.length != 12) {
     throw CalcInputError('site', 'monthly temperatures must cover 12 months');
   }
-  final fixed = <SuitFactor, FactorRating?>{
+  return {
     SuitFactor.altitude: rateAltitude(crop, site),
     SuitFactor.salinity: rateSalinity(crop, site),
     SuitFactor.ph: ratePh(crop, site),
     SuitFactor.texture: rateTexture(crop, site),
     SuitFactor.chill: rateChill(crop, site),
   };
+}
+
+({SuitClass klass, FactorRating? limiting}) _monthClass(
+    CropProfile crop, SiteData site, List<FactorRating> fixed, int plantMonth) {
+  final lim = _limiting([...fixed, rateTemperature(crop, site, plantMonth)]);
+  return (klass: lim?.klass ?? SuitClass.s1, limiting: lim);
+}
+
+/// The class for planting in [plantMonth] alone (the map colours one month
+/// at a time). Null when the crop has no temperature requirements.
+({SuitClass klass, FactorRating? limiting})? assessPlantingMonth(CropProfile crop, SiteData site, int plantMonth) {
+  if (!crop.hasTemperature) return null;
+  if (plantMonth < 1 || plantMonth > 12) throw CalcInputError('plantMonth', 'month $plantMonth must be 1-12');
+  return _monthClass(crop, site, [for (final r in _fixedFactors(crop, site).values) ?r], plantMonth);
+}
+
+/// Rates a crop for a place. Returns null when the crop has no temperature
+/// requirements (nothing reliable can be said).
+SuitabilityResult? assessSuitability(CropProfile crop, SiteData site) {
+  if (!crop.hasTemperature) return null;
+  final fixed = _fixedFactors(crop, site);
   final known = [for (final r in fixed.values) ?r];
   final unknown = [
     for (final e in fixed.entries)
@@ -319,12 +339,8 @@ SuitabilityResult? assessSuitability(CropProfile crop, SiteData site) {
   final byMonth = <int, ({SuitClass klass, FactorRating? limiting})>{};
   var bestMonth = 1;
   for (var m = 1; m <= 12; m++) {
-    final t = rateTemperature(crop, site, m);
-    final all = [...known, t];
-    final lim = _limiting(all);
-    final k = lim?.klass ?? SuitClass.s1;
-    byMonth[m] = (klass: k, limiting: lim);
-    if (k.index < byMonth[bestMonth]!.klass.index) bestMonth = m;
+    byMonth[m] = _monthClass(crop, site, known, m);
+    if (byMonth[m]!.klass.index < byMonth[bestMonth]!.klass.index) bestMonth = m;
   }
   final best = byMonth[bestMonth]!;
   final conf = unknown.isEmpty ? Confidence.medium : Confidence.estimate;

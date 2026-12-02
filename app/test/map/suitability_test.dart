@@ -18,54 +18,58 @@ EnvCell cell({double tavg = 24, double tmin = 18, double tmax = 30, int elev = 5
 }
 
 void main() {
-  test('temperature response: zero outside limits, one in the optimum, linear between', () {
-    expect(tempResponse(tomato, 7), 0);
-    expect(tempResponse(tomato, 13.5), closeTo(0.5, 1e-9));
-    expect(tempResponse(tomato, 24), 1);
-    expect(tempResponse(tomato, 31), closeTo(0.5, 1e-9));
-    expect(tempResponse(tomato, 35), 0);
+  test('soil now counts on the map: salty soil makes a good month conditional', () {
+    const withSalt = CropRequirements(
+        tMin: 7, tOptLow: 20, tOptHigh: 27, tMax: 35, seasonDaysMin: 70, eceThreshold: 2.5, eceSlope: 9.9, meta: _m);
+    final c = EnvCell(col: 0, row: 0, elev: 50, tavg: List.filled(12, 24), tmin: List.filled(12, 18),
+        tmax: List.filled(12, 30), ec: 6);
+    final s = suitabilityOf(withSalt, c, plantMonth: 11)!;
+    expect(s.klass, SuitClass.s3);
+    expect(s.limiting!.factor, SuitFactor.salinity);
   });
 
-  test('ideal place all year scores 100 with no limiting factor', () {
+  test('ideal place all year is highly suitable with no limiting factor', () {
     final s = suitabilityOf(tomato, cell(), plantMonth: 11)!;
-    expect(s.score, 100);
-    expect(s.limit, Limit.none);
+    expect(s.klass, SuitClass.s1);
+    expect(s.limiting, isNull);
+    expect(s.isGood, isTrue);
   });
 
   test('the season covers ceil(70/30)=3 months; the weakest month decides', () {
     // July too hot: planting in May (May–Jul) fails, planting in Oct (Oct–Dec) is fine.
     final c = cell(hot: {7: 36});
     final may = suitabilityOf(tomato, c, plantMonth: 5)!;
-    expect(may.score, 0);
-    expect(may.limit, Limit.heat);
-    expect(may.month, 7);
-    expect(suitabilityOf(tomato, c, plantMonth: 10)!.score, 100);
+    expect(may.klass, SuitClass.n);
+    expect(may.limiting!.factor, SuitFactor.temperature);
+    expect(may.limiting!.direction, Direction.tooHigh);
+    expect(may.limiting!.month, 7);
+    expect(suitabilityOf(tomato, c, plantMonth: 10)!.klass, SuitClass.s1);
   });
 
   test('monthly mean maximum above the limit is too hot even when the average is fine', () {
     final s = suitabilityOf(tomato, cell(tavg: 27, tmax: 36), plantMonth: 1)!;
-    expect((s.score, s.limit), (0, Limit.heat));
+    expect((s.klass, s.limiting!.direction), (SuitClass.n, Direction.tooHigh));
   });
 
   test('monthly mean minimum below the limit is too cold', () {
     final s = suitabilityOf(tomato, cell(tavg: 20, tmin: 6), plantMonth: 1)!;
-    expect((s.score, s.limit), (0, Limit.cold));
+    expect((s.klass, s.limiting!.direction), (SuitClass.n, Direction.tooLow));
   });
 
   test('altitude above the limit rules the place out', () {
     final s = suitabilityOf(tomato, cell(elev: 2500), plantMonth: 1)!;
-    expect((s.score, s.limit), (0, Limit.altitude));
+    expect((s.klass, s.limiting!.factor), (SuitClass.n, SuitFactor.altitude));
   });
 
   test('season wraps across the new year', () {
     final c = cell(hot: {1: 36});
-    expect(suitabilityOf(tomato, c, plantMonth: 12)!.month, 1);
+    expect(suitabilityOf(tomato, c, plantMonth: 12)!.limiting!.month, 1);
   });
 
   test('perennials and trees must cope with every month', () {
     const palm = CropRequirements(tMin: 10, tOptLow: 26, tOptHigh: 45, tMax: 52, seasonDaysMin: 365, meta: _m);
     final s = suitabilityOf(palm, cell(tavg: 30, tmin: 9, tmax: 40), plantMonth: 3)!;
-    expect(s.limit, Limit.cold);
+    expect(s.limiting!.direction, Direction.tooLow);
   });
 
   test('missing temperature requirements give no estimate', () {

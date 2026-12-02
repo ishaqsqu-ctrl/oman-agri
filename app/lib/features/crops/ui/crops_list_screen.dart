@@ -20,7 +20,7 @@ import 'package:oman_agri/features/farm/farm_location.dart';
 import 'package:oman_agri/features/farm/farm_location_ui.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/features/farm/farm_store.dart';
-import 'package:oman_agri/features/map/map_screen.dart' show suitColor;
+import 'package:oman_agri/features/map/crop_suitability.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 class CropsListScreen extends ConsumerStatefulWidget {
@@ -521,6 +521,7 @@ class _FitTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
     final tint = cropTint(fit.crop, dark: dark);
@@ -556,14 +557,14 @@ class _FitTile extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                           decoration: BoxDecoration(
-                            color: suitColor(fit.score, dark: dark),
+                            color: classColor(fit.klass, dark: dark),
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(color: theme.colorScheme.surface, width: 1.5),
                           ),
                           child: Text(
-                            '${fit.score}',
+                            classLabel(l10n, fit.klass),
                             style: theme.textTheme.labelSmall?.copyWith(
-                              color: Colors.white,
+                              color: onClassColor(fit.klass, dark: dark, fallback: theme.colorScheme.onSurface),
                               fontWeight: FontWeight.w700,
                             ),
                           ),

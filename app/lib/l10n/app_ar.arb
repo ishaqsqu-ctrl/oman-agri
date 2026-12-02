@@ -339,14 +339,6 @@
   "mapTapHint": "اضغط على أي مكان في الخريطة لترى التفاصيل.",
   "mapModelNote": "تقدير بالنموذج من الحرارة الشهرية والارتفاع فقط، ولا يشمل التربة والملوحة والمياه بعد.",
   "mapNoRequirements": "لا توجد بعد متطلبات حرارة موثّقة لهذا المحصول، فلا يمكن حساب ملاءمته.",
-  "suitHigh": "مناسب",
-  "suitMedium": "مناسب بدرجة متوسطة",
-  "suitLow": "ضعيف الملاءمة",
-  "suitNone": "غير مناسب",
-  "limitCold": "بارد جداً في {month}: {value}° أقل من حاجة المحصول",
-  "limitHeat": "حار جداً في {month}: {value}° أعلى من حد المحصول",
-  "limitAltitude": "الارتفاع {value} م أعلى من حد المحصول",
-  "limitNone": "الحرارة مناسبة طوال الموسم",
   "envElevation": "الارتفاع",
   "envTavg": "متوسط الحرارة",
   "envTmin": "متوسط الصغرى",
@@ -354,33 +346,6 @@
   "mapScore": "درجة الملاءمة",
   "mapSources": "المناخ والارتفاع: WorldClim 2.1 (Fick & Hijmans 2017). القوام والحموضة: SoilGrids 2.0 (Poggio وآخرون 2021، ISRIC). الملوحة: HWSD v2.0 (FAO و IIASA 2023، CC BY-NC-SA 3.0 IGO). صلاحية الأرض: الخريطة العامة للتربة في سلطنة عُمان (وزارة الزراعة والثروة السمكية والفاو، 1990)، رُقمنت من صور الأطلس. حدود عُمان: © مساهمو OpenStreetMap.",
   "mapLoading": "جارٍ تحميل الخريطة…",
-  "@limitCold": {
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "@limitHeat": {
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "@limitAltitude": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "mapLayerSuit": "الملاءمة",
   "mapLayerTexture": "القوام",
   "mapLayerPh": "الحموضة",
@@ -665,7 +630,7 @@
   "retry": "أعد المحاولة",
   "mapAboutData": "عن البيانات ومصادرها",
   "mapChangeCrop": "تغيير",
-  "mapSuitShare": "ملاءمة عالية في {share} من أراضي عُمان عند الزراعة في {month}",
+  "mapSuitShare": "ملائم أو ملائم جداً في {share} من أراضي عُمان عند الزراعة في {month}",
   "mapTapHintShort": "اضغط على أي مكان لتقييمه",
   "farmOverviewCrops": "محاصيل في مزرعتك",
   "farmNextHarvest": "أقرب حصاد",
@@ -1145,5 +1110,14 @@
   "factorTexture": "قوام التربة",
   "factorAltitude": "الارتفاع",
   "factorTemperature": "الحرارة",
-  "suitPeriodAllYear": "طوال السنة"
+  "suitPeriodAllYear": "طوال السنة",
+  "suitPlantingIn": "الزراعة في {month}",
+  "suitMonthNoLimit": "لا يوجد عامل يحدّ من الزراعة في هذا الشهر",
+  "@suitPlantingIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  }
 }

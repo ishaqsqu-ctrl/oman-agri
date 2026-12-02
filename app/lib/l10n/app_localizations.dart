@@ -1358,54 +1358,6 @@ abstract class AppLocalizations {
   /// **'لا توجد بعد متطلبات حرارة موثّقة لهذا المحصول، فلا يمكن حساب ملاءمته.'**
   String get mapNoRequirements;
 
-  /// No description provided for @suitHigh.
-  ///
-  /// In ar, this message translates to:
-  /// **'مناسب'**
-  String get suitHigh;
-
-  /// No description provided for @suitMedium.
-  ///
-  /// In ar, this message translates to:
-  /// **'مناسب بدرجة متوسطة'**
-  String get suitMedium;
-
-  /// No description provided for @suitLow.
-  ///
-  /// In ar, this message translates to:
-  /// **'ضعيف الملاءمة'**
-  String get suitLow;
-
-  /// No description provided for @suitNone.
-  ///
-  /// In ar, this message translates to:
-  /// **'غير مناسب'**
-  String get suitNone;
-
-  /// No description provided for @limitCold.
-  ///
-  /// In ar, this message translates to:
-  /// **'بارد جداً في {month}: {value}° أقل من حاجة المحصول'**
-  String limitCold(String month, String value);
-
-  /// No description provided for @limitHeat.
-  ///
-  /// In ar, this message translates to:
-  /// **'حار جداً في {month}: {value}° أعلى من حد المحصول'**
-  String limitHeat(String month, String value);
-
-  /// No description provided for @limitAltitude.
-  ///
-  /// In ar, this message translates to:
-  /// **'الارتفاع {value} م أعلى من حد المحصول'**
-  String limitAltitude(String value);
-
-  /// No description provided for @limitNone.
-  ///
-  /// In ar, this message translates to:
-  /// **'الحرارة مناسبة طوال الموسم'**
-  String get limitNone;
-
   /// No description provided for @envElevation.
   ///
   /// In ar, this message translates to:
@@ -2129,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapSuitShare.
   ///
   /// In ar, this message translates to:
-  /// **'ملاءمة عالية في {share} من أراضي عُمان عند الزراعة في {month}'**
+  /// **'ملائم أو ملائم جداً في {share} من أراضي عُمان عند الزراعة في {month}'**
   String mapSuitShare(String share, String month);
 
   /// No description provided for @mapTapHintShort.
@@ -3265,6 +3217,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'طوال السنة'**
   String get suitPeriodAllYear;
+
+  /// No description provided for @suitPlantingIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزراعة في {month}'**
+  String suitPlantingIn(String month);
+
+  /// No description provided for @suitMonthNoLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد عامل يحدّ من الزراعة في هذا الشهر'**
+  String get suitMonthNoLimit;
 }
 
 class _AppLocalizationsDelegate

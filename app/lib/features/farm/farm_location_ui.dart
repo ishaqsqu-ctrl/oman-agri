@@ -7,7 +7,8 @@ import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/farm/farm_location.dart';
 import 'package:oman_agri/features/map/map_labels.dart';
-import 'package:oman_agri/features/map/map_screen.dart' show suitColor;
+import 'package:oman_agri/features/map/crop_suitability.dart';
+import 'package:oman_agri/features/map/suitability.dart' show SuitClass;
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 String placeLabel(PlaceName? p, String lang) => p == null ? '' : (lang == 'ar' ? p.nameAr : p.nameEn);
@@ -178,10 +179,10 @@ class FarmLocationCard extends ConsumerWidget {
   }
 }
 
-/// Twelve planting months at the farm, coloured by the temperature model.
+/// Twelve planting months at the farm, coloured by the engine's FAO class.
 class PlantingMonthsStrip extends StatelessWidget {
-  const PlantingMonthsStrip({super.key, required this.scores, required this.month});
-  final List<int> scores;
+  const PlantingMonthsStrip({super.key, required this.classes, required this.month});
+  final List<SuitClass> classes;
   final int month;
 
   @override
@@ -189,18 +190,19 @@ class PlantingMonthsStrip extends StatelessWidget {
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
     final lang = Localizations.localeOf(context).languageCode;
+    final l10n = AppLocalizations.of(context);
     return Row(children: [
       for (var m = 1; m <= 12; m++)
         Expanded(
           child: Semantics(
-            label: '${DateFormat.MMMM(lang).format(DateTime(2026, m))}: ${scores[m - 1]}',
+            label: '${DateFormat.MMMM(lang).format(DateTime(2026, m))}: ${classLabel(l10n, classes[m - 1])}',
             excludeSemantics: true,
             child: Column(children: [
               Container(
                 height: 34,
                 margin: const EdgeInsets.symmetric(horizontal: 1.5),
                 decoration: BoxDecoration(
-                  color: suitColor(scores[m - 1], dark: dark),
+                  color: classColor(classes[m - 1], dark: dark),
                   borderRadius: BorderRadius.circular(6),
                   border: m == month ? Border.all(color: theme.colorScheme.onSurface, width: 2) : null,
                 ),

@@ -1,49 +1,15 @@
-import 'package:calc_engine/calc_engine.dart'
-    show CropProfile, Direction, FactorRating, SiteData, SuitClass, SuitFactor, SuitabilityResult, assessSuitability, monthRuns;
+import 'package:calc_engine/calc_engine.dart' show SuitabilityResult, assessSuitability, monthRuns;
+import 'package:flutter/material.dart' show Color, Colors;
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
-import 'package:oman_agri/features/map/soil.dart';
-import 'package:oman_agri/features/map/suitability.dart' show EnvCell;
+import 'package:oman_agri/features/map/suitability.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
-
-/// The crop's requirements as the calc engine reads them.
-CropProfile cropProfile(Crop c) {
-  final r = c.requirements;
-  return CropProfile(
-    tMin: r?.tMin,
-    tOptLow: r?.tOptLow,
-    tOptHigh: r?.tOptHigh,
-    tMax: r?.tMax,
-    seasonDays: r?.seasonDaysMin,
-    eceThreshold: r?.eceThreshold,
-    eceSlope: r?.eceSlope,
-    phMin: r?.phMin,
-    phMax: r?.phMax,
-    textures: {...?r?.textures},
-    altMax: r?.altMax?.toDouble(),
-    chillHoursMin: r?.chillHoursMin,
-    needsFieldTrial: c.needsFieldTrial,
-  );
-}
-
-/// A map cell as the calc engine reads it. Chill hours are not mapped yet, so
-/// chill-needing crops come back with chill listed as unknown.
-SiteData siteData(EnvCell cell, {double? waterEc}) => SiteData(
-      elevationM: cell.elev.toDouble(),
-      tavg: cell.tavg,
-      tmin: cell.tmin,
-      tmax: cell.tmax,
-      soilEce: cell.ec,
-      waterEc: waterEc,
-      ph: cell.ph,
-      texture: textureClass(cell.sand, cell.clay),
-    );
 
 /// FAO land-suitability class of [crop] at [cell] over all planting months;
 /// null when the crop's temperature needs are not known.
 SuitabilityResult? assessCrop(Crop crop, EnvCell cell, {double? waterEc}) =>
-    assessSuitability(cropProfile(crop), siteData(cell, waterEc: waterEc));
+    assessSuitability(profileOf(crop.requirements, needsFieldTrial: crop.needsFieldTrial), siteData(cell, waterEc: waterEc));
 
 String classLabel(AppLocalizations l, SuitClass k) => switch (k) {
       SuitClass.s1 => l.landS1Label,
@@ -102,3 +68,19 @@ String explainSuitability(AppLocalizations l, SuitabilityResult r, String crop, 
   final why = byMonth[firstBad]!.limiting!;
   return l.suitWhyMonths(crop, periodText(l, good, lang), reasonText(l, why, lang));
 }
+
+/// Map and badge colour of a class: deep green to grey.
+Color classColor(SuitClass k, {required bool dark}) => switch (k) {
+      SuitClass.s1 => dark ? const Color(0xFF6FCF8F) : const Color(0xFF1E7B45),
+      SuitClass.s2 => dark ? const Color(0xFF9BD8A9) : const Color(0xFF6DB37E),
+      SuitClass.s3 => dark ? const Color(0xFFE0C27A) : const Color(0xFFE6C36A),
+      SuitClass.n => dark ? const Color(0xFF39433D) : const Color(0xFFE2E5E0),
+    };
+
+/// Readable text on [classColor].
+Color onClassColor(SuitClass k, {required bool dark, required Color fallback}) =>
+    !dark && (k == SuitClass.s1 || k == SuitClass.s2) ? Colors.white : fallback;
+
+/// Why planting in one month is not S1, or that nothing limits it.
+String monthReason(AppLocalizations l, Suitability s, String lang) =>
+    s.limiting == null ? l.suitMonthNoLimit : reasonText(l, s.limiting!, lang);

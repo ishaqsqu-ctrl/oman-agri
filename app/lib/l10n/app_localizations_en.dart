@@ -737,36 +737,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This crop has no documented temperature requirements yet, so its suitability cannot be computed.';
 
   @override
-  String get suitHigh => 'Suitable';
-
-  @override
-  String get suitMedium => 'Moderately suitable';
-
-  @override
-  String get suitLow => 'Marginal';
-
-  @override
-  String get suitNone => 'Unsuitable';
-
-  @override
-  String limitCold(String month, String value) {
-    return 'Too cold in $month: $value° is below what the crop needs';
-  }
-
-  @override
-  String limitHeat(String month, String value) {
-    return 'Too hot in $month: $value° is above the crop\'s limit';
-  }
-
-  @override
-  String limitAltitude(String value) {
-    return 'Altitude $value m is above the crop\'s limit';
-  }
-
-  @override
-  String get limitNone => 'Temperature suits the whole season';
-
-  @override
   String get envElevation => 'Elevation';
 
   @override
@@ -1192,7 +1162,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String mapSuitShare(String share, String month) {
-    return 'Highly suitable on $share of Oman\'s land when planted in $month';
+    return 'Suitable or highly suitable on $share of Oman\'s land when planted in $month';
   }
 
   @override
@@ -1859,4 +1829,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suitPeriodAllYear => 'all year';
+
+  @override
+  String suitPlantingIn(String month) {
+    return 'Planting in $month';
+  }
+
+  @override
+  String get suitMonthNoLimit => 'Nothing limits planting in this month';
 }
