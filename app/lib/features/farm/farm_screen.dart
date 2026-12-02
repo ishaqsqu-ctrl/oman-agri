@@ -14,6 +14,7 @@ import 'package:oman_agri/features/farm/farm_store.dart';
 import 'package:oman_agri/features/farm/season.dart';
 import 'package:oman_agri/features/farm/water_quality.dart';
 import 'package:oman_agri/features/farm/water_ui.dart';
+import 'package:oman_agri/features/farm/journey/farms_section.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 /// Today's date; tests override it.
@@ -45,6 +46,7 @@ class FarmScreen extends ConsumerWidget {
         ],
       ),
       children: [
+        const FarmsSection(),
         if (shown.isEmpty)
           _Empty(onAdd: () => showAddPlanting(context))
         else ...[

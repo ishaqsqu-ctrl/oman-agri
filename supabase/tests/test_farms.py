@@ -240,3 +240,24 @@ def test_field_trial_flags_follow_the_review_rule(db):
     db.execute("update crop_field_trials set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
     with as_role(db, "anon"):
         assert db.execute("select note_ar from crop_field_trials").fetchone()[0] == 'شتاءً'
+
+
+def test_app_sync_payload_is_accepted_as_the_rest_api_sends_it(db):
+    """The app sends EWKT strings in JSON (farm_record.dart); PostgREST turns
+    JSON into rows with json_populate_record, so the same path is used here."""
+    _users(db)
+    import json
+    with as_role(db, "authenticated", A):
+        farm = db.execute(
+            "insert into farms(name, location) select name, location "
+            "from json_populate_record(null::farms, %s::json) returning id",
+            (json.dumps({"name": "مزرعتي", "location": "SRID=4326;POINT(57.5 23.0)"}),),
+        ).fetchone()[0]
+        ring = "SRID=4326;POLYGON((57.53 22.93,57.5309748 22.93,57.5309748 22.9309037,57.53 22.9309037,57.53 22.93))"
+        area = db.execute(
+            "insert into plots(farm_id, name, boundary) select farm_id, name, boundary "
+            "from json_populate_record(null::plots, %s::json) returning area_m2",
+            (json.dumps({"farm_id": str(farm), "name": "x", "boundary": ring}),),
+        ).fetchone()[0]
+        # The same 100 m square the engine test uses: PostGIS 10 006.9 m².
+        assert abs(float(area) - 10006.9) < 0.2

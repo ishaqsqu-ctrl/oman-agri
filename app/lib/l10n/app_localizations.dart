@@ -3229,6 +3229,546 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يوجد عامل يحدّ من الزراعة في هذا الشهر'**
   String get suitMonthNoLimit;
+
+  /// No description provided for @jTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مزرعة'**
+  String get jTitle;
+
+  /// No description provided for @jStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة {n} من {total}'**
+  String jStep(String n, String total);
+
+  /// No description provided for @jNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get jNext;
+
+  /// No description provided for @jBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق'**
+  String get jBack;
+
+  /// No description provided for @jSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ المزرعة'**
+  String get jSave;
+
+  /// No description provided for @jLocTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين مزرعتك؟'**
+  String get jLocTitle;
+
+  /// No description provided for @jLocHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على مكان المزرعة في الخريطة، أو استخدم موقعك الحالي.'**
+  String get jLocHint;
+
+  /// No description provided for @jMyLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقعي الحالي'**
+  String get jMyLocation;
+
+  /// No description provided for @jLocFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديد موقعك. اضغط على الخريطة بدلاً من ذلك.'**
+  String get jLocFailed;
+
+  /// No description provided for @jOutsideOman.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه النقطة خارج عُمان. التطبيق مخصص لمزارع عُمان.'**
+  String get jOutsideOman;
+
+  /// No description provided for @jPlaceNear.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرب {place}'**
+  String jPlaceNear(String place);
+
+  /// No description provided for @jAreaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما مساحة القطعة؟'**
+  String get jAreaTitle;
+
+  /// No description provided for @jDraw.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارسم الحدود'**
+  String get jDraw;
+
+  /// No description provided for @jType.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب المساحة'**
+  String get jType;
+
+  /// No description provided for @jDrawHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على أركان القطعة واحداً بعد الآخر حولها.'**
+  String get jDrawHint;
+
+  /// No description provided for @jUndo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get jUndo;
+
+  /// No description provided for @jClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسح'**
+  String get jClear;
+
+  /// No description provided for @jAreaM2.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساحة بالمتر المربع'**
+  String get jAreaM2;
+
+  /// No description provided for @jAreaIs.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساحة: {area} م²'**
+  String jAreaIs(String area);
+
+  /// No description provided for @jCornersNeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف ثلاثة أركان على الأقل.'**
+  String get jCornersNeeded;
+
+  /// No description provided for @jBoundaryCrosses.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحدود تتقاطع؛ اضغط الأركان بالترتيب حول القطعة.'**
+  String get jBoundaryCrosses;
+
+  /// No description provided for @jBoundaryTooBig.
+  ///
+  /// In ar, this message translates to:
+  /// **'القطعة كبيرة جداً؛ ارسم قطعة واحدة في كل مرة.'**
+  String get jBoundaryTooBig;
+
+  /// No description provided for @jAreaInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب مساحة أكبر من صفر.'**
+  String get jAreaInvalid;
+
+  /// No description provided for @jCropTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا تزرع؟'**
+  String get jCropTitle;
+
+  /// No description provided for @jSuggest.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح لي'**
+  String get jSuggest;
+
+  /// No description provided for @jSuggestNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبة حسب ملاءمتها للزراعة في موقع مزرعتك هذا الشهر.'**
+  String get jSuggestNote;
+
+  /// No description provided for @jNoSuggest.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد محاصيل ملائمة للزراعة هذا الشهر في هذا الموقع.'**
+  String get jNoSuggest;
+
+  /// No description provided for @jAllCrops.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المحاصيل'**
+  String get jAllCrops;
+
+  /// No description provided for @jSearchCrop.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن محصول'**
+  String get jSearchCrop;
+
+  /// No description provided for @jPlantedOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الزراعة: {date}'**
+  String jPlantedOn(String date);
+
+  /// No description provided for @jChangeDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر التاريخ'**
+  String get jChangeDate;
+
+  /// No description provided for @jIrrTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تسقي؟'**
+  String get jIrrTitle;
+
+  /// No description provided for @irrDrip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنقيط'**
+  String get irrDrip;
+
+  /// No description provided for @irrBubbler.
+  ///
+  /// In ar, this message translates to:
+  /// **'نافورات (ببلر)'**
+  String get irrBubbler;
+
+  /// No description provided for @irrSprinkler.
+  ///
+  /// In ar, this message translates to:
+  /// **'رشاشات'**
+  String get irrSprinkler;
+
+  /// No description provided for @irrFlood.
+  ///
+  /// In ar, this message translates to:
+  /// **'غمر أو أحواض'**
+  String get irrFlood;
+
+  /// No description provided for @irrFalaj.
+  ///
+  /// In ar, this message translates to:
+  /// **'فلج'**
+  String get irrFalaj;
+
+  /// No description provided for @jSoilTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التربة والماء'**
+  String get jSoilTitle;
+
+  /// No description provided for @jSoilOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري: كل معلومة تزيد دقة الجداول.'**
+  String get jSoilOptional;
+
+  /// No description provided for @jSoilDontKnow.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أعرف'**
+  String get jSoilDontKnow;
+
+  /// No description provided for @jSoilDontKnowNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنقرأ تربة موقعك من الخريطة، والنتائج تقديرية.'**
+  String get jSoilDontKnowNote;
+
+  /// No description provided for @jSoilSimple.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف بسيط'**
+  String get jSoilSimple;
+
+  /// No description provided for @jSoilLab.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليل مختبر'**
+  String get jSoilLab;
+
+  /// No description provided for @jHandTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خذ قبضة من التربة المبللة وافركها بين أصابعك:'**
+  String get jHandTitle;
+
+  /// No description provided for @jHandSandy.
+  ///
+  /// In ar, this message translates to:
+  /// **'خشنة ولا تتماسك (رملية)'**
+  String get jHandSandy;
+
+  /// No description provided for @jHandLoamy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ناعمة وتتماسك قليلاً (طميية)'**
+  String get jHandLoamy;
+
+  /// No description provided for @jHandClayey.
+  ///
+  /// In ar, this message translates to:
+  /// **'لزجة وتتشكل كالعجين (طينية)'**
+  String get jHandClayey;
+
+  /// No description provided for @jGravel.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيها حصى'**
+  String get jGravel;
+
+  /// No description provided for @jSaltCrust.
+  ///
+  /// In ar, this message translates to:
+  /// **'قشرة ملح بيضاء على السطح'**
+  String get jSaltCrust;
+
+  /// No description provided for @jInfilTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صبّ دلو ماء: كم يحتاج ليتشرّب؟'**
+  String get jInfilTitle;
+
+  /// No description provided for @jInfilFast.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقيقة أو أقل'**
+  String get jInfilFast;
+
+  /// No description provided for @jInfilMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'بضع دقائق'**
+  String get jInfilMedium;
+
+  /// No description provided for @jInfilSlow.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبقى طويلاً'**
+  String get jInfilSlow;
+
+  /// No description provided for @jLabSand.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمل %'**
+  String get jLabSand;
+
+  /// No description provided for @jLabSilt.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلت %'**
+  String get jLabSilt;
+
+  /// No description provided for @jLabClay.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطين %'**
+  String get jLabClay;
+
+  /// No description provided for @jLabEc.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملوحة التربة EC (dS/m)'**
+  String get jLabEc;
+
+  /// No description provided for @jLabPh.
+  ///
+  /// In ar, this message translates to:
+  /// **'حموضة التربة pH'**
+  String get jLabPh;
+
+  /// No description provided for @jLabOm.
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة العضوية %'**
+  String get jLabOm;
+
+  /// No description provided for @jLabSum.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموع الرمل والسلت والطين يجب أن يقارب 100.'**
+  String get jLabSum;
+
+  /// No description provided for @jLabRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة غير معقولة؛ راجعها من التقرير.'**
+  String get jLabRange;
+
+  /// No description provided for @jWaterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر ماء الري'**
+  String get jWaterTitle;
+
+  /// No description provided for @srcWell.
+  ///
+  /// In ar, this message translates to:
+  /// **'بئر'**
+  String get srcWell;
+
+  /// No description provided for @srcFalaj.
+  ///
+  /// In ar, this message translates to:
+  /// **'فلج'**
+  String get srcFalaj;
+
+  /// No description provided for @srcMunicipal.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلدية'**
+  String get srcMunicipal;
+
+  /// No description provided for @srcDesalinated.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلاة'**
+  String get srcDesalinated;
+
+  /// No description provided for @srcOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get srcOther;
+
+  /// No description provided for @jWaterEc.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملوحة الماء EC (dS/m) من جهاز القياس'**
+  String get jWaterEc;
+
+  /// No description provided for @jWaterEcNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'إن لم تعرفها اتركها فارغة، لكن قياسها مهم خاصة في الباطنة.'**
+  String get jWaterEcNote;
+
+  /// No description provided for @jDoneTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزرعتك جاهزة'**
+  String get jDoneTitle;
+
+  /// No description provided for @jName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المزرعة'**
+  String get jName;
+
+  /// No description provided for @jDefaultName.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزرعتي'**
+  String get jDefaultName;
+
+  /// No description provided for @jTodayWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماء اليوم لكامل القطعة'**
+  String get jTodayWater;
+
+  /// No description provided for @jLitres.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} لتر'**
+  String jLitres(String n);
+
+  /// No description provided for @jEveryDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'رية كل {n} أيام، {litres} لتر في كل رية'**
+  String jEveryDays(String n, String litres);
+
+  /// No description provided for @jEveryDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'رية كل يوم'**
+  String get jEveryDay;
+
+  /// No description provided for @jSplit.
+  ///
+  /// In ar, this message translates to:
+  /// **'التربة رملية: قسّم الرية إلى نصفين، صباحاً ومساءً.'**
+  String get jSplit;
+
+  /// No description provided for @jNoKc.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بعد بيانات الاحتياج المائي لهذا المحصول، فلن نخمّن رقماً.'**
+  String get jNoKc;
+
+  /// No description provided for @jHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف حُسبت؟'**
+  String get jHow;
+
+  /// No description provided for @jConfidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'درجة الثقة: {level}'**
+  String jConfidence(String level);
+
+  /// No description provided for @confEstimate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديرية'**
+  String get confEstimate;
+
+  /// No description provided for @confMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get confMedium;
+
+  /// No description provided for @confPrecise.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقيقة'**
+  String get confPrecise;
+
+  /// No description provided for @jEstimateNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُسب اليوم من متوسطات الحرارة الشهرية لموقعك، ويصبح أدق عند ربط الطقس اليومي.'**
+  String get jEstimateNote;
+
+  /// No description provided for @jSavedLocal.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت المزرعة في هاتفك.'**
+  String get jSavedLocal;
+
+  /// No description provided for @jSavedSynced.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت المزرعة في هاتفك وفي حسابك.'**
+  String get jSavedSynced;
+
+  /// No description provided for @farmAddJourney.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مزرعتك'**
+  String get farmAddJourney;
+
+  /// No description provided for @farmAddJourneyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من دقيقتين: الموقع، المساحة، المحصول، الري.'**
+  String get farmAddJourneyNote;
+
+  /// No description provided for @farmMyFarms.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزارعي'**
+  String get farmMyFarms;
+
+  /// No description provided for @farmArea.
+  ///
+  /// In ar, this message translates to:
+  /// **'{area} م²'**
+  String farmArea(String area);
 }
 
 class _AppLocalizationsDelegate

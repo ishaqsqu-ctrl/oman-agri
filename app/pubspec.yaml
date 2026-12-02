@@ -47,6 +47,8 @@ dependencies:
   # All agricultural numbers come from here (CLAUDE.md rule 1).
   calc_engine:
     path: ../calc_engine
+  maplibre_gl: ^0.28.1
+  geolocator: ^14.1.2
 
 dev_dependencies:
   flutter_test:

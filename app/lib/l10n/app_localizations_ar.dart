@@ -1819,4 +1819,300 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get suitMonthNoLimit => 'لا يوجد عامل يحدّ من الزراعة في هذا الشهر';
+
+  @override
+  String get jTitle => 'إضافة مزرعة';
+
+  @override
+  String jStep(String n, String total) {
+    return 'الخطوة $n من $total';
+  }
+
+  @override
+  String get jNext => 'التالي';
+
+  @override
+  String get jBack => 'السابق';
+
+  @override
+  String get jSave => 'احفظ المزرعة';
+
+  @override
+  String get jLocTitle => 'أين مزرعتك؟';
+
+  @override
+  String get jLocHint =>
+      'اضغط على مكان المزرعة في الخريطة، أو استخدم موقعك الحالي.';
+
+  @override
+  String get jMyLocation => 'موقعي الحالي';
+
+  @override
+  String get jLocFailed => 'تعذّر تحديد موقعك. اضغط على الخريطة بدلاً من ذلك.';
+
+  @override
+  String get jOutsideOman =>
+      'هذه النقطة خارج عُمان. التطبيق مخصص لمزارع عُمان.';
+
+  @override
+  String jPlaceNear(String place) {
+    return 'قرب $place';
+  }
+
+  @override
+  String get jAreaTitle => 'ما مساحة القطعة؟';
+
+  @override
+  String get jDraw => 'ارسم الحدود';
+
+  @override
+  String get jType => 'اكتب المساحة';
+
+  @override
+  String get jDrawHint => 'اضغط على أركان القطعة واحداً بعد الآخر حولها.';
+
+  @override
+  String get jUndo => 'تراجع';
+
+  @override
+  String get jClear => 'امسح';
+
+  @override
+  String get jAreaM2 => 'المساحة بالمتر المربع';
+
+  @override
+  String jAreaIs(String area) {
+    return 'المساحة: $area م²';
+  }
+
+  @override
+  String get jCornersNeeded => 'أضف ثلاثة أركان على الأقل.';
+
+  @override
+  String get jBoundaryCrosses =>
+      'الحدود تتقاطع؛ اضغط الأركان بالترتيب حول القطعة.';
+
+  @override
+  String get jBoundaryTooBig => 'القطعة كبيرة جداً؛ ارسم قطعة واحدة في كل مرة.';
+
+  @override
+  String get jAreaInvalid => 'اكتب مساحة أكبر من صفر.';
+
+  @override
+  String get jCropTitle => 'ماذا تزرع؟';
+
+  @override
+  String get jSuggest => 'اقترح لي';
+
+  @override
+  String get jSuggestNote =>
+      'مرتبة حسب ملاءمتها للزراعة في موقع مزرعتك هذا الشهر.';
+
+  @override
+  String get jNoSuggest =>
+      'لا توجد محاصيل ملائمة للزراعة هذا الشهر في هذا الموقع.';
+
+  @override
+  String get jAllCrops => 'كل المحاصيل';
+
+  @override
+  String get jSearchCrop => 'ابحث عن محصول';
+
+  @override
+  String jPlantedOn(String date) {
+    return 'تاريخ الزراعة: $date';
+  }
+
+  @override
+  String get jChangeDate => 'غيّر التاريخ';
+
+  @override
+  String get jIrrTitle => 'كيف تسقي؟';
+
+  @override
+  String get irrDrip => 'تنقيط';
+
+  @override
+  String get irrBubbler => 'نافورات (ببلر)';
+
+  @override
+  String get irrSprinkler => 'رشاشات';
+
+  @override
+  String get irrFlood => 'غمر أو أحواض';
+
+  @override
+  String get irrFalaj => 'فلج';
+
+  @override
+  String get jSoilTitle => 'التربة والماء';
+
+  @override
+  String get jSoilOptional => 'اختياري: كل معلومة تزيد دقة الجداول.';
+
+  @override
+  String get jSoilDontKnow => 'لا أعرف';
+
+  @override
+  String get jSoilDontKnowNote =>
+      'سنقرأ تربة موقعك من الخريطة، والنتائج تقديرية.';
+
+  @override
+  String get jSoilSimple => 'وصف بسيط';
+
+  @override
+  String get jSoilLab => 'تحليل مختبر';
+
+  @override
+  String get jHandTitle => 'خذ قبضة من التربة المبللة وافركها بين أصابعك:';
+
+  @override
+  String get jHandSandy => 'خشنة ولا تتماسك (رملية)';
+
+  @override
+  String get jHandLoamy => 'ناعمة وتتماسك قليلاً (طميية)';
+
+  @override
+  String get jHandClayey => 'لزجة وتتشكل كالعجين (طينية)';
+
+  @override
+  String get jGravel => 'فيها حصى';
+
+  @override
+  String get jSaltCrust => 'قشرة ملح بيضاء على السطح';
+
+  @override
+  String get jInfilTitle => 'صبّ دلو ماء: كم يحتاج ليتشرّب؟';
+
+  @override
+  String get jInfilFast => 'دقيقة أو أقل';
+
+  @override
+  String get jInfilMedium => 'بضع دقائق';
+
+  @override
+  String get jInfilSlow => 'يبقى طويلاً';
+
+  @override
+  String get jLabSand => 'الرمل %';
+
+  @override
+  String get jLabSilt => 'السلت %';
+
+  @override
+  String get jLabClay => 'الطين %';
+
+  @override
+  String get jLabEc => 'ملوحة التربة EC (dS/m)';
+
+  @override
+  String get jLabPh => 'حموضة التربة pH';
+
+  @override
+  String get jLabOm => 'المادة العضوية %';
+
+  @override
+  String get jLabSum => 'مجموع الرمل والسلت والطين يجب أن يقارب 100.';
+
+  @override
+  String get jLabRange => 'قيمة غير معقولة؛ راجعها من التقرير.';
+
+  @override
+  String get jWaterTitle => 'مصدر ماء الري';
+
+  @override
+  String get srcWell => 'بئر';
+
+  @override
+  String get srcFalaj => 'فلج';
+
+  @override
+  String get srcMunicipal => 'بلدية';
+
+  @override
+  String get srcDesalinated => 'محلاة';
+
+  @override
+  String get srcOther => 'أخرى';
+
+  @override
+  String get jWaterEc => 'ملوحة الماء EC (dS/m) من جهاز القياس';
+
+  @override
+  String get jWaterEcNote =>
+      'إن لم تعرفها اتركها فارغة، لكن قياسها مهم خاصة في الباطنة.';
+
+  @override
+  String get jDoneTitle => 'مزرعتك جاهزة';
+
+  @override
+  String get jName => 'اسم المزرعة';
+
+  @override
+  String get jDefaultName => 'مزرعتي';
+
+  @override
+  String get jTodayWater => 'ماء اليوم لكامل القطعة';
+
+  @override
+  String jLitres(String n) {
+    return '$n لتر';
+  }
+
+  @override
+  String jEveryDays(String n, String litres) {
+    return 'رية كل $n أيام، $litres لتر في كل رية';
+  }
+
+  @override
+  String get jEveryDay => 'رية كل يوم';
+
+  @override
+  String get jSplit => 'التربة رملية: قسّم الرية إلى نصفين، صباحاً ومساءً.';
+
+  @override
+  String get jNoKc =>
+      'لا توجد بعد بيانات الاحتياج المائي لهذا المحصول، فلن نخمّن رقماً.';
+
+  @override
+  String get jHow => 'كيف حُسبت؟';
+
+  @override
+  String jConfidence(String level) {
+    return 'درجة الثقة: $level';
+  }
+
+  @override
+  String get confEstimate => 'تقديرية';
+
+  @override
+  String get confMedium => 'متوسطة';
+
+  @override
+  String get confPrecise => 'دقيقة';
+
+  @override
+  String get jEstimateNote =>
+      'حُسب اليوم من متوسطات الحرارة الشهرية لموقعك، ويصبح أدق عند ربط الطقس اليومي.';
+
+  @override
+  String get jSavedLocal => 'حُفظت المزرعة في هاتفك.';
+
+  @override
+  String get jSavedSynced => 'حُفظت المزرعة في هاتفك وفي حسابك.';
+
+  @override
+  String get farmAddJourney => 'أضف مزرعتك';
+
+  @override
+  String get farmAddJourneyNote =>
+      'أقل من دقيقتين: الموقع، المساحة، المحصول، الري.';
+
+  @override
+  String get farmMyFarms => 'مزارعي';
+
+  @override
+  String farmArea(String area) {
+    return '$area م²';
+  }
 }

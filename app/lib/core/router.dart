@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:oman_agri/features/farm/journey/add_farm_screen.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/features/admin/admin_screen.dart';
 import 'package:oman_agri/features/advisor/advisor_screen.dart';
@@ -48,6 +49,11 @@ GoRouter buildRouter() => GoRouter(
           path: '/map',
           parentNavigatorKey: _rootKey,
           pageBuilder: (c, s) => fadeScalePage(s, const Scaffold(body: MapScreen())),
+        ),
+        GoRoute(
+          path: '/farm/add',
+          parentNavigatorKey: _rootKey,
+          pageBuilder: (c, s) => fadeScalePage(s, const AddFarmScreen()),
         ),
         GoRoute(
           path: '/calendar',

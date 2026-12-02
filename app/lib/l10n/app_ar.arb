@@ -1119,5 +1119,157 @@
         "type": "String"
       }
     }
+  },
+  "jTitle": "إضافة مزرعة",
+  "jStep": "الخطوة {n} من {total}",
+  "@jStep": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "jNext": "التالي",
+  "jBack": "السابق",
+  "jSave": "احفظ المزرعة",
+  "jLocTitle": "أين مزرعتك؟",
+  "jLocHint": "اضغط على مكان المزرعة في الخريطة، أو استخدم موقعك الحالي.",
+  "jMyLocation": "موقعي الحالي",
+  "jLocFailed": "تعذّر تحديد موقعك. اضغط على الخريطة بدلاً من ذلك.",
+  "jOutsideOman": "هذه النقطة خارج عُمان. التطبيق مخصص لمزارع عُمان.",
+  "jPlaceNear": "قرب {place}",
+  "@jPlaceNear": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "jAreaTitle": "ما مساحة القطعة؟",
+  "jDraw": "ارسم الحدود",
+  "jType": "اكتب المساحة",
+  "jDrawHint": "اضغط على أركان القطعة واحداً بعد الآخر حولها.",
+  "jUndo": "تراجع",
+  "jClear": "امسح",
+  "jAreaM2": "المساحة بالمتر المربع",
+  "jAreaIs": "المساحة: {area} م²",
+  "@jAreaIs": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "jCornersNeeded": "أضف ثلاثة أركان على الأقل.",
+  "jBoundaryCrosses": "الحدود تتقاطع؛ اضغط الأركان بالترتيب حول القطعة.",
+  "jBoundaryTooBig": "القطعة كبيرة جداً؛ ارسم قطعة واحدة في كل مرة.",
+  "jAreaInvalid": "اكتب مساحة أكبر من صفر.",
+  "jCropTitle": "ماذا تزرع؟",
+  "jSuggest": "اقترح لي",
+  "jSuggestNote": "مرتبة حسب ملاءمتها للزراعة في موقع مزرعتك هذا الشهر.",
+  "jNoSuggest": "لا توجد محاصيل ملائمة للزراعة هذا الشهر في هذا الموقع.",
+  "jAllCrops": "كل المحاصيل",
+  "jSearchCrop": "ابحث عن محصول",
+  "jPlantedOn": "تاريخ الزراعة: {date}",
+  "@jPlantedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "jChangeDate": "غيّر التاريخ",
+  "jIrrTitle": "كيف تسقي؟",
+  "irrDrip": "تنقيط",
+  "irrBubbler": "نافورات (ببلر)",
+  "irrSprinkler": "رشاشات",
+  "irrFlood": "غمر أو أحواض",
+  "irrFalaj": "فلج",
+  "jSoilTitle": "التربة والماء",
+  "jSoilOptional": "اختياري: كل معلومة تزيد دقة الجداول.",
+  "jSoilDontKnow": "لا أعرف",
+  "jSoilDontKnowNote": "سنقرأ تربة موقعك من الخريطة، والنتائج تقديرية.",
+  "jSoilSimple": "وصف بسيط",
+  "jSoilLab": "تحليل مختبر",
+  "jHandTitle": "خذ قبضة من التربة المبللة وافركها بين أصابعك:",
+  "jHandSandy": "خشنة ولا تتماسك (رملية)",
+  "jHandLoamy": "ناعمة وتتماسك قليلاً (طميية)",
+  "jHandClayey": "لزجة وتتشكل كالعجين (طينية)",
+  "jGravel": "فيها حصى",
+  "jSaltCrust": "قشرة ملح بيضاء على السطح",
+  "jInfilTitle": "صبّ دلو ماء: كم يحتاج ليتشرّب؟",
+  "jInfilFast": "دقيقة أو أقل",
+  "jInfilMedium": "بضع دقائق",
+  "jInfilSlow": "يبقى طويلاً",
+  "jLabSand": "الرمل %",
+  "jLabSilt": "السلت %",
+  "jLabClay": "الطين %",
+  "jLabEc": "ملوحة التربة EC (dS/m)",
+  "jLabPh": "حموضة التربة pH",
+  "jLabOm": "المادة العضوية %",
+  "jLabSum": "مجموع الرمل والسلت والطين يجب أن يقارب 100.",
+  "jLabRange": "قيمة غير معقولة؛ راجعها من التقرير.",
+  "jWaterTitle": "مصدر ماء الري",
+  "srcWell": "بئر",
+  "srcFalaj": "فلج",
+  "srcMunicipal": "بلدية",
+  "srcDesalinated": "محلاة",
+  "srcOther": "أخرى",
+  "jWaterEc": "ملوحة الماء EC (dS/m) من جهاز القياس",
+  "jWaterEcNote": "إن لم تعرفها اتركها فارغة، لكن قياسها مهم خاصة في الباطنة.",
+  "jDoneTitle": "مزرعتك جاهزة",
+  "jName": "اسم المزرعة",
+  "jDefaultName": "مزرعتي",
+  "jTodayWater": "ماء اليوم لكامل القطعة",
+  "jLitres": "{n} لتر",
+  "@jLitres": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "jEveryDays": "رية كل {n} أيام، {litres} لتر في كل رية",
+  "@jEveryDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "litres": {
+        "type": "String"
+      }
+    }
+  },
+  "jEveryDay": "رية كل يوم",
+  "jSplit": "التربة رملية: قسّم الرية إلى نصفين، صباحاً ومساءً.",
+  "jNoKc": "لا توجد بعد بيانات الاحتياج المائي لهذا المحصول، فلن نخمّن رقماً.",
+  "jHow": "كيف حُسبت؟",
+  "jConfidence": "درجة الثقة: {level}",
+  "@jConfidence": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "confEstimate": "تقديرية",
+  "confMedium": "متوسطة",
+  "confPrecise": "دقيقة",
+  "jEstimateNote": "حُسب اليوم من متوسطات الحرارة الشهرية لموقعك، ويصبح أدق عند ربط الطقس اليومي.",
+  "jSavedLocal": "حُفظت المزرعة في هاتفك.",
+  "jSavedSynced": "حُفظت المزرعة في هاتفك وفي حسابك.",
+  "farmAddJourney": "أضف مزرعتك",
+  "farmAddJourneyNote": "أقل من دقيقتين: الموقع، المساحة، المحصول، الري.",
+  "farmMyFarms": "مزارعي",
+  "farmArea": "{area} م²",
+  "@farmArea": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
   }
 }

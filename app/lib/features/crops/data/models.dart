@@ -208,6 +208,21 @@ class CropKcMonth {
       );
 }
 
+/// Root depth and depletion fraction p (FAO-56 Table 22; data/crop_water_params.csv).
+@immutable
+class CropWater {
+  const CropWater({this.rootDepthMinM, this.rootDepthMaxM, this.depletionP, required this.meta});
+  final double? rootDepthMinM, rootDepthMaxM, depletionP;
+  final KnowledgeMeta meta;
+
+  factory CropWater.fromJson(Map<String, dynamic> j) => CropWater(
+        rootDepthMinM: _d(j['root_depth_min_m']),
+        rootDepthMaxM: _d(j['root_depth_max_m']),
+        depletionP: _d(j['depletion_p']),
+        meta: KnowledgeMeta.fromJson(j),
+      );
+}
+
 @immutable
 class Crop {
   const Crop({
@@ -222,6 +237,7 @@ class Crop {
     this.requirements,
     this.stages = const [],
     this.kcMonthly = const [],
+    this.water,
     this.fieldTrialNoteAr,
     this.fieldTrialNoteEn,
     this.needsFieldTrial = false,
@@ -242,6 +258,9 @@ class Crop {
   /// Sorted by month; may cover only some months.
   final List<CropKcMonth> kcMonthly;
 
+  /// Root depth and p; null until FAO-56 values exist for the crop.
+  final CropWater? water;
+
   /// Unfamiliar in Oman: shown with «يحتاج تجربة ميدانية» until Omani field
   /// trials are published (SPEC §4; data/crop_field_trials.csv).
   final bool needsFieldTrial;
@@ -253,6 +272,7 @@ class Crop {
   factory Crop.fromJson(Map<String, dynamic> j) {
     final req = j['requirements'];
     final trial = j['field_trial'];
+    final water = j['water'];
     return Crop(
       id: j['id'] as String,
       nameAr: j['name_ar'] as String? ?? '',
@@ -274,6 +294,7 @@ class Crop {
         for (final m in (j['kc_monthly'] as List? ?? const []))
           CropKcMonth.fromJson(m as Map<String, dynamic>)
       ]..sort((a, b) => a.month.compareTo(b.month)),
+      water: water is Map<String, dynamic> ? CropWater.fromJson(water) : null,
       needsFieldTrial: trial is Map,
       fieldTrialNoteAr: trial is Map ? trial['note_ar'] as String? : null,
       fieldTrialNoteEn: trial is Map ? trial['note_en'] as String? : null,
@@ -297,6 +318,7 @@ class Crop {
         requirements: requirements != null ? requirements() : this.requirements,
         stages: stages ?? this.stages,
         kcMonthly: kcMonthly ?? this.kcMonthly,
+        water: water,
         needsFieldTrial: needsFieldTrial,
         fieldTrialNoteAr: fieldTrialNoteAr,
         fieldTrialNoteEn: fieldTrialNoteEn,

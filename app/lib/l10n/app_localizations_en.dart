@@ -1837,4 +1837,306 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suitMonthNoLimit => 'Nothing limits planting in this month';
+
+  @override
+  String get jTitle => 'Add a farm';
+
+  @override
+  String jStep(String n, String total) {
+    return 'Step $n of $total';
+  }
+
+  @override
+  String get jNext => 'Next';
+
+  @override
+  String get jBack => 'Back';
+
+  @override
+  String get jSave => 'Save the farm';
+
+  @override
+  String get jLocTitle => 'Where is your farm?';
+
+  @override
+  String get jLocHint =>
+      'Tap your farm on the map, or use your current location.';
+
+  @override
+  String get jMyLocation => 'My location';
+
+  @override
+  String get jLocFailed => 'Could not find your location. Tap the map instead.';
+
+  @override
+  String get jOutsideOman =>
+      'This point is outside Oman. The app is for Omani farms.';
+
+  @override
+  String jPlaceNear(String place) {
+    return 'Near $place';
+  }
+
+  @override
+  String get jAreaTitle => 'How big is the plot?';
+
+  @override
+  String get jDraw => 'Draw the edges';
+
+  @override
+  String get jType => 'Type the area';
+
+  @override
+  String get jDrawHint =>
+      'Tap the plot\'s corners one after another around it.';
+
+  @override
+  String get jUndo => 'Undo';
+
+  @override
+  String get jClear => 'Clear';
+
+  @override
+  String get jAreaM2 => 'Area in square metres';
+
+  @override
+  String jAreaIs(String area) {
+    return 'Area: $area m²';
+  }
+
+  @override
+  String get jCornersNeeded => 'Add at least three corners.';
+
+  @override
+  String get jBoundaryCrosses =>
+      'The edges cross; tap the corners in order around the plot.';
+
+  @override
+  String get jBoundaryTooBig =>
+      'The plot is too large; draw one plot at a time.';
+
+  @override
+  String get jAreaInvalid => 'Type an area above zero.';
+
+  @override
+  String get jCropTitle => 'What do you grow?';
+
+  @override
+  String get jSuggest => 'Suggest for me';
+
+  @override
+  String get jSuggestNote =>
+      'Ranked by how well they suit planting at your farm this month.';
+
+  @override
+  String get jNoSuggest => 'No crop suits planting here this month.';
+
+  @override
+  String get jAllCrops => 'All crops';
+
+  @override
+  String get jSearchCrop => 'Search crops';
+
+  @override
+  String jPlantedOn(String date) {
+    return 'Planted on: $date';
+  }
+
+  @override
+  String get jChangeDate => 'Change date';
+
+  @override
+  String get jIrrTitle => 'How do you irrigate?';
+
+  @override
+  String get irrDrip => 'Drip';
+
+  @override
+  String get irrBubbler => 'Bubblers';
+
+  @override
+  String get irrSprinkler => 'Sprinklers';
+
+  @override
+  String get irrFlood => 'Flood or basins';
+
+  @override
+  String get irrFalaj => 'Falaj';
+
+  @override
+  String get jSoilTitle => 'Soil and water';
+
+  @override
+  String get jSoilOptional =>
+      'Optional: each answer makes the schedules more accurate.';
+
+  @override
+  String get jSoilDontKnow => 'I don\'t know';
+
+  @override
+  String get jSoilDontKnowNote =>
+      'We read your soil from the map; results are estimates.';
+
+  @override
+  String get jSoilSimple => 'Simple description';
+
+  @override
+  String get jSoilLab => 'Lab analysis';
+
+  @override
+  String get jHandTitle =>
+      'Wet a handful of soil and rub it between your fingers:';
+
+  @override
+  String get jHandSandy => 'Gritty, falls apart (sandy)';
+
+  @override
+  String get jHandLoamy => 'Smooth, holds a little (loamy)';
+
+  @override
+  String get jHandClayey => 'Sticky, moulds like dough (clayey)';
+
+  @override
+  String get jGravel => 'Has gravel';
+
+  @override
+  String get jSaltCrust => 'White salt crust on top';
+
+  @override
+  String get jInfilTitle =>
+      'Pour a bucket of water: how long does it take to soak in?';
+
+  @override
+  String get jInfilFast => 'A minute or less';
+
+  @override
+  String get jInfilMedium => 'A few minutes';
+
+  @override
+  String get jInfilSlow => 'It stays a long time';
+
+  @override
+  String get jLabSand => 'Sand %';
+
+  @override
+  String get jLabSilt => 'Silt %';
+
+  @override
+  String get jLabClay => 'Clay %';
+
+  @override
+  String get jLabEc => 'Soil salinity EC (dS/m)';
+
+  @override
+  String get jLabPh => 'Soil pH';
+
+  @override
+  String get jLabOm => 'Organic matter %';
+
+  @override
+  String get jLabSum => 'Sand, silt and clay should add up to about 100.';
+
+  @override
+  String get jLabRange => 'Implausible value; check the report.';
+
+  @override
+  String get jWaterTitle => 'Irrigation water source';
+
+  @override
+  String get srcWell => 'Well';
+
+  @override
+  String get srcFalaj => 'Falaj';
+
+  @override
+  String get srcMunicipal => 'Municipal';
+
+  @override
+  String get srcDesalinated => 'Desalinated';
+
+  @override
+  String get srcOther => 'Other';
+
+  @override
+  String get jWaterEc => 'Water salinity EC (dS/m) from a meter';
+
+  @override
+  String get jWaterEcNote =>
+      'Leave empty if unknown, but measuring it matters, especially on the Batinah.';
+
+  @override
+  String get jDoneTitle => 'Your farm is ready';
+
+  @override
+  String get jName => 'Farm name';
+
+  @override
+  String get jDefaultName => 'My farm';
+
+  @override
+  String get jTodayWater => 'Today\'s water for the whole plot';
+
+  @override
+  String jLitres(String n) {
+    return '$n litres';
+  }
+
+  @override
+  String jEveryDays(String n, String litres) {
+    return 'Irrigate every $n days, $litres litres each time';
+  }
+
+  @override
+  String get jEveryDay => 'Irrigate every day';
+
+  @override
+  String get jSplit =>
+      'Sandy soil: give each irrigation in two halves, morning and evening.';
+
+  @override
+  String get jNoKc =>
+      'This crop has no water-need data yet, so we will not guess a number.';
+
+  @override
+  String get jHow => 'How was this calculated?';
+
+  @override
+  String jConfidence(String level) {
+    return 'Confidence: $level';
+  }
+
+  @override
+  String get confEstimate => 'estimate';
+
+  @override
+  String get confMedium => 'medium';
+
+  @override
+  String get confPrecise => 'precise';
+
+  @override
+  String get jEstimateNote =>
+      'Computed from your place\'s monthly mean temperatures; it gets more accurate once daily weather is connected.';
+
+  @override
+  String get jSavedLocal => 'The farm is saved on your phone.';
+
+  @override
+  String get jSavedSynced =>
+      'The farm is saved on your phone and in your account.';
+
+  @override
+  String get farmAddJourney => 'Add your farm';
+
+  @override
+  String get farmAddJourneyNote =>
+      'Under two minutes: place, area, crop, irrigation.';
+
+  @override
+  String get farmMyFarms => 'My farms';
+
+  @override
+  String farmArea(String area) {
+    return '$area m²';
+  }
 }
