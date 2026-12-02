@@ -304,3 +304,9 @@ jojoba,planting seasons in Oman,no Omani crop calendar among the project's sourc
 olive,planting seasons in Oman,no Omani crop calendar among the project's sources yet
 groundnut,planting seasons in Oman,no Omani crop calendar among the project's sources yet
 oil_palm,planting seasons in Oman,no Omani crop calendar among the project's sources yet
+walnut,chill hours,deciduous crop that needs winter chill; no sourced chill-hour value yet (needed by the suitability engine)
+pomegranate,chill hours,deciduous crop that needs winter chill; no sourced chill-hour value yet (needed by the suitability engine)
+grape,chill hours,deciduous crop that needs winter chill; no sourced chill-hour value yet (needed by the suitability engine)
+apple,chill hours,deciduous crop that needs winter chill; no sourced chill-hour value yet (needed by the suitability engine)
+damask_rose,chill hours,deciduous crop that needs winter chill; no sourced chill-hour value yet (needed by the suitability engine)
+quince,chill hours,deciduous crop that needs winter chill; no sourced chill-hour value yet (needed by the suitability engine)

@@ -58,6 +58,9 @@ class _MapLibreFarmMapState extends State<MapLibreFarmMap> {
 
   static const _src = 'farm';
 
+  /// Sand on dark satellite imagery, palm green on the light street map.
+  static String get _edge => hasSatellite ? '#F5EFE3' : '#1F5E3B';
+
   Map<String, dynamic> _geojson() {
     final cs = widget.corners;
     final feats = <Map<String, dynamic>>[
@@ -114,7 +117,7 @@ class _MapLibreFarmMapState extends State<MapLibreFarmMap> {
     await c.addFillLayer(
       _src,
       'farm-fill',
-      const ml.FillLayerProperties(fillColor: '#F5EFE3', fillOpacity: 0.35),
+      ml.FillLayerProperties(fillColor: _edge, fillOpacity: 0.25),
       filter: [
         '==',
         ['get', 'kind'],
@@ -124,7 +127,7 @@ class _MapLibreFarmMapState extends State<MapLibreFarmMap> {
     await c.addLineLayer(
       _src,
       'farm-line',
-      const ml.LineLayerProperties(lineColor: '#F5EFE3', lineWidth: 3),
+      ml.LineLayerProperties(lineColor: _edge, lineWidth: 3),
       filter: [
         'any',
         [

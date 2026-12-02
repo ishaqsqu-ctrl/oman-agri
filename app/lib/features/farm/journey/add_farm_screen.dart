@@ -455,7 +455,9 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
         <(Crop, Suitability)>[
           if (cell != null)
             for (final c in crops)
-              if (c.requirements != null)
+              // Crops that need winter chill are left out: chill hours are not
+              // on the map yet, so their suitability here cannot be confirmed.
+              if (c.requirements != null && (c.requirements!.chillHoursMin ?? 0) <= 0)
                 if (suitabilityOf(c.requirements!, cell, plantMonth: month) case final s? when s.isGood) (c, s),
         ]..sort((a, b) {
           // Best class first; among equals, crops whose water needs are known
