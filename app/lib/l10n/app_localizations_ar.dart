@@ -2115,4 +2115,56 @@ class AppLocalizationsAr extends AppLocalizations {
   String farmArea(String area) {
     return '$area م²';
   }
+
+  @override
+  String get wTitle => 'طقس مزرعتك اليوم';
+
+  @override
+  String wMaxMin(String max, String min) {
+    return 'العظمى $max° · الصغرى $min°';
+  }
+
+  @override
+  String wHumidity(String n) {
+    return 'الرطوبة $n%';
+  }
+
+  @override
+  String wWind(String n) {
+    return 'الرياح $n كم/س';
+  }
+
+  @override
+  String wRain(String n) {
+    return 'مطر $n مم';
+  }
+
+  @override
+  String get wNoRain => 'لا مطر';
+
+  @override
+  String get wSourceOpen => 'المصدر: Open-Meteo (مصدر احتياطي مفتوح)';
+
+  @override
+  String get wSourceOman => 'المصدر: الأرصاد العُمانية';
+
+  @override
+  String wStale(String when) {
+    return 'دون إنترنت: آخر تحديث $when';
+  }
+
+  @override
+  String get wOfficial => 'التنبيهات الرسمية من الأرصاد العُمانية فقط';
+
+  @override
+  String get wOfficialOpen => 'افتح تنبيهات الأرصاد العُمانية';
+
+  @override
+  String get wNoLocation => 'حدّد موقع مزرعتك لترى طقسها.';
+
+  @override
+  String get wUnavailable => 'تعذّر جلب الطقس الآن. سنحاول لاحقاً.';
+
+  @override
+  String get wRetry => 'أعد المحاولة';
 }

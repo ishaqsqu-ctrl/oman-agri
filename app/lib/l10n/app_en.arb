@@ -625,5 +625,19 @@
   "farmAddJourney": "Add your farm",
   "farmAddJourneyNote": "Under two minutes: place, area, crop, irrigation.",
   "farmMyFarms": "My farms",
-  "farmArea": "{area} m²"
+  "farmArea": "{area} m²",
+  "wTitle": "Weather at your farm today",
+  "wMaxMin": "High {max}° · Low {min}°",
+  "wHumidity": "Humidity {n}%",
+  "wWind": "Wind {n} km/h",
+  "wRain": "Rain {n} mm",
+  "wNoRain": "No rain",
+  "wSourceOpen": "Source: Open-Meteo (open backup source)",
+  "wSourceOman": "Source: Omani Meteorology",
+  "wStale": "Offline: last updated {when}",
+  "wOfficial": "Official warnings come only from the Omani Meteorology",
+  "wOfficialOpen": "Open Omani Meteorology warnings",
+  "wNoLocation": "Set your farm's location to see its weather.",
+  "wUnavailable": "Could not get the weather now. We will try again.",
+  "wRetry": "Try again"
 }

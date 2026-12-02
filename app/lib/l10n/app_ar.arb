@@ -1271,5 +1271,57 @@
         "type": "String"
       }
     }
-  }
+  },
+  "wTitle": "طقس مزرعتك اليوم",
+  "wMaxMin": "العظمى {max}° · الصغرى {min}°",
+  "@wMaxMin": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "wHumidity": "الرطوبة {n}%",
+  "@wHumidity": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wWind": "الرياح {n} كم/س",
+  "@wWind": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wRain": "مطر {n} مم",
+  "@wRain": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wNoRain": "لا مطر",
+  "wSourceOpen": "المصدر: Open-Meteo (مصدر احتياطي مفتوح)",
+  "wSourceOman": "المصدر: الأرصاد العُمانية",
+  "wStale": "دون إنترنت: آخر تحديث {when}",
+  "@wStale": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "wOfficial": "التنبيهات الرسمية من الأرصاد العُمانية فقط",
+  "wOfficialOpen": "افتح تنبيهات الأرصاد العُمانية",
+  "wNoLocation": "حدّد موقع مزرعتك لترى طقسها.",
+  "wUnavailable": "تعذّر جلب الطقس الآن. سنحاول لاحقاً.",
+  "wRetry": "أعد المحاولة"
 }

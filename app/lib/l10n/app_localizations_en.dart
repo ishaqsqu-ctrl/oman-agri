@@ -2139,4 +2139,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String farmArea(String area) {
     return '$area m²';
   }
+
+  @override
+  String get wTitle => 'Weather at your farm today';
+
+  @override
+  String wMaxMin(String max, String min) {
+    return 'High $max° · Low $min°';
+  }
+
+  @override
+  String wHumidity(String n) {
+    return 'Humidity $n%';
+  }
+
+  @override
+  String wWind(String n) {
+    return 'Wind $n km/h';
+  }
+
+  @override
+  String wRain(String n) {
+    return 'Rain $n mm';
+  }
+
+  @override
+  String get wNoRain => 'No rain';
+
+  @override
+  String get wSourceOpen => 'Source: Open-Meteo (open backup source)';
+
+  @override
+  String get wSourceOman => 'Source: Omani Meteorology';
+
+  @override
+  String wStale(String when) {
+    return 'Offline: last updated $when';
+  }
+
+  @override
+  String get wOfficial =>
+      'Official warnings come only from the Omani Meteorology';
+
+  @override
+  String get wOfficialOpen => 'Open Omani Meteorology warnings';
+
+  @override
+  String get wNoLocation => 'Set your farm\'s location to see its weather.';
+
+  @override
+  String get wUnavailable =>
+      'Could not get the weather now. We will try again.';
+
+  @override
+  String get wRetry => 'Try again';
 }

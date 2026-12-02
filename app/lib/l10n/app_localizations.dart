@@ -3769,6 +3769,90 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{area} م²'**
   String farmArea(String area);
+
+  /// No description provided for @wTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طقس مزرعتك اليوم'**
+  String get wTitle;
+
+  /// No description provided for @wMaxMin.
+  ///
+  /// In ar, this message translates to:
+  /// **'العظمى {max}° · الصغرى {min}°'**
+  String wMaxMin(String max, String min);
+
+  /// No description provided for @wHumidity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرطوبة {n}%'**
+  String wHumidity(String n);
+
+  /// No description provided for @wWind.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرياح {n} كم/س'**
+  String wWind(String n);
+
+  /// No description provided for @wRain.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطر {n} مم'**
+  String wRain(String n);
+
+  /// No description provided for @wNoRain.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مطر'**
+  String get wNoRain;
+
+  /// No description provided for @wSourceOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: Open-Meteo (مصدر احتياطي مفتوح)'**
+  String get wSourceOpen;
+
+  /// No description provided for @wSourceOman.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: الأرصاد العُمانية'**
+  String get wSourceOman;
+
+  /// No description provided for @wStale.
+  ///
+  /// In ar, this message translates to:
+  /// **'دون إنترنت: آخر تحديث {when}'**
+  String wStale(String when);
+
+  /// No description provided for @wOfficial.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيهات الرسمية من الأرصاد العُمانية فقط'**
+  String get wOfficial;
+
+  /// No description provided for @wOfficialOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح تنبيهات الأرصاد العُمانية'**
+  String get wOfficialOpen;
+
+  /// No description provided for @wNoLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد موقع مزرعتك لترى طقسها.'**
+  String get wNoLocation;
+
+  /// No description provided for @wUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر جلب الطقس الآن. سنحاول لاحقاً.'**
+  String get wUnavailable;
+
+  /// No description provided for @wRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد المحاولة'**
+  String get wRetry;
 }
 
 class _AppLocalizationsDelegate

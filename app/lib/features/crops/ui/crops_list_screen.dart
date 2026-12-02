@@ -21,6 +21,7 @@ import 'package:oman_agri/features/farm/farm_location_ui.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/features/farm/farm_store.dart';
 import 'package:oman_agri/features/map/crop_suitability.dart';
+import 'package:oman_agri/features/weather/weather_card.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 class CropsListScreen extends ConsumerStatefulWidget {
@@ -438,6 +439,7 @@ class _Today extends ConsumerWidget {
       children: [
         const FarmLocationCard(),
         const SizedBox(height: 12),
+        if (loc != null) ...[const TodayWeatherCard(), const SizedBox(height: 12)],
         // Map and calendar left the bottom bar (SPEC §3); they open from here.
         Row(children: [
           Expanded(
