@@ -2236,4 +2236,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sSplitShort => 'على دفعتين';
+
+  @override
+  String get rTitle => 'ري اليوم';
+
+  @override
+  String rLine(String farm, String litres) {
+    return '$farm: $litres لتر';
+  }
+
+  @override
+  String get rSection => 'تذكير الري';
+
+  @override
+  String get rEnabled => 'ذكّرني كل يوم فيه ري';
+
+  @override
+  String get rAt => 'وقت التذكير';
+
+  @override
+  String rQuiet(String from, String to) {
+    return 'أوقات الهدوء: من $from إلى $to';
+  }
+
+  @override
+  String get rQuietFrom => 'بداية الهدوء';
+
+  @override
+  String get rQuietTo => 'نهاية الهدوء';
+
+  @override
+  String rMoved(String time) {
+    return 'الوقت داخل أوقات الهدوء؛ سيصل التذكير الساعة $time.';
+  }
+
+  @override
+  String get rWebNote => 'التذكيرات تعمل في تطبيق الهاتف، لا في المتصفح.';
+
+  @override
+  String get rDenied => 'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف.';
 }

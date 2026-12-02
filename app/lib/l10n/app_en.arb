@@ -658,5 +658,16 @@
   "sSave": "Save",
   "sForecastNote": "The first seven days use the forecast; later days use the place's monthly averages.",
   "sOpen": "Open the schedule",
-  "sSplitShort": "In two halves"
+  "sSplitShort": "In two halves",
+  "rTitle": "Today's irrigation",
+  "rLine": "{farm}: {litres} litres",
+  "rSection": "Irrigation reminder",
+  "rEnabled": "Remind me on irrigation days",
+  "rAt": "Reminder time",
+  "rQuiet": "Quiet hours: {from} to {to}",
+  "rQuietFrom": "Quiet from",
+  "rQuietTo": "Quiet until",
+  "rMoved": "That time is in quiet hours; the reminder will arrive at {time}.",
+  "rWebNote": "Reminders work in the phone app, not in the browser.",
+  "rDenied": "Notifications are not allowed. Turn them on in the phone settings."
 }

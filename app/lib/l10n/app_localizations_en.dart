@@ -2262,4 +2262,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sSplitShort => 'In two halves';
+
+  @override
+  String get rTitle => 'Today\'s irrigation';
+
+  @override
+  String rLine(String farm, String litres) {
+    return '$farm: $litres litres';
+  }
+
+  @override
+  String get rSection => 'Irrigation reminder';
+
+  @override
+  String get rEnabled => 'Remind me on irrigation days';
+
+  @override
+  String get rAt => 'Reminder time';
+
+  @override
+  String rQuiet(String from, String to) {
+    return 'Quiet hours: $from to $to';
+  }
+
+  @override
+  String get rQuietFrom => 'Quiet from';
+
+  @override
+  String get rQuietTo => 'Quiet until';
+
+  @override
+  String rMoved(String time) {
+    return 'That time is in quiet hours; the reminder will arrive at $time.';
+  }
+
+  @override
+  String get rWebNote => 'Reminders work in the phone app, not in the browser.';
+
+  @override
+  String get rDenied =>
+      'Notifications are not allowed. Turn them on in the phone settings.';
 }

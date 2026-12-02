@@ -6,6 +6,7 @@ import 'package:oman_agri/core/locale_controller.dart';
 import 'package:oman_agri/core/scene_photo.dart';
 import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/core/theme.dart';
+import 'package:oman_agri/features/notifications/reminder_settings.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -76,6 +77,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
           ),
+          section(title: l10n.rSection, child: const ReminderSettings()),
           section(
             title: l10n.designTitle,
             child: ListTile(

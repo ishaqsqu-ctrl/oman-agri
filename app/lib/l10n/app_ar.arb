@@ -1373,5 +1373,43 @@
   "sSave": "احفظ",
   "sForecastNote": "الأيام السبعة الأولى من توقعات الطقس، وما بعدها من متوسطات الموقع الشهرية.",
   "sOpen": "افتح جدول الري",
-  "sSplitShort": "على دفعتين"
+  "sSplitShort": "على دفعتين",
+  "rTitle": "ري اليوم",
+  "rLine": "{farm}: {litres} لتر",
+  "@rLine": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      },
+      "litres": {
+        "type": "String"
+      }
+    }
+  },
+  "rSection": "تذكير الري",
+  "rEnabled": "ذكّرني كل يوم فيه ري",
+  "rAt": "وقت التذكير",
+  "rQuiet": "أوقات الهدوء: من {from} إلى {to}",
+  "@rQuiet": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "rQuietFrom": "بداية الهدوء",
+  "rQuietTo": "نهاية الهدوء",
+  "rMoved": "الوقت داخل أوقات الهدوء؛ سيصل التذكير الساعة {time}.",
+  "@rMoved": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rWebNote": "التذكيرات تعمل في تطبيق الهاتف، لا في المتصفح.",
+  "rDenied": "لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف."
 }

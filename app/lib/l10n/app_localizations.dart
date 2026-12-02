@@ -3967,6 +3967,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'على دفعتين'**
   String get sSplitShort;
+
+  /// No description provided for @rTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ري اليوم'**
+  String get rTitle;
+
+  /// No description provided for @rLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{farm}: {litres} لتر'**
+  String rLine(String farm, String litres);
+
+  /// No description provided for @rSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير الري'**
+  String get rSection;
+
+  /// No description provided for @rEnabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكّرني كل يوم فيه ري'**
+  String get rEnabled;
+
+  /// No description provided for @rAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت التذكير'**
+  String get rAt;
+
+  /// No description provided for @rQuiet.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقات الهدوء: من {from} إلى {to}'**
+  String rQuiet(String from, String to);
+
+  /// No description provided for @rQuietFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'بداية الهدوء'**
+  String get rQuietFrom;
+
+  /// No description provided for @rQuietTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'نهاية الهدوء'**
+  String get rQuietTo;
+
+  /// No description provided for @rMoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت داخل أوقات الهدوء؛ سيصل التذكير الساعة {time}.'**
+  String rMoved(String time);
+
+  /// No description provided for @rWebNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكيرات تعمل في تطبيق الهاتف، لا في المتصفح.'**
+  String get rWebNote;
+
+  /// No description provided for @rDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف.'**
+  String get rDenied;
 }
 
 class _AppLocalizationsDelegate
