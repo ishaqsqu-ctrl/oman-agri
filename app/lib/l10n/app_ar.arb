@@ -1323,5 +1323,55 @@
   "wOfficialOpen": "افتح تنبيهات الأرصاد العُمانية",
   "wNoLocation": "حدّد موقع مزرعتك لترى طقسها.",
   "wUnavailable": "تعذّر جلب الطقس الآن. سنحاول لاحقاً.",
-  "wRetry": "أعد المحاولة"
+  "wRetry": "أعد المحاولة",
+  "waterNeedPlain": "يتغير احتياج المحصول للماء مع مراحل نموه. ترى كميات الري باللترات في جدول مزرعتك.",
+  "sTitle": "جدول الري",
+  "sTodayWater": "اسقِ اليوم {litres} لتر",
+  "@sTodayWater": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      }
+    }
+  },
+  "sTodayMinutes": "شغّل المضخة {minutes} دقيقة",
+  "@sTodayMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "sNoFlow": "أدخل تدفق نظام الري لمعرفة الدقائق",
+  "sNoToday": "لا ري اليوم. الرية القادمة {date}: {litres} لتر",
+  "@sNoToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "litres": {
+        "type": "String"
+      }
+    }
+  },
+  "sDone": "تم الري",
+  "sDoneToday": "سُجّل: تم الري اليوم",
+  "sUndo": "تراجع",
+  "sCovers": "تكفي {n} أيام",
+  "@sCovers": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sEveryDay": "يومياً",
+  "sNoPlan": "لا يمكن حساب جدول لهذا المحصول بعد: بيانات احتياجه المائي غير متوفرة.",
+  "sNoCrop": "أضف محصولاً لهذه المزرعة ليظهر جدول الري.",
+  "sFlow": "تدفق نظام الري (لتر/ساعة)",
+  "sFlowHelp": "مجموع تدفق كل النقاطات أو الرشاشات في القطعة. مثال: 500 نقاطة × 4 لتر/ساعة = 2000.",
+  "sSave": "احفظ",
+  "sForecastNote": "الأيام السبعة الأولى من توقعات الطقس، وما بعدها من متوسطات الموقع الشهرية.",
+  "sOpen": "افتح جدول الري",
+  "sSplitShort": "على دفعتين"
 }

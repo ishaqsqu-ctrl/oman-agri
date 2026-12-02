@@ -198,13 +198,9 @@ class PlantingCard extends ConsumerWidget {
                   ),
                 ),
               ],
-              if (pos.kc != null || (pos.status == SeasonStatus.unknownStages && monthKc != null)) ...[
-                const SizedBox(height: 10),
-                _KcPill(
-                  label: pos.kc != null ? l10n.farmKcToday : l10n.farmKcMonth,
-                  kc: pos.kc ?? monthKc!.kc,
-                ),
-              ] else if (pos.status == SeasonStatus.unknownStages) ...[
+              // The day's water is shown in litres on the farm's schedule;
+              // the coefficient behind it only inside «كيف حُسبت؟» (rule 5).
+              if (pos.status == SeasonStatus.unknownStages && monthKc == null) ...[
                 const SizedBox(height: 8),
                 Text(l10n.farmNoStageData,
                     style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
@@ -270,31 +266,6 @@ class _StageBar extends StatelessWidget {
               );
             }),
           ),
-      ]),
-    );
-  }
-}
-
-class _KcPill extends StatelessWidget {
-  const _KcPill({required this.label, required this.kc});
-  final String label;
-  final double kc;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final data = DataColors.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(color: data.waterSoft, borderRadius: BorderRadius.circular(14)),
-      // Wraps on narrow screens and large text instead of overflowing.
-      // (The Kc figure leaves the farmer's view in PLAN step 1.7, CLAUDE.md rule 5.)
-      child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, runSpacing: 2, children: [
-        Icon(Icons.water_drop_outlined, size: 18, color: data.water),
-        Text(label, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.secondary)),
-        Text('Kc ${kc.toStringAsFixed(2)}',
-            textDirection: TextDirection.ltr,
-            style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.secondary)),
       ]),
     );
   }

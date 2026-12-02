@@ -2167,4 +2167,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wRetry => 'أعد المحاولة';
+
+  @override
+  String get waterNeedPlain =>
+      'يتغير احتياج المحصول للماء مع مراحل نموه. ترى كميات الري باللترات في جدول مزرعتك.';
+
+  @override
+  String get sTitle => 'جدول الري';
+
+  @override
+  String sTodayWater(String litres) {
+    return 'اسقِ اليوم $litres لتر';
+  }
+
+  @override
+  String sTodayMinutes(String minutes) {
+    return 'شغّل المضخة $minutes دقيقة';
+  }
+
+  @override
+  String get sNoFlow => 'أدخل تدفق نظام الري لمعرفة الدقائق';
+
+  @override
+  String sNoToday(String date, String litres) {
+    return 'لا ري اليوم. الرية القادمة $date: $litres لتر';
+  }
+
+  @override
+  String get sDone => 'تم الري';
+
+  @override
+  String get sDoneToday => 'سُجّل: تم الري اليوم';
+
+  @override
+  String get sUndo => 'تراجع';
+
+  @override
+  String sCovers(String n) {
+    return 'تكفي $n أيام';
+  }
+
+  @override
+  String get sEveryDay => 'يومياً';
+
+  @override
+  String get sNoPlan =>
+      'لا يمكن حساب جدول لهذا المحصول بعد: بيانات احتياجه المائي غير متوفرة.';
+
+  @override
+  String get sNoCrop => 'أضف محصولاً لهذه المزرعة ليظهر جدول الري.';
+
+  @override
+  String get sFlow => 'تدفق نظام الري (لتر/ساعة)';
+
+  @override
+  String get sFlowHelp =>
+      'مجموع تدفق كل النقاطات أو الرشاشات في القطعة. مثال: 500 نقاطة × 4 لتر/ساعة = 2000.';
+
+  @override
+  String get sSave => 'احفظ';
+
+  @override
+  String get sForecastNote =>
+      'الأيام السبعة الأولى من توقعات الطقس، وما بعدها من متوسطات الموقع الشهرية.';
+
+  @override
+  String get sOpen => 'افتح جدول الري';
+
+  @override
+  String get sSplitShort => 'على دفعتين';
 }

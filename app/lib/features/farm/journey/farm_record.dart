@@ -102,6 +102,7 @@ class FarmRecord {
     this.soil = const SoilInfo(),
     this.waterSource,
     this.waterEc,
+    this.systemFlowLph,
     required this.createdAt,
     this.remoteId,
   });
@@ -119,12 +120,17 @@ class FarmRecord {
 
   /// Irrigation water salinity from the farmer's meter, dS/m.
   final double? waterEc;
+
+  /// Total flow of the irrigation system (L/h), for pump minutes; optional.
+  final double? systemFlowLph;
   final DateTime createdAt;
 
   /// The farms row once synced to the account.
   final String? remoteId;
 
-  FarmRecord synced(String remote) => FarmRecord(
+  FarmRecord synced(String remote) => copyWith(remoteId: remote);
+
+  FarmRecord copyWith({String? remoteId, double? Function()? systemFlowLph}) => FarmRecord(
     id: id,
     name: name,
     location: location,
@@ -136,8 +142,9 @@ class FarmRecord {
     soil: soil,
     waterSource: waterSource,
     waterEc: waterEc,
+    systemFlowLph: systemFlowLph != null ? systemFlowLph() : this.systemFlowLph,
     createdAt: createdAt,
-    remoteId: remote,
+    remoteId: remoteId ?? this.remoteId,
   );
 
   Map<String, dynamic> toJson() => {
@@ -155,6 +162,7 @@ class FarmRecord {
     'soil': soil.toJson(),
     'water_source': ?waterSource?.name,
     'water_ec': ?waterEc,
+    'flow_lph': ?systemFlowLph,
     'created_at': createdAt.toIso8601String(),
     'remote_id': ?remoteId,
   };
@@ -178,6 +186,7 @@ class FarmRecord {
       soil: j['soil'] is Map ? SoilInfo.fromJson(j['soil'] as Map) : const SoilInfo(),
       waterSource: WaterSource.values.where((s) => s.name == j['water_source']).firstOrNull,
       waterEc: (j['water_ec'] as num?)?.toDouble(),
+      systemFlowLph: (j['flow_lph'] as num?)?.toDouble(),
       createdAt: DateTime.tryParse('${j['created_at']}') ?? DateTime.now(),
       remoteId: j['remote_id'] as String?,
     );
@@ -212,6 +221,11 @@ class FarmRecordsController extends Notifier<List<FarmRecord>> {
     state = [...state.where((x) => x.id != f.id), f];
     await _save();
     return syncPending();
+  }
+
+  Future<void> replace(FarmRecord f) async {
+    state = [for (final x in state) x.id == f.id ? f : x];
+    await _save();
   }
 
   /// Copies farms not yet on the account. Safe to call any time.

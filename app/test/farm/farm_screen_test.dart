@@ -83,7 +83,7 @@ void main() {
     expect(find.text('أضف محصولاً'), findsOneWidget);
   });
 
-  testWidgets('adding tomato shows its stage, day, harvest countdown and Kc; it persists', (tester) async {
+  testWidgets('adding tomato shows its stage, day and harvest countdown, no Kc (rule 5); it persists', (tester) async {
     final sp = await _pump(tester);
     await tester.tap(find.text('أضف محصولاً'));
     await tester.pumpAndSettle();
@@ -97,7 +97,7 @@ void main() {
     expect(find.text('أولية'), findsOneWidget);
     expect(find.text('اليوم 14 من 135'), findsOneWidget);
     expect(find.text('الحصاد بعد 121 يومًا'), findsWidgets); // card and overview
-    expect(find.text('Kc 0.60'), findsOneWidget);
+    expect(find.textContaining('Kc'), findsNothing);
     expect(sp.getString(farmPrefKey), contains('"planted_on":"2026-11-01"'));
   });
 

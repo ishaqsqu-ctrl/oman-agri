@@ -3853,6 +3853,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أعد المحاولة'**
   String get wRetry;
+
+  /// No description provided for @waterNeedPlain.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتغير احتياج المحصول للماء مع مراحل نموه. ترى كميات الري باللترات في جدول مزرعتك.'**
+  String get waterNeedPlain;
+
+  /// No description provided for @sTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول الري'**
+  String get sTitle;
+
+  /// No description provided for @sTodayWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسقِ اليوم {litres} لتر'**
+  String sTodayWater(String litres);
+
+  /// No description provided for @sTodayMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'شغّل المضخة {minutes} دقيقة'**
+  String sTodayMinutes(String minutes);
+
+  /// No description provided for @sNoFlow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل تدفق نظام الري لمعرفة الدقائق'**
+  String get sNoFlow;
+
+  /// No description provided for @sNoToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ري اليوم. الرية القادمة {date}: {litres} لتر'**
+  String sNoToday(String date, String litres);
+
+  /// No description provided for @sDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الري'**
+  String get sDone;
+
+  /// No description provided for @sDoneToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّل: تم الري اليوم'**
+  String get sDoneToday;
+
+  /// No description provided for @sUndo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get sUndo;
+
+  /// No description provided for @sCovers.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكفي {n} أيام'**
+  String sCovers(String n);
+
+  /// No description provided for @sEveryDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومياً'**
+  String get sEveryDay;
+
+  /// No description provided for @sNoPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن حساب جدول لهذا المحصول بعد: بيانات احتياجه المائي غير متوفرة.'**
+  String get sNoPlan;
+
+  /// No description provided for @sNoCrop.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف محصولاً لهذه المزرعة ليظهر جدول الري.'**
+  String get sNoCrop;
+
+  /// No description provided for @sFlow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدفق نظام الري (لتر/ساعة)'**
+  String get sFlow;
+
+  /// No description provided for @sFlowHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموع تدفق كل النقاطات أو الرشاشات في القطعة. مثال: 500 نقاطة × 4 لتر/ساعة = 2000.'**
+  String get sFlowHelp;
+
+  /// No description provided for @sSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ'**
+  String get sSave;
+
+  /// No description provided for @sForecastNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام السبعة الأولى من توقعات الطقس، وما بعدها من متوسطات الموقع الشهرية.'**
+  String get sForecastNote;
+
+  /// No description provided for @sOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح جدول الري'**
+  String get sOpen;
+
+  /// No description provided for @sSplitShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'على دفعتين'**
+  String get sSplitShort;
 }
 
 class _AppLocalizationsDelegate

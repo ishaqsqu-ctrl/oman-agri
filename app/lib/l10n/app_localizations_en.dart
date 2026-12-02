@@ -2193,4 +2193,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wRetry => 'Try again';
+
+  @override
+  String get waterNeedPlain =>
+      'The crop\'s water need changes with its growth stages. Your farm\'s schedule shows the irrigation in litres.';
+
+  @override
+  String get sTitle => 'Irrigation schedule';
+
+  @override
+  String sTodayWater(String litres) {
+    return 'Irrigate $litres litres today';
+  }
+
+  @override
+  String sTodayMinutes(String minutes) {
+    return 'Run the pump $minutes minutes';
+  }
+
+  @override
+  String get sNoFlow => 'Enter your system\'s flow to see the minutes';
+
+  @override
+  String sNoToday(String date, String litres) {
+    return 'No irrigation today. Next on $date: $litres litres';
+  }
+
+  @override
+  String get sDone => 'Done';
+
+  @override
+  String get sDoneToday => 'Recorded: irrigated today';
+
+  @override
+  String get sUndo => 'Undo';
+
+  @override
+  String sCovers(String n) {
+    return 'Covers $n days';
+  }
+
+  @override
+  String get sEveryDay => 'Daily';
+
+  @override
+  String get sNoPlan =>
+      'No schedule yet for this crop: its water-need data is missing.';
+
+  @override
+  String get sNoCrop => 'Add a crop to this farm to see its schedule.';
+
+  @override
+  String get sFlow => 'System flow (litres per hour)';
+
+  @override
+  String get sFlowHelp =>
+      'Total flow of all emitters in the plot. Example: 500 drippers × 4 L/h = 2000.';
+
+  @override
+  String get sSave => 'Save';
+
+  @override
+  String get sForecastNote =>
+      'The first seven days use the forecast; later days use the place\'s monthly averages.';
+
+  @override
+  String get sOpen => 'Open the schedule';
+
+  @override
+  String get sSplitShort => 'In two halves';
 }

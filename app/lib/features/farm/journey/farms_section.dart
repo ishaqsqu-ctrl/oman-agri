@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:oman_agri/features/farm/journey/farm_record.dart';
+import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 /// Top of the farm page: the farmer's farms, and the way into the add-farm
@@ -62,12 +63,26 @@ class FarmsSection extends ConsumerWidget {
           const SizedBox(height: 8),
           for (final f in farms)
             Card(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                key: ValueKey('farm-${f.id}'),
-                leading: Icon(f.remoteId == null ? Icons.phone_android_rounded : Icons.cloud_done_outlined),
-                title: Text(f.name),
-                subtitle: Text('${l.farmArea(fmt.format(f.areaM2.round()))} · ${method(f.irrigation)}'),
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ListTile(
+                      key: ValueKey('farm-${f.id}'),
+                      leading: Icon(f.remoteId == null ? Icons.phone_android_rounded : Icons.cloud_done_outlined),
+                      title: Text(f.name),
+                      subtitle: Text('${l.farmArea(fmt.format(f.areaM2.round()))} · ${method(f.irrigation)}'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push('/farm/schedule/${f.id}'),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: TodayIrrigationTask(farm: f),
+                    ),
+                  ],
+                ),
               ),
             ),
           add,

@@ -32,15 +32,17 @@ class CropDetailScreen extends ConsumerWidget {
     final message = snap.isLoading
         ? l10n.loading
         : snap.hasError
-            ? l10n.loadError
-            : l10n.noData;
+        ? l10n.loadError
+        : l10n.noData;
     return Scaffold(
       body: crop == null
-          ? Column(children: [
-              AppBar(leading: const BackButton()),
-              const DraftBanner(),
-              Expanded(child: Center(child: snap.isLoading ? const CircularProgressIndicator() : Text(message))),
-            ])
+          ? Column(
+              children: [
+                AppBar(leading: const BackButton()),
+                const DraftBanner(),
+                Expanded(child: Center(child: snap.isLoading ? const CircularProgressIndicator() : Text(message))),
+              ],
+            )
           : _Body(crop: crop),
     );
   }
@@ -61,67 +63,82 @@ class _Body extends ConsumerWidget {
     final data = DataColors.of(context);
     final water = CropTint(data.waterSoft, data.water);
     final other = isAr ? crop.nameEn : crop.nameAr;
-    return CustomScrollView(slivers: [
-      TerraceHeader(
-        title: crop.localizedName(Localizations.localeOf(context)),
-        subtitle: other,
-        seed: crop.id.hashCode % 7,
-        tint: tint.deep,
-        photoAsset: photos.containsKey('main') ? cropPhotoAsset(crop.id, 'main') : null,
-        showSettings: false,
-        expandedHeight: 190,
-        leading: const _BackCircle(),
-        actions: [
-          SourceButton(key: const ValueKey('crop-source'), sourceId: crop.meta.sourceId, page: crop.meta.sourcePage),
-        ],
-      ),
-      const SliverToBoxAdapter(child: DraftBanner()),
-      SliverList(
-        delegate: SliverChildListDelegate([
-          _Header(crop: crop, tint: tint),
-          if (crop.requirements != null) _Glance(r: crop.requirements!) else const SizedBox(height: 8),
-          if (crop.requirements?.tMin != null) _PlantingMonths(crop: crop),
-          if (notes != null && notes.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-              child: Text(notes, style: theme.textTheme.bodyLarge),
-            ),
-          const SizedBox(height: 16),
-          if (photos.isNotEmpty || crop.stages.length == 4)
+    return CustomScrollView(
+      slivers: [
+        TerraceHeader(
+          title: crop.localizedName(Localizations.localeOf(context)),
+          subtitle: other,
+          seed: crop.id.hashCode % 7,
+          tint: tint.deep,
+          photoAsset: photos.containsKey('main') ? cropPhotoAsset(crop.id, 'main') : null,
+          showSettings: false,
+          expandedHeight: 190,
+          leading: const _BackCircle(),
+          actions: [
+            SourceButton(key: const ValueKey('crop-source'), sourceId: crop.meta.sourceId, page: crop.meta.sourcePage),
+          ],
+        ),
+        const SliverToBoxAdapter(child: DraftBanner()),
+        SliverList(
+          delegate: SliverChildListDelegate([
+            _Header(crop: crop, tint: tint),
+            if (crop.requirements != null) _Glance(r: crop.requirements!) else const SizedBox(height: 8),
+            if (crop.requirements?.tMin != null) _PlantingMonths(crop: crop),
+            if (notes != null && notes.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                child: Text(notes, style: theme.textTheme.bodyLarge),
+              ),
+            const SizedBox(height: 16),
+            if (photos.isNotEmpty || crop.stages.length == 4)
+              _Section(
+                title: l10n.lifeCycleTitle,
+                icon: Icons.spa_outlined,
+                accent: tint.deep,
+                child: LifeCycleSection(crop: crop, accent: tint.deep),
+              ),
             _Section(
-              title: l10n.lifeCycleTitle,
-              icon: Icons.spa_outlined,
+              title: l10n.waterNeedTitle,
+              icon: Icons.water_drop_outlined,
+              accent: water.deep,
+              // Coefficients stay inside «كيف حُسبت؟» (CLAUDE.md rule 5).
+              child: crop.stages.isEmpty && crop.kcMonthly.isEmpty
+                  ? _NoData(l10n.noData)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(l10n.waterNeedPlain, style: Theme.of(context).textTheme.bodyLarge),
+                        Material(
+                          type: MaterialType.transparency,
+                          child: ExpansionTile(
+                            key: const ValueKey('crop-how'),
+                            tilePadding: EdgeInsets.zero,
+                            title: Text(l10n.jHow),
+                            children: [
+                              if (crop.stages.isNotEmpty) _StagesBlock(stages: crop.stages, tint: water),
+                              if (crop.kcMonthly.isNotEmpty) ...[
+                                const SizedBox(height: 12),
+                                _MonthlyBlock(months: crop.kcMonthly, tint: water),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+            _Section(
+              title: l10n.requirements,
+              icon: Icons.checklist_rounded,
               accent: tint.deep,
-              child: LifeCycleSection(crop: crop, accent: tint.deep),
+              plain: true,
+              child: _Requirements(r: crop.requirements, isAr: isAr),
             ),
-          _Section(
-            title: l10n.waterNeedTitle,
-            icon: Icons.water_drop_outlined,
-            accent: water.deep,
-            child: crop.stages.isNotEmpty
-                ? _StagesBlock(stages: crop.stages, tint: water)
-                : crop.kcMonthly.isNotEmpty
-                    ? _MonthlyBlock(months: crop.kcMonthly, tint: water)
-                    : _NoData(l10n.noData),
-          ),
-          if (crop.stages.isNotEmpty && crop.kcMonthly.isNotEmpty)
-            _Section(
-                title: l10n.monthlyKc,
-                icon: Icons.bar_chart_rounded,
-                accent: water.deep,
-                child: _MonthlyBlock(months: crop.kcMonthly, tint: water)),
-          _Section(
-            title: l10n.requirements,
-            icon: Icons.checklist_rounded,
-            accent: tint.deep,
-            plain: true,
-            child: _Requirements(r: crop.requirements, isAr: isAr),
-          ),
-          CropPhotoCredits(crop: crop),
-          const SizedBox(height: 24),
-        ]),
-      ),
-    ]);
+            CropPhotoCredits(crop: crop),
+            const SizedBox(height: 24),
+          ]),
+        ),
+      ],
+    );
   }
 }
 
@@ -129,13 +146,13 @@ class _BackCircle extends StatelessWidget {
   const _BackCircle();
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(8),
-        child: Material(
-          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.8),
-          shape: const CircleBorder(),
-          child: const BackButton(),
-        ),
-      );
+    padding: const EdgeInsets.all(8),
+    child: Material(
+      color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.8),
+      shape: const CircleBorder(),
+      child: const BackButton(),
+    ),
+  );
 }
 
 /// The crop's face under the terraces: its picture on a plot of its colour,
@@ -152,48 +169,73 @@ class _Header extends StatelessWidget {
     final ink = theme.colorScheme.onSurface;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Container(
-          width: 88,
-          height: 88,
-          decoration: BoxDecoration(color: tint.soft, shape: BoxShape.circle),
-          alignment: Alignment.center,
-          child: Hero(tag: 'crop-art-${crop.id}', child: CropArt(cropArtAsset(crop), size: 58)),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (crop.scientificName != null && crop.scientificName!.isNotEmpty)
-              Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-                Text('${l10n.scientificName}: ',
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Text(crop.scientificName!,
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: ink.withValues(alpha: 0.8), fontStyle: FontStyle.italic)),
-                ),
-              ]),
-            if (crop.categories.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Wrap(spacing: 6, runSpacing: 6, children: [
-                for (final c in crop.categories)
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(color: tint.soft, borderRadius: BorderRadius.circular(20)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      CropArt(categoryArtAsset(c), size: 15),
-                      const SizedBox(width: 5),
-                      Flexible(
-                        child: Text(categoryLabel(l10n, c), style: theme.textTheme.labelMedium?.copyWith(color: tint.deep)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 88,
+            height: 88,
+            decoration: BoxDecoration(color: tint.soft, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: Hero(tag: 'crop-art-${crop.id}', child: CropArt(cropArtAsset(crop), size: 58)),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (crop.scientificName != null && crop.scientificName!.isNotEmpty)
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        '${l10n.scientificName}: ',
+                        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
                       ),
-                    ]),
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          crop.scientificName!,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: ink.withValues(alpha: 0.8),
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-              ]),
-            ],
-          ]),
-        ),
-      ]),
+                if (crop.categories.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final c in crop.categories)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(color: tint.soft, borderRadius: BorderRadius.circular(20)),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              CropArt(categoryArtAsset(c), size: 15),
+                              const SizedBox(width: 5),
+                              Flexible(
+                                child: Text(
+                                  categoryLabel(l10n, c),
+                                  style: theme.textTheme.labelMedium?.copyWith(color: tint.deep),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -211,43 +253,45 @@ class _Glance extends StatelessWidget {
     final temp = fmtRange(r.tOptLow, r.tOptHigh);
     final season = fmtRange(r.seasonDaysMin, r.seasonDaysMax);
     final ece = r.eceThreshold == null ? null : fmtNum(r.eceThreshold);
-    Widget tile(IconData icon, Color color, String? value, String unit, String label) =>
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surface,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+    Widget tile(IconData icon, Color color, String? value, String unit, String label) => Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, color: color, size: 22),
+            const SizedBox(height: 6),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text(value ?? '—', textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
             ),
-            child: Column(children: [
-              Icon(icon, color: color, size: 22),
-              const SizedBox(height: 6),
-              Directionality(
-                textDirection: TextDirection.ltr,
-                child: Text(value ?? '—',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium),
-              ),
-              const SizedBox(height: 2),
-              Text('$label ($unit)',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline)),
-            ]),
-          ),
-        );
+            const SizedBox(height: 2),
+            Text(
+              '$label ($unit)',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.outline),
+            ),
+          ],
+        ),
+      ),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: IntrinsicHeight(
-        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          tile(Icons.thermostat, data.heat, temp, l10n.unitCelsius, l10n.glanceOptTemp),
-          const SizedBox(width: 10),
-          tile(Icons.event_outlined, theme.colorScheme.primary, season, l10n.unitDays,
-              l10n.glanceSeason),
-          const SizedBox(width: 10),
-          tile(Icons.water_drop_outlined, data.water, ece, l10n.unitSalinity,
-              l10n.glanceSalinity),
-        ]),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            tile(Icons.thermostat, data.heat, temp, l10n.unitCelsius, l10n.glanceOptTemp),
+            const SizedBox(width: 10),
+            tile(Icons.event_outlined, theme.colorScheme.primary, season, l10n.unitDays, l10n.glanceSeason),
+            const SizedBox(width: 10),
+            tile(Icons.water_drop_outlined, data.water, ece, l10n.unitSalinity, l10n.glanceSalinity),
+          ],
+        ),
       ),
     );
   }
@@ -256,12 +300,13 @@ class _Glance extends StatelessWidget {
 /// A white card with a titled block; [plain] drops the card for content that
 /// brings its own cards (the requirement groups).
 class _Section extends StatelessWidget {
-  const _Section(
-      {required this.title,
-      required this.icon,
-      required this.accent,
-      required this.child,
-      this.plain = false});
+  const _Section({
+    required this.title,
+    required this.icon,
+    required this.accent,
+    required this.child,
+    this.plain = false,
+  });
   final String title;
   final IconData icon;
   final Color accent;
@@ -271,18 +316,23 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final head = Row(children: [
-      Icon(icon, color: accent, size: 22),
-      const SizedBox(width: 8),
-      Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
-    ]);
+    final head = Row(
+      children: [
+        Icon(icon, color: accent, size: 22),
+        const SizedBox(width: 8),
+        Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
+      ],
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: plain
-          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 12), child: head),
-              child,
-            ])
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 12), child: head),
+                child,
+              ],
+            )
           : Container(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
               decoration: BoxDecoration(
@@ -290,11 +340,10 @@ class _Section extends StatelessWidget {
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
               ),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                head,
-                const SizedBox(height: 12),
-                child,
-              ]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [head, const SizedBox(height: 12), child],
+              ),
             ),
     );
   }
@@ -311,65 +360,64 @@ class _StagesBlock extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final total = stages.fold<int>(0, (a, s) => a + s.durationDays);
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(
-        padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
-        decoration: BoxDecoration(
-          color: tint.soft,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SizedBox(
-            height: 150,
-            width: double.infinity,
-            child: _Reveal(
-              builder: (t) => CustomPaint(
-              painter: _KcCurvePainter(
-                progress: t,
-                stages: stages,
-                line: tint.deep,
-                grid: tint.deep.withValues(alpha: 0.18),
-                labelStyle: theme.textTheme.labelSmall!.copyWith(color: tint.deep),
-                rtl: Directionality.of(context) == TextDirection.rtl,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
+          decoration: BoxDecoration(color: tint.soft, borderRadius: BorderRadius.circular(16)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 150,
+                width: double.infinity,
+                child: _Reveal(
+                  builder: (t) => CustomPaint(
+                    painter: _KcCurvePainter(
+                      progress: t,
+                      stages: stages,
+                      line: tint.deep,
+                      grid: tint.deep.withValues(alpha: 0.18),
+                      labelStyle: theme.textTheme.labelSmall!.copyWith(color: tint.deep),
+                      rtl: Directionality.of(context) == TextDirection.rtl,
+                    ),
+                  ),
+                ),
               ),
-            ),
-            ),
+              const SizedBox(height: 6),
+              Text(l10n.seasonTotal(total), style: theme.textTheme.labelMedium?.copyWith(color: tint.deep)),
+            ],
           ),
-          const SizedBox(height: 6),
-          Text(l10n.seasonTotal(total),
-              style: theme.textTheme.labelMedium?.copyWith(color: tint.deep)),
-        ]),
-      ),
-      const SizedBox(height: 8),
-      Text(l10n.waterNeedHelp,
-          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
-      const SizedBox(height: 8),
-      Table(
-        columnWidths: const {
-          0: FlexColumnWidth(3),
-          1: FlexColumnWidth(2),
-          2: FlexColumnWidth(2),
-          3: FixedColumnWidth(48),
-        },
-        defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-        children: [
-          TableRow(children: [
-            _Head(l10n.stageName),
-            _Head(l10n.stageDays),
-            const _Head('Kc'),
-            const SizedBox.shrink(),
-          ]),
-          for (final s in stages)
-            TableRow(children: [
-              Text(stageLabel(l10n, s.stage), style: theme.textTheme.bodyMedium),
-              Text('${s.durationDays}', style: theme.textTheme.titleSmall),
-              Text(fmtNum(s.kc),
-                  style: theme.textTheme.titleSmall?.copyWith(color: tint.deep)),
-              SourceButton(sourceId: s.meta.sourceId, page: s.meta.sourcePage),
-            ]),
-        ],
-      ),
-    ]);
+        ),
+        const SizedBox(height: 8),
+        Text(l10n.waterNeedHelp, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+        const SizedBox(height: 8),
+        Table(
+          columnWidths: const {
+            0: FlexColumnWidth(3),
+            1: FlexColumnWidth(2),
+            2: FlexColumnWidth(2),
+            3: FixedColumnWidth(48),
+          },
+          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+          children: [
+            TableRow(
+              children: [_Head(l10n.stageName), _Head(l10n.stageDays), const _Head('Kc'), const SizedBox.shrink()],
+            ),
+            for (final s in stages)
+              TableRow(
+                children: [
+                  Text(stageLabel(l10n, s.stage), style: theme.textTheme.bodyMedium),
+                  Text('${s.durationDays}', style: theme.textTheme.titleSmall),
+                  Text(fmtNum(s.kc), style: theme.textTheme.titleSmall?.copyWith(color: tint.deep)),
+                  SourceButton(sourceId: s.meta.sourceId, page: s.meta.sourcePage),
+                ],
+              ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -378,13 +426,12 @@ class _Head extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Text(text,
-            style: Theme.of(context)
-                .textTheme
-                .labelMedium
-                ?.copyWith(color: Theme.of(context).colorScheme.outline)),
-      );
+    padding: const EdgeInsets.only(bottom: 4),
+    child: Text(
+      text,
+      style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Theme.of(context).colorScheme.outline),
+    ),
+  );
 }
 
 /// Kc against days. Each stored kc is the value at the end of its stage, so
@@ -434,9 +481,7 @@ class _KcCurvePainter extends CustomPainter {
     // Draw the season from planting onward (right to left in Arabic).
     canvas.save();
     final w = size.width * progress.clamp(0.0, 1.0);
-    canvas.clipRect(rtl
-        ? Rect.fromLTWH(size.width - w, 0, w, size.height)
-        : Rect.fromLTWH(0, 0, w, size.height));
+    canvas.clipRect(rtl ? Rect.fromLTWH(size.width - w, 0, w, size.height) : Rect.fromLTWH(0, 0, w, size.height));
     final pts = <Offset>[Offset(x(0), y(stages.first.kc))];
     var day = 0.0;
     for (final s in stages) {
@@ -458,13 +503,14 @@ class _KcCurvePainter extends CustomPainter {
       stroke.lineTo(p.dx, p.dy);
     }
     canvas.drawPath(
-        stroke,
-        Paint()
-          ..color = line
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..strokeJoin = StrokeJoin.round
-          ..strokeCap = StrokeCap.round);
+      stroke,
+      Paint()
+        ..color = line
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round,
+    );
 
     // Stage boundaries and their end values.
     day = 0;
@@ -524,76 +570,78 @@ class _MonthlyBlock extends StatelessWidget {
     final theme = Theme.of(context);
     final byMonth = {for (final m in months) m.month: m};
     final maxKc = math.max(1.2, months.map((m) => m.kc).reduce(math.max));
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(
-        padding: const EdgeInsets.fromLTRB(8, 14, 8, 10),
-        decoration: BoxDecoration(color: tint.soft, borderRadius: BorderRadius.circular(16)),
-        child: SizedBox(
-          height: 120,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            for (var mo = 1; mo <= 12; mo++)
-              Expanded(
-                child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.fromLTRB(8, 14, 8, 10),
+          decoration: BoxDecoration(color: tint.soft, borderRadius: BorderRadius.circular(16)),
+          child: SizedBox(
+            height: 120,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (var mo = 1; mo <= 12; mo++)
                   Expanded(
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: byMonth[mo] == null
-                          ? Container(
-                              height: 3,
-                              margin: const EdgeInsets.symmetric(horizontal: 4),
-                              color: tint.deep.withValues(alpha: 0.2))
-                          : _Reveal(
-                              delay: Duration(milliseconds: 25 * mo),
-                              builder: (t) => FractionallySizedBox(
-                              heightFactor: byMonth[mo]!.kc / maxKc * t,
-                              child: Container(
-                                margin: const EdgeInsets.symmetric(horizontal: 3),
-                                decoration: BoxDecoration(
-                                  color: tint.deep,
-                                  borderRadius:
-                                      const BorderRadius.vertical(top: Radius.circular(4)),
-                                ),
-                              ),
-                            ),
-                            ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: byMonth[mo] == null
+                                ? Container(
+                                    height: 3,
+                                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                                    color: tint.deep.withValues(alpha: 0.2),
+                                  )
+                                : _Reveal(
+                                    delay: Duration(milliseconds: 25 * mo),
+                                    builder: (t) => FractionallySizedBox(
+                                      heightFactor: byMonth[mo]!.kc / maxKc * t,
+                                      child: Container(
+                                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                                        decoration: BoxDecoration(
+                                          color: tint.deep,
+                                          borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text('$mo', style: theme.textTheme.labelSmall?.copyWith(color: tint.deep)),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text('$mo',
-                      style: theme.textTheme.labelSmall?.copyWith(color: tint.deep)),
-                ]),
-              ),
-          ]),
+              ],
+            ),
+          ),
         ),
-      ),
-      const SizedBox(height: 8),
-      Table(
-        columnWidths: const {
-          0: FlexColumnWidth(3),
-          1: FlexColumnWidth(2),
-          2: FixedColumnWidth(48),
-        },
-        defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-        children: [
-          TableRow(children: [
-            _Head(l10n.monthColumn),
-            const _Head('Kc'),
-            const SizedBox.shrink(),
-          ]),
-          for (final m in months)
-            TableRow(children: [
-              Text(l10n.monthName('m${m.month}'), style: theme.textTheme.bodyMedium),
-              Text(fmtNum(m.kc),
-                  style: theme.textTheme.titleSmall?.copyWith(color: tint.deep)),
-              SourceButton(
-                  key: ValueKey('kc-month-${m.month}-source'),
-                  sourceId: m.meta.sourceId,
-                  page: m.meta.sourcePage),
-            ]),
-        ],
-      ),
-      if (months.length < 12) _NoData(l10n.kcMonthlyPartial),
-    ]);
+        const SizedBox(height: 8),
+        Table(
+          columnWidths: const {0: FlexColumnWidth(3), 1: FlexColumnWidth(2), 2: FixedColumnWidth(48)},
+          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+          children: [
+            TableRow(children: [_Head(l10n.monthColumn), const _Head('Kc'), const SizedBox.shrink()]),
+            for (final m in months)
+              TableRow(
+                children: [
+                  Text(l10n.monthName('m${m.month}'), style: theme.textTheme.bodyMedium),
+                  Text(fmtNum(m.kc), style: theme.textTheme.titleSmall?.copyWith(color: tint.deep)),
+                  SourceButton(
+                    key: ValueKey('kc-month-${m.month}-source'),
+                    sourceId: m.meta.sourceId,
+                    page: m.meta.sourcePage,
+                  ),
+                ],
+              ),
+          ],
+        ),
+        if (months.length < 12) _NoData(l10n.kcMonthlyPartial),
+      ],
+    );
   }
 }
 
@@ -609,31 +657,44 @@ class _Requirements extends StatelessWidget {
     final r = this.r;
     if (r == null) return _NoData(l10n.noData);
     final m = r.meta;
-    Widget row(String label, String? value) =>
-        _FactRow(label: label, value: value, meta: m, noData: l10n.noData);
+    Widget row(String label, String? value) => _FactRow(label: label, value: value, meta: m, noData: l10n.noData);
     String? v(num? x) => x == null ? null : fmtNum(x);
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _Group(title: l10n.groupTemperature, icon: Icons.thermostat, children: [
-        row(l10n.tMin, v(r.tMin)),
-        row(l10n.tOptLow, v(r.tOptLow)),
-        row(l10n.tOptHigh, v(r.tOptHigh)),
-        row(l10n.tMax, v(r.tMax)),
-        row(l10n.chillHours, v(r.chillHoursMin)),
-      ]),
-      _Group(title: l10n.groupSoil, icon: Icons.landscape_outlined, children: [
-        row(l10n.eceThreshold, v(r.eceThreshold)),
-        row(l10n.phRange, fmtRange(r.phMin, r.phMax)),
-        row(
-            l10n.soilTexture,
-            r.textures.isEmpty
-                ? null
-                : r.textures.map((t) => textureLabel(l10n, t)).join(isAr ? '، ' : ', ')),
-      ]),
-      _Group(title: l10n.groupPlace, icon: Icons.terrain_outlined, children: [
-        row(l10n.altitude, fmtRange(r.altMin, r.altMax)),
-        row(l10n.seasonLength, fmtRange(r.seasonDaysMin, r.seasonDaysMax)),
-      ]),
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Group(
+          title: l10n.groupTemperature,
+          icon: Icons.thermostat,
+          children: [
+            row(l10n.tMin, v(r.tMin)),
+            row(l10n.tOptLow, v(r.tOptLow)),
+            row(l10n.tOptHigh, v(r.tOptHigh)),
+            row(l10n.tMax, v(r.tMax)),
+            row(l10n.chillHours, v(r.chillHoursMin)),
+          ],
+        ),
+        _Group(
+          title: l10n.groupSoil,
+          icon: Icons.landscape_outlined,
+          children: [
+            row(l10n.eceThreshold, v(r.eceThreshold)),
+            row(l10n.phRange, fmtRange(r.phMin, r.phMax)),
+            row(
+              l10n.soilTexture,
+              r.textures.isEmpty ? null : r.textures.map((t) => textureLabel(l10n, t)).join(isAr ? '، ' : ', '),
+            ),
+          ],
+        ),
+        _Group(
+          title: l10n.groupPlace,
+          icon: Icons.terrain_outlined,
+          children: [
+            row(l10n.altitude, fmtRange(r.altMin, r.altMax)),
+            row(l10n.seasonLength, fmtRange(r.seasonDaysMin, r.seasonDaysMax)),
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -654,17 +715,21 @@ class _Group extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(icon, size: 18, color: theme.colorScheme.primary),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(title,
-                style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 18, color: theme.colorScheme.primary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(title, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary)),
+              ),
+            ],
           ),
-        ]),
-        ...children,
-      ]),
+          ...children,
+        ],
+      ),
     );
   }
 }
@@ -674,17 +739,13 @@ class _NoData extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text(text, style: TextStyle(color: Theme.of(context).colorScheme.outline)),
-      );
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Text(text, style: TextStyle(color: Theme.of(context).colorScheme.outline)),
+  );
 }
 
 class _FactRow extends StatelessWidget {
-  const _FactRow(
-      {required this.label,
-      required this.value,
-      required this.meta,
-      required this.noData});
+  const _FactRow({required this.label, required this.value, required this.meta, required this.noData});
 
   final String label;
   final String? value;
@@ -697,20 +758,24 @@ class _FactRow extends StatelessWidget {
     final has = value != null;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 44),
-      child: Row(children: [
-        Expanded(flex: 3, child: Text(label, style: theme.textTheme.bodyMedium)),
-        Expanded(
-          flex: 2,
-          child: Text(has ? value! : noData,
+      child: Row(
+        children: [
+          Expanded(flex: 3, child: Text(label, style: theme.textTheme.bodyMedium)),
+          Expanded(
+            flex: 2,
+            child: Text(
+              has ? value! : noData,
               style: has
                   ? theme.textTheme.titleSmall
-                  : theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
-        ),
-        SizedBox(
-          width: 48,
-          child: has ? SourceButton(sourceId: meta.sourceId, page: meta.sourcePage) : null,
-        ),
-      ]),
+                  : theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+            ),
+          ),
+          SizedBox(
+            width: 48,
+            child: has ? SourceButton(sourceId: meta.sourceId, page: meta.sourcePage) : null,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -751,8 +816,7 @@ class _RevealState extends State<_Reveal> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      AnimatedBuilder(animation: _a, builder: (_, _) => widget.builder(_a.value));
+  Widget build(BuildContext context) => AnimatedBuilder(animation: _a, builder: (_, _) => widget.builder(_a.value));
 }
 
 /// When to plant this crop at the farm: twelve months from the temperature model.
@@ -775,45 +839,53 @@ class _PlantingMonths extends ConsumerWidget {
         key: const ValueKey('crop-months'),
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         decoration: sectionDecoration(context),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Icon(Icons.event_available_outlined, color: theme.colorScheme.primary, size: 22),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                hasLocation ? l10n.cropMonthsTitle(placeLabel(place, lang)) : l10n.homeSetLocationTitle,
-                style: theme.textTheme.titleLarge,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.event_available_outlined, color: theme.colorScheme.primary, size: 22),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    hasLocation ? l10n.cropMonthsTitle(placeLabel(place, lang)) : l10n.homeSetLocationTitle,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (!hasLocation) ...[
+              Text(l10n.cropMonthsNoLocation, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 10),
+              FilledButton.tonalIcon(
+                onPressed: () => showWilayatPicker(context, ref),
+                icon: const Icon(Icons.place_outlined),
+                label: Text(l10n.homePickWilayat),
               ),
-            ),
-          ]),
-          const SizedBox(height: 10),
-          if (!hasLocation) ...[
-            Text(l10n.cropMonthsNoLocation, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 10),
-            FilledButton.tonalIcon(
-              onPressed: () => showWilayatPicker(context, ref),
-              icon: const Icon(Icons.place_outlined),
-              label: Text(l10n.homePickWilayat),
-            ),
-          ] else if (scores == null)
-            const LinearProgressIndicator()
-          else ...[
-            PlantingMonthsStrip(classes: scores, month: month),
-            const SizedBox(height: 10),
-            Builder(builder: (context) {
-              final best = [
-                for (var m = 1; m <= 12; m++)
-                  if (scores[m - 1] == SuitClass.s1 || scores[m - 1] == SuitClass.s2) latinDigits(DateFormat.MMMM(lang).format(DateTime(2026, m)))
-              ];
-              return Text(
-                best.isEmpty ? l10n.cropMonthsNone : l10n.cropMonthsBest(best.join(lang == 'ar' ? '، ' : ', ')),
-                style: theme.textTheme.bodyMedium,
-              );
-            }),
-            const SizedBox(height: 4),
-            Text(l10n.homePlantNowNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+            ] else if (scores == null)
+              const LinearProgressIndicator()
+            else ...[
+              PlantingMonthsStrip(classes: scores, month: month),
+              const SizedBox(height: 10),
+              Builder(
+                builder: (context) {
+                  final best = [
+                    for (var m = 1; m <= 12; m++)
+                      if (scores[m - 1] == SuitClass.s1 || scores[m - 1] == SuitClass.s2)
+                        latinDigits(DateFormat.MMMM(lang).format(DateTime(2026, m))),
+                  ];
+                  return Text(
+                    best.isEmpty ? l10n.cropMonthsNone : l10n.cropMonthsBest(best.join(lang == 'ar' ? '، ' : ', ')),
+                    style: theme.textTheme.bodyMedium,
+                  );
+                },
+              ),
+              const SizedBox(height: 4),
+              Text(l10n.homePlantNowNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
+            ],
           ],
-        ]),
+        ),
       ),
     );
   }

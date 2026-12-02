@@ -334,6 +334,12 @@ void main() {
     // No growth stages: the monthly values fill the water-need section.
     expect(find.text('احتياج الماء خلال الموسم'), findsOneWidget);
     expect(find.text('معامل المحصول الشهري'), findsNothing);
+    expect(find.text('يناير'), findsNothing);
+    // Values sit inside «كيف حُسبت؟» (rule 5).
+    await tester.ensureVisible(find.byKey(const ValueKey('crop-how')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('crop-how')));
+    await tester.pumpAndSettle();
     expect(find.text('يناير'), findsOneWidget);
     expect(find.text('ديسمبر'), findsOneWidget);
     expect(find.text('0.71'), findsOneWidget);
@@ -347,6 +353,11 @@ void main() {
     await tester.tap(find.text('Omani lime'));
     await tester.pumpAndSettle();
     expect(find.text('Water need through the season'), findsOneWidget);
+    // Values sit inside «كيف حُسبت؟» (rule 5).
+    await tester.ensureVisible(find.byKey(const ValueKey('crop-how')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('crop-how')));
+    await tester.pumpAndSettle();
     expect(find.text('May'), findsOneWidget);
     expect(find.text('June'), findsOneWidget);
     expect(find.text('July'), findsNothing);
