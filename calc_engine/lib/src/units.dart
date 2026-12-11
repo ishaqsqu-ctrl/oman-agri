@@ -33,7 +33,22 @@ double litresFromDepth({required double depthMm, required double areaM2}) {
 enum AreaUnit { squareMetre, hectare, feddan }
 
 /// Converts an area to square metres. [feddanM2] must be given for feddans.
-double toSquareMetres(double value, AreaUnit unit, {double? feddanM2}) {
+/// The Omani feddan in m²: Ministerial Decision 84/2020 (land-use regulation,
+/// definitions item 13: «الفدان … يساوي ٤٢٠٠ م٢»); NCSI Statistical Year Book:
+/// "Feddan = 0.42 hectares". Confirmed by the owner, 11 Dec 2026.
+const omaniFeddanM2 = 4200.0;
+
+/// [m2] square metres expressed in [unit].
+double fromSquareMetres(double m2, AreaUnit unit, {double feddanM2 = omaniFeddanM2}) {
+  if (m2.isNaN || m2 < 0) throw CalcInputError('area', 'area must be zero or more, got $m2');
+  return switch (unit) {
+    AreaUnit.squareMetre => m2,
+    AreaUnit.hectare => m2 / 10000,
+    AreaUnit.feddan => m2 / feddanM2,
+  };
+}
+
+double toSquareMetres(double value, AreaUnit unit, {double? feddanM2 = omaniFeddanM2}) {
   if (value.isNaN || value < 0) {
     throw CalcInputError('area', 'area must be zero or more, got $value');
   }

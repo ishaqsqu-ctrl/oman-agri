@@ -187,7 +187,7 @@ class IrrigationScheduleScreen extends ConsumerWidget {
               children: [
                 if (crop != null)
                   Text(
-                    '${crop.localizedName(Localizations.localeOf(context))} · ${l.farmArea(litresText(farm.areaM2))}',
+                    '${crop.localizedName(Localizations.localeOf(context))} · ${areaLabel(l, farm.areaM2)}',
                     style: theme.textTheme.titleMedium,
                   ),
                 const SizedBox(height: 8),

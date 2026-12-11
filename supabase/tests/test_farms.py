@@ -212,10 +212,10 @@ def test_crop_water_parameters_follow_the_review_rule(db):
 def test_settings_are_readable_and_only_admins_change_them(db):
     _users(db)
     with as_role(db, "anon"):
-        row = db.execute("select value from app_settings where key = 'feddan_m2'").fetchone()
-        assert row == (None,)  # still to be confirmed by the owner
+        row = db.execute("select value from app_settings where key = 'oman_met_api_url'").fetchone()
+        assert row == (None,)  # still to be granted by the Omani Meteorology
     with as_role(db, "authenticated", A):
-        assert db.execute("update app_settings set value = '4200' where key = 'feddan_m2'").rowcount == 0
+        assert db.execute("update app_settings set value = '4300' where key = 'feddan_m2'").rowcount == 0
     with as_role(db, "authenticated", ADMIN):
         assert db.execute("update app_settings set value = '4200' where key = 'feddan_m2'").rowcount == 1
 
@@ -261,3 +261,18 @@ def test_app_sync_payload_is_accepted_as_the_rest_api_sends_it(db):
         ).fetchone()[0]
         # The same 100 m square the engine test uses: PostGIS 10 006.9 m².
         assert abs(float(area) - 10006.9) < 0.2
+
+
+def test_banned_pesticides_are_public_and_the_feddan_is_set(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('mafw_160_2023', 'MD 160/2023', 'MAFWR', 'ministry')")
+    db.execute(
+        "insert into banned_pesticides(seq, common_name, status, source_id, reviewed_by, reviewed_at) "
+        "values (6, 'Acephate', 'published', 'mafw_160_2023', 'Owner', now())"
+    )
+    with as_role(db, "anon"):
+        assert db.execute("select common_name from banned_pesticides").fetchone()[0] == 'Acephate'
+        assert float(db.execute("select value from app_settings where key = 'feddan_m2'").fetchone()[0]) == 4200
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into banned_pesticides(seq, common_name, source_id) values (999, 'x', 'mafw_160_2023')")

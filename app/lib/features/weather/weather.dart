@@ -159,9 +159,14 @@ abstract class WeatherSource {
   Future<WeatherReport> forecast({required double lat, required double lon});
 }
 
-/// The primary source. Its link and terms are still to be granted (CLAUDE.md:
-/// "رابط الأرصاد العُمانية (API) وشروطه"), so until OMAN_MET_API_URL is set it
-/// reports itself unavailable and the backup answers.
+/// The primary source: the Omani Meteorology portal (met.caa.gov.om), whose
+/// interface `wp-json/oman/v1/meteo` serves station forecasts
+/// (`stations/forecast`, `forecasts/daily/bar/{station}`,
+/// `forecasts/hourly/meteogram/{station}`) and official CAP warnings
+/// (`cap/alerts`). It answers 401 without access, and the portal's terms
+/// (items 2 and 7) forbid commercial reuse without authorisation, so it stays
+/// off until the CAA grants access (docs/requests/02_oman_met_api.md) and
+/// OMAN_MET_API_URL is set; until then the backup answers.
 class OmanMetSource implements WeatherSource {
   const OmanMetSource({this.baseUrl = const String.fromEnvironment('OMAN_MET_API_URL')});
   final String baseUrl;

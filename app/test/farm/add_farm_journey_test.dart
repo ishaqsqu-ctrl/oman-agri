@@ -207,7 +207,7 @@ void main() {
     await tap(tester, find.text('اكتب المساحة'));
     await tester.enterText(find.byKey(const ValueKey('j-area')), '2500');
     await tester.pumpAndSettle();
-    expect(find.text('المساحة: 2,500 م²'), findsOneWidget);
+    expect(find.text('المساحة: 2,500 م² (0.60 فدان)'), findsOneWidget);
     await tap(tester, find.byKey(const ValueKey('j-next')));
     await tester.scrollUntilVisible(find.byKey(const ValueKey('j-search')), 200, scrollable: find.byType(Scrollable).first);
     await tester.enterText(find.byKey(const ValueKey('j-search')), 'طماطم');

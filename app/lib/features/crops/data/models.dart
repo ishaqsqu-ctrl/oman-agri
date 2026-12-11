@@ -334,6 +334,7 @@ class KnowledgeSnapshot {
     required this.crops,
     this.governorates = const [],
     this.wilayats = const [],
+    this.bannedPesticides = const [],
     this.raw,
   });
 
@@ -342,6 +343,17 @@ class KnowledgeSnapshot {
   final List<Crop> crops;
   final List<Region> governorates;
   final List<Region> wilayats;
+
+  /// Prohibited in Oman (Ministerial Decision 160/2023, List A): never
+  /// recommended, whatever the source (owner decision, 11 Dec 2026).
+  final List<BannedPesticide> bannedPesticides;
+
+  /// The banned entry matching an active ingredient's name or CAS number.
+  BannedPesticide? bannedMatch(String activeIngredient) {
+    final q = BannedPesticide.norm(activeIngredient);
+    if (q.isEmpty) return null;
+    return bannedPesticides.where((b) => b.matches(q, activeIngredient.trim())).firstOrNull;
+  }
 
   /// The JSON this snapshot was parsed from (used by the cache to persist it).
   /// Null on filtered copies.
@@ -357,6 +369,7 @@ class KnowledgeSnapshot {
       crops: list('crops', Crop.fromJson),
       governorates: list('governorates', Region.fromJson),
       wilayats: list('wilayats', Region.fromJson),
+      bannedPesticides: list('banned_pesticides', BannedPesticide.fromJson),
       raw: j,
     );
   }
@@ -372,5 +385,32 @@ class KnowledgeSnapshot {
         crops: crops,
         governorates: governorates,
         wilayats: wilayats,
+        bannedPesticides: bannedPesticides,
+      );
+}
+
+class BannedPesticide {
+  BannedPesticide({required this.commonName, this.useAr, this.useCodes, this.tradeExamples, this.casRn});
+  final String commonName;
+  final String? useAr, useCodes, tradeExamples, casRn;
+
+  /// Lower-case letters and digits only, so "Endosulfan" and "endo-sulfan" meet.
+  static String norm(String s) => s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+
+  /// Every name the decision gives (the main one and those in brackets), and
+  /// every CAS number.
+  late final Set<String> _names = {
+    for (final part in commonName.split(RegExp(r'[\[\]()]'))) if (norm(part).length >= 3) norm(part),
+  };
+  late final Set<String> _cas = {...RegExp(r'\d{2,7}-\d{2}-\d').allMatches(casRn ?? '').map((m) => m[0]!)};
+
+  bool matches(String normalized, String raw) => _names.contains(normalized) || _cas.contains(raw);
+
+  factory BannedPesticide.fromJson(Map<String, dynamic> j) => BannedPesticide(
+        commonName: j['common_name'] as String? ?? '',
+        useAr: j['use_ar'] as String?,
+        useCodes: j['use_codes'] as String?,
+        tradeExamples: j['trade_examples'] as String?,
+        casRn: j['cas_rn'] as String?,
       );
 }

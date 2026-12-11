@@ -3341,7 +3341,7 @@ abstract class AppLocalizations {
   /// No description provided for @jAreaIs.
   ///
   /// In ar, this message translates to:
-  /// **'المساحة: {area} م²'**
+  /// **'المساحة: {area}'**
   String jAreaIs(String area);
 
   /// No description provided for @jCornersNeeded.
@@ -3767,8 +3767,8 @@ abstract class AppLocalizations {
   /// No description provided for @farmArea.
   ///
   /// In ar, this message translates to:
-  /// **'{area} م²'**
-  String farmArea(String area);
+  /// **'{area} م² ({feddan} فدان)'**
+  String farmArea(String area, String feddan);
 
   /// No description provided for @wTitle.
   ///

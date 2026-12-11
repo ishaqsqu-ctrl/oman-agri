@@ -378,7 +378,6 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
 
   Widget _areaStep(AppLocalizations l, ThemeData theme) {
     final a = _area(l);
-    final fmt = NumberFormat.decimalPattern('en');
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -432,7 +431,7 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                l.jAreaIs(fmt.format(a.area!.round())),
+                l.jAreaIs(areaLabel(l, a.area!)),
                 key: const ValueKey('j-area-result'),
                 style: theme.textTheme.titleMedium,
               ),

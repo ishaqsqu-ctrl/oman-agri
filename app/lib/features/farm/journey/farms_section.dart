@@ -2,7 +2,6 @@ import 'package:calc_engine/calc_engine.dart' show IrrigationMethod;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart' show NumberFormat;
 import 'package:oman_agri/features/farm/journey/farm_record.dart';
 import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
@@ -17,7 +16,6 @@ class FarmsSection extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final farms = ref.watch(farmRecordsProvider);
-    final fmt = NumberFormat.decimalPattern('en');
     String method(IrrigationMethod m) => switch (m) {
       IrrigationMethod.drip => l.irrDrip,
       IrrigationMethod.bubbler => l.irrBubbler,
@@ -73,7 +71,7 @@ class FarmsSection extends ConsumerWidget {
                       key: ValueKey('farm-${f.id}'),
                       leading: Icon(f.remoteId == null ? Icons.phone_android_rounded : Icons.cloud_done_outlined),
                       title: Text(f.name),
-                      subtitle: Text('${l.farmArea(fmt.format(f.areaM2.round()))} · ${method(f.irrigation)}'),
+                      subtitle: Text('${areaLabel(l, f.areaM2)} · ${method(f.irrigation)}'),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => context.push('/farm/schedule/${f.id}'),
                     ),

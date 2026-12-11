@@ -1901,7 +1901,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String jAreaIs(String area) {
-    return 'Area: $area m²';
+    return 'Area: $area';
   }
 
   @override
@@ -2136,8 +2136,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmMyFarms => 'My farms';
 
   @override
-  String farmArea(String area) {
-    return '$area m²';
+  String farmArea(String area, String feddan) {
+    return '$area m² ($feddan feddan)';
   }
 
   @override

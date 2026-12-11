@@ -52,10 +52,16 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
     ],
     # Unfamiliar crops needing Omani field trials (SPEC §4), migration 20261130000007_crop_field_trials.sql.
     "crop_field_trials.csv": [("crop_id", "text", True), ("note_ar", "text", False), ("note_en", "text", False)],
+    # Prohibited pesticides, Ministerial Decision 160/2023 List A (migration 20261211000009_banned_pesticides.sql).
+    "banned_pesticides.csv": [
+        ("seq", "int", True), ("common_name", "text", True), ("use_ar", "text", False), ("use_codes", "text", False),
+        ("trade_examples", "text", False), ("cas_rn", "text", False),
+    ],
 }
 
 FILES = ["sources.csv", "governorates.csv", "wilayats.csv", "crops.csv", "crop_requirements.csv", "crop_stages.csv",
-         "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv"]
+         "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv",
+         "banned_pesticides.csv"]
 
 META_SPEC = [
     ("status", "enum:STATUSES", True), ("source_id", "text", True), ("source_page", "text", False),

@@ -24,11 +24,14 @@ void main() {
       expect(toSquareMetres(1.5, AreaUnit.hectare), 15000);
     });
 
-    test('feddan needs its size from settings and refuses without it', () {
-      expect(() => toSquareMetres(1, AreaUnit.feddan),
+    test('the Omani feddan is 4200 m² (Ministerial Decision 84/2020) both ways', () {
+      expect(omaniFeddanM2, 4200);
+      expect(toSquareMetres(2, AreaUnit.feddan), 8400);
+      expect(fromSquareMetres(2100, AreaUnit.feddan), 0.5);
+      expect(fromSquareMetres(25000, AreaUnit.hectare), 2.5);
+      expect(() => toSquareMetres(1, AreaUnit.feddan, feddanM2: null),
           throwsA(isA<CalcInputError>().having((e) => e.field, 'field', 'feddanM2')));
-      // 4200 is an arbitrary test value, not the official feddan.
-      expect(toSquareMetres(2, AreaUnit.feddan, feddanM2: 4200), 8400);
+      expect(() => fromSquareMetres(-1, AreaUnit.feddan), throwsA(isA<CalcInputError>()));
     });
   });
 }

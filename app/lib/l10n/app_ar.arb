@@ -1155,7 +1155,7 @@
   "jUndo": "تراجع",
   "jClear": "امسح",
   "jAreaM2": "المساحة بالمتر المربع",
-  "jAreaIs": "المساحة: {area} م²",
+  "jAreaIs": "المساحة: {area}",
   "@jAreaIs": {
     "placeholders": {
       "area": {
@@ -1264,10 +1264,13 @@
   "farmAddJourney": "أضف مزرعتك",
   "farmAddJourneyNote": "أقل من دقيقتين: الموقع، المساحة، المحصول، الري.",
   "farmMyFarms": "مزارعي",
-  "farmArea": "{area} م²",
+  "farmArea": "{area} م² ({feddan} فدان)",
   "@farmArea": {
     "placeholders": {
       "area": {
+        "type": "String"
+      },
+      "feddan": {
         "type": "String"
       }
     }

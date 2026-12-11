@@ -1,6 +1,8 @@
 import 'dart:convert';
 
-import 'package:calc_engine/calc_engine.dart' show Confidence, IrrigationMethod, LatLon;
+import 'package:calc_engine/calc_engine.dart' show AreaUnit, Confidence, IrrigationMethod, LatLon, fromSquareMetres;
+import 'package:intl/intl.dart' show NumberFormat;
+import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oman_agri/core/auth.dart';
@@ -310,3 +312,9 @@ class SupabaseFarmSync implements FarmSync {
     return farmId;
   }
 }
+
+/// "2,500 م² (0.60 فدان)": square metres and Omani feddans (engine conversion).
+String areaLabel(AppLocalizations l, double m2) => l.farmArea(
+  NumberFormat.decimalPattern('en').format(m2.round()),
+  fromSquareMetres(m2, AreaUnit.feddan).toStringAsFixed(2),
+);

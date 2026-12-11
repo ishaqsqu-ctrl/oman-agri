@@ -8,8 +8,10 @@ import 'package:oman_agri/features/weather/weather.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Official warnings page of the Omani Meteorology (Civil Aviation Authority).
-final omanMetWarningsUrl = Uri.parse('https://www.met.gov.om');
+/// Official warnings page of the Omani Meteorology (Civil Aviation Authority,
+/// Directorate General of Meteorology), in the farmer's language.
+Uri omanMetWarningsUrl(String lang) =>
+    Uri.parse(lang == 'ar' ? 'https://met.caa.gov.om/warnings/' : 'https://met.caa.gov.om/en/warnings/');
 
 /// Today's weather at the farm and the coming week, with its source, on the
 /// home dashboard (PLAN 1.6).
@@ -96,7 +98,7 @@ class TodayWeatherCard extends ConsumerWidget {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
-              onPressed: () => launchUrl(omanMetWarningsUrl, mode: LaunchMode.externalApplication),
+              onPressed: () => launchUrl(omanMetWarningsUrl(lang), mode: LaunchMode.externalApplication),
               icon: const Icon(Icons.open_in_new_rounded),
               label: Text(l.wOfficialOpen),
             ),

@@ -46,6 +46,7 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
         "governorates": [_row(r) for r in d["governorates"]],
         "wilayats": [_row(r) for r in d["wilayats"]],
         "crops": crops,
+        "banned_pesticides": [_row(r) for r in d.get("banned_pesticides", [])],
     }
 
 
