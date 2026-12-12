@@ -2311,4 +2311,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jForecastNote => 'Computed from today\'s forecast at your farm.';
+
+  @override
+  String get jTexture => 'Soil texture';
+
+  @override
+  String get jTextureFromLab => 'Worked out from the sand, silt and clay';
+
+  @override
+  String get jTextureHelp =>
+      'Pick it from the lab report, or enter sand, silt and clay and it is worked out.';
+
+  @override
+  String get tex_sand => 'Sand';
+
+  @override
+  String get tex_loamySand => 'Loamy sand';
+
+  @override
+  String get tex_sandyLoam => 'Sandy loam';
+
+  @override
+  String get tex_loam => 'Loam';
+
+  @override
+  String get tex_siltLoam => 'Silt loam';
+
+  @override
+  String get tex_silt => 'Silt';
+
+  @override
+  String get tex_sandyClayLoam => 'Sandy clay loam';
+
+  @override
+  String get tex_clayLoam => 'Clay loam';
+
+  @override
+  String get tex_siltyClayLoam => 'Silty clay loam';
+
+  @override
+  String get tex_sandyClay => 'Sandy clay';
+
+  @override
+  String get tex_siltyClay => 'Silty clay';
+
+  @override
+  String get tex_clay => 'Clay';
 }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
-import 'package:calc_engine/calc_engine.dart' show AreaUnit, Confidence, IrrigationMethod, LatLon, fromSquareMetres;
+import 'package:calc_engine/calc_engine.dart'
+    show AreaUnit, Confidence, IrrigationMethod, LatLon, SoilTexture, UsdaTexture, fromSquareMetres, isSandy, waterGroup;
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
@@ -35,12 +36,30 @@ class SoilInfo {
     this.ecDsm,
     this.ph,
     this.organicMatterPct,
+    this.texture,
   });
   final SoilLevel level;
   final HandTexture? hand;
   final bool? gravel, saltCrust;
   final Infiltration? infiltration;
   final double? sandPct, siltPct, clayPct, ecDsm, ph, organicMatterPct;
+
+  /// USDA texture class: chosen from the lab report or worked out from the
+  /// particle sizes (engine); wins over the hand-feel test.
+  final UsdaTexture? texture;
+
+  /// The FAO-56 soil-water group the irrigation engine uses.
+  SoilTexture? get waterTexture => texture != null
+      ? waterGroup(texture!)
+      : switch (hand) {
+          HandTexture.sandy => SoilTexture.sand,
+          HandTexture.loamy => SoilTexture.loam,
+          HandTexture.clayey => SoilTexture.clay,
+          null => null,
+        };
+
+  /// Light soils: more fertilizer splits.
+  bool get sandy => texture != null ? isSandy(texture!) : hand == HandTexture.sandy;
 
   Confidence get confidence => switch (level) {
     SoilLevel.map => Confidence.estimate,
@@ -49,10 +68,16 @@ class SoilInfo {
   };
 
   /// The database's texture names (soil_profiles.texture).
-  String? get textureName => switch (hand) {
-    HandTexture.sandy => 'sand',
-    HandTexture.loamy => 'loam',
-    HandTexture.clayey => 'clay',
+  /// The silty clay loam group is stored as clay_loam, the nearest name the
+  /// table allows.
+  String? get textureName => switch (waterTexture) {
+    SoilTexture.sand => 'sand',
+    SoilTexture.loamySand => 'loamy_sand',
+    SoilTexture.sandyLoam => 'sandy_loam',
+    SoilTexture.loam => 'loam',
+    SoilTexture.siltLoam => 'silt_loam',
+    SoilTexture.siltyClayLoam => 'clay_loam',
+    SoilTexture.clay => 'clay',
     null => null,
   };
 
@@ -68,6 +93,7 @@ class SoilInfo {
     'ec': ?ecDsm,
     'ph': ?ph,
     'om': ?organicMatterPct,
+    'texture': ?texture?.name,
   };
 
   static SoilInfo fromJson(Map j) {
@@ -85,6 +111,7 @@ class SoilInfo {
       ecDsm: d(j['ec']),
       ph: d(j['ph']),
       organicMatterPct: d(j['om']),
+      texture: e(UsdaTexture.values, j['texture']),
     );
   }
 }

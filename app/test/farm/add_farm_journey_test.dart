@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:calc_engine/calc_engine.dart' show Confidence, IrrigationMethod, LatLon;
+import 'package:calc_engine/calc_engine.dart' show Confidence, IrrigationMethod, LatLon, UsdaTexture;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -217,13 +217,19 @@ void main() {
     await tap(tester, find.byKey(const ValueKey('j-irr-flood')));
     await tap(tester, find.byKey(const ValueKey('j-next')));
     await tap(tester, find.text('تحليل مختبر'));
-    await tester.enterText(find.byKey(const ValueKey('j-lab-sand')), '70');
-    await tester.enterText(find.byKey(const ValueKey('j-lab-silt')), '20');
+    // Without particle sizes the texture is picked from the list.
+    expect(find.byKey(const ValueKey('j-texture')), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('j-lab-sand')), '85');
+    await tester.enterText(find.byKey(const ValueKey('j-lab-silt')), '10');
     await tester.enterText(find.byKey(const ValueKey('j-lab-clay')), '20');
     await tester.pumpAndSettle();
     expect(find.text('مجموع الرمل والسلت والطين يجب أن يقارب 100.'), findsOneWidget);
     expect(nextEnabled(tester), isFalse);
-    await tester.enterText(find.byKey(const ValueKey('j-lab-clay')), '10');
+    await tester.enterText(find.byKey(const ValueKey('j-lab-clay')), '5');
+    await tester.pumpAndSettle();
+    // With them, the engine works out the USDA class: loamy sand.
+    expect(find.byKey(const ValueKey('j-texture-computed')), findsOneWidget);
+    expect(find.text('رملية طميية'), findsOneWidget);
     await tester.scrollUntilVisible(find.byKey(const ValueKey('j-water-ec')), 200, scrollable: find.byType(Scrollable).first);
     await tester.enterText(find.byKey(const ValueKey('j-water-ec')), '3');
     await tester.pumpAndSettle();
@@ -237,6 +243,9 @@ void main() {
     expect(f.areaM2, 2500);
     expect(f.boundary, isEmpty);
     expect(f.soil.level, SoilLevel.lab);
+    expect(f.soil.texture, UsdaTexture.loamySand);
+    expect(f.soil.textureName, 'loamy_sand');
+    expect(f.soil.sandy, isTrue);
     expect(f.soil.confidence, Confidence.precise);
     expect(f.waterEc, 3);
     expect(sync.pushed, hasLength(1));

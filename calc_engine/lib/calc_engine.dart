@@ -9,6 +9,7 @@ export 'src/fertilizer.dart';
 export 'src/geometry.dart';
 export 'src/schedule.dart';
 export 'src/suitability.dart';
+export 'src/texture.dart';
 export 'src/trace.dart';
 export 'src/units.dart';
 export 'src/water.dart';

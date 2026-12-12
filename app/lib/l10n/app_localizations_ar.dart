@@ -2284,4 +2284,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get jForecastNote => 'حُسب من توقعات طقس اليوم لموقع مزرعتك.';
+
+  @override
+  String get jTexture => 'قوام التربة';
+
+  @override
+  String get jTextureFromLab => 'محسوب من نسب الرمل والسلت والطين';
+
+  @override
+  String get jTextureHelp =>
+      'اختره من تقرير المختبر، أو أدخل نسب الرمل والسلت والطين فيُحسب تلقائياً.';
+
+  @override
+  String get tex_sand => 'رملية';
+
+  @override
+  String get tex_loamySand => 'رملية طميية';
+
+  @override
+  String get tex_sandyLoam => 'طميية رملية';
+
+  @override
+  String get tex_loam => 'طميية';
+
+  @override
+  String get tex_siltLoam => 'طميية سلتية';
+
+  @override
+  String get tex_silt => 'سلتية';
+
+  @override
+  String get tex_sandyClayLoam => 'طميية طينية رملية';
+
+  @override
+  String get tex_clayLoam => 'طميية طينية';
+
+  @override
+  String get tex_siltyClayLoam => 'طميية طينية سلتية';
+
+  @override
+  String get tex_sandyClay => 'طينية رملية';
+
+  @override
+  String get tex_siltyClay => 'طينية سلتية';
+
+  @override
+  String get tex_clay => 'طينية';
 }

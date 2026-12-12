@@ -29,12 +29,7 @@ double? kcToday(Crop crop, DateTime? plantedOn, DateTime day) {
   return crop.kcMonthly.where((m) => m.month == day.month).firstOrNull?.kc;
 }
 
-SoilTexture? engineTexture(SoilInfo s) => switch (s.hand) {
-  HandTexture.sandy => SoilTexture.sand,
-  HandTexture.loamy => SoilTexture.loam,
-  HandTexture.clayey => SoilTexture.clay,
-  null => null,
-};
+SoilTexture? engineTexture(SoilInfo s) => s.waterTexture;
 
 /// The engine's result for one day at the farm. ET0 comes from the forecast
 /// (Penman-Monteith, FAO-56 eq. 6) when the day is in it, otherwise from the

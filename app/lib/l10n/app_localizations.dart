@@ -4051,6 +4051,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حُسب من توقعات طقس اليوم لموقع مزرعتك.'**
   String get jForecastNote;
+
+  /// No description provided for @jTexture.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوام التربة'**
+  String get jTexture;
+
+  /// No description provided for @jTextureFromLab.
+  ///
+  /// In ar, this message translates to:
+  /// **'محسوب من نسب الرمل والسلت والطين'**
+  String get jTextureFromLab;
+
+  /// No description provided for @jTextureHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختره من تقرير المختبر، أو أدخل نسب الرمل والسلت والطين فيُحسب تلقائياً.'**
+  String get jTextureHelp;
+
+  /// No description provided for @tex_sand.
+  ///
+  /// In ar, this message translates to:
+  /// **'رملية'**
+  String get tex_sand;
+
+  /// No description provided for @tex_loamySand.
+  ///
+  /// In ar, this message translates to:
+  /// **'رملية طميية'**
+  String get tex_loamySand;
+
+  /// No description provided for @tex_sandyLoam.
+  ///
+  /// In ar, this message translates to:
+  /// **'طميية رملية'**
+  String get tex_sandyLoam;
+
+  /// No description provided for @tex_loam.
+  ///
+  /// In ar, this message translates to:
+  /// **'طميية'**
+  String get tex_loam;
+
+  /// No description provided for @tex_siltLoam.
+  ///
+  /// In ar, this message translates to:
+  /// **'طميية سلتية'**
+  String get tex_siltLoam;
+
+  /// No description provided for @tex_silt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلتية'**
+  String get tex_silt;
+
+  /// No description provided for @tex_sandyClayLoam.
+  ///
+  /// In ar, this message translates to:
+  /// **'طميية طينية رملية'**
+  String get tex_sandyClayLoam;
+
+  /// No description provided for @tex_clayLoam.
+  ///
+  /// In ar, this message translates to:
+  /// **'طميية طينية'**
+  String get tex_clayLoam;
+
+  /// No description provided for @tex_siltyClayLoam.
+  ///
+  /// In ar, this message translates to:
+  /// **'طميية طينية سلتية'**
+  String get tex_siltyClayLoam;
+
+  /// No description provided for @tex_sandyClay.
+  ///
+  /// In ar, this message translates to:
+  /// **'طينية رملية'**
+  String get tex_sandyClay;
+
+  /// No description provided for @tex_siltyClay.
+  ///
+  /// In ar, this message translates to:
+  /// **'طينية سلتية'**
+  String get tex_siltyClay;
+
+  /// No description provided for @tex_clay.
+  ///
+  /// In ar, this message translates to:
+  /// **'طينية'**
+  String get tex_clay;
 }
 
 class _AppLocalizationsDelegate

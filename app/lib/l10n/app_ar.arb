@@ -1417,5 +1417,20 @@
   "rDenied": "لم يُسمح بالإشعارات. فعّلها من إعدادات الهاتف.",
   "unitM2": "م²",
   "listSep": "، ",
-  "jForecastNote": "حُسب من توقعات طقس اليوم لموقع مزرعتك."
+  "jForecastNote": "حُسب من توقعات طقس اليوم لموقع مزرعتك.",
+  "jTexture": "قوام التربة",
+  "jTextureFromLab": "محسوب من نسب الرمل والسلت والطين",
+  "jTextureHelp": "اختره من تقرير المختبر، أو أدخل نسب الرمل والسلت والطين فيُحسب تلقائياً.",
+  "tex_sand": "رملية",
+  "tex_loamySand": "رملية طميية",
+  "tex_sandyLoam": "طميية رملية",
+  "tex_loam": "طميية",
+  "tex_siltLoam": "طميية سلتية",
+  "tex_silt": "سلتية",
+  "tex_sandyClayLoam": "طميية طينية رملية",
+  "tex_clayLoam": "طميية طينية",
+  "tex_siltyClayLoam": "طميية طينية سلتية",
+  "tex_sandyClay": "طينية رملية",
+  "tex_siltyClay": "طينية سلتية",
+  "tex_clay": "طينية"
 }

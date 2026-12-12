@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:calc_engine/calc_engine.dart' show CalcInputError, Confidence, IrrigationMethod, LatLon, polygonAreaM2;
+import 'package:calc_engine/calc_engine.dart'
+    show CalcInputError, Confidence, IrrigationMethod, LatLon, UsdaTexture, polygonAreaM2, usdaTexture;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,6 +63,7 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
   HandTexture? _hand;
   bool _gravel = false, _saltCrust = false;
   Infiltration? _infiltration;
+  UsdaTexture? _texture; // chosen from the lab report
   final _lab = {
     for (final k in ['sand', 'silt', 'clay', 'ec', 'ph', 'om']) k: TextEditingController(),
   };
@@ -144,8 +146,21 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
       ph: _num(_lab['ph']!),
       organicMatterPct: _num(_lab['om']!),
       hand: _handFromLab(),
+      texture: _labTexture() ?? _texture,
     ),
   };
+
+  /// USDA class worked out by the engine when sand, silt and clay are all
+  /// given and add up to about 100; null otherwise.
+  UsdaTexture? _labTexture() {
+    final s = _num(_lab['sand']!), si = _num(_lab['silt']!), c = _num(_lab['clay']!);
+    if (s == null || si == null || c == null) return null;
+    try {
+      return usdaTexture(s, si, c);
+    } on CalcInputError {
+      return null;
+    }
+  }
 
   /// FAO three-class texture from lab particles, for the irrigation engine.
   HandTexture? _handFromLab() {
@@ -648,6 +663,7 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
             field('sand', l.jLabSand),
             field('silt', l.jLabSilt),
             field('clay', l.jLabClay),
+            _textureField(l, theme),
             field('ec', l.jLabEc),
             field('ph', l.jLabPh),
             field('om', l.jLabOm),
@@ -685,6 +701,44 @@ class _AddFarmScreenState extends ConsumerState<AddFarmScreen> {
         ),
         if (waterProblem != null) _note(theme, waterProblem, error: true),
       ],
+    );
+  }
+
+  String _texName(AppLocalizations l, UsdaTexture t) => switch (t) {
+    UsdaTexture.sand => l.tex_sand,
+    UsdaTexture.loamySand => l.tex_loamySand,
+    UsdaTexture.sandyLoam => l.tex_sandyLoam,
+    UsdaTexture.loam => l.tex_loam,
+    UsdaTexture.siltLoam => l.tex_siltLoam,
+    UsdaTexture.silt => l.tex_silt,
+    UsdaTexture.sandyClayLoam => l.tex_sandyClayLoam,
+    UsdaTexture.clayLoam => l.tex_clayLoam,
+    UsdaTexture.siltyClayLoam => l.tex_siltyClayLoam,
+    UsdaTexture.sandyClay => l.tex_sandyClay,
+    UsdaTexture.siltyClay => l.tex_siltyClay,
+    UsdaTexture.clay => l.tex_clay,
+  };
+
+  /// Soil texture (owner request, 12 Dec 2026): worked out from the particle
+  /// sizes when they are given, otherwise picked from the lab report.
+  Widget _textureField(AppLocalizations l, ThemeData theme) {
+    final computed = _labTexture();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: computed != null
+          ? InputDecorator(
+              key: const ValueKey('j-texture-computed'),
+              decoration: InputDecoration(labelText: l.jTexture, helperText: l.jTextureFromLab),
+              child: Text(_texName(l, computed), style: theme.textTheme.titleMedium),
+            )
+          : DropdownButtonFormField<UsdaTexture>(
+              key: const ValueKey('j-texture'),
+              initialValue: _texture,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l.jTexture, helperText: l.jTextureHelp, helperMaxLines: 2),
+              items: [for (final t in UsdaTexture.values) DropdownMenuItem(value: t, child: Text(_texName(l, t)))],
+              onChanged: (t) => setState(() => _texture = t),
+            ),
     );
   }
 

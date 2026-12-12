@@ -672,5 +672,20 @@
   "rDenied": "Notifications are not allowed. Turn them on in the phone settings.",
   "unitM2": "m²",
   "listSep": ", ",
-  "jForecastNote": "Computed from today's forecast at your farm."
+  "jForecastNote": "Computed from today's forecast at your farm.",
+  "jTexture": "Soil texture",
+  "jTextureFromLab": "Worked out from the sand, silt and clay",
+  "jTextureHelp": "Pick it from the lab report, or enter sand, silt and clay and it is worked out.",
+  "tex_sand": "Sand",
+  "tex_loamySand": "Loamy sand",
+  "tex_sandyLoam": "Sandy loam",
+  "tex_loam": "Loam",
+  "tex_siltLoam": "Silt loam",
+  "tex_silt": "Silt",
+  "tex_sandyClayLoam": "Sandy clay loam",
+  "tex_clayLoam": "Clay loam",
+  "tex_siltyClayLoam": "Silty clay loam",
+  "tex_sandyClay": "Sandy clay",
+  "tex_siltyClay": "Silty clay",
+  "tex_clay": "Clay"
 }
