@@ -2330,4 +2330,133 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tex_clay => 'طينية';
+
+  @override
+  String get fTitle => 'جدول التسميد';
+
+  @override
+  String get fOpen => 'جدول التسميد';
+
+  @override
+  String get fMethodFertigation => 'التسميد مع ماء الري';
+
+  @override
+  String get fMethodBroadcast => 'نثر السماد على التربة';
+
+  @override
+  String get fYield => 'الإنتاج المتوقع (طن/هكتار)';
+
+  @override
+  String fYieldOman(String value) {
+    return 'متوسط عُمان $value طن/هكتار (الكتاب الإحصائي). عدّله إن كان إنتاجك مختلفاً.';
+  }
+
+  @override
+  String fYieldMine(String value) {
+    return 'إنتاجك المتوقع: $value طن/هكتار';
+  }
+
+  @override
+  String get fTrees => 'عدد الأشجار أو النخيل';
+
+  @override
+  String get fTreeAge => 'عمرها بالسنوات';
+
+  @override
+  String get fNoCrop => 'أضف محصولاً لهذه المزرعة ليظهر جدول التسميد.';
+
+  @override
+  String get fNoData =>
+      'لا توجد بعد بيانات احتياج سماد لهذا المحصول من مصدر موثق، فلن نخمّن.';
+
+  @override
+  String get fNeedsYield => 'أدخل الإنتاج المتوقع لحساب الجدول.';
+
+  @override
+  String get fNeedsTrees => 'أدخل عدد الأشجار وعمرها لحساب الجدول.';
+
+  @override
+  String get fSoilTest => 'تحليل التربة والماء';
+
+  @override
+  String get fSoilNone =>
+      'بدون تحليل: الكميات تقديرية. التحليل يقلل السماد غالباً.';
+
+  @override
+  String fSoilHas(String p, String k) {
+    return 'الفوسفور $p · البوتاسيوم $k ملغم/كغم';
+  }
+
+  @override
+  String get fSoilP => 'الفوسفور المتاح (أولسن) ملغم/كغم';
+
+  @override
+  String get fSoilK => 'البوتاسيوم المتبادل ملغم/كغم';
+
+  @override
+  String get fWaterNo3 => 'نيتروجين النترات في ماء الري ملغم/لتر';
+
+  @override
+  String get fEnterTests => 'أدخل التحاليل';
+
+  @override
+  String get fSeason => 'كميات الموسم كله';
+
+  @override
+  String fKg(String kg) {
+    return '$kg كغم';
+  }
+
+  @override
+  String fDose(String date) {
+    return 'دفعة $date';
+  }
+
+  @override
+  String get fDone => 'تم التسميد';
+
+  @override
+  String get fDoneRecorded => 'سُجّل: تم التسميد';
+
+  @override
+  String get fWarnCaP =>
+      'لا تخلط نترات الكالسيوم مع الفوسفات في خزان واحد: يترسب ويسد النقاطات.';
+
+  @override
+  String get fWarnCaS => 'لا تخلط نترات الكالسيوم مع الكبريتات في خزان واحد.';
+
+  @override
+  String get fCalcareous =>
+      'تربتك جيرية: استخدم الحديد والزنك بصيغة مخلبية أو رشاً على الأوراق.';
+
+  @override
+  String get fLeafTest =>
+      'للنخيل والأشجار: يُنصح بتحليل أوراق سنوي لتصحيح الجدول.';
+
+  @override
+  String get fReview => 'بعض القيم ما زالت قيد مراجعة المهندس الزراعي.';
+
+  @override
+  String fNext(String date, String what) {
+    return 'التسميد القادم $date: $what';
+  }
+
+  @override
+  String get fPostponed => 'أُجّلت بسبب مطر متوقع';
+
+  @override
+  String get fPast => 'فات موعدها';
+
+  @override
+  String rFertBuy(String date, String what) {
+    return 'اشترِ لدفعة $date: $what';
+  }
+
+  @override
+  String rFertToday(String what) {
+    return 'سمّد اليوم: $what';
+  }
+
+  @override
+  String get rFertTitle => 'التسميد';
 }

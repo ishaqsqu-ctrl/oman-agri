@@ -2357,4 +2357,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tex_clay => 'Clay';
+
+  @override
+  String get fTitle => 'Fertilizer schedule';
+
+  @override
+  String get fOpen => 'Fertilizer schedule';
+
+  @override
+  String get fMethodFertigation => 'Fertigation (with the irrigation water)';
+
+  @override
+  String get fMethodBroadcast => 'Broadcast on the soil';
+
+  @override
+  String get fYield => 'Expected harvest (t/ha)';
+
+  @override
+  String fYieldOman(String value) {
+    return 'Oman average $value t/ha (statistical yearbook). Change it if your harvest differs.';
+  }
+
+  @override
+  String fYieldMine(String value) {
+    return 'Your expected harvest: $value t/ha';
+  }
+
+  @override
+  String get fTrees => 'Number of trees or palms';
+
+  @override
+  String get fTreeAge => 'Their age in years';
+
+  @override
+  String get fNoCrop =>
+      'Add a crop to this farm to see its fertilizer schedule.';
+
+  @override
+  String get fNoData =>
+      'There is no sourced fertilizer data for this crop yet, so we will not guess.';
+
+  @override
+  String get fNeedsYield =>
+      'Enter the expected harvest to work out the schedule.';
+
+  @override
+  String get fNeedsTrees =>
+      'Enter the number of trees and their age to work out the schedule.';
+
+  @override
+  String get fSoilTest => 'Soil and water tests';
+
+  @override
+  String get fSoilNone =>
+      'No test: amounts are estimates. A test usually lowers the fertilizer.';
+
+  @override
+  String fSoilHas(String p, String k) {
+    return 'Phosphorus $p · Potassium $k mg/kg';
+  }
+
+  @override
+  String get fSoilP => 'Available phosphorus (Olsen) mg/kg';
+
+  @override
+  String get fSoilK => 'Exchangeable potassium mg/kg';
+
+  @override
+  String get fWaterNo3 => 'Nitrate-nitrogen in the irrigation water mg/L';
+
+  @override
+  String get fEnterTests => 'Enter the tests';
+
+  @override
+  String get fSeason => 'The whole season';
+
+  @override
+  String fKg(String kg) {
+    return '$kg kg';
+  }
+
+  @override
+  String fDose(String date) {
+    return 'Dose on $date';
+  }
+
+  @override
+  String get fDone => 'Fertilized';
+
+  @override
+  String get fDoneRecorded => 'Recorded: fertilized';
+
+  @override
+  String get fWarnCaP =>
+      'Do not mix calcium nitrate with phosphate in one tank: it precipitates and blocks drippers.';
+
+  @override
+  String get fWarnCaS =>
+      'Do not mix calcium nitrate with sulphates in one tank.';
+
+  @override
+  String get fCalcareous =>
+      'Your soil is calcareous: use chelated iron and zinc, or foliar sprays.';
+
+  @override
+  String get fLeafTest =>
+      'Palms and trees: a yearly leaf test is advised to correct the schedule.';
+
+  @override
+  String get fReview => 'Some values are still under review by the agronomist.';
+
+  @override
+  String fNext(String date, String what) {
+    return 'Next fertilizer $date: $what';
+  }
+
+  @override
+  String get fPostponed => 'Postponed for forecast rain';
+
+  @override
+  String get fPast => 'Past';
+
+  @override
+  String rFertBuy(String date, String what) {
+    return 'Buy for the dose on $date: $what';
+  }
+
+  @override
+  String rFertToday(String what) {
+    return 'Fertilize today: $what';
+  }
+
+  @override
+  String get rFertTitle => 'Fertilizer';
 }

@@ -4,10 +4,12 @@ import 'package:calc_engine/calc_engine.dart' show PlannedIrrigation;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart' show NumberFormat;
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:oman_agri/core/locale_controller.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/features/farm/journey/farm_record.dart';
+import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
+import 'package:oman_agri/features/farm/fertilizer/fertilizer_screen.dart';
 import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
@@ -88,6 +90,39 @@ List<Reminder> buildReminders({
     ];
     if (lines.isEmpty) continue;
     out.add(Reminder(id: 1000 + i, at: at, title: title, body: lines.join('\n')));
+  }
+  return out;
+}
+
+/// Fertilizer reminders (SPEC §7): 3 days before each dose, to buy the
+/// fertilizer, and on the day, to apply it; for doses in the next [days]
+/// days, at the farmer's time outside quiet hours. [doses] maps each farm to
+/// its dated doses and what they need ("يوريا 12 كغم").
+List<Reminder> buildFertReminders({
+  required Map<FarmRecord, List<({DateTime date, String what})>> doses,
+  required ReminderPrefs prefs,
+  required DateTime now,
+  required String title,
+  required String Function(String date, String what) buy,
+  required String Function(String what) apply,
+  required String Function(DateTime d) dateText,
+  int days = 14,
+}) {
+  if (!prefs.enabled) return const [];
+  final minute = reminderMinute(prefs);
+  final today = DateTime(now.year, now.month, now.day);
+  final out = <Reminder>[];
+  var id = 2000;
+  for (final e in doses.entries) {
+    for (final d in e.value) {
+      final day = DateTime(d.date.year, d.date.month, d.date.day);
+      if (day.difference(today).inDays > days) continue;
+      for (final (offset, body) in [(-3, buy(dateText(day), d.what)), (0, apply(d.what))]) {
+        final on = DateTime(day.year, day.month, day.day + offset, minute ~/ 60, minute % 60);
+        if (!on.isAfter(now)) continue;
+        out.add(Reminder(id: id++, at: on, title: '$title · ${e.key.name}', body: body));
+      }
+    }
   }
   return out;
 }
@@ -186,13 +221,37 @@ final reminderSyncProvider = FutureProvider<List<Reminder>>((ref) async {
   }
   final t = ref.watch(todayProvider);
   final now = DateTime.now();
-  final reminders = buildReminders(
+  final reminders = <Reminder>[...buildReminders(
     plans: plans,
     prefs: prefs,
     now: DateTime(t.year, t.month, t.day, now.hour, now.minute),
     title: l.rTitle,
     line: l.rLine,
-  );
+  )];
+  // Fertilizer doses for every farm with a plan.
+  final locale = ref.watch(localeControllerProvider);
+  final info = (await ref.watch(knowledgeProvider.future)).fertilizerProducts;
+  final fert = <FarmRecord, List<({DateTime date, String what})>>{};
+  final done = ref.watch(fertDoneProvider);
+  for (final f in farms) {
+    final r = await ref.watch(fertilizerPlanProvider(f.id).future);
+    final plan = r.plan;
+    if (plan == null) continue;
+    fert[f] = [
+      for (final d in plan.doses)
+        if (!(done[f.id]?.contains(d.date.toIso8601String().substring(0, 10)) ?? false))
+          (date: d.date, what: productsLine(l, locale, info, d.products)),
+    ];
+  }
+  reminders.addAll(buildFertReminders(
+    doses: fert,
+    prefs: prefs,
+    now: DateTime(t.year, t.month, t.day, now.hour, now.minute),
+    title: l.rFertTitle,
+    buy: l.rFertBuy,
+    apply: l.rFertToday,
+    dateText: (d) => DateFormat.MMMEd(locale.languageCode).format(d),
+  ));
   try {
     await ref.read(reminderSinkProvider).replaceAll(reminders);
   } catch (_) {

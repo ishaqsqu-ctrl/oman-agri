@@ -95,6 +95,17 @@ void main() {
     expect(tankWarnings([urea, dap]), isEmpty);
   });
 
+  test('Omani average yield from the yearbook: tomato 2023-2025 ≈ 79 t/ha', () {
+    final y = averageYieldTPerHa([
+      (areaFeddan: 7494, productionT: 248798),
+      (areaFeddan: 7138, productionT: 236965),
+      (areaFeddan: 6781, productionT: 225488),
+    ])!;
+    expect(y, closeTo((248798 + 236965 + 225488) / (7494 + 7138 + 6781) / 0.42, 1e-9));
+    expect(y, closeTo(79.05, 0.05));
+    expect(averageYieldTPerHa(const []), isNull);
+  });
+
   test('refuses impossible inputs', () {
     expect(() => fertilizerNeed(const FertilizerRequest(areaM2: 0, method: FertMethod.broadcast)), throwsA(isA<CalcInputError>()));
     expect(() => fertilizerNeed(const FertilizerRequest(areaM2: 100, method: FertMethod.broadcast, uptake: tomato, targetYieldTPerHa: 900)),

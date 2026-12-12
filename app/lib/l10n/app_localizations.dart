@@ -4141,6 +4141,222 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'طينية'**
   String get tex_clay;
+
+  /// No description provided for @fTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول التسميد'**
+  String get fTitle;
+
+  /// No description provided for @fOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول التسميد'**
+  String get fOpen;
+
+  /// No description provided for @fMethodFertigation.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسميد مع ماء الري'**
+  String get fMethodFertigation;
+
+  /// No description provided for @fMethodBroadcast.
+  ///
+  /// In ar, this message translates to:
+  /// **'نثر السماد على التربة'**
+  String get fMethodBroadcast;
+
+  /// No description provided for @fYield.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنتاج المتوقع (طن/هكتار)'**
+  String get fYield;
+
+  /// No description provided for @fYieldOman.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط عُمان {value} طن/هكتار (الكتاب الإحصائي). عدّله إن كان إنتاجك مختلفاً.'**
+  String fYieldOman(String value);
+
+  /// No description provided for @fYieldMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنتاجك المتوقع: {value} طن/هكتار'**
+  String fYieldMine(String value);
+
+  /// No description provided for @fTrees.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأشجار أو النخيل'**
+  String get fTrees;
+
+  /// No description provided for @fTreeAge.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمرها بالسنوات'**
+  String get fTreeAge;
+
+  /// No description provided for @fNoCrop.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف محصولاً لهذه المزرعة ليظهر جدول التسميد.'**
+  String get fNoCrop;
+
+  /// No description provided for @fNoData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد بعد بيانات احتياج سماد لهذا المحصول من مصدر موثق، فلن نخمّن.'**
+  String get fNoData;
+
+  /// No description provided for @fNeedsYield.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الإنتاج المتوقع لحساب الجدول.'**
+  String get fNeedsYield;
+
+  /// No description provided for @fNeedsTrees.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عدد الأشجار وعمرها لحساب الجدول.'**
+  String get fNeedsTrees;
+
+  /// No description provided for @fSoilTest.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليل التربة والماء'**
+  String get fSoilTest;
+
+  /// No description provided for @fSoilNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون تحليل: الكميات تقديرية. التحليل يقلل السماد غالباً.'**
+  String get fSoilNone;
+
+  /// No description provided for @fSoilHas.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفوسفور {p} · البوتاسيوم {k} ملغم/كغم'**
+  String fSoilHas(String p, String k);
+
+  /// No description provided for @fSoilP.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفوسفور المتاح (أولسن) ملغم/كغم'**
+  String get fSoilP;
+
+  /// No description provided for @fSoilK.
+  ///
+  /// In ar, this message translates to:
+  /// **'البوتاسيوم المتبادل ملغم/كغم'**
+  String get fSoilK;
+
+  /// No description provided for @fWaterNo3.
+  ///
+  /// In ar, this message translates to:
+  /// **'نيتروجين النترات في ماء الري ملغم/لتر'**
+  String get fWaterNo3;
+
+  /// No description provided for @fEnterTests.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل التحاليل'**
+  String get fEnterTests;
+
+  /// No description provided for @fSeason.
+  ///
+  /// In ar, this message translates to:
+  /// **'كميات الموسم كله'**
+  String get fSeason;
+
+  /// No description provided for @fKg.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kg} كغم'**
+  String fKg(String kg);
+
+  /// No description provided for @fDose.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفعة {date}'**
+  String fDose(String date);
+
+  /// No description provided for @fDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التسميد'**
+  String get fDone;
+
+  /// No description provided for @fDoneRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّل: تم التسميد'**
+  String get fDoneRecorded;
+
+  /// No description provided for @fWarnCaP.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تخلط نترات الكالسيوم مع الفوسفات في خزان واحد: يترسب ويسد النقاطات.'**
+  String get fWarnCaP;
+
+  /// No description provided for @fWarnCaS.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تخلط نترات الكالسيوم مع الكبريتات في خزان واحد.'**
+  String get fWarnCaS;
+
+  /// No description provided for @fCalcareous.
+  ///
+  /// In ar, this message translates to:
+  /// **'تربتك جيرية: استخدم الحديد والزنك بصيغة مخلبية أو رشاً على الأوراق.'**
+  String get fCalcareous;
+
+  /// No description provided for @fLeafTest.
+  ///
+  /// In ar, this message translates to:
+  /// **'للنخيل والأشجار: يُنصح بتحليل أوراق سنوي لتصحيح الجدول.'**
+  String get fLeafTest;
+
+  /// No description provided for @fReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعض القيم ما زالت قيد مراجعة المهندس الزراعي.'**
+  String get fReview;
+
+  /// No description provided for @fNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسميد القادم {date}: {what}'**
+  String fNext(String date, String what);
+
+  /// No description provided for @fPostponed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُجّلت بسبب مطر متوقع'**
+  String get fPostponed;
+
+  /// No description provided for @fPast.
+  ///
+  /// In ar, this message translates to:
+  /// **'فات موعدها'**
+  String get fPast;
+
+  /// No description provided for @rFertBuy.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشترِ لدفعة {date}: {what}'**
+  String rFertBuy(String date, String what);
+
+  /// No description provided for @rFertToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'سمّد اليوم: {what}'**
+  String rFertToday(String what);
+
+  /// No description provided for @rFertTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسميد'**
+  String get rFertTitle;
 }
 
 class _AppLocalizationsDelegate

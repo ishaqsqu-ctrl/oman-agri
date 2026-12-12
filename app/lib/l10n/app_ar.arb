@@ -1432,5 +1432,106 @@
   "tex_siltyClayLoam": "طميية طينية سلتية",
   "tex_sandyClay": "طينية رملية",
   "tex_siltyClay": "طينية سلتية",
-  "tex_clay": "طينية"
+  "tex_clay": "طينية",
+  "fTitle": "جدول التسميد",
+  "fOpen": "جدول التسميد",
+  "fMethodFertigation": "التسميد مع ماء الري",
+  "fMethodBroadcast": "نثر السماد على التربة",
+  "fYield": "الإنتاج المتوقع (طن/هكتار)",
+  "fYieldOman": "متوسط عُمان {value} طن/هكتار (الكتاب الإحصائي). عدّله إن كان إنتاجك مختلفاً.",
+  "@fYieldOman": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fYieldMine": "إنتاجك المتوقع: {value} طن/هكتار",
+  "@fYieldMine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fTrees": "عدد الأشجار أو النخيل",
+  "fTreeAge": "عمرها بالسنوات",
+  "fNoCrop": "أضف محصولاً لهذه المزرعة ليظهر جدول التسميد.",
+  "fNoData": "لا توجد بعد بيانات احتياج سماد لهذا المحصول من مصدر موثق، فلن نخمّن.",
+  "fNeedsYield": "أدخل الإنتاج المتوقع لحساب الجدول.",
+  "fNeedsTrees": "أدخل عدد الأشجار وعمرها لحساب الجدول.",
+  "fSoilTest": "تحليل التربة والماء",
+  "fSoilNone": "بدون تحليل: الكميات تقديرية. التحليل يقلل السماد غالباً.",
+  "fSoilHas": "الفوسفور {p} · البوتاسيوم {k} ملغم/كغم",
+  "@fSoilHas": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      },
+      "k": {
+        "type": "String"
+      }
+    }
+  },
+  "fSoilP": "الفوسفور المتاح (أولسن) ملغم/كغم",
+  "fSoilK": "البوتاسيوم المتبادل ملغم/كغم",
+  "fWaterNo3": "نيتروجين النترات في ماء الري ملغم/لتر",
+  "fEnterTests": "أدخل التحاليل",
+  "fSeason": "كميات الموسم كله",
+  "fKg": "{kg} كغم",
+  "@fKg": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "fDose": "دفعة {date}",
+  "@fDose": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fDone": "تم التسميد",
+  "fDoneRecorded": "سُجّل: تم التسميد",
+  "fWarnCaP": "لا تخلط نترات الكالسيوم مع الفوسفات في خزان واحد: يترسب ويسد النقاطات.",
+  "fWarnCaS": "لا تخلط نترات الكالسيوم مع الكبريتات في خزان واحد.",
+  "fCalcareous": "تربتك جيرية: استخدم الحديد والزنك بصيغة مخلبية أو رشاً على الأوراق.",
+  "fLeafTest": "للنخيل والأشجار: يُنصح بتحليل أوراق سنوي لتصحيح الجدول.",
+  "fReview": "بعض القيم ما زالت قيد مراجعة المهندس الزراعي.",
+  "fNext": "التسميد القادم {date}: {what}",
+  "@fNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "fPostponed": "أُجّلت بسبب مطر متوقع",
+  "fPast": "فات موعدها",
+  "rFertBuy": "اشترِ لدفعة {date}: {what}",
+  "@rFertBuy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "rFertToday": "سمّد اليوم: {what}",
+  "@rFertToday": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "rFertTitle": "التسميد"
 }

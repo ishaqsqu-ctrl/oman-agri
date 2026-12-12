@@ -79,6 +79,18 @@ class FarmsSection extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: TodayIrrigationTask(farm: f),
                     ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: OutlinedButton.icon(
+                          key: ValueKey('fert-${f.id}'),
+                          onPressed: () => context.push('/farm/fertilizer/${f.id}'),
+                          icon: const Icon(Icons.grass_rounded),
+                          label: Text(l.fOpen),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/features/farm/journey/add_farm_screen.dart';
 import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
+import 'package:oman_agri/features/farm/fertilizer/fertilizer_screen.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/features/admin/admin_screen.dart';
 import 'package:oman_agri/features/advisor/advisor_screen.dart';
@@ -60,6 +61,11 @@ GoRouter buildRouter() => GoRouter(
           path: '/farm/schedule/:id',
           parentNavigatorKey: _rootKey,
           builder: (c, s) => IrrigationScheduleScreen(farmId: s.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/farm/fertilizer/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => FertilizerScheduleScreen(farmId: s.pathParameters['id']!),
         ),
         GoRoute(
           path: '/calendar',

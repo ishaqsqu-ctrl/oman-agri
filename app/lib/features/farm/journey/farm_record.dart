@@ -37,12 +37,17 @@ class SoilInfo {
     this.ph,
     this.organicMatterPct,
     this.texture,
+    this.pMgKg,
+    this.kMgKg,
   });
   final SoilLevel level;
   final HandTexture? hand;
   final bool? gravel, saltCrust;
   final Infiltration? infiltration;
   final double? sandPct, siltPct, clayPct, ecDsm, ph, organicMatterPct;
+
+  /// Available P (Olsen) and exchangeable K, mg/kg, from the lab report.
+  final double? pMgKg, kMgKg;
 
   /// USDA texture class: chosen from the lab report or worked out from the
   /// particle sizes (engine); wins over the hand-feel test.
@@ -94,6 +99,8 @@ class SoilInfo {
     'ph': ?ph,
     'om': ?organicMatterPct,
     'texture': ?texture?.name,
+    'p': ?pMgKg,
+    'k': ?kMgKg,
   };
 
   static SoilInfo fromJson(Map j) {
@@ -112,6 +119,8 @@ class SoilInfo {
       ph: d(j['ph']),
       organicMatterPct: d(j['om']),
       texture: e(UsdaTexture.values, j['texture']),
+      pMgKg: d(j['p']),
+      kMgKg: d(j['k']),
     );
   }
 }
@@ -132,6 +141,10 @@ class FarmRecord {
     this.waterSource,
     this.waterEc,
     this.systemFlowLph,
+    this.waterNo3N,
+    this.trees,
+    this.treeAgeYears,
+    this.targetYieldTPerHa,
     required this.createdAt,
     this.remoteId,
   });
@@ -152,6 +165,16 @@ class FarmRecord {
 
   /// Total flow of the irrigation system (L/h), for pump minutes; optional.
   final double? systemFlowLph;
+
+  /// Nitrate-N in the irrigation water, mg/L (water test).
+  final double? waterNo3N;
+
+  /// Trees and palms: how many, and how old (fertilizer per tree).
+  final int? trees;
+  final int? treeAgeYears;
+
+  /// The farmer's expected harvest, t/ha; null uses the Omani average.
+  final double? targetYieldTPerHa;
   final DateTime createdAt;
 
   /// The farms row once synced to the account.
@@ -159,7 +182,13 @@ class FarmRecord {
 
   FarmRecord synced(String remote) => copyWith(remoteId: remote);
 
-  FarmRecord copyWith({String? remoteId, double? Function()? systemFlowLph}) => FarmRecord(
+  FarmRecord copyWith({
+    String? remoteId,
+    double? Function()? systemFlowLph,
+    double? Function()? targetYieldTPerHa,
+    int? Function()? trees,
+    int? Function()? treeAgeYears,
+  }) => FarmRecord(
     id: id,
     name: name,
     location: location,
@@ -172,6 +201,10 @@ class FarmRecord {
     waterSource: waterSource,
     waterEc: waterEc,
     systemFlowLph: systemFlowLph != null ? systemFlowLph() : this.systemFlowLph,
+    waterNo3N: waterNo3N,
+    trees: trees != null ? trees() : this.trees,
+    treeAgeYears: treeAgeYears != null ? treeAgeYears() : this.treeAgeYears,
+    targetYieldTPerHa: targetYieldTPerHa != null ? targetYieldTPerHa() : this.targetYieldTPerHa,
     createdAt: createdAt,
     remoteId: remoteId ?? this.remoteId,
   );
@@ -192,6 +225,10 @@ class FarmRecord {
     'water_source': ?waterSource?.name,
     'water_ec': ?waterEc,
     'flow_lph': ?systemFlowLph,
+    'no3n': ?waterNo3N,
+    'trees': ?trees,
+    'tree_age': ?treeAgeYears,
+    'target_yield': ?targetYieldTPerHa,
     'created_at': createdAt.toIso8601String(),
     'remote_id': ?remoteId,
   };
@@ -216,6 +253,10 @@ class FarmRecord {
       waterSource: WaterSource.values.where((s) => s.name == j['water_source']).firstOrNull,
       waterEc: (j['water_ec'] as num?)?.toDouble(),
       systemFlowLph: (j['flow_lph'] as num?)?.toDouble(),
+      waterNo3N: (j['no3n'] as num?)?.toDouble(),
+      trees: (j['trees'] as num?)?.toInt(),
+      treeAgeYears: (j['tree_age'] as num?)?.toInt(),
+      targetYieldTPerHa: (j['target_yield'] as num?)?.toDouble(),
       createdAt: DateTime.tryParse('${j['created_at']}') ?? DateTime.now(),
       remoteId: j['remote_id'] as String?,
     );

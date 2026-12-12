@@ -223,6 +223,86 @@ class CropWater {
       );
 }
 
+/// N, P2O5, K2O taken up per unit of harvest (FAO B16 Tables 28-29).
+@immutable
+class CropNutrientUptake {
+  const CropNutrientUptake({required this.n, required this.p2o5, required this.k2o, required this.unit, required this.basis, required this.meta});
+  final double n, p2o5, k2o;
+
+  /// 'kg/t', 'kg/t hay', 'kg/t dry matter' or 'kg/1000 nuts'.
+  final String unit;
+  final String basis;
+  final KnowledgeMeta meta;
+
+  /// Per tonne of fresh harvest: the only unit the target yield (t/ha) matches.
+  bool get perFreshTonne => unit == 'kg/t';
+
+  factory CropNutrientUptake.fromJson(Map<String, dynamic> j) => CropNutrientUptake(
+        n: _d(j['n_per_unit']) ?? 0,
+        p2o5: _d(j['p2o5_per_unit']) ?? 0,
+        k2o: _d(j['k2o_per_unit']) ?? 0,
+        unit: j['unit'] as String? ?? '',
+        basis: j['basis'] as String? ?? '',
+        meta: KnowledgeMeta.fromJson(j),
+      );
+}
+
+/// Grams per tree per year by age (FAO Date palm cultivation, Tables 44-45).
+@immutable
+class TreeNutrientRate {
+  const TreeNutrientRate({required this.ageFrom, this.ageTo, this.n, this.p, this.k, required this.meta});
+  final int ageFrom;
+  final int? ageTo;
+  final double? n, p, k;
+  final KnowledgeMeta meta;
+
+  bool covers(int age) => age >= ageFrom && (ageTo == null || age <= ageTo!);
+
+  factory TreeNutrientRate.fromJson(Map<String, dynamic> j) => TreeNutrientRate(
+        ageFrom: _i(j['age_from_years']) ?? 0,
+        ageTo: _i(j['age_to_years']),
+        n: _d(j['n_g_per_tree_year']),
+        p: _d(j['p_g_per_tree_year']),
+        k: _d(j['k_g_per_tree_year']),
+        meta: KnowledgeMeta.fromJson(j),
+      );
+}
+
+/// One year of Omani area and production (NCSI yearbook Table 5-2).
+@immutable
+class OmaniProduction {
+  const OmaniProduction({required this.year, required this.areaFeddan, required this.productionT});
+  final int year;
+  final double areaFeddan, productionT;
+
+  factory OmaniProduction.fromJson(Map<String, dynamic> j) => OmaniProduction(
+        year: _i(j['year']) ?? 0,
+        areaFeddan: _d(j['area_feddan']) ?? 0,
+        productionT: _d(j['production_t']) ?? 0,
+      );
+}
+
+/// A fertilizer grade (FAO B16 Tables 16-18).
+@immutable
+class FertilizerProductInfo {
+  const FertilizerProductInfo({required this.id, required this.nameAr, required this.nameEn, required this.n, required this.p2o5, required this.k2o, this.ca = 0, this.s = 0});
+  final String id, nameAr, nameEn;
+  final double n, p2o5, k2o, ca, s;
+
+  String localizedName(Locale l) => l.languageCode == 'ar' ? nameAr : nameEn;
+
+  factory FertilizerProductInfo.fromJson(Map<String, dynamic> j) => FertilizerProductInfo(
+        id: j['id'] as String,
+        nameAr: j['name_ar'] as String? ?? '',
+        nameEn: j['name_en'] as String? ?? '',
+        n: _d(j['n_pct']) ?? 0,
+        p2o5: _d(j['p2o5_pct']) ?? 0,
+        k2o: _d(j['k2o_pct']) ?? 0,
+        ca: _d(j['ca_pct']) ?? 0,
+        s: _d(j['s_pct']) ?? 0,
+      );
+}
+
 @immutable
 class Crop {
   const Crop({
@@ -238,6 +318,9 @@ class Crop {
     this.stages = const [],
     this.kcMonthly = const [],
     this.water,
+    this.nutrientUptake,
+    this.treeRates = const [],
+    this.omaniProduction = const [],
     this.fieldTrialNoteAr,
     this.fieldTrialNoteEn,
     this.needsFieldTrial = false,
@@ -261,6 +344,11 @@ class Crop {
   /// Root depth and p; null until FAO-56 values exist for the crop.
   final CropWater? water;
 
+  /// Fertilizer knowledge (PLAN 2.1).
+  final CropNutrientUptake? nutrientUptake;
+  final List<TreeNutrientRate> treeRates;
+  final List<OmaniProduction> omaniProduction;
+
   /// Unfamiliar in Oman: shown with «يحتاج تجربة ميدانية» until Omani field
   /// trials are published (SPEC §4; data/crop_field_trials.csv).
   final bool needsFieldTrial;
@@ -273,6 +361,7 @@ class Crop {
     final req = j['requirements'];
     final trial = j['field_trial'];
     final water = j['water'];
+    final uptake = j['nutrient_uptake'];
     return Crop(
       id: j['id'] as String,
       nameAr: j['name_ar'] as String? ?? '',
@@ -295,6 +384,11 @@ class Crop {
           CropKcMonth.fromJson(m as Map<String, dynamic>)
       ]..sort((a, b) => a.month.compareTo(b.month)),
       water: water is Map<String, dynamic> ? CropWater.fromJson(water) : null,
+      nutrientUptake: uptake is Map<String, dynamic> ? CropNutrientUptake.fromJson(uptake) : null,
+      treeRates: [for (final r in (j['tree_rates'] as List? ?? const [])) TreeNutrientRate.fromJson(r as Map<String, dynamic>)],
+      omaniProduction: [
+        for (final r in (j['omani_production'] as List? ?? const [])) OmaniProduction.fromJson(r as Map<String, dynamic>)
+      ],
       needsFieldTrial: trial is Map,
       fieldTrialNoteAr: trial is Map ? trial['note_ar'] as String? : null,
       fieldTrialNoteEn: trial is Map ? trial['note_en'] as String? : null,
@@ -319,6 +413,9 @@ class Crop {
         stages: stages ?? this.stages,
         kcMonthly: kcMonthly ?? this.kcMonthly,
         water: water,
+        nutrientUptake: nutrientUptake,
+        treeRates: treeRates,
+        omaniProduction: omaniProduction,
         needsFieldTrial: needsFieldTrial,
         fieldTrialNoteAr: fieldTrialNoteAr,
         fieldTrialNoteEn: fieldTrialNoteEn,
@@ -335,6 +432,7 @@ class KnowledgeSnapshot {
     this.governorates = const [],
     this.wilayats = const [],
     this.bannedPesticides = const [],
+    this.fertilizerProducts = const [],
     this.raw,
   });
 
@@ -347,6 +445,9 @@ class KnowledgeSnapshot {
   /// Prohibited in Oman (Ministerial Decision 160/2023, List A): never
   /// recommended, whatever the source (owner decision, 11 Dec 2026).
   final List<BannedPesticide> bannedPesticides;
+
+  /// Fertilizer grades (FAO B16 Tables 16-18).
+  final List<FertilizerProductInfo> fertilizerProducts;
 
   /// The banned entry matching an active ingredient's name or CAS number.
   BannedPesticide? bannedMatch(String activeIngredient) {
@@ -370,6 +471,7 @@ class KnowledgeSnapshot {
       governorates: list('governorates', Region.fromJson),
       wilayats: list('wilayats', Region.fromJson),
       bannedPesticides: list('banned_pesticides', BannedPesticide.fromJson),
+      fertilizerProducts: list('fertilizer_products', FertilizerProductInfo.fromJson),
       raw: j,
     );
   }
@@ -386,6 +488,7 @@ class KnowledgeSnapshot {
         governorates: governorates,
         wilayats: wilayats,
         bannedPesticides: bannedPesticides,
+        fertilizerProducts: fertilizerProducts,
       );
 }
 

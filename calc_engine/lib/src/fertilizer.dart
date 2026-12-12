@@ -317,3 +317,14 @@ List<String> tankWarnings(List<FertProduct> inTank) {
   final hasS = inTank.any((p) => p.s > 0);
   return [if (hasCa && hasP) 'calcium_phosphate', if (hasCa && hasS) 'calcium_sulphate'];
 }
+
+/// Omani average yield in t/ha from area (feddan) and production (t) for some
+/// years (NCSI yearbook Table 5-2): total production ÷ total area ÷ the feddan
+/// in ha (4200 m², Ministerial Decision 84/2020). Null without usable rows.
+double? averageYieldTPerHa(List<({double areaFeddan, double productionT})> years) {
+  final ok = years.where((y) => y.areaFeddan > 0 && y.productionT >= 0).toList();
+  if (ok.isEmpty) return null;
+  final area = ok.fold<double>(0, (a, y) => a + y.areaFeddan);
+  final prod = ok.fold<double>(0, (a, y) => a + y.productionT);
+  return prod / area / (omaniFeddanM2 / 10000);
+}
