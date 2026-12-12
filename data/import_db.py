@@ -16,7 +16,9 @@ PKS = {
     "sources": ["id"], "governorates": ["id"], "wilayats": ["id"], "crops": ["id"],
     "crop_requirements": ["crop_id"], "crop_stages": ["crop_id", "seq"],
     "crop_kc_monthly": ["crop_id", "month"], "crop_water_params": ["crop_id"], "crop_field_trials": ["crop_id"],
-    "banned_pesticides": ["seq"],
+    "banned_pesticides": ["seq"], "crop_nutrient_uptake": ["crop_id"],
+    "tree_nutrient_rates": ["crop_id", "age_from_years"], "fertilizer_products": ["id"],
+    "soil_test_classes": ["nutrient"], "nutrient_recovery": ["nutrient", "source_kind"],
 }
 ENUM_TYPES = {
     "enum:STATUSES": "knowledge_status", "enum:SOURCE_TYPES": "source_type",

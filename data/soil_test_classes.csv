@@ -1,0 +1,3 @@
+nutrient,unit,very_low_below,low_below,medium_below,high_below,relative_yield_very_low,relative_yield_low,relative_yield_medium,relative_yield_high,status,source_id,source_page,reviewed_by,reviewed_at
+P,mg/kg,5,10,18,26,<50,50-80,80-100,100,draft,fao_b16,"Table 13 (Interpretation of soil test data, soils with medium CEC; FAO 1980), p. 78",,
+K,mg/kg,50,100,175,301,<50,50-80,80-100,100,draft,fao_b16,"Table 13, p. 78",,

@@ -1,0 +1,5 @@
+nutrient,source_kind,recovery_min_pct,recovery_max_pct,status,source_id,source_page,reviewed_by,reviewed_at
+N,mineral,50,70,draft,fao_b16,"Table 31 (Average utilization rate of fertilizer nutrients by the first crop), p. 160",,
+N,manure,20,40,draft,fao_b16,"Table 31, p. 160",,
+P2O5,mineral,10,20,draft,fao_b16,"Table 31, p. 160",,
+K2O,mineral,50,60,draft,fao_b16,"Table 31, p. 160",,

@@ -1,0 +1,3 @@
+crop_id,age_from_years,age_to_years,n_g_per_tree_year,p_g_per_tree_year,k_g_per_tree_year,printed_as,splits_note,status,source_id,source_page,reviewed_by,reviewed_at
+date_palm,0,3,262,138,540,Phosphorus / Potassium (element or oxide not stated),"N over 8 months Nov-Aug; P and K every 3 months (section III.7.1, fertigation)",draft,fao_datepalm,"Chapter VI, section III.6, Table 44 (younger than 4 years; text: up to and including 3 years gets 50% N)",,
+date_palm,4,,525,138,540,Phosphorus / Potassium (element or oxide not stated),"N over 8 months Nov-Aug; P and K every 3 months (section III.7.1, fertigation)",draft,fao_datepalm,"Chapter VI, section III.6, Table 45 (4 years and older)",,

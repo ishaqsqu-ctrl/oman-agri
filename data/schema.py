@@ -57,11 +57,35 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
         ("seq", "int", True), ("common_name", "text", True), ("use_ar", "text", False), ("use_codes", "text", False),
         ("trade_examples", "text", False), ("cas_rn", "text", False),
     ],
+    # Fertilizer knowledge (PLAN 2.1; migration 20261212000010_fertilizer_knowledge.sql).
+    "crop_nutrient_uptake.csv": [
+        ("crop_id", "text", True), ("n_per_unit", "num", True), ("p2o5_per_unit", "num", True),
+        ("k2o_per_unit", "num", True), ("unit", "text", True), ("basis", "text", True), ("source_row", "text", False),
+    ],
+    "tree_nutrient_rates.csv": [
+        ("crop_id", "text", True), ("age_from_years", "int", True), ("age_to_years", "int", False),
+        ("n_g_per_tree_year", "num", False), ("p_g_per_tree_year", "num", False), ("k_g_per_tree_year", "num", False),
+        ("printed_as", "text", False), ("splits_note", "text", False),
+    ],
+    "fertilizer_products.csv": [
+        ("id", "text", True), ("name_ar", "text", True), ("name_en", "text", True), ("n_pct", "num", True),
+        ("p2o5_pct", "num", True), ("k2o_pct", "num", True), ("ca_pct", "num", False), ("s_pct", "num", False),
+    ],
+    "soil_test_classes.csv": [
+        ("nutrient", "text", True), ("unit", "text", True), ("very_low_below", "num", True), ("low_below", "num", True),
+        ("medium_below", "num", True), ("high_below", "num", True), ("relative_yield_very_low", "text", False),
+        ("relative_yield_low", "text", False), ("relative_yield_medium", "text", False), ("relative_yield_high", "text", False),
+    ],
+    "nutrient_recovery.csv": [
+        ("nutrient", "text", True), ("source_kind", "text", True), ("recovery_min_pct", "num", True),
+        ("recovery_max_pct", "num", True),
+    ],
 }
 
 FILES = ["sources.csv", "governorates.csv", "wilayats.csv", "crops.csv", "crop_requirements.csv", "crop_stages.csv",
          "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv",
-         "banned_pesticides.csv"]
+         "banned_pesticides.csv", "crop_nutrient_uptake.csv", "tree_nutrient_rates.csv", "fertilizer_products.csv",
+         "soil_test_classes.csv", "nutrient_recovery.csv"]
 
 META_SPEC = [
     ("status", "enum:STATUSES", True), ("source_id", "text", True), ("source_page", "text", False),

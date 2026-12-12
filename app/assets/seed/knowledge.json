@@ -3758,6 +3758,19 @@
       "name_en": "Tomato",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 3.8,
+        "n_per_unit": 2.8,
+        "p2o5_per_unit": 1.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Tomato (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -3835,6 +3848,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.4,
         "reviewed_at": null,
@@ -3858,6 +3872,7 @@
       "name_en": "Cucumber",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -3935,6 +3950,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -3958,6 +3974,19 @@
       "name_en": "Onion",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 3.9,
+        "n_per_unit": 2.7,
+        "p2o5_per_unit": 1.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Onion (root)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -4035,6 +4064,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.3,
         "reviewed_at": null,
@@ -4058,6 +4088,19 @@
       "name_en": "Potato",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.2,
+        "n_per_unit": 3.3,
+        "p2o5_per_unit": 0.9,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Potato (tuber)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2800,
         "alt_min": null,
@@ -4135,6 +4178,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.35,
         "reviewed_at": null,
@@ -4158,6 +4202,7 @@
       "name_en": "Watermelon",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -4233,6 +4278,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.4,
         "reviewed_at": null,
@@ -4256,6 +4302,7 @@
       "name_en": "Garlic",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -4288,6 +4335,7 @@
       "source_page": "EcoCrop EcoPortCode 367 (ScientificName; biennial, grown as annual — owner review 2026-11-04 decision 8); crop list §5.3",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.3,
         "reviewed_at": null,
@@ -4311,6 +4359,7 @@
       "name_en": "Cowpea",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -4388,6 +4437,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -4411,6 +4461,19 @@
       "name_en": "Omani wheat",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 33,
+        "n_per_unit": 25,
+        "p2o5_per_unit": 9,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Wheat (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 4500,
         "alt_min": null,
@@ -4487,6 +4550,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.55,
         "reviewed_at": null,
@@ -4510,6 +4574,19 @@
       "name_en": "Alfalfa (lucerne)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 20.1,
+        "n_per_unit": 20.1,
+        "p2o5_per_unit": 4.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Alfalfa (hay)",
+        "status": "draft",
+        "unit": "kg/t hay"
+      },
       "requirements": {
         "alt_max": 4000,
         "alt_min": null,
@@ -4586,6 +4663,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.55,
         "reviewed_at": null,
@@ -4718,6 +4796,7 @@
       "name_en": "Date palm",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -4750,6 +4829,36 @@
       "source_page": "Table 4 (scientific_name); EcoCrop EcoPortCode 1673 (LIFO/LISPA → lifecycle)",
       "stages": [],
       "status": "published",
+      "tree_rates": [
+        {
+          "age_from_years": 0,
+          "age_to_years": 3,
+          "k_g_per_tree_year": 540,
+          "n_g_per_tree_year": 262,
+          "p_g_per_tree_year": 138,
+          "printed_as": "Phosphorus / Potassium (element or oxide not stated)",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm",
+          "source_page": "Chapter VI, section III.6, Table 44 (younger than 4 years; text: up to and including 3 years gets 50% N)",
+          "splits_note": "N over 8 months Nov-Aug; P and K every 3 months (section III.7.1, fertigation)",
+          "status": "draft"
+        },
+        {
+          "age_from_years": 4,
+          "age_to_years": null,
+          "k_g_per_tree_year": 540,
+          "n_g_per_tree_year": 525,
+          "p_g_per_tree_year": 138,
+          "printed_as": "Phosphorus / Potassium (element or oxide not stated)",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm",
+          "source_page": "Chapter VI, section III.6, Table 45 (4 years and older)",
+          "splits_note": "N over 8 months Nov-Aug; P and K every 3 months (section III.7.1, fertigation)",
+          "status": "draft"
+        }
+      ],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -4773,6 +4882,19 @@
       "name_en": "Omani lime",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 11.7,
+        "n_per_unit": 9,
+        "p2o5_per_unit": 2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Citrus (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -4850,6 +4972,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -4873,6 +4996,19 @@
       "name_en": "Banana",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 20.3,
+        "n_per_unit": 5.6,
+        "p2o5_per_unit": 1.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Banana (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -4950,6 +5086,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.35,
         "reviewed_at": null,
@@ -5028,6 +5165,7 @@
       "name_en": "Pomegranate",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1600,
         "alt_min": null,
@@ -5060,6 +5198,7 @@
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 1829 (LIFO/LISPA → lifecycle)",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -5074,6 +5213,7 @@
       "name_en": "Turmeric",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -5105,6 +5245,7 @@
       "source_page": "EcoCrop EcoPortCode 828 (ScientificName, LIFO/LISPA); crop list §5.3",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -5120,6 +5261,7 @@
       "name_en": "Damask rose",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -5148,6 +5290,7 @@
       "source_page": "§5.3 #15; scientific name and lifecycle per owner review 2026-11-04 decision 4",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -5162,6 +5305,7 @@
       "name_en": "Okra",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -5194,6 +5338,7 @@
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 289 (LIFO/LISPA → lifecycle)",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -5208,6 +5353,7 @@
       "name_en": "Eggplant",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -5285,6 +5431,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -5308,6 +5455,19 @@
       "name_en": "Pepper (sweet and hot)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 10.8,
+        "n_per_unit": 6.8,
+        "p2o5_per_unit": 2.6,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Bell peppers",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -5384,6 +5544,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.3,
         "reviewed_at": null,
@@ -5407,6 +5568,19 @@
       "name_en": "Carrot",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.6,
+        "n_per_unit": 3.9,
+        "p2o5_per_unit": 1.7,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Carrot (root)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2600,
         "alt_min": null,
@@ -5484,6 +5658,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.35,
         "reviewed_at": null,
@@ -5507,6 +5682,7 @@
       "name_en": "Muskmelon",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -5584,6 +5760,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.4,
         "reviewed_at": null,
@@ -5607,6 +5784,7 @@
       "name_en": "Faba bean",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2700,
         "alt_min": null,
@@ -5684,6 +5862,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -5708,6 +5887,7 @@
       "name_en": "Fenugreek",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -5739,6 +5919,7 @@
       "source_page": "EcoCrop EcoPortCode 10554 (ScientificName, LIFO/LISPA); crop list §5.3",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -5754,6 +5935,19 @@
       "name_en": "Sorghum",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 25.5,
+        "n_per_unit": 16.4,
+        "p2o5_per_unit": 7.7,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Sorghum (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -5831,6 +6025,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.55,
         "reviewed_at": null,
@@ -5854,6 +6049,7 @@
       "name_en": "Rhodes grass",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -5886,6 +6082,7 @@
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 681 (annual, perennial → perennial per owner review 2026-11-04 decision 8)",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -6009,6 +6206,19 @@
       "name_en": "Mango",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.7,
+        "n_per_unit": 6.7,
+        "p2o5_per_unit": 1.7,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Mango (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 1200,
         "alt_min": null,
@@ -6041,6 +6251,7 @@
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 1416 (LIFO/LISPA → lifecycle)",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -6164,6 +6375,19 @@
       "name_en": "Coconut",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 12.1,
+        "n_per_unit": 8.1,
+        "p2o5_per_unit": 3.9,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Coconut (1 000 nuts)",
+        "status": "draft",
+        "unit": "kg/1000 nuts"
+      },
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -6196,6 +6420,7 @@
       "source_page": "EcoCrop EcoPortCode 744 (ScientificName, LIFO/LISPA); crop list §5.3",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -6319,6 +6544,19 @@
       "name_en": "Papaya",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 2.2,
+        "n_per_unit": 2.8,
+        "p2o5_per_unit": 0.8,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Papaya (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2100,
         "alt_min": null,
@@ -6351,6 +6589,7 @@
       "source_page": "Table 5 (scientific_name); EcoCrop EcoPortCode 630 (LIFO/LISPA → lifecycle)",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -6365,6 +6604,19 @@
       "name_en": "Grape",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.2,
+        "n_per_unit": 3.9,
+        "p2o5_per_unit": 0.6,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Grapes (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -6442,6 +6694,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.35,
         "reviewed_at": null,
@@ -6465,6 +6718,7 @@
       "name_en": "Walnut",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3650,
         "alt_min": null,
@@ -6542,6 +6796,7 @@
         }
       ],
       "status": "published",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -6566,6 +6821,7 @@
       "name_en": "Frankincense",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -6594,6 +6850,7 @@
       "source_page": "§5.3 #30; scientific name and lifecycle per owner review 2026-11-04 decision 4 (not EcoCrop's Boswellia serrata)",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -6609,6 +6866,7 @@
       "name_en": "Henna",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -6641,6 +6899,7 @@
       "source_page": "EcoCrop EcoPortCode 1334 (ScientificName, LIFO/LISPA); crop list §5.3",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -6655,6 +6914,7 @@
       "name_en": "Bougainvillea",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -6686,6 +6946,7 @@
       "source_page": "EcoCrop EcoPortCode 3795 (Bougainvillea glabra; garden hybrids B. × buttiana also occur) — owner review 2026-11-04 decision 3",
       "stages": [],
       "status": "published",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -6700,6 +6961,19 @@
       "name_en": "Ryegrass seed",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 21.4,
+        "n_per_unit": 19.2,
+        "p2o5_per_unit": 7.6,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Ryegrass (hay)",
+        "status": "draft",
+        "unit": "kg/t hay"
+      },
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -6731,6 +7005,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 991; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.6,
         "reviewed_at": null,
@@ -6754,6 +7029,7 @@
       "name_en": "Egyptian clover (berseem)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -6786,6 +7062,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group بقوليات علفية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -6810,6 +7087,19 @@
       "name_en": "Beet, red",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.7,
+        "n_per_unit": 4.4,
+        "p2o5_per_unit": 2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Beet root (root)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -6887,6 +7177,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -6910,6 +7201,7 @@
       "name_en": "Vetch for grain",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3300,
         "alt_min": null,
@@ -6942,6 +7234,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 79, sub-group بقوليات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 6 السهول الغربية (البريمي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -6956,6 +7249,7 @@
       "name_en": "Buffel grass",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -6988,6 +7282,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group نجيليات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7002,6 +7297,7 @@
       "name_en": "Lemon grass",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1400,
         "alt_min": null,
@@ -7034,6 +7330,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 922; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7048,6 +7345,19 @@
       "name_en": "Napier grass",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 17.8,
+        "n_per_unit": 8.5,
+        "p2o5_per_unit": 5.1,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Hybrid Napier (dm)",
+        "status": "draft",
+        "unit": "kg/t dry matter"
+      },
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -7080,6 +7390,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group نجيليات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7094,6 +7405,7 @@
       "name_en": "Guinea grass",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -7126,6 +7438,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group نجيليات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7141,6 +7454,19 @@
       "name_en": "Soybean",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 57.7,
+        "n_per_unit": 70.7,
+        "p2o5_per_unit": 30.9,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Soybean (seed)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -7218,6 +7544,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -7241,6 +7568,7 @@
       "name_en": "Sunflower for fodder",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2600,
         "alt_min": null,
@@ -7273,6 +7601,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 438, sub-group زيتية حولية أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7288,6 +7617,19 @@
       "name_en": "Corn (maize), for cereals",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 32.8,
+        "n_per_unit": 29.9,
+        "p2o5_per_unit": 13.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Maize (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 4000,
         "alt_min": null,
@@ -7316,6 +7658,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 12, sub-group ذرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: ذرة عادية، ذرة هجينة، ذرة حلوة (خضار)، ذرة صفراء (سيلاج)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.55,
         "reviewed_at": null,
@@ -7339,6 +7682,7 @@
       "name_en": "Sainfoin",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -7371,6 +7715,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7385,6 +7730,7 @@
       "name_en": "Sesbania",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2300,
         "alt_min": null,
@@ -7417,6 +7763,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group شجيرات علفية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7431,6 +7778,7 @@
       "name_en": "Chayote",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -7463,6 +7811,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 229, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7477,6 +7826,19 @@
       "name_en": "Grass, orchard",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 27.9,
+        "n_per_unit": 22.3,
+        "p2o5_per_unit": 7.4,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Orchard grass (hay)",
+        "status": "draft",
+        "unit": "kg/t hay"
+      },
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -7509,6 +7871,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7523,6 +7886,7 @@
       "name_en": "Pumpkin, for fodder",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -7555,6 +7919,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 226, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7569,6 +7934,7 @@
       "name_en": "Sugarcane for fodder",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1600,
         "alt_min": null,
@@ -7597,6 +7963,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 82, sub-group قصب السكر; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7611,6 +7978,7 @@
       "name_en": "Old man saltbush",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -7642,6 +8010,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group علف ملحي; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7657,6 +8026,7 @@
       "name_en": "Rutabaga (swede)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -7689,6 +8059,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: لفت سويدي (علف)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -7713,6 +8084,19 @@
       "name_en": "Turnip, edible",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 40.2,
+        "n_per_unit": 20.1,
+        "p2o5_per_unit": 8.9,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Turnips",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -7744,6 +8128,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 232, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي)); also covers: لفت علفي",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -7767,6 +8152,7 @@
       "name_en": "Leucaena",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2100,
         "alt_min": null,
@@ -7799,6 +8185,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group شجيرات علفية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7813,6 +8200,7 @@
       "name_en": "Lespedeza (all varieties)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -7844,6 +8232,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7858,6 +8247,7 @@
       "name_en": "Cabbage, for fodder",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -7890,6 +8280,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 213, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7904,6 +8295,7 @@
       "name_en": "Trefoil",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -7936,6 +8328,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 991; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7950,6 +8343,7 @@
       "name_en": "Redtop",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -7982,6 +8376,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 86.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -7996,6 +8391,7 @@
       "name_en": "Clover for fodder (all varieties)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -8028,6 +8424,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 84.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي)); also covers: برسيم (بذور)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8042,6 +8439,19 @@
       "name_en": "Timothy",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 17,
+        "n_per_unit": 10.7,
+        "p2o5_per_unit": 4.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Timothy (hay)",
+        "status": "draft",
+        "unit": "kg/t hay"
+      },
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -8074,6 +8484,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 911; Arabic/English names and category from the research package; temperature suitability ≥75 (best 84.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8089,6 +8500,19 @@
       "name_en": "Oats, for grain",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 5.9,
+        "n_per_unit": 19.5,
+        "p2o5_per_unit": 7.8,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Oats (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -8166,6 +8590,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.55,
         "reviewed_at": null,
@@ -8189,6 +8614,7 @@
       "name_en": "Ghaf",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 600,
         "alt_min": null,
@@ -8221,6 +8647,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أشجار علفية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8235,6 +8662,19 @@
       "name_en": "Pigeon pea",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 16,
+        "n_per_unit": 70.8,
+        "p2o5_per_unit": 15.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Pigeon pea (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -8267,6 +8707,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 78, sub-group بازلاء الحمام; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8281,6 +8722,19 @@
       "name_en": "Pea, edible dry, for grain",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 37.5,
+        "n_per_unit": 58.6,
+        "p2o5_per_unit": 12.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Peas",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2700,
         "alt_min": null,
@@ -8358,6 +8812,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.4,
         "reviewed_at": null,
@@ -8381,6 +8836,7 @@
       "name_en": "Lupine (all varieties)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 740,
         "alt_min": null,
@@ -8413,6 +8869,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 76, sub-group ترمس; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 6 السهول الغربية (البريمي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8427,6 +8884,19 @@
       "name_en": "Chickpea (gram pea)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 39.2,
+        "n_per_unit": 60.7,
+        "p2o5_per_unit": 9.2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Chickpea (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2300,
         "alt_min": null,
@@ -8459,6 +8929,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 73, sub-group حمص; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -8482,6 +8953,19 @@
       "name_en": "Lentil",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 21.6,
+        "n_per_unit": 57,
+        "p2o5_per_unit": 14.9,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Lentil (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 3800,
         "alt_min": null,
@@ -8559,6 +9043,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -8582,6 +9067,7 @@
       "name_en": "Beans, dry, edible, for grains",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -8659,6 +9145,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -8682,6 +9169,7 @@
       "name_en": "Oregano",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -8713,6 +9201,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 1 المرتفعات الباردة (سيق)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8727,6 +9216,7 @@
       "name_en": "Rosemary",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -8759,6 +9249,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8773,6 +9264,7 @@
       "name_en": "Mace",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 500,
         "alt_min": null,
@@ -8804,6 +9296,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6222, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8818,6 +9311,7 @@
       "name_en": "Allspice",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -8850,6 +9344,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group ثمار; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8864,6 +9359,7 @@
       "name_en": "Black cumin (Nigella)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -8896,6 +9392,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group بذور; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8910,6 +9407,7 @@
       "name_en": "Basil",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -8942,6 +9440,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -8964,6 +9463,7 @@
       "name_en": "Thyme",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1700,
         "alt_min": null,
@@ -8995,6 +9495,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 6 السهول الغربية (البريمي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9009,6 +9510,7 @@
       "name_en": "Ginger",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1900,
         "alt_min": null,
@@ -9041,6 +9543,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6225, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9055,6 +9558,7 @@
       "name_en": "Vanilla",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 600,
         "alt_min": null,
@@ -9086,6 +9590,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6226, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9100,6 +9605,7 @@
       "name_en": "Black pepper",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -9132,6 +9638,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6221, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9146,6 +9653,7 @@
       "name_en": "Coriander",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -9178,6 +9686,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group بذور وأوراق; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9192,6 +9701,7 @@
       "name_en": "Cumin",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -9223,6 +9733,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group بذور; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9237,6 +9748,7 @@
       "name_en": "Drumstick tree",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -9269,6 +9781,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6229, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9283,6 +9796,7 @@
       "name_en": "Mint (all varieties)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -9315,6 +9829,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6219, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.4,
         "reviewed_at": null,
@@ -9338,6 +9853,7 @@
       "name_en": "Cardamom",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -9370,6 +9886,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6222, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9384,6 +9901,7 @@
       "name_en": "Anise seeds",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -9414,6 +9932,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6212, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9428,6 +9947,7 @@
       "name_en": "Cinnamon",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -9459,6 +9979,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6223, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 84.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9473,6 +9994,7 @@
       "name_en": "Clove",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 900,
         "alt_min": null,
@@ -9505,6 +10027,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 6224, sub-group بهارات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 76.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9519,6 +10042,19 @@
       "name_en": "Potato, sweet",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 5.8,
+        "n_per_unit": 2.4,
+        "p2o5_per_unit": 1.1,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Potatoes (sweet, vine)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2800,
         "alt_min": null,
@@ -9592,6 +10128,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.65,
         "reviewed_at": null,
@@ -9615,6 +10152,7 @@
       "name_en": "Edo (eddoe)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1900,
         "alt_min": null,
@@ -9646,6 +10184,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 59, sub-group جذور ودرنات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: قلقاس (تانيا)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9660,6 +10199,7 @@
       "name_en": "Cocoyam",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2700,
         "alt_min": null,
@@ -9691,6 +10231,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 59, sub-group جذور ودرنات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9705,6 +10246,19 @@
       "name_en": "Cassava (manioc)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.8,
+        "n_per_unit": 5,
+        "p2o5_per_unit": 2.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Cassava (tuber)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -9782,6 +10336,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.35,
         "reviewed_at": null,
@@ -9805,6 +10360,7 @@
       "name_en": "Yam",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -9836,6 +10392,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 54, sub-group يام; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9850,6 +10407,7 @@
       "name_en": "Arrowroot",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -9882,6 +10440,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 59, sub-group جذور ودرنات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 80.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9896,6 +10455,7 @@
       "name_en": "Arracha",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3500,
         "alt_min": null,
@@ -9927,6 +10487,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 59, sub-group جذور ودرنات أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 77.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -9941,6 +10502,19 @@
       "name_en": "Rice",
       "notes_ar": "الحرارة ملائمة لكنه يحتاج مياه غمر كثيرة، فهو غير عملي مع شح المياه في عُمان",
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 30,
+        "n_per_unit": 20,
+        "p2o5_per_unit": 11,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Rice (paddy)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -9969,6 +10543,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 13, sub-group أرز; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.2,
         "reviewed_at": null,
@@ -9992,6 +10567,7 @@
       "name_en": "Tef",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2800,
         "alt_min": null,
@@ -10024,6 +10600,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 192, sub-group حبوب أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10038,6 +10615,7 @@
       "name_en": "Buckwheat",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -10069,6 +10647,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 192, sub-group حبوب أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10083,6 +10662,19 @@
       "name_en": "Millet, finger",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 30.6,
+        "n_per_unit": 24.2,
+        "p2o5_per_unit": 9.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Finger millet (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -10115,6 +10707,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10129,6 +10722,19 @@
       "name_en": "Bajra (Pearl millet)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 61.3,
+        "n_per_unit": 31.8,
+        "p2o5_per_unit": 17.4,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Pearl millet (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 1800,
         "alt_min": null,
@@ -10205,6 +10811,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.55,
         "reviewed_at": null,
@@ -10228,6 +10835,7 @@
       "name_en": "Millet, foxtail",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -10260,6 +10868,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10274,6 +10883,7 @@
       "name_en": "Millet, proso",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -10306,6 +10916,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10320,6 +10931,7 @@
       "name_en": "Millet, Japanese",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -10352,6 +10964,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 18, sub-group دخن; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10366,6 +10979,7 @@
       "name_en": "Spelt wheat",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -10397,6 +11011,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 192, sub-group حبوب أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10411,6 +11026,19 @@
       "name_en": "Durum wheat",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 33,
+        "n_per_unit": 25,
+        "p2o5_per_unit": 9,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Wheat (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -10442,6 +11070,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 11, sub-group قمح; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10456,6 +11085,19 @@
       "name_en": "Barley",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 5.2,
+        "n_per_unit": 18.2,
+        "p2o5_per_unit": 7.8,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Barley (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 4400,
         "alt_min": null,
@@ -10533,6 +11175,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.55,
         "reviewed_at": null,
@@ -10556,6 +11199,19 @@
       "name_en": "Rye",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 6,
+        "n_per_unit": 20.9,
+        "p2o5_per_unit": 6,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Rye (grain)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 4300,
         "alt_min": null,
@@ -10588,6 +11244,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 16, sub-group شيلم; Arabic/English names and category from the research package; temperature suitability ≥75 (best 81.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10602,6 +11259,7 @@
       "name_en": "Quinoa",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 4000,
         "alt_min": null,
@@ -10634,6 +11292,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 192, sub-group حبوب أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10648,6 +11307,7 @@
       "name_en": "Broccoli",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -10725,6 +11385,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -10748,6 +11409,7 @@
       "name_en": "Parsley",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -10780,6 +11442,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10794,6 +11457,7 @@
       "name_en": "Rocket (arugula)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -10825,6 +11489,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -10839,6 +11504,7 @@
       "name_en": "Parsnip",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -10871,6 +11537,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.4,
         "reviewed_at": null,
@@ -10894,6 +11561,7 @@
       "name_en": "Artichoke",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -10971,6 +11639,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -10994,6 +11663,7 @@
       "name_en": "Lettuce",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -11071,6 +11741,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.3,
         "reviewed_at": null,
@@ -11094,6 +11765,7 @@
       "name_en": "Rhubarb",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -11126,6 +11798,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11140,6 +11813,7 @@
       "name_en": "Cress",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2900,
         "alt_min": null,
@@ -11172,6 +11846,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11186,6 +11861,19 @@
       "name_en": "Spinach",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "removal",
+        "k2o_per_unit": 2.7,
+        "n_per_unit": 4.5,
+        "p2o5_per_unit": 1.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 28 (Nutrient content of some major crop products; Zublina 1991, updated 1997), p. 154",
+        "source_row": "Spinach",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 3600,
         "alt_min": null,
@@ -11263,6 +11951,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.2,
         "reviewed_at": null,
@@ -11286,6 +11975,7 @@
       "name_en": "Fennel",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -11318,6 +12008,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11332,6 +12023,7 @@
       "name_en": "Jerusalem artichoke",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3600,
         "alt_min": null,
@@ -11364,6 +12056,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 211, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11378,6 +12071,7 @@
       "name_en": "Radish",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -11455,6 +12149,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.3,
         "reviewed_at": null,
@@ -11478,6 +12173,7 @@
       "name_en": "Pumpkin, edible",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -11555,6 +12251,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.35,
         "reviewed_at": null,
@@ -11578,6 +12275,7 @@
       "name_en": "Bitter gourd",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -11609,6 +12307,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11623,6 +12322,7 @@
       "name_en": "Cardoon",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -11655,6 +12355,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11669,6 +12370,7 @@
       "name_en": "Leek",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -11701,6 +12403,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 235, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11715,6 +12418,7 @@
       "name_en": "Celery",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -11790,6 +12494,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.2,
         "reviewed_at": null,
@@ -11813,6 +12518,7 @@
       "name_en": "Celeriac",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -11845,6 +12551,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11859,6 +12566,7 @@
       "name_en": "Kale",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -11891,6 +12599,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -11905,6 +12614,7 @@
       "name_en": "Brussels sprouts",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -11936,6 +12646,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -11959,6 +12670,7 @@
       "name_en": "Squash",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -12036,6 +12748,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -12059,6 +12772,19 @@
       "name_en": "Cabbage (red, white, Savoy)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 4.2,
+        "n_per_unit": 3.5,
+        "p2o5_per_unit": 1.3,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Cabbage (head)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -12136,6 +12862,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -12159,6 +12886,7 @@
       "name_en": "Cabbage, Chinese",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -12191,6 +12919,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 213, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12205,6 +12934,7 @@
       "name_en": "Asparagus",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2600,
         "alt_min": null,
@@ -12281,6 +13011,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.45,
         "reviewed_at": null,
@@ -12304,6 +13035,7 @@
       "name_en": "Chicory",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -12335,6 +13067,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 217, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت)); also covers: هندباء ورقية",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12349,6 +13082,7 @@
       "name_en": "Endive",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -12381,6 +13115,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 219, sub-group خضروات ورقية وساقية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12395,6 +13130,7 @@
       "name_en": "Gourd",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2700,
         "alt_min": null,
@@ -12427,6 +13163,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 226, sub-group خضروات ثمرية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12441,6 +13178,7 @@
       "name_en": "Salsify",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -12473,6 +13211,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 239, sub-group خضروات جذرية وبصلية ودرنية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12487,6 +13226,7 @@
       "name_en": "Flamboyant",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -12519,6 +13259,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أشجار زينة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12533,6 +13274,7 @@
       "name_en": "Buttonwood",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 200,
         "alt_min": null,
@@ -12564,6 +13306,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أشجار زينة وأسيجة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12578,6 +13321,7 @@
       "name_en": "Lavender",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -12609,6 +13353,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 931; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12623,6 +13368,7 @@
       "name_en": "Aloe vera",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -12655,6 +13401,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 1 المرتفعات الباردة (سيق)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12669,6 +13416,7 @@
       "name_en": "Liquorice",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -12701,6 +13449,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 931; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 2 الأودية الداخلية (نزوى); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12715,6 +13464,7 @@
       "name_en": "Roselle",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 900,
         "alt_min": null,
@@ -12747,6 +13497,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group مشروب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12761,6 +13512,7 @@
       "name_en": "Sage",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -12792,6 +13544,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group أعشاب; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 6 السهول الغربية (البريمي)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12806,6 +13559,7 @@
       "name_en": "Chamomile",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -12838,6 +13592,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —; Arabic/English names and category from the research package; temperature suitability ≥75 (best 89.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12852,6 +13607,7 @@
       "name_en": "Stevia",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -12883,6 +13639,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group محلٍّ طبيعي; Arabic/English names and category from the research package; temperature suitability ≥75 (best 89.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12897,6 +13654,7 @@
       "name_en": "Neem",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -12929,6 +13687,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group مبيد طبيعي; Arabic/English names and category from the research package; temperature suitability ≥75 (best 75.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -12943,6 +13702,19 @@
       "name_en": "Pineapple",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.2,
+        "n_per_unit": 1.8,
+        "p2o5_per_unit": 0.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Pineapple (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 1800,
         "alt_min": null,
@@ -13020,6 +13792,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -13043,6 +13816,19 @@
       "name_en": "Orange",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 11.7,
+        "n_per_unit": 9,
+        "p2o5_per_unit": 2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Citrus (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2100,
         "alt_min": null,
@@ -13120,6 +13906,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -13143,6 +13930,7 @@
       "name_en": "Pomelo",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -13171,6 +13959,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 321, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13185,6 +13974,19 @@
       "name_en": "Apple",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6,
+        "n_per_unit": 3.3,
+        "p2o5_per_unit": 1.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Apple (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -13217,6 +14019,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 351, sub-group فواكه تفاحية ونواتية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -13240,6 +14043,7 @@
       "name_en": "Tamarind",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -13272,6 +14076,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13286,6 +14091,7 @@
       "name_en": "Fig",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1200,
         "alt_min": null,
@@ -13318,6 +14124,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 314, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13332,6 +14139,7 @@
       "name_en": "Jackfruit",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1600,
         "alt_min": null,
@@ -13364,6 +14172,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13378,6 +14187,19 @@
       "name_en": "Grapefruit",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 11.7,
+        "n_per_unit": 9,
+        "p2o5_per_unit": 2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Citrus (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 800,
         "alt_min": null,
@@ -13455,6 +14277,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -13478,6 +14301,19 @@
       "name_en": "Guava",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 7.5,
+        "n_per_unit": 6,
+        "p2o5_per_unit": 2.5,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Guava (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -13510,6 +14346,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 319, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13524,6 +14361,7 @@
       "name_en": "Brazil nut",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 200,
         "alt_min": null,
@@ -13555,6 +14393,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 369, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13569,6 +14408,7 @@
       "name_en": "Queensland nut",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -13601,6 +14441,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 369, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13615,6 +14456,7 @@
       "name_en": "Carob",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -13646,6 +14488,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 39, sub-group فواكه أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13660,6 +14503,7 @@
       "name_en": "Quince",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -13692,6 +14536,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 355, sub-group فواكه تفاحية ونواتية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13706,6 +14551,7 @@
       "name_en": "Breadfruit",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -13738,6 +14584,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 319, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13760,6 +14607,7 @@
       "name_en": "Strawberry",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -13792,6 +14640,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 345, sub-group توت; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 1 المرتفعات الباردة (سيق)، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.2,
         "reviewed_at": null,
@@ -13815,6 +14664,19 @@
       "name_en": "Cashew nuts",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 42,
+        "n_per_unit": 88,
+        "p2o5_per_unit": 25,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Cashew (nuts)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 1200,
         "alt_min": null,
@@ -13847,6 +14709,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 362, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 6 السهول الغربية (البريمي)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي)، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13861,6 +14724,7 @@
       "name_en": "Clementine",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2300,
         "alt_min": null,
@@ -13893,6 +14757,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 324, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13907,6 +14772,7 @@
       "name_en": "Litchi",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -13939,6 +14805,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 319, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -13953,6 +14820,19 @@
       "name_en": "Lemon",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 11.7,
+        "n_per_unit": 9,
+        "p2o5_per_unit": 2,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Citrus (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 500,
         "alt_min": null,
@@ -14030,6 +14910,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -14053,6 +14934,7 @@
       "name_en": "Macadamia (Queensland nut)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -14085,6 +14967,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 369, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9ب جبال ظفار (قيرون حيريتي); zones: 9أ سهل صلالة، 9ب جبال ظفار (قيرون حيريتي))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14099,6 +14982,19 @@
       "name_en": "Christ's thorn jujube (sidr)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.3,
+        "n_per_unit": 4,
+        "p2o5_per_unit": 1.8,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Zyziphus (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 1800,
         "alt_min": null,
@@ -14127,6 +15023,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group فواكه أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 89.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14141,6 +15038,19 @@
       "name_en": "Jujube",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 6.3,
+        "n_per_unit": 4,
+        "p2o5_per_unit": 1.8,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Zyziphus (fruit)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 1800,
         "alt_min": null,
@@ -14169,6 +15079,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group فواكه أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 89.0 in 8 ساحل بحر العرب (مصيرة); zones: 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14183,6 +15094,7 @@
       "name_en": "Mulberry for fruit (all varieties)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 3300,
         "alt_min": null,
@@ -14215,6 +15127,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 39, sub-group فواكه أخرى; Arabic/English names and category from the research package; temperature suitability ≥75 (best 82.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة); also covers: توت (لدودة القز)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14229,6 +15142,7 @@
       "name_en": "Filbert (Hazelnut)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1600,
         "alt_min": null,
@@ -14261,6 +15175,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 364, sub-group مكسرات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 81.0 in 1 المرتفعات الباردة (سيق); zones: 1 المرتفعات الباردة (سيق))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14275,6 +15190,7 @@
       "name_en": "Plantain",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -14303,6 +15219,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 312, sub-group فواكه استوائية وشبه استوائية; Arabic/English names and category from the research package; temperature suitability ≥75 (best 80.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14317,6 +15234,7 @@
       "name_en": "Bergamot",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -14349,6 +15267,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 329, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14363,6 +15282,7 @@
       "name_en": "Orange, bitter",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -14395,6 +15315,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 323, sub-group حمضيات; Arabic/English names and category from the research package; temperature suitability ≥75 (best 78.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14409,6 +15330,7 @@
       "name_en": "Argan",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -14441,6 +15363,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group زيتية معمرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 9أ سهل صلالة; zones: 9أ سهل صلالة)",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14455,6 +15378,7 @@
       "name_en": "Jojoba",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -14487,6 +15411,7 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC —, sub-group زيتية معمرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 3 الساحل الشمالي (مسقط); zones: 2 الأودية الداخلية (نزوى)، 3 الساحل الشمالي (مسقط)، 5 الساحل الشرقي (صور)، 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     },
     {
@@ -14501,6 +15426,7 @@
       "name_en": "Olive",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1200,
         "alt_min": null,
@@ -14574,6 +15500,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.65,
         "reviewed_at": null,
@@ -14597,6 +15524,19 @@
       "name_en": "Groundnut (peanut)",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": {
+        "basis": "uptake",
+        "k2o_per_unit": 30.1,
+        "n_per_unit": 58.1,
+        "p2o5_per_unit": 19.6,
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "fao_b16",
+        "source_page": "Table 29 (Total uptake of major nutrients by crops; Tandon 2004), pp. 155-156",
+        "source_row": "Groundnut (seed)",
+        "status": "draft",
+        "unit": "kg/t"
+      },
       "requirements": {
         "alt_max": 1650,
         "alt_min": null,
@@ -14674,6 +15614,7 @@
         }
       ],
       "status": "draft",
+      "tree_rates": [],
       "water": {
         "depletion_p": 0.5,
         "reviewed_at": null,
@@ -14697,6 +15638,7 @@
       "name_en": "Oil palm",
       "notes_ar": null,
       "notes_en": null,
+      "nutrient_uptake": null,
       "requirements": {
         "alt_max": 1300,
         "alt_min": null,
@@ -14729,10 +15671,223 @@
       "source_page": "data/research/2026-11-28-claude-chat/crop_list_world.csv: ICC 443, sub-group زيتية معمرة; Arabic/English names and category from the research package; temperature suitability ≥75 (best 100.0 in 8 ساحل بحر العرب (مصيرة); zones: 8 ساحل بحر العرب (مصيرة)، 9أ سهل صلالة، 9ج النجد (ثمريت))",
       "stages": [],
       "status": "draft",
+      "tree_rates": [],
       "water": null
     }
   ],
-  "generated_at": "2026-12-11T06:50:41+00:00",
+  "fertilizer_products": [
+    {
+      "ca_pct": null,
+      "id": "urea",
+      "k2o_pct": 0,
+      "n_pct": 46,
+      "name_ar": "يوريا",
+      "name_en": "Urea",
+      "p2o5_pct": 0,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 16 (Common straight N fertilizers), p. 96",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "ammonium_sulphate",
+      "k2o_pct": 0,
+      "n_pct": 21,
+      "name_ar": "سلفات الأمونيوم",
+      "name_en": "Ammonium sulphate",
+      "p2o5_pct": 0,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": 24,
+      "source_id": "fao_b16",
+      "source_page": "Table 16, p. 96",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "ammonium_nitrate",
+      "k2o_pct": 0,
+      "n_pct": 35,
+      "name_ar": "نترات الأمونيوم",
+      "name_en": "Ammonium nitrate",
+      "p2o5_pct": 0,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 16, p. 96",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "can",
+      "k2o_pct": 0,
+      "n_pct": 27,
+      "name_ar": "نترات الأمونيوم الكلسية",
+      "name_en": "Calcium ammonium nitrate",
+      "p2o5_pct": 0,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 16, p. 96",
+      "status": "draft"
+    },
+    {
+      "ca_pct": 20,
+      "id": "calcium_nitrate",
+      "k2o_pct": 0,
+      "n_pct": 16,
+      "name_ar": "نترات الكالسيوم",
+      "name_en": "Calcium nitrate",
+      "p2o5_pct": 0,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 16, p. 96",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "ssp",
+      "k2o_pct": 0,
+      "n_pct": 0,
+      "name_ar": "سوبر فوسفات أحادي",
+      "name_en": "Single superphosphate",
+      "p2o5_pct": 16,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 17 (16-18% P2O5; low end used), p. 100",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "tsp",
+      "k2o_pct": 0,
+      "n_pct": 0,
+      "name_ar": "سوبر فوسفات ثلاثي",
+      "name_en": "Triple superphosphate",
+      "p2o5_pct": 46,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 17 (46-50% P2O5; low end used), p. 100",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "dap",
+      "k2o_pct": 0,
+      "n_pct": 18,
+      "name_ar": "داب (فوسفات ثنائي الأمونيوم)",
+      "name_en": "Di-ammonium phosphate 18-46-0",
+      "p2o5_pct": 46,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 18, p. 108",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "map",
+      "k2o_pct": 0,
+      "n_pct": 11,
+      "name_ar": "ماب (فوسفات أحادي الأمونيوم)",
+      "name_en": "Mono-ammonium phosphate 11-52-0",
+      "p2o5_pct": 52,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 18, p. 108",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "npk_20_20_20",
+      "k2o_pct": 20,
+      "n_pct": 20,
+      "name_ar": "سماد ذائب 20-20-20",
+      "name_en": "NPK 20-20-20 (water soluble)",
+      "p2o5_pct": 20,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 18, p. 108",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "npk_15_15_15",
+      "k2o_pct": 15,
+      "n_pct": 15,
+      "name_ar": "سماد مركب 15-15-15",
+      "name_en": "NPK 15-15-15",
+      "p2o5_pct": 15,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 18, p. 108",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "mop",
+      "k2o_pct": 60,
+      "n_pct": 0,
+      "name_ar": "كلوريد البوتاسيوم",
+      "name_en": "Muriate of potash (60% K2O)",
+      "p2o5_pct": 0,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Text, Potassium chloride (MOP): grades 40-60% K2O, p. 103",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "sop",
+      "k2o_pct": 50,
+      "n_pct": 0,
+      "name_ar": "سلفات البوتاسيوم",
+      "name_en": "Sulphate of potash",
+      "p2o5_pct": 0,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": 18,
+      "source_id": "fao_b16",
+      "source_page": "Text, Potassium sulphate (SOP), p. 103",
+      "status": "draft"
+    },
+    {
+      "ca_pct": null,
+      "id": "potassium_nitrate",
+      "k2o_pct": 45,
+      "n_pct": 13,
+      "name_ar": "نترات البوتاسيوم",
+      "name_en": "Potassium nitrate 13-0-45",
+      "p2o5_pct": 0,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "s_pct": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 18 (13-0-45), p. 108; text (p. 107) says 13% N and 44% K2O",
+      "status": "draft"
+    }
+  ],
+  "generated_at": "2026-12-12T07:15:26+00:00",
   "governorates": [
     {
       "id": "muscat",
@@ -14845,7 +16000,89 @@
       "status": "published"
     }
   ],
+  "nutrient_recovery": [
+    {
+      "nutrient": "N",
+      "recovery_max_pct": 70,
+      "recovery_min_pct": 50,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_b16",
+      "source_kind": "mineral",
+      "source_page": "Table 31 (Average utilization rate of fertilizer nutrients by the first crop), p. 160",
+      "status": "draft"
+    },
+    {
+      "nutrient": "N",
+      "recovery_max_pct": 40,
+      "recovery_min_pct": 20,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_b16",
+      "source_kind": "manure",
+      "source_page": "Table 31, p. 160",
+      "status": "draft"
+    },
+    {
+      "nutrient": "P2O5",
+      "recovery_max_pct": 20,
+      "recovery_min_pct": 10,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_b16",
+      "source_kind": "mineral",
+      "source_page": "Table 31, p. 160",
+      "status": "draft"
+    },
+    {
+      "nutrient": "K2O",
+      "recovery_max_pct": 60,
+      "recovery_min_pct": 50,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_b16",
+      "source_kind": "mineral",
+      "source_page": "Table 31, p. 160",
+      "status": "draft"
+    }
+  ],
   "schema_version": 1,
+  "soil_test_classes": [
+    {
+      "high_below": 26,
+      "low_below": 10,
+      "medium_below": 18,
+      "nutrient": "P",
+      "relative_yield_high": "100",
+      "relative_yield_low": "50-80",
+      "relative_yield_medium": "80-100",
+      "relative_yield_very_low": "<50",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 13 (Interpretation of soil test data, soils with medium CEC; FAO 1980), p. 78",
+      "status": "draft",
+      "unit": "mg/kg",
+      "very_low_below": 5
+    },
+    {
+      "high_below": 301,
+      "low_below": 100,
+      "medium_below": 175,
+      "nutrient": "K",
+      "relative_yield_high": "100",
+      "relative_yield_low": "50-80",
+      "relative_yield_medium": "80-100",
+      "relative_yield_very_low": "<50",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_b16",
+      "source_page": "Table 13, p. 78",
+      "status": "draft",
+      "unit": "mg/kg",
+      "very_low_below": 50
+    }
+  ],
   "sources": [
     {
       "id": "fao56",
@@ -15053,6 +16290,24 @@
       "type": "ministry",
       "url": "https://qanoon.om/p/2023/mafw20230160/",
       "year": 2023
+    },
+    {
+      "id": "fao_b16",
+      "publisher": "FAO",
+      "reliability": 3,
+      "title": "Plant nutrition for food security: a guide for integrated nutrient management (Roy, Finck, Blair, Tandon), FAO Fertilizer and Plant Nutrition Bulletin 16",
+      "type": "fao",
+      "url": "https://www.fao.org/4/a0443e/a0443e.pdf",
+      "year": 2006
+    },
+    {
+      "id": "fao_datepalm",
+      "publisher": "FAO",
+      "reliability": 3,
+      "title": "Date palm cultivation (Zaid & Arias-Jiménez, eds.), FAO Plant Production and Protection Paper 156 Rev.1 — Chapter VI: Land preparation, planting operation and fertilisation requirements (Klein & Zaid)",
+      "type": "fao",
+      "url": "https://www.fao.org/4/y4360e/y4360e0a.htm",
+      "year": 2002
     }
   ],
   "wilayats": [
