@@ -76,6 +76,11 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
         ("medium_below", "num", True), ("high_below", "num", True), ("relative_yield_very_low", "text", False),
         ("relative_yield_low", "text", False), ("relative_yield_medium", "text", False), ("relative_yield_high", "text", False),
     ],
+    # Omani area and production by crop (NCSI yearbook); the engine derives the default target yield.
+    "omani_crop_production.csv": [
+        ("crop_id", "text", True), ("year", "int", True), ("area_feddan", "num", True), ("production_t", "num", True),
+        ("source_row", "text", False),
+    ],
     "nutrient_recovery.csv": [
         ("nutrient", "text", True), ("source_kind", "text", True), ("recovery_min_pct", "num", True),
         ("recovery_max_pct", "num", True),
@@ -85,7 +90,7 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
 FILES = ["sources.csv", "governorates.csv", "wilayats.csv", "crops.csv", "crop_requirements.csv", "crop_stages.csv",
          "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv",
          "banned_pesticides.csv", "crop_nutrient_uptake.csv", "tree_nutrient_rates.csv", "fertilizer_products.csv",
-         "soil_test_classes.csv", "nutrient_recovery.csv"]
+         "soil_test_classes.csv", "nutrient_recovery.csv", "omani_crop_production.csv"]
 
 META_SPEC = [
     ("status", "enum:STATUSES", True), ("source_id", "text", True), ("source_page", "text", False),

@@ -15,7 +15,8 @@ from data.import_db import import_dir
 FIX = Path(__file__).parent / "fixtures"
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = ["sources", "governorates", "wilayats", "crops", "crop_requirements", "crop_stages", "crop_kc_monthly", "crop_water_params", "crop_field_trials", "banned_pesticides",
-          "crop_nutrient_uptake", "tree_nutrient_rates", "fertilizer_products", "soil_test_classes", "nutrient_recovery"]
+          "crop_nutrient_uptake", "tree_nutrient_rates", "fertilizer_products", "soil_test_classes", "nutrient_recovery",
+          "omani_crop_production"]
 
 
 def copy_valid(tmp_path):

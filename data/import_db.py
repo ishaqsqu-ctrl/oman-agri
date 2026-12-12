@@ -19,6 +19,7 @@ PKS = {
     "banned_pesticides": ["seq"], "crop_nutrient_uptake": ["crop_id"],
     "tree_nutrient_rates": ["crop_id", "age_from_years"], "fertilizer_products": ["id"],
     "soil_test_classes": ["nutrient"], "nutrient_recovery": ["nutrient", "source_kind"],
+    "omani_crop_production": ["crop_id", "year"],
 }
 ENUM_TYPES = {
     "enum:STATUSES": "knowledge_status", "enum:SOURCE_TYPES": "source_type",

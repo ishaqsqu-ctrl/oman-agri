@@ -36,13 +36,16 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
     water = {r["crop_id"]: _row(r, "crop_id") for r in d.get("crop_water_params", [])}
     trials = {r["crop_id"]: _row(r, "crop_id") for r in d.get("crop_field_trials", [])}
     uptake = {r["crop_id"]: _row(r, "crop_id") for r in d.get("crop_nutrient_uptake", [])}
+    production: dict[str, list] = {}
+    for r in sorted(d.get("omani_crop_production", []), key=lambda r: r["year"]):
+        production.setdefault(r["crop_id"], []).append(_row(r, "crop_id"))
     tree_rates: dict[str, list] = {}
     for r in sorted(d.get("tree_nutrient_rates", []), key=lambda r: r["age_from_years"]):
         tree_rates.setdefault(r["crop_id"], []).append(_row(r, "crop_id"))
     crops = [{**_row(c), "requirements": reqs.get(c["id"]), "stages": stages.get(c["id"], []),
               "kc_monthly": kc_monthly.get(c["id"], []), "water": water.get(c["id"]),
               "field_trial": trials.get(c["id"]), "nutrient_uptake": uptake.get(c["id"]),
-              "tree_rates": tree_rates.get(c["id"], [])}
+              "tree_rates": tree_rates.get(c["id"], []), "omani_production": production.get(c["id"], [])}
              for c in d["crops"]]
     return {
         "schema_version": 1,

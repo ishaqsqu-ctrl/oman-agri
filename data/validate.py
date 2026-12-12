@@ -168,7 +168,7 @@ def validate_dir(path: Path) -> list[Issue]:
         if r["governorate_id"] and r["governorate_id"] not in gov and "governorates.csv" not in unusable:
             add("wilayats.csv", n, "governorate_id", f"المحافظة غير موجودة: {r['governorate_id']}", f"Unknown governorate: {r['governorate_id']}")
     for f in ("crop_requirements.csv", "crop_stages.csv", "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv",
-              "crop_nutrient_uptake.csv", "tree_nutrient_rates.csv"):
+              "crop_nutrient_uptake.csv", "tree_nutrient_rates.csv", "omani_crop_production.csv"):
         for n, r in tables[f]:
             if r["crop_id"] and r["crop_id"] not in crops and "crops.csv" not in unusable:
                 add(f, n, "crop_id", f"المحصول غير موجود: {r['crop_id']}", f"Unknown crop: {r['crop_id']}")
