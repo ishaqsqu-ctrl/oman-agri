@@ -42,13 +42,22 @@ class FakeStore implements StoreRepository {
   Future<Shop?> myShop() async => shops.where((s) => s.ownerId == uid).firstOrNull;
   @override
   Future<void> registerShop(ShopDraft d) async => shops.add(Shop(
-      id: 's${shops.length}', ownerId: uid!, name: d.name, wilayatId: d.wilayatId, phone: d.phone, whatsapp: d.whatsapp));
+      id: 's${shops.length}', ownerId: uid!, name: d.name, wilayatId: d.wilayatId, phone: d.phone, whatsapp: d.whatsapp,
+      crNumber: d.crNumber, agLicenseNumber: d.agLicenseNumber));
   @override
   Future<void> updateShop(String id, ShopDraft d) async {}
   @override
   Future<void> saveProduct(String shopId, ProductDraft d, {String? id}) async => items.add(ShopProduct(
       id: 'p${items.length}', shopId: shopId, name: d.name, category: d.category, priceOmr: d.priceOmr, unit: d.unit,
       genericId: d.genericId, packKg: d.packKg, label: d.label));
+  @override
+  Future<List<FertOffer>> searchProducts(String query) async => [
+        for (final p in items)
+          if (p.name.toLowerCase().contains(query.toLowerCase()) ||
+              (p.label?.activeIngredient.toLowerCase().contains(query.toLowerCase()) ?? false))
+            for (final sh in shops)
+              if (sh.id == p.shopId && sh.status == ShopStatus.approved) FertOffer(sh, p),
+      ];
   @override
   Future<List<FertOffer>> pesticideOffers() async => [
         for (final p in items)
@@ -159,9 +168,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('السيب (مسقط)').last);
     await tester.pumpAndSettle();
+    // The commercial registration is required for approval (SPEC §12).
+    await tester.ensureVisible(find.byKey(const ValueKey('shop-cr')));
+    await tester.enterText(find.byKey(const ValueKey('shop-cr')), '1234567');
+    await tester.ensureVisible(find.byKey(const ValueKey('shop-submit')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('shop-submit')));
     await tester.pumpAndSettle();
     expect(store.shops.single.status, ShopStatus.pending);
+    expect(store.shops.single.crNumber, '1234567');
     expect(find.byKey(const ValueKey('shop-status-pending')), findsOneWidget);
 
     await tester.tap(find.text('أضف منتجاً'));

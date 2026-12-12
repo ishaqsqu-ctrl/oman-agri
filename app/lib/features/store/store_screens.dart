@@ -7,6 +7,7 @@ import 'package:oman_agri/core/config.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
+import 'package:oman_agri/features/store/needs_now.dart';
 import 'package:oman_agri/features/store/store_repository.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -18,6 +19,8 @@ String categoryName(AppLocalizations l, ProductCategory c) => switch (c) {
       ProductCategory.pesticide => l.catPesticide,
       ProductCategory.irrigation => l.catIrrigation,
       ProductCategory.tools => l.catTools,
+      ProductCategory.greenhouse => l.catGreenhouse,
+      ProductCategory.services => l.catServices,
       ProductCategory.other => l.catOther,
     };
 
@@ -52,6 +55,13 @@ class StoreScreen extends ConsumerStatefulWidget {
 
 class _StoreScreenState extends ConsumerState<StoreScreen> {
   String? _governorate;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +71,8 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     final header = TerraceHeader(title: l10n.storeTitle, subtitle: l10n.storeSubtitle, seed: 4);
     if (!ref.watch(hasBackendProvider)) {
       return TabPage(header: header, children: [
+        NeedsNowCard(onSearch: (_) {}),
+        const SizedBox(height: 12),
         _Notice(icon: Icons.wifi_off_rounded, title: l10n.storeOfflineTitle, text: l10n.storeNeedsInternet),
         const _WhatYouFind(),
       ]);
@@ -73,6 +85,10 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
       child: TabPage(
         header: header,
         children: [
+          NeedsNowCard(onSearch: (q) => _search.text = q),
+          const SizedBox(height: 12),
+          StoreSearch(controller: _search),
+          const SizedBox(height: 12),
           _OwnerCta(),
           const SizedBox(height: 12),
           SizedBox(
@@ -546,6 +562,8 @@ class _ShopFormState extends ConsumerState<_ShopForm> {
   late final _phone = TextEditingController(text: widget.initial?.phone);
   late final _wa = TextEditingController(text: widget.initial?.whatsapp);
   late final _address = TextEditingController(text: widget.initial?.address);
+  late final _cr = TextEditingController(text: widget.initial?.crNumber);
+  late final _lic = TextEditingController(text: widget.initial?.agLicenseNumber);
   late String? _wilayat = widget.initial?.wilayatId;
   bool _busy = false;
 
@@ -617,6 +635,22 @@ class _ShopFormState extends ConsumerState<_ShopForm> {
             maxLength: 200,
             decoration: InputDecoration(labelText: l10n.shopAddress),
           ),
+          // Vendor approval documents (SPEC §12).
+          TextFormField(
+            key: const ValueKey('shop-cr'),
+            controller: _cr,
+            maxLength: 30,
+            textDirection: TextDirection.ltr,
+            decoration: InputDecoration(labelText: l10n.shopCr),
+            validator: (v) => (v ?? '').trim().length < 3 ? l10n.shopCrRequired : null,
+          ),
+          TextFormField(
+            key: const ValueKey('shop-license'),
+            controller: _lic,
+            maxLength: 40,
+            textDirection: TextDirection.ltr,
+            decoration: InputDecoration(labelText: l10n.shopLicense),
+          ),
           const SizedBox(height: 8),
           FilledButton(
             key: const ValueKey('shop-submit'),
@@ -633,6 +667,8 @@ class _ShopFormState extends ConsumerState<_ShopForm> {
                         phone: _phone.text.trim(),
                         whatsapp: opt(_wa),
                         address: opt(_address),
+                        crNumber: opt(_cr),
+                        agLicenseNumber: opt(_lic),
                       ));
                     } catch (_) {
                       if (context.mounted) {
@@ -676,6 +712,9 @@ class _ProductDialogState extends State<_ProductDialog> {
   late final _moa = TextEditingController(text: widget.initial?.label?.moaGroup ?? '');
   late final _packSize = TextEditingController(text: widget.initial?.label?.packSize?.toString() ?? '');
   late String _packUnit = widget.initial?.label?.packUnit ?? 'ml';
+  late final _variety = TextEditingController(text: widget.initial?.variety ?? '');
+  late Propagation? _propagation = widget.initial?.propagation;
+  late bool _health = widget.initial?.healthCertificate ?? false;
 
   @override
   Widget build(BuildContext context) {
@@ -695,6 +734,7 @@ class _ProductDialogState extends State<_ProductDialog> {
             ),
             DropdownButtonFormField<ProductCategory>(
               initialValue: _cat,
+              isExpanded: true,
               decoration: InputDecoration(labelText: l10n.productCategory),
               items: [
                 for (final c in ProductCategory.values) DropdownMenuItem(value: c, child: Text(categoryName(l10n, c))),
@@ -822,6 +862,35 @@ class _ProductDialogState extends State<_ProductDialog> {
                 ),
               ]),
             ],
+            if (_cat == ProductCategory.seedlings) ...[
+              TextFormField(controller: _variety, maxLength: 60, decoration: InputDecoration(labelText: l10n.seedVariety)),
+              DropdownButtonFormField<Propagation>(
+                key: const ValueKey('product-propagation'),
+                isExpanded: true,
+                initialValue: _propagation,
+                decoration: InputDecoration(labelText: l10n.seedPropagation),
+                items: [
+                  for (final p in Propagation.values)
+                    DropdownMenuItem(
+                      value: p,
+                      child: Text(switch (p) {
+                        Propagation.offshoot => l10n.prop_offshoot,
+                        Propagation.tissue_culture => l10n.prop_tissue_culture,
+                        Propagation.seed => l10n.prop_seed,
+                        Propagation.grafted => l10n.prop_grafted,
+                        Propagation.cutting => l10n.prop_cutting,
+                      }),
+                    ),
+                ],
+                onChanged: (v) => setState(() => _propagation = v),
+              ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _health,
+                onChanged: (v) => setState(() => _health = v ?? false),
+                title: Text(l10n.seedHealth),
+              ),
+            ],
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.productAvailable),
@@ -848,6 +917,9 @@ class _ProductDialogState extends State<_ProductDialog> {
                 available: _available,
                 genericId: _generic,
                 packKg: double.tryParse(_pack.text.trim()),
+                variety: _variety.text.trim().isEmpty ? null : _variety.text.trim(),
+                propagation: _propagation,
+                healthCertificate: _cat == ProductCategory.seedlings ? _health : null,
                 label: _cat != ProductCategory.pesticide
                     ? null
                     : LabelInfo(

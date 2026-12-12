@@ -1710,5 +1710,65 @@
     }
   },
   "spReminderTitle": "الرش",
-  "spHow": "كيف حُسبت؟"
+  "spHow": "كيف حُسبت؟",
+  "catGreenhouse": "البيوت المحمية والتظليل",
+  "catServices": "الخدمات",
+  "shopCr": "رقم السجل التجاري",
+  "shopLicense": "ترخيص الوزارة لبيع الأسمدة أو المبيدات (إن وجد)",
+  "shopCrRequired": "السجل التجاري مطلوب لاعتماد المحل.",
+  "adminDocs": "السجل: {cr} · الترخيص: {lic}",
+  "@adminDocs": {
+    "placeholders": {
+      "cr": {
+        "type": "String"
+      },
+      "lic": {
+        "type": "String"
+      }
+    }
+  },
+  "seedVariety": "الصنف",
+  "seedPropagation": "نوع الإكثار",
+  "seedHealth": "معها شهادة صحية",
+  "prop_offshoot": "فسيلة",
+  "prop_tissue_culture": "نسيجي",
+  "prop_seed": "بذرة",
+  "prop_grafted": "مطعّمة",
+  "prop_cutting": "عُقلة",
+  "storeSearch": "ابحث بالاسم أو المادة الفعالة",
+  "storeNoResults": "لا نتائج.",
+  "needsTitle": "احتياجاتي الآن",
+  "needsNone": "لا تسميد ولا رش مخطط في الأسبوعين القادمين.",
+  "needsFert": "{farm}: دفعة {date} — {what}",
+  "@needsFert": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "needsSpray": "{farm}: رش {date} — {product} ({ai})",
+  "@needsSpray": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "product": {
+        "type": "String"
+      },
+      "ai": {
+        "type": "String"
+      }
+    }
+  },
+  "needsCompare": "قارن الأسعار"
 }

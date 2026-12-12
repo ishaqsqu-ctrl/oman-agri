@@ -423,7 +423,10 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                                 key: ValueKey('pending-${shop.id}'),
                                 contentPadding: EdgeInsets.zero,
                                 title: Text(shop.name),
-                                subtitle: Text(shop.phone, textDirection: TextDirection.ltr),
+                                subtitle: Text(
+                                    '${shop.phone}\n${l10n.adminDocs(shop.crNumber ?? '—', shop.agLicenseNumber ?? '—')}',
+                                    textDirection: TextDirection.ltr),
+                                isThreeLine: true,
                                 trailing: Wrap(spacing: 4, children: [
                                   TextButton(
                                     onPressed: _busy ? null : () => _setShop(shop, ShopStatus.suspended, l10n),

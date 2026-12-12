@@ -4675,6 +4675,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كيف حُسبت؟'**
   String get spHow;
+
+  /// No description provided for @catGreenhouse.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيوت المحمية والتظليل'**
+  String get catGreenhouse;
+
+  /// No description provided for @catServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات'**
+  String get catServices;
+
+  /// No description provided for @shopCr.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم السجل التجاري'**
+  String get shopCr;
+
+  /// No description provided for @shopLicense.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترخيص الوزارة لبيع الأسمدة أو المبيدات (إن وجد)'**
+  String get shopLicense;
+
+  /// No description provided for @shopCrRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل التجاري مطلوب لاعتماد المحل.'**
+  String get shopCrRequired;
+
+  /// No description provided for @adminDocs.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل: {cr} · الترخيص: {lic}'**
+  String adminDocs(String cr, String lic);
+
+  /// No description provided for @seedVariety.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصنف'**
+  String get seedVariety;
+
+  /// No description provided for @seedPropagation.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الإكثار'**
+  String get seedPropagation;
+
+  /// No description provided for @seedHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'معها شهادة صحية'**
+  String get seedHealth;
+
+  /// No description provided for @prop_offshoot.
+  ///
+  /// In ar, this message translates to:
+  /// **'فسيلة'**
+  String get prop_offshoot;
+
+  /// No description provided for @prop_tissue_culture.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيجي'**
+  String get prop_tissue_culture;
+
+  /// No description provided for @prop_seed.
+  ///
+  /// In ar, this message translates to:
+  /// **'بذرة'**
+  String get prop_seed;
+
+  /// No description provided for @prop_grafted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطعّمة'**
+  String get prop_grafted;
+
+  /// No description provided for @prop_cutting.
+  ///
+  /// In ar, this message translates to:
+  /// **'عُقلة'**
+  String get prop_cutting;
+
+  /// No description provided for @storeSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بالاسم أو المادة الفعالة'**
+  String get storeSearch;
+
+  /// No description provided for @storeNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج.'**
+  String get storeNoResults;
+
+  /// No description provided for @needsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتياجاتي الآن'**
+  String get needsTitle;
+
+  /// No description provided for @needsNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تسميد ولا رش مخطط في الأسبوعين القادمين.'**
+  String get needsNone;
+
+  /// No description provided for @needsFert.
+  ///
+  /// In ar, this message translates to:
+  /// **'{farm}: دفعة {date} — {what}'**
+  String needsFert(String farm, String date, String what);
+
+  /// No description provided for @needsSpray.
+  ///
+  /// In ar, this message translates to:
+  /// **'{farm}: رش {date} — {product} ({ai})'**
+  String needsSpray(String farm, String date, String product, String ai);
+
+  /// No description provided for @needsCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'قارن الأسعار'**
+  String get needsCompare;
 }
 
 class _AppLocalizationsDelegate

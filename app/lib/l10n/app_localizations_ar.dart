@@ -2649,4 +2649,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get spHow => 'كيف حُسبت؟';
+
+  @override
+  String get catGreenhouse => 'البيوت المحمية والتظليل';
+
+  @override
+  String get catServices => 'الخدمات';
+
+  @override
+  String get shopCr => 'رقم السجل التجاري';
+
+  @override
+  String get shopLicense => 'ترخيص الوزارة لبيع الأسمدة أو المبيدات (إن وجد)';
+
+  @override
+  String get shopCrRequired => 'السجل التجاري مطلوب لاعتماد المحل.';
+
+  @override
+  String adminDocs(String cr, String lic) {
+    return 'السجل: $cr · الترخيص: $lic';
+  }
+
+  @override
+  String get seedVariety => 'الصنف';
+
+  @override
+  String get seedPropagation => 'نوع الإكثار';
+
+  @override
+  String get seedHealth => 'معها شهادة صحية';
+
+  @override
+  String get prop_offshoot => 'فسيلة';
+
+  @override
+  String get prop_tissue_culture => 'نسيجي';
+
+  @override
+  String get prop_seed => 'بذرة';
+
+  @override
+  String get prop_grafted => 'مطعّمة';
+
+  @override
+  String get prop_cutting => 'عُقلة';
+
+  @override
+  String get storeSearch => 'ابحث بالاسم أو المادة الفعالة';
+
+  @override
+  String get storeNoResults => 'لا نتائج.';
+
+  @override
+  String get needsTitle => 'احتياجاتي الآن';
+
+  @override
+  String get needsNone => 'لا تسميد ولا رش مخطط في الأسبوعين القادمين.';
+
+  @override
+  String needsFert(String farm, String date, String what) {
+    return '$farm: دفعة $date — $what';
+  }
+
+  @override
+  String needsSpray(String farm, String date, String product, String ai) {
+    return '$farm: رش $date — $product ($ai)';
+  }
+
+  @override
+  String get needsCompare => 'قارن الأسعار';
 }

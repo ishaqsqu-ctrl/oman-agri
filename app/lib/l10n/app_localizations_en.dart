@@ -2682,4 +2682,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spHow => 'How was this calculated?';
+
+  @override
+  String get catGreenhouse => 'Greenhouses and shading';
+
+  @override
+  String get catServices => 'Services';
+
+  @override
+  String get shopCr => 'Commercial registration number';
+
+  @override
+  String get shopLicense =>
+      'Ministry licence to sell fertilizers or pesticides (if any)';
+
+  @override
+  String get shopCrRequired =>
+      'The commercial registration is needed to approve the shop.';
+
+  @override
+  String adminDocs(String cr, String lic) {
+    return 'CR: $cr · Licence: $lic';
+  }
+
+  @override
+  String get seedVariety => 'Variety';
+
+  @override
+  String get seedPropagation => 'Propagation';
+
+  @override
+  String get seedHealth => 'Has a health certificate';
+
+  @override
+  String get prop_offshoot => 'Offshoot';
+
+  @override
+  String get prop_tissue_culture => 'Tissue culture';
+
+  @override
+  String get prop_seed => 'Seed';
+
+  @override
+  String get prop_grafted => 'Grafted';
+
+  @override
+  String get prop_cutting => 'Cutting';
+
+  @override
+  String get storeSearch => 'Search by name or active ingredient';
+
+  @override
+  String get storeNoResults => 'No results.';
+
+  @override
+  String get needsTitle => 'My needs now';
+
+  @override
+  String get needsNone =>
+      'No fertilizer or spraying planned in the next two weeks.';
+
+  @override
+  String needsFert(String farm, String date, String what) {
+    return '$farm: dose on $date — $what';
+  }
+
+  @override
+  String needsSpray(String farm, String date, String product, String ai) {
+    return '$farm: spray on $date — $product ($ai)';
+  }
+
+  @override
+  String get needsCompare => 'Compare prices';
 }

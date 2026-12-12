@@ -4,7 +4,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 enum ShopStatus { pending, approved, suspended }
 
-enum ProductCategory { seeds, seedlings, fertilizer, pesticide, irrigation, tools, other }
+enum ProductCategory { seeds, seedlings, fertilizer, pesticide, irrigation, tools, greenhouse, services, other }
+
+/// How a seedling was propagated (SPEC §12); names match the database.
+// ignore: constant_identifier_names
+enum Propagation { offshoot, tissue_culture, seed, grafted, cutting }
 
 @immutable
 class Shop {
@@ -17,10 +21,16 @@ class Shop {
     this.whatsapp,
     this.address,
     this.status = ShopStatus.pending,
+    this.crNumber,
+    this.agLicenseNumber,
   });
 
   final String id, ownerId, name, wilayatId, phone;
   final String? whatsapp, address;
+
+  /// Commercial registration, and the ministry licence to sell fertilizers or
+  /// pesticides (SPEC §12 vendor approval).
+  final String? crNumber, agLicenseNumber;
   final ShopStatus status;
 
   factory Shop.fromJson(Map<String, dynamic> j) => Shop(
@@ -32,6 +42,8 @@ class Shop {
         whatsapp: j['whatsapp'] as String?,
         address: j['address'] as String?,
         status: ShopStatus.values.firstWhere((s) => s.name == j['status'], orElse: () => ShopStatus.pending),
+        crNumber: j['cr_number'] as String?,
+        agLicenseNumber: j['ag_license_number'] as String?,
       );
 }
 
@@ -48,6 +60,9 @@ class ShopProduct {
     this.genericId,
     this.packKg,
     this.label,
+    this.variety,
+    this.propagation,
+    this.healthCertificate,
   });
 
   final String id, shopId, name;
@@ -62,6 +77,11 @@ class ShopProduct {
 
   /// Pesticides: what the label says (SPEC §8); null for other products.
   final LabelInfo? label;
+
+  /// Seedlings (SPEC §12).
+  final String? variety;
+  final Propagation? propagation;
+  final bool? healthCertificate;
 
   /// Price per kg, when the price and the pack size are both known.
   double? get pricePerKg => priceOmr != null && packKg != null && packKg! > 0 ? priceOmr! / packKg! : null;
@@ -78,6 +98,9 @@ class ShopProduct {
         genericId: j['generic_id'] as String?,
         packKg: (j['pack_kg'] as num?)?.toDouble(),
         label: LabelInfo.tryParse(j),
+        variety: j['variety'] as String?,
+        propagation: Propagation.values.where((p) => p.name == j['propagation']).firstOrNull,
+        healthCertificate: j['health_certificate'] as bool?,
       );
 }
 
@@ -144,9 +167,17 @@ class FertOffer {
 /// New or edited shop details (owner and status are set by the server rules).
 @immutable
 class ShopDraft {
-  const ShopDraft({required this.name, required this.wilayatId, required this.phone, this.whatsapp, this.address});
+  const ShopDraft({
+    required this.name,
+    required this.wilayatId,
+    required this.phone,
+    this.whatsapp,
+    this.address,
+    this.crNumber,
+    this.agLicenseNumber,
+  });
   final String name, wilayatId, phone;
-  final String? whatsapp, address;
+  final String? whatsapp, address, crNumber, agLicenseNumber;
 
   Map<String, dynamic> toJson() => {
         'name': name,
@@ -154,6 +185,8 @@ class ShopDraft {
         'phone': phone,
         'whatsapp': whatsapp,
         'address': address,
+        'cr_number': crNumber,
+        'ag_license_number': agLicenseNumber,
       };
 }
 
@@ -168,6 +201,9 @@ class ProductDraft {
     this.genericId,
     this.packKg,
     this.label,
+    this.variety,
+    this.propagation,
+    this.healthCertificate,
   });
   final String name;
   final ProductCategory category;
@@ -177,6 +213,9 @@ class ProductDraft {
   final String? genericId;
   final double? packKg;
   final LabelInfo? label;
+  final String? variety;
+  final Propagation? propagation;
+  final bool? healthCertificate;
 
   Map<String, dynamic> toJson() => {
         'name': name,
@@ -187,6 +226,11 @@ class ProductDraft {
         'generic_id': category == ProductCategory.fertilizer ? genericId : null,
         'pack_kg': category == ProductCategory.fertilizer ? packKg : null,
         ...?(category == ProductCategory.pesticide ? label?.toJson() : null),
+        if (category == ProductCategory.seedlings) ...{
+          'variety': variety,
+          'propagation': propagation?.name,
+          'health_certificate': healthCertificate,
+        },
       };
 }
 
@@ -199,6 +243,10 @@ abstract class StoreRepository {
 
   /// Pesticides with a label in approved shops.
   Future<List<FertOffer>> pesticideOffers();
+
+  /// Available products in approved shops whose name or active ingredient
+  /// contains [query] (SPEC §12 search).
+  Future<List<FertOffer>> searchProducts(String query);
 
   String? get currentUserId;
   Future<void> signIn(String email, String password);
@@ -245,6 +293,20 @@ class SupabaseStoreRepository implements StoreRepository {
     return [
       for (final r in rows) FertOffer(Shop.fromJson(r['shops'] as Map<String, dynamic>), ShopProduct.fromJson(r)),
     ];
+  }
+
+  @override
+  Future<List<FertOffer>> searchProducts(String query) async {
+    final q = query.trim().replaceAll(RegExp(r'[%_,()]'), ' ');
+    if (q.length < 2) return const [];
+    final rows = await _c
+        .from('shop_products')
+        .select('*, shops!inner(*)')
+        .or('name.ilike.%$q%,active_ingredient.ilike.%$q%')
+        .eq('available', true)
+        .eq('shops.status', 'approved')
+        .limit(100);
+    return [for (final r in rows) FertOffer(Shop.fromJson(r['shops'] as Map<String, dynamic>), ShopProduct.fromJson(r))];
   }
 
   @override
