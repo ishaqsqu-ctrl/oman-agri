@@ -2490,4 +2490,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rFertTitle => 'Fertilizer';
+
+  @override
+  String get productGeneric => 'Fertilizer type';
+
+  @override
+  String get productGenericHelp =>
+      'So farmers see your product in their fertilizer schedules.';
+
+  @override
+  String get productPackKg => 'Pack weight (kg)';
+
+  @override
+  String get invalidPack => 'Invalid weight';
+
+  @override
+  String get fBuyTitle => 'Where to buy the season\'s fertilizer';
+
+  @override
+  String get fBuyNone => 'No shop has listed this fertilizer in the store yet.';
+
+  @override
+  String get fBuyOffline => 'The store needs an internet connection.';
+
+  @override
+  String fBuyLine(String shop, String packs, String pack, String cost) {
+    return '$shop: $packs × $pack kg pack = $cost OMR';
+  }
+
+  @override
+  String fSeasonCost(String cost) {
+    return 'Season cost at the cheapest shops: $cost OMR';
+  }
+
+  @override
+  String get fSeasonCostPartial => '(some fertilizers have no store price)';
+
+  @override
+  String fOrderWhatsApp(String shop) {
+    return 'Order from $shop on WhatsApp';
+  }
+
+  @override
+  String fOrderMessage(String items) {
+    return 'Hello, I would like to order the season\'s fertilizer:\n$items\nFrom the Mazari Oman app.';
+  }
 }

@@ -665,6 +665,8 @@ class _ProductDialogState extends State<_ProductDialog> {
   late final _unit = TextEditingController(text: widget.initial?.unit);
   late ProductCategory _cat = widget.initial?.category ?? ProductCategory.seeds;
   late bool _available = widget.initial?.available ?? true;
+  late String? _generic = widget.initial?.genericId;
+  late final _pack = TextEditingController(text: widget.initial?.packKg?.toString() ?? '');
 
   @override
   Widget build(BuildContext context) {
@@ -706,6 +708,36 @@ class _ProductDialogState extends State<_ProductDialog> {
             ),
             const SizedBox(height: 8),
             TextFormField(controller: _unit, maxLength: 30, decoration: InputDecoration(labelText: l10n.productUnit)),
+            // Fertilizers name their generic type and pack, so farm schedules
+            // can find, price and count them (SPEC §7).
+            if (_cat == ProductCategory.fertilizer) ...[
+              Consumer(builder: (context, ref, _) {
+                final types = ref.watch(knowledgeProvider).asData?.value.fertilizerProducts ?? const <FertilizerProductInfo>[];
+                final locale = Localizations.localeOf(context);
+                return DropdownButtonFormField<String>(
+                  key: const ValueKey('product-generic'),
+                  initialValue: types.any((t) => t.id == _generic) ? _generic : null,
+                  isExpanded: true,
+                  decoration: InputDecoration(labelText: l10n.productGeneric, helperText: l10n.productGenericHelp, helperMaxLines: 2),
+                  items: [for (final t in types) DropdownMenuItem(value: t.id, child: Text(t.localizedName(locale)))],
+                  onChanged: (v) => setState(() => _generic = v),
+                );
+              }),
+              const SizedBox(height: 8),
+              TextFormField(
+                key: const ValueKey('product-pack'),
+                controller: _pack,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                textDirection: TextDirection.ltr,
+                decoration: InputDecoration(labelText: l10n.productPackKg),
+                validator: (v) {
+                  final t = (v ?? '').trim();
+                  if (t.isEmpty) return null;
+                  final x = double.tryParse(t);
+                  return (x == null || x <= 0 || x > 2000) ? l10n.invalidPack : null;
+                },
+              ),
+            ],
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.productAvailable),
@@ -730,6 +762,8 @@ class _ProductDialogState extends State<_ProductDialog> {
                 priceOmr: p.isEmpty ? null : double.parse(p),
                 unit: _unit.text.trim().isEmpty ? null : _unit.text.trim(),
                 available: _available,
+                genericId: _generic,
+                packKg: double.tryParse(_pack.text.trim()),
               ),
             );
           },

@@ -723,5 +723,17 @@
   "fPast": "Past",
   "rFertBuy": "Buy for the dose on {date}: {what}",
   "rFertToday": "Fertilize today: {what}",
-  "rFertTitle": "Fertilizer"
+  "rFertTitle": "Fertilizer",
+  "productGeneric": "Fertilizer type",
+  "productGenericHelp": "So farmers see your product in their fertilizer schedules.",
+  "productPackKg": "Pack weight (kg)",
+  "invalidPack": "Invalid weight",
+  "fBuyTitle": "Where to buy the season's fertilizer",
+  "fBuyNone": "No shop has listed this fertilizer in the store yet.",
+  "fBuyOffline": "The store needs an internet connection.",
+  "fBuyLine": "{shop}: {packs} × {pack} kg pack = {cost} OMR",
+  "fSeasonCost": "Season cost at the cheapest shops: {cost} OMR",
+  "fSeasonCostPartial": "(some fertilizers have no store price)",
+  "fOrderWhatsApp": "Order from {shop} on WhatsApp",
+  "fOrderMessage": "Hello, I would like to order the season's fertilizer:\n{items}\nFrom the Mazari Oman app."
 }

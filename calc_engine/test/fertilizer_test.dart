@@ -106,6 +106,13 @@ void main() {
     expect(averageYieldTPerHa(const []), isNull);
   });
 
+  test('whole packs and their cost: 120 kg in 50 kg packs at 9.5 OMR is 3 packs, 28.5 OMR', () {
+    final r = packsCost(120, 50, 9.5);
+    expect(r.packs, 3);
+    expect(r.cost, closeTo(28.5, 1e-9));
+    expect(() => packsCost(1, 50, -1), throwsA(isA<CalcInputError>()));
+  });
+
   test('refuses impossible inputs', () {
     expect(() => fertilizerNeed(const FertilizerRequest(areaM2: 0, method: FertMethod.broadcast)), throwsA(isA<CalcInputError>()));
     expect(() => fertilizerNeed(const FertilizerRequest(areaM2: 100, method: FertMethod.broadcast, uptake: tomato, targetYieldTPerHa: 900)),

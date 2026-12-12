@@ -45,6 +45,8 @@ class ShopProduct {
     this.priceOmr,
     this.unit,
     this.available = true,
+    this.genericId,
+    this.packKg,
   });
 
   final String id, shopId, name;
@@ -52,6 +54,13 @@ class ShopProduct {
   final double? priceOmr;
   final String? unit;
   final bool available;
+
+  /// The generic fertilizer this is (fertilizer_products.id), and its pack.
+  final String? genericId;
+  final double? packKg;
+
+  /// Price per kg, when the price and the pack size are both known.
+  double? get pricePerKg => priceOmr != null && packKg != null && packKg! > 0 ? priceOmr! / packKg! : null;
 
   factory ShopProduct.fromJson(Map<String, dynamic> j) => ShopProduct(
         id: j['id'] as String,
@@ -62,7 +71,17 @@ class ShopProduct {
         priceOmr: (j['price_omr'] as num?)?.toDouble(),
         unit: j['unit'] as String?,
         available: j['available'] as bool? ?? true,
+        genericId: j['generic_id'] as String?,
+        packKg: (j['pack_kg'] as num?)?.toDouble(),
       );
+}
+
+/// A shop's offer of one generic fertilizer.
+@immutable
+class FertOffer {
+  const FertOffer(this.shop, this.product);
+  final Shop shop;
+  final ShopProduct product;
 }
 
 /// New or edited shop details (owner and status are set by the server rules).
@@ -83,12 +102,22 @@ class ShopDraft {
 
 @immutable
 class ProductDraft {
-  const ProductDraft({required this.name, required this.category, this.priceOmr, this.unit, this.available = true});
+  const ProductDraft({
+    required this.name,
+    required this.category,
+    this.priceOmr,
+    this.unit,
+    this.available = true,
+    this.genericId,
+    this.packKg,
+  });
   final String name;
   final ProductCategory category;
   final double? priceOmr;
   final String? unit;
   final bool available;
+  final String? genericId;
+  final double? packKg;
 
   Map<String, dynamic> toJson() => {
         'name': name,
@@ -96,12 +125,17 @@ class ProductDraft {
         'price_omr': priceOmr,
         'unit': unit,
         'available': available,
+        'generic_id': category == ProductCategory.fertilizer ? genericId : null,
+        'pack_kg': category == ProductCategory.fertilizer ? packKg : null,
       };
 }
 
 abstract class StoreRepository {
   Future<List<Shop>> approvedShops();
   Future<List<ShopProduct>> products(String shopId);
+
+  /// Available offers of these generic fertilizers in approved shops.
+  Future<List<FertOffer>> fertilizerOffers(Set<String> genericIds);
 
   String? get currentUserId;
   Future<void> signIn(String email, String password);
@@ -135,6 +169,20 @@ class SupabaseStoreRepository implements StoreRepository {
         for (final r in await _c.from('shop_products').select().eq('shop_id', shopId).order('name'))
           ShopProduct.fromJson(r),
       ];
+
+  @override
+  Future<List<FertOffer>> fertilizerOffers(Set<String> genericIds) async {
+    if (genericIds.isEmpty) return const [];
+    final rows = await _c
+        .from('shop_products')
+        .select('*, shops!inner(*)')
+        .inFilter('generic_id', genericIds.toList())
+        .eq('available', true)
+        .eq('shops.status', 'approved');
+    return [
+      for (final r in rows) FertOffer(Shop.fromJson(r['shops'] as Map<String, dynamic>), ShopProduct.fromJson(r)),
+    ];
+  }
 
   @override
   String? get currentUserId => _c.auth.currentUser?.id;

@@ -4357,6 +4357,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التسميد'**
   String get rFertTitle;
+
+  /// No description provided for @productGeneric.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع السماد'**
+  String get productGeneric;
+
+  /// No description provided for @productGenericHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليظهر منتجك للمزارعين في جداول التسميد.'**
+  String get productGenericHelp;
+
+  /// No description provided for @productPackKg.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزن الكيس (كغم)'**
+  String get productPackKg;
+
+  /// No description provided for @invalidPack.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزن غير صحيح'**
+  String get invalidPack;
+
+  /// No description provided for @fBuyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين تشتري أسمدة الموسم'**
+  String get fBuyTitle;
+
+  /// No description provided for @fBuyNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُضِف أي محل هذا السماد في المتجر بعد.'**
+  String get fBuyNone;
+
+  /// No description provided for @fBuyOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتجر يحتاج اتصالاً بالإنترنت.'**
+  String get fBuyOffline;
+
+  /// No description provided for @fBuyLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{shop}: {packs} × كيس {pack} كغم = {cost} ر.ع'**
+  String fBuyLine(String shop, String packs, String pack, String cost);
+
+  /// No description provided for @fSeasonCost.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكلفة الموسم في أرخص المحلات: {cost} ر.ع'**
+  String fSeasonCost(String cost);
+
+  /// No description provided for @fSeasonCostPartial.
+  ///
+  /// In ar, this message translates to:
+  /// **'(بعض الأسمدة بلا سعر في المتجر)'**
+  String get fSeasonCostPartial;
+
+  /// No description provided for @fOrderWhatsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب من {shop} عبر واتساب'**
+  String fOrderWhatsApp(String shop);
+
+  /// No description provided for @fOrderMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلام عليكم، أرغب في طلب أسمدة الموسم:\n{items}\nمن تطبيق مزارع عُمان.'**
+  String fOrderMessage(String items);
 }
 
 class _AppLocalizationsDelegate

@@ -18,6 +18,9 @@ import 'package:oman_agri/features/map/map_screen.dart';
 import 'package:oman_agri/features/map/suitability.dart';
 import 'package:oman_agri/features/notifications/reminders.dart';
 import 'package:oman_agri/features/weather/weather.dart';
+import 'package:oman_agri/core/config.dart';
+import 'package:oman_agri/features/farm/fertilizer/fertilizer_shops.dart';
+import 'package:oman_agri/features/store/store_repository.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -40,7 +43,39 @@ FarmRecord _farm({String crop = 'tomato', IrrigationMethod m = IrrigationMethod.
       createdAt: DateTime(2026, 12, 1),
     );
 
+Shop _shop(String id, String name, {String w = 'seeb'}) =>
+    Shop(id: id, ownerId: 'o', name: name, wilayatId: w, phone: '99999999', whatsapp: '99999999', status: ShopStatus.approved);
+ShopProduct _p(String shop, String generic, double price, double pack) =>
+    ShopProduct(id: '$shop-$generic', shopId: shop, name: 'Brand $generic', category: ProductCategory.fertilizer, priceOmr: price, genericId: generic, packKg: pack);
+
+class _Store implements StoreRepository {
+  _Store(this.offers);
+  final List<FertOffer> offers;
+  @override
+  Future<List<FertOffer>> fertilizerOffers(Set<String> ids) async => [for (final o in offers) if (ids.contains(o.product.genericId)) o];
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
 void main() {
+  test('cheapest whole-pack offer per fertilizer; a product without a priced offer stays unpriced', () {
+    final season = farmFertilizerPlan(
+            farm: _farm(m: IrrigationMethod.flood, yieldT: 40), crop: _crop('tomato'), products: _snap.fertilizerProducts, today: DateTime(2026, 12, 1))
+        .plan!
+        .seasonProducts;
+    final a = _shop('a', 'محل الوادي'), b = _shop('b', 'مشتل السيح');
+    final lines = bestOffers(season, [
+      FertOffer(a, _p('a', 'urea', 9.5, 50)),
+      FertOffer(b, _p('b', 'urea', 4.5, 25)),
+      FertOffer(a, _p('a', 'dap', 14, 50)),
+    ]);
+    final urea = lines.firstWhere((x) => x.need.product.id == 'urea');
+    final kg = urea.need.kg;
+    final atA = (kg / 50).ceil() * 9.5, atB = (kg / 25).ceil() * 4.5;
+    expect(urea.cost, closeTo(atA < atB ? atA : atB, 1e-9));
+    expect(lines.firstWhere((x) => x.need.product.id == 'sop').offer, isNull);
+  });
+
   group('the plan', () {
     test('drip tomato: weekly soluble doses, Omani average yield, an estimate without tests', () {
       final r = farmFertilizerPlan(farm: _farm(), crop: _crop('tomato'), products: _snap.fertilizerProducts, today: DateTime(2026, 12, 1));
@@ -134,6 +169,8 @@ void main() {
       knowledgeProvider.overrideWith((ref) async => _snap),
       mapDataProvider.overrideWith((ref) async => MapData(originLon: 56, originLat: 25, cellDeg: 1, cols: 1, rows: 1, cells: [cell], outline: const [])),
       weatherSourcesProvider.overrideWithValue(const []),
+      hasBackendProvider.overrideWithValue(true),
+      storeRepositoryProvider.overrideWithValue(_Store([FertOffer(_shop('a', 'محل الوادي'), _p('a', 'urea', 9.5, 50))])),
     ]);
     addTearDown(c.dispose);
     await t.pumpWidget(UncontrolledProviderScope(
@@ -158,12 +195,21 @@ void main() {
     expect(season, contains('يوريا'));
     expect(season, contains('سلفات البوتاسيوم'));
     expect(find.text('درجة الثقة: تقديرية'), findsOneWidget);
+    // Where to buy: the shop's urea in whole packs, a season cost, a WhatsApp order.
+    expect(find.textContaining('محل الوادي:'), findsOneWidget);
+    expect(find.byKey(const ValueKey('f-cost')), findsOneWidget);
+    expect(find.text('(بعض الأسمدة بلا سعر في المتجر)'), findsOneWidget);
+    expect(find.byKey(const ValueKey('f-order-a')), findsOneWidget);
 
+    await t.ensureVisible(find.byKey(const ValueKey('f-done-2026-12-01')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('f-done-2026-12-01')));
     await t.pumpAndSettle();
     expect(jsonDecode(sp.getString(fertDonePrefKey)!), {'f1': ['2026-12-01']});
 
     // Rich soil test: P and K drop out of the season.
+    await t.drag(find.byType(ListView), const Offset(0, 4000));
+    await t.pumpAndSettle();
     await t.tap(find.text('أدخل التحاليل'));
     await t.pumpAndSettle();
     await t.enterText(find.byKey(const ValueKey('f-field-0')), '30');

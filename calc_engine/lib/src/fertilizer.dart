@@ -328,3 +328,10 @@ double? averageYieldTPerHa(List<({double areaFeddan, double productionT})> years
   final prod = ok.fold<double>(0, (a, y) => a + y.productionT);
   return prod / area / (omaniFeddanM2 / 10000);
 }
+
+/// Whole packs to buy for [kg] and what they cost: packs × pack price.
+({int packs, double cost}) packsCost(double kg, double packKg, double packPrice) {
+  if (packPrice < 0) throw CalcInputError('price', 'price must be zero or more');
+  final n = bags(kg, packKg);
+  return (packs: n, cost: n * packPrice);
+}

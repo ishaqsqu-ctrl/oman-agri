@@ -2459,4 +2459,48 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rFertTitle => 'التسميد';
+
+  @override
+  String get productGeneric => 'نوع السماد';
+
+  @override
+  String get productGenericHelp => 'ليظهر منتجك للمزارعين في جداول التسميد.';
+
+  @override
+  String get productPackKg => 'وزن الكيس (كغم)';
+
+  @override
+  String get invalidPack => 'وزن غير صحيح';
+
+  @override
+  String get fBuyTitle => 'أين تشتري أسمدة الموسم';
+
+  @override
+  String get fBuyNone => 'لم يُضِف أي محل هذا السماد في المتجر بعد.';
+
+  @override
+  String get fBuyOffline => 'المتجر يحتاج اتصالاً بالإنترنت.';
+
+  @override
+  String fBuyLine(String shop, String packs, String pack, String cost) {
+    return '$shop: $packs × كيس $pack كغم = $cost ر.ع';
+  }
+
+  @override
+  String fSeasonCost(String cost) {
+    return 'تكلفة الموسم في أرخص المحلات: $cost ر.ع';
+  }
+
+  @override
+  String get fSeasonCostPartial => '(بعض الأسمدة بلا سعر في المتجر)';
+
+  @override
+  String fOrderWhatsApp(String shop) {
+    return 'اطلب من $shop عبر واتساب';
+  }
+
+  @override
+  String fOrderMessage(String items) {
+    return 'السلام عليكم، أرغب في طلب أسمدة الموسم:\n$items\nمن تطبيق مزارع عُمان.';
+  }
 }

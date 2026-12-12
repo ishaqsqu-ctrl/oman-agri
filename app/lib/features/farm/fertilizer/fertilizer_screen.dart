@@ -12,6 +12,7 @@ import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/crops/ui/labels.dart';
 import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/features/farm/fertilizer/fertilizer_plan.dart';
+import 'package:oman_agri/features/farm/fertilizer/fertilizer_shops.dart';
 import 'package:oman_agri/features/farm/journey/farm_record.dart';
 import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
 import 'package:oman_agri/features/weather/weather.dart';
@@ -219,6 +220,8 @@ class FertilizerScheduleScreen extends ConsumerWidget {
                       ]),
                     ),
                   ),
+                  const SizedBox(height: 8),
+                  FertilizerShops(season: plan.seasonProducts, info: info),
                   if (plan.calcareousHint) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.fCalcareous)),
                   if (plan.byTrees) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.fLeafTest)),
                   const SizedBox(height: 12),

@@ -1533,5 +1533,54 @@
       }
     }
   },
-  "rFertTitle": "التسميد"
+  "rFertTitle": "التسميد",
+  "productGeneric": "نوع السماد",
+  "productGenericHelp": "ليظهر منتجك للمزارعين في جداول التسميد.",
+  "productPackKg": "وزن الكيس (كغم)",
+  "invalidPack": "وزن غير صحيح",
+  "fBuyTitle": "أين تشتري أسمدة الموسم",
+  "fBuyNone": "لم يُضِف أي محل هذا السماد في المتجر بعد.",
+  "fBuyOffline": "المتجر يحتاج اتصالاً بالإنترنت.",
+  "fBuyLine": "{shop}: {packs} × كيس {pack} كغم = {cost} ر.ع",
+  "@fBuyLine": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "packs": {
+        "type": "String"
+      },
+      "pack": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "fSeasonCost": "تكلفة الموسم في أرخص المحلات: {cost} ر.ع",
+  "@fSeasonCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "fSeasonCostPartial": "(بعض الأسمدة بلا سعر في المتجر)",
+  "fOrderWhatsApp": "اطلب من {shop} عبر واتساب",
+  "@fOrderWhatsApp": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "fOrderMessage": "السلام عليكم، أرغب في طلب أسمدة الموسم:\n{items}\nمن تطبيق مزارع عُمان.",
+  "@fOrderMessage": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  }
 }
