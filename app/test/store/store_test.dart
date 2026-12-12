@@ -48,7 +48,14 @@ class FakeStore implements StoreRepository {
   @override
   Future<void> saveProduct(String shopId, ProductDraft d, {String? id}) async => items.add(ShopProduct(
       id: 'p${items.length}', shopId: shopId, name: d.name, category: d.category, priceOmr: d.priceOmr, unit: d.unit,
-      genericId: d.genericId, packKg: d.packKg));
+      genericId: d.genericId, packKg: d.packKg, label: d.label));
+  @override
+  Future<List<FertOffer>> pesticideOffers() async => [
+        for (final p in items)
+          if (p.label != null)
+            for (final sh in shops)
+              if (sh.id == p.shopId && sh.status == ShopStatus.approved) FertOffer(sh, p),
+      ];
   @override
   Future<List<FertOffer>> fertilizerOffers(Set<String> genericIds) async => [
         for (final p in items)

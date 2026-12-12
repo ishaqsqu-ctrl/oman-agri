@@ -2503,4 +2503,150 @@ class AppLocalizationsAr extends AppLocalizations {
   String fOrderMessage(String items) {
     return 'السلام عليكم، أرغب في طلب أسمدة الموسم:\n$items\nمن تطبيق مزارع عُمان.';
   }
+
+  @override
+  String get pAi => 'المادة الفعالة (كما في الملصق)';
+
+  @override
+  String get pBanned =>
+      'هذا المبيد محظور في عُمان (القرار الوزاري 160/2023) ولا يمكن عرضه.';
+
+  @override
+  String get pDose => 'الجرعة من الملصق';
+
+  @override
+  String get pPerLitre => 'لكل لتر ماء (مل أو غم)';
+
+  @override
+  String get pPerHa => 'لكل هكتار (مل أو غم)';
+
+  @override
+  String get pPhi => 'فترة الأمان قبل الحصاد (أيام)';
+
+  @override
+  String get pRei => 'منع دخول الحقل بعد الرش (ساعات)';
+
+  @override
+  String get pRainFree => 'ساعات بلا مطر بعد الرش';
+
+  @override
+  String get pMoa => 'مجموعة IRAC أو FRAC';
+
+  @override
+  String get pPackSize => 'حجم العبوة';
+
+  @override
+  String get pLabelNote => 'تُكتب كما في ملصق العبوة؛ التطبيق لا يغيّر الجرعة.';
+
+  @override
+  String get spTitle => 'الرش والوقاية';
+
+  @override
+  String get spOpen => 'الرش';
+
+  @override
+  String get spAdd => 'أضف رشة';
+
+  @override
+  String get spNone =>
+      'لا رشات مسجلة. المكافحة المتكاملة: راقب الآفة أولاً، وارشّ فقط عند الحاجة.';
+
+  @override
+  String get spPest => 'الآفة أو المرض';
+
+  @override
+  String get spProduct => 'المبيد';
+
+  @override
+  String get spFromStore => 'من المتجر';
+
+  @override
+  String get spManual => 'أدخل الملصق يدوياً';
+
+  @override
+  String get spProductName => 'اسم المبيد التجاري';
+
+  @override
+  String get spTank => 'سعة خزان الرشاش (لتر)';
+
+  @override
+  String get spPerTree => 'لتر محلول لكل شجرة';
+
+  @override
+  String get spPerHa => 'لتر محلول لكل هكتار';
+
+  @override
+  String spDate(String date) {
+    return 'موعد الرش: $date';
+  }
+
+  @override
+  String get spHarvest => 'موعد الحصاد المخطط (اختياري)';
+
+  @override
+  String spResult(String litres, String tanks, String perTank, String unit) {
+    return '$litres لتر محلول = $tanks خزان، $perTank $unit مبيد لكل خزان';
+  }
+
+  @override
+  String spPacks(String n) {
+    return 'العبوات اللازمة: $n';
+  }
+
+  @override
+  String spFirstHarvest(String date) {
+    return 'أول يوم يسمح فيه بالحصاد: $date';
+  }
+
+  @override
+  String get spPhiConflict =>
+      'تنبيه: موعد الحصاد المخطط داخل فترة الأمان. أجّل الحصاد أو اختر مبيداً بفترة أقصر.';
+
+  @override
+  String spRei(String date) {
+    return 'لا يُدخل الحقل قبل $date';
+  }
+
+  @override
+  String spRotation(String group) {
+    return 'نفس مجموعة المبيد السابق ($group): بدّل المجموعة لتجنب المقاومة.';
+  }
+
+  @override
+  String get spBees =>
+      'المحصول قد يكون مزهراً: ارشّ في المساء أو الفجر لحماية النحل.';
+
+  @override
+  String spWindow(String from, String to, String wind, String temp) {
+    return 'أفضل وقت: $from–$to (رياح $wind كم/س، $temp°، لا مطر)';
+  }
+
+  @override
+  String get spNoWindow =>
+      'لا توجد نافذة رش مناسبة في اليومين القادمين حسب التوقعات.';
+
+  @override
+  String get spDone => 'تم الرش';
+
+  @override
+  String spDoneAt(String date) {
+    return 'رُشّ في $date';
+  }
+
+  @override
+  String get spSave => 'احفظ';
+
+  @override
+  String get spBanned => 'هذا المبيد محظور في عُمان (القرار الوزاري 160/2023).';
+
+  @override
+  String spReminder(String farm, String product, String pest) {
+    return 'رش اليوم في $farm: $product لـ $pest';
+  }
+
+  @override
+  String get spReminderTitle => 'الرش';
+
+  @override
+  String get spHow => 'كيف حُسبت؟';
 }

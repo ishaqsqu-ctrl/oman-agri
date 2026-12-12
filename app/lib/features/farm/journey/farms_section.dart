@@ -83,12 +83,20 @@ class FarmsSection extends ConsumerWidget {
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                       child: Align(
                         alignment: AlignmentDirectional.centerStart,
-                        child: OutlinedButton.icon(
-                          key: ValueKey('fert-${f.id}'),
-                          onPressed: () => context.push('/farm/fertilizer/${f.id}'),
-                          icon: const Icon(Icons.grass_rounded),
-                          label: Text(l.fOpen),
-                        ),
+                        child: Wrap(spacing: 8, runSpacing: 8, children: [
+                          OutlinedButton.icon(
+                            key: ValueKey('fert-${f.id}'),
+                            onPressed: () => context.push('/farm/fertilizer/${f.id}'),
+                            icon: const Icon(Icons.grass_rounded),
+                            label: Text(l.fOpen),
+                          ),
+                          OutlinedButton.icon(
+                            key: ValueKey('spray-${f.id}'),
+                            onPressed: () => context.push('/farm/spray/${f.id}'),
+                            icon: const Icon(Icons.pest_control_outlined),
+                            label: Text(l.spOpen),
+                          ),
+                        ]),
                       ),
                     ),
                   ],

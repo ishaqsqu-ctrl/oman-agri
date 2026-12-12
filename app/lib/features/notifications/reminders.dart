@@ -11,6 +11,7 @@ import 'package:oman_agri/features/farm/journey/farm_record.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/farm/fertilizer/fertilizer_screen.dart';
 import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
+import 'package:oman_agri/features/farm/spray/spray_record.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -123,6 +124,29 @@ List<Reminder> buildFertReminders({
         out.add(Reminder(id: id++, at: on, title: '$title · ${e.key.name}', body: body));
       }
     }
+  }
+  return out;
+}
+
+/// A reminder on the day of each planned spray not yet done (SPEC §8).
+List<Reminder> buildSprayReminders({
+  required List<SprayRecord> sprays,
+  required Map<String, String> farmNames,
+  required ReminderPrefs prefs,
+  required DateTime now,
+  required String title,
+  required String Function(String farm, String product, String pest) text,
+  int days = 14,
+}) {
+  if (!prefs.enabled) return const [];
+  final minute = reminderMinute(prefs);
+  final out = <Reminder>[];
+  var id = 4000;
+  for (final s in sprays) {
+    if (s.doneAt != null || !farmNames.containsKey(s.farmId)) continue;
+    final at = DateTime(s.plannedOn.year, s.plannedOn.month, s.plannedOn.day, minute ~/ 60, minute % 60);
+    if (!at.isAfter(now) || at.difference(now).inDays > days) continue;
+    out.add(Reminder(id: id++, at: at, title: title, body: text(farmNames[s.farmId]!, s.productName, s.pest)));
   }
   return out;
 }
@@ -251,6 +275,14 @@ final reminderSyncProvider = FutureProvider<List<Reminder>>((ref) async {
     buy: l.rFertBuy,
     apply: l.rFertToday,
     dateText: (d) => DateFormat.MMMEd(locale.languageCode).format(d),
+  ));
+  reminders.addAll(buildSprayReminders(
+    sprays: ref.watch(spraysProvider),
+    farmNames: {for (final f in farms) f.id: f.name},
+    prefs: prefs,
+    now: DateTime(t.year, t.month, t.day, now.hour, now.minute),
+    title: l.spReminderTitle,
+    text: l.spReminder,
   ));
   try {
     await ref.read(reminderSinkProvider).replaceAll(reminders);

@@ -667,6 +667,15 @@ class _ProductDialogState extends State<_ProductDialog> {
   late bool _available = widget.initial?.available ?? true;
   late String? _generic = widget.initial?.genericId;
   late final _pack = TextEditingController(text: widget.initial?.packKg?.toString() ?? '');
+  late final _ai = TextEditingController(text: widget.initial?.label?.activeIngredient ?? '');
+  late final _dose = TextEditingController(text: widget.initial?.label?.dose.toString() ?? '');
+  late bool _perHa = widget.initial?.label?.perHectare ?? false;
+  late final _phi = TextEditingController(text: widget.initial?.label?.phiDays.toString() ?? '');
+  late final _rei = TextEditingController(text: widget.initial?.label?.reiHours?.toString() ?? '');
+  late final _rainFree = TextEditingController(text: widget.initial?.label?.rainFreeHours?.toString() ?? '');
+  late final _moa = TextEditingController(text: widget.initial?.label?.moaGroup ?? '');
+  late final _packSize = TextEditingController(text: widget.initial?.label?.packSize?.toString() ?? '');
+  late String _packUnit = widget.initial?.label?.packUnit ?? 'ml';
 
   @override
   Widget build(BuildContext context) {
@@ -738,6 +747,81 @@ class _ProductDialogState extends State<_ProductDialog> {
                 },
               ),
             ],
+            // Pesticides carry their label (SPEC §8); prohibited active
+            // ingredients are refused (CLAUDE.md rule 3).
+            if (_cat == ProductCategory.pesticide) ...[
+              Text(l10n.pLabelNote, style: Theme.of(context).textTheme.bodySmall),
+              Consumer(builder: (context, ref, _) {
+                final snap = ref.watch(knowledgeProvider).asData?.value;
+                return TextFormField(
+                  key: const ValueKey('product-ai'),
+                  controller: _ai,
+                  textDirection: TextDirection.ltr,
+                  decoration: InputDecoration(labelText: l10n.pAi),
+                  validator: (v) {
+                    final t = (v ?? '').trim();
+                    if (t.length < 2) return l10n.fieldRequired;
+                    if (snap?.bannedMatch(t) != null) return l10n.pBanned;
+                    return null;
+                  },
+                );
+              }),
+              TextFormField(
+                key: const ValueKey('product-dose'),
+                controller: _dose,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                textDirection: TextDirection.ltr,
+                decoration: InputDecoration(labelText: l10n.pDose),
+                validator: (v) {
+                  final x = double.tryParse((v ?? '').trim());
+                  return (x == null || x <= 0) ? l10n.fieldRequired : null;
+                },
+              ),
+              SegmentedButton<bool>(
+                segments: [
+                  ButtonSegment(value: false, label: Text(l10n.pPerLitre)),
+                  ButtonSegment(value: true, label: Text(l10n.pPerHa)),
+                ],
+                selected: {_perHa},
+                onSelectionChanged: (v) => setState(() => _perHa = v.first),
+              ),
+              for (final (c, label, key, required) in [
+                (_phi, l10n.pPhi, 'product-phi', true),
+                (_rei, l10n.pRei, 'product-rei', false),
+                (_rainFree, l10n.pRainFree, 'product-rainfree', false),
+              ])
+                TextFormField(
+                  key: ValueKey(key),
+                  controller: c,
+                  keyboardType: TextInputType.number,
+                  textDirection: TextDirection.ltr,
+                  decoration: InputDecoration(labelText: label),
+                  validator: (v) {
+                    final t = (v ?? '').trim();
+                    if (t.isEmpty) return required ? l10n.fieldRequired : null;
+                    final x = int.tryParse(t);
+                    return (x == null || x < 0 || x > 720) ? l10n.fieldRequired : null;
+                  },
+                ),
+              TextFormField(controller: _moa, maxLength: 12, decoration: InputDecoration(labelText: l10n.pMoa)),
+              Row(children: [
+                Expanded(
+                  child: TextFormField(
+                    key: const ValueKey('product-packsize'),
+                    controller: _packSize,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    textDirection: TextDirection.ltr,
+                    decoration: InputDecoration(labelText: l10n.pPackSize),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                DropdownButton<String>(
+                  value: _packUnit,
+                  items: const [DropdownMenuItem(value: 'ml', child: Text('ml')), DropdownMenuItem(value: 'g', child: Text('g'))],
+                  onChanged: (v) => setState(() => _packUnit = v ?? 'ml'),
+                ),
+              ]),
+            ],
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.productAvailable),
@@ -764,6 +848,19 @@ class _ProductDialogState extends State<_ProductDialog> {
                 available: _available,
                 genericId: _generic,
                 packKg: double.tryParse(_pack.text.trim()),
+                label: _cat != ProductCategory.pesticide
+                    ? null
+                    : LabelInfo(
+                        activeIngredient: _ai.text.trim(),
+                        dose: double.parse(_dose.text.trim()),
+                        perHectare: _perHa,
+                        phiDays: int.parse(_phi.text.trim()),
+                        reiHours: int.tryParse(_rei.text.trim()),
+                        rainFreeHours: int.tryParse(_rainFree.text.trim()),
+                        moaGroup: _moa.text.trim().isEmpty ? null : _moa.text.trim(),
+                        packSize: double.tryParse(_packSize.text.trim()),
+                        packUnit: _packUnit,
+                      ),
               ),
             );
           },

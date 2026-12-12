@@ -90,6 +90,15 @@ void main() {
     });
   });
 
+  test('hourly forecast for the spray window is read when present', () {
+    final j = jsonDecode(File('test/fixtures/open_meteo_sohar_hourly.json').readAsStringSync());
+    final r = OpenMeteoSource.parse(j, fetchedAt: DateTime(2026, 12, 12));
+    expect(r.hours, hasLength(168));
+    expect(r.hours.first.time, DateTime(2026, 12, 12));
+    expect(WeatherReport.tryParse(jsonDecode(jsonEncode(r.toJson())))!.hours, hasLength(168));
+    expect(_report().hours, isEmpty); // older answer without hourly data
+  });
+
   group('the unified service', () {
     test('Oman Met first; until its link is granted the backup answers', () async {
       expect(() => const OmanMetSource().forecast(lat: 1, lon: 1), throwsA(isA<WeatherUnavailable>()));

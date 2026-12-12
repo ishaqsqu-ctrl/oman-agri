@@ -1582,5 +1582,133 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pAi": "المادة الفعالة (كما في الملصق)",
+  "pBanned": "هذا المبيد محظور في عُمان (القرار الوزاري 160/2023) ولا يمكن عرضه.",
+  "pDose": "الجرعة من الملصق",
+  "pPerLitre": "لكل لتر ماء (مل أو غم)",
+  "pPerHa": "لكل هكتار (مل أو غم)",
+  "pPhi": "فترة الأمان قبل الحصاد (أيام)",
+  "pRei": "منع دخول الحقل بعد الرش (ساعات)",
+  "pRainFree": "ساعات بلا مطر بعد الرش",
+  "pMoa": "مجموعة IRAC أو FRAC",
+  "pPackSize": "حجم العبوة",
+  "pLabelNote": "تُكتب كما في ملصق العبوة؛ التطبيق لا يغيّر الجرعة.",
+  "spTitle": "الرش والوقاية",
+  "spOpen": "الرش",
+  "spAdd": "أضف رشة",
+  "spNone": "لا رشات مسجلة. المكافحة المتكاملة: راقب الآفة أولاً، وارشّ فقط عند الحاجة.",
+  "spPest": "الآفة أو المرض",
+  "spProduct": "المبيد",
+  "spFromStore": "من المتجر",
+  "spManual": "أدخل الملصق يدوياً",
+  "spProductName": "اسم المبيد التجاري",
+  "spTank": "سعة خزان الرشاش (لتر)",
+  "spPerTree": "لتر محلول لكل شجرة",
+  "spPerHa": "لتر محلول لكل هكتار",
+  "spDate": "موعد الرش: {date}",
+  "@spDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spHarvest": "موعد الحصاد المخطط (اختياري)",
+  "spResult": "{litres} لتر محلول = {tanks} خزان، {perTank} {unit} مبيد لكل خزان",
+  "@spResult": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      },
+      "tanks": {
+        "type": "String"
+      },
+      "perTank": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "spPacks": "العبوات اللازمة: {n}",
+  "@spPacks": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spFirstHarvest": "أول يوم يسمح فيه بالحصاد: {date}",
+  "@spFirstHarvest": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spPhiConflict": "تنبيه: موعد الحصاد المخطط داخل فترة الأمان. أجّل الحصاد أو اختر مبيداً بفترة أقصر.",
+  "spRei": "لا يُدخل الحقل قبل {date}",
+  "@spRei": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spRotation": "نفس مجموعة المبيد السابق ({group}): بدّل المجموعة لتجنب المقاومة.",
+  "@spRotation": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "spBees": "المحصول قد يكون مزهراً: ارشّ في المساء أو الفجر لحماية النحل.",
+  "spWindow": "أفضل وقت: {from}–{to} (رياح {wind} كم/س، {temp}°، لا مطر)",
+  "@spWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "wind": {
+        "type": "String"
+      },
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "spNoWindow": "لا توجد نافذة رش مناسبة في اليومين القادمين حسب التوقعات.",
+  "spDone": "تم الرش",
+  "spDoneAt": "رُشّ في {date}",
+  "@spDoneAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spSave": "احفظ",
+  "spBanned": "هذا المبيد محظور في عُمان (القرار الوزاري 160/2023).",
+  "spReminder": "رش اليوم في {farm}: {product} لـ {pest}",
+  "@spReminder": {
+    "placeholders": {
+      "farm": {
+        "type": "String"
+      },
+      "product": {
+        "type": "String"
+      },
+      "pest": {
+        "type": "String"
+      }
+    }
+  },
+  "spReminderTitle": "الرش",
+  "spHow": "كيف حُسبت؟"
 }

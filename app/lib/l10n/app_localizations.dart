@@ -4429,6 +4429,252 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'السلام عليكم، أرغب في طلب أسمدة الموسم:\n{items}\nمن تطبيق مزارع عُمان.'**
   String fOrderMessage(String items);
+
+  /// No description provided for @pAi.
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة الفعالة (كما في الملصق)'**
+  String get pAi;
+
+  /// No description provided for @pBanned.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا المبيد محظور في عُمان (القرار الوزاري 160/2023) ولا يمكن عرضه.'**
+  String get pBanned;
+
+  /// No description provided for @pDose.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجرعة من الملصق'**
+  String get pDose;
+
+  /// No description provided for @pPerLitre.
+  ///
+  /// In ar, this message translates to:
+  /// **'لكل لتر ماء (مل أو غم)'**
+  String get pPerLitre;
+
+  /// No description provided for @pPerHa.
+  ///
+  /// In ar, this message translates to:
+  /// **'لكل هكتار (مل أو غم)'**
+  String get pPerHa;
+
+  /// No description provided for @pPhi.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترة الأمان قبل الحصاد (أيام)'**
+  String get pPhi;
+
+  /// No description provided for @pRei.
+  ///
+  /// In ar, this message translates to:
+  /// **'منع دخول الحقل بعد الرش (ساعات)'**
+  String get pRei;
+
+  /// No description provided for @pRainFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات بلا مطر بعد الرش'**
+  String get pRainFree;
+
+  /// No description provided for @pMoa.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموعة IRAC أو FRAC'**
+  String get pMoa;
+
+  /// No description provided for @pPackSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم العبوة'**
+  String get pPackSize;
+
+  /// No description provided for @pLabelNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُكتب كما في ملصق العبوة؛ التطبيق لا يغيّر الجرعة.'**
+  String get pLabelNote;
+
+  /// No description provided for @spTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرش والوقاية'**
+  String get spTitle;
+
+  /// No description provided for @spOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرش'**
+  String get spOpen;
+
+  /// No description provided for @spAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف رشة'**
+  String get spAdd;
+
+  /// No description provided for @spNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا رشات مسجلة. المكافحة المتكاملة: راقب الآفة أولاً، وارشّ فقط عند الحاجة.'**
+  String get spNone;
+
+  /// No description provided for @spPest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآفة أو المرض'**
+  String get spPest;
+
+  /// No description provided for @spProduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبيد'**
+  String get spProduct;
+
+  /// No description provided for @spFromStore.
+  ///
+  /// In ar, this message translates to:
+  /// **'من المتجر'**
+  String get spFromStore;
+
+  /// No description provided for @spManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الملصق يدوياً'**
+  String get spManual;
+
+  /// No description provided for @spProductName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المبيد التجاري'**
+  String get spProductName;
+
+  /// No description provided for @spTank.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعة خزان الرشاش (لتر)'**
+  String get spTank;
+
+  /// No description provided for @spPerTree.
+  ///
+  /// In ar, this message translates to:
+  /// **'لتر محلول لكل شجرة'**
+  String get spPerTree;
+
+  /// No description provided for @spPerHa.
+  ///
+  /// In ar, this message translates to:
+  /// **'لتر محلول لكل هكتار'**
+  String get spPerHa;
+
+  /// No description provided for @spDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد الرش: {date}'**
+  String spDate(String date);
+
+  /// No description provided for @spHarvest.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد الحصاد المخطط (اختياري)'**
+  String get spHarvest;
+
+  /// No description provided for @spResult.
+  ///
+  /// In ar, this message translates to:
+  /// **'{litres} لتر محلول = {tanks} خزان، {perTank} {unit} مبيد لكل خزان'**
+  String spResult(String litres, String tanks, String perTank, String unit);
+
+  /// No description provided for @spPacks.
+  ///
+  /// In ar, this message translates to:
+  /// **'العبوات اللازمة: {n}'**
+  String spPacks(String n);
+
+  /// No description provided for @spFirstHarvest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أول يوم يسمح فيه بالحصاد: {date}'**
+  String spFirstHarvest(String date);
+
+  /// No description provided for @spPhiConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه: موعد الحصاد المخطط داخل فترة الأمان. أجّل الحصاد أو اختر مبيداً بفترة أقصر.'**
+  String get spPhiConflict;
+
+  /// No description provided for @spRei.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُدخل الحقل قبل {date}'**
+  String spRei(String date);
+
+  /// No description provided for @spRotation.
+  ///
+  /// In ar, this message translates to:
+  /// **'نفس مجموعة المبيد السابق ({group}): بدّل المجموعة لتجنب المقاومة.'**
+  String spRotation(String group);
+
+  /// No description provided for @spBees.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحصول قد يكون مزهراً: ارشّ في المساء أو الفجر لحماية النحل.'**
+  String get spBees;
+
+  /// No description provided for @spWindow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفضل وقت: {from}–{to} (رياح {wind} كم/س، {temp}°، لا مطر)'**
+  String spWindow(String from, String to, String wind, String temp);
+
+  /// No description provided for @spNoWindow.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نافذة رش مناسبة في اليومين القادمين حسب التوقعات.'**
+  String get spNoWindow;
+
+  /// No description provided for @spDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الرش'**
+  String get spDone;
+
+  /// No description provided for @spDoneAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'رُشّ في {date}'**
+  String spDoneAt(String date);
+
+  /// No description provided for @spSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ'**
+  String get spSave;
+
+  /// No description provided for @spBanned.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا المبيد محظور في عُمان (القرار الوزاري 160/2023).'**
+  String get spBanned;
+
+  /// No description provided for @spReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'رش اليوم في {farm}: {product} لـ {pest}'**
+  String spReminder(String farm, String product, String pest);
+
+  /// No description provided for @spReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرش'**
+  String get spReminderTitle;
+
+  /// No description provided for @spHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف حُسبت؟'**
+  String get spHow;
 }
 
 class _AppLocalizationsDelegate

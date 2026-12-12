@@ -276,3 +276,32 @@ def test_banned_pesticides_are_public_and_the_feddan_is_set(db):
     with as_role(db, "authenticated", A):
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("insert into banned_pesticides(seq, common_name, source_id) values (999, 'x', 'mafw_160_2023')")
+
+
+def test_store_refuses_a_prohibited_pesticide(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('mafw_160_2023', 'MD 160/2023', 'MAFWR', 'ministry')")
+    db.execute(
+        "insert into banned_pesticides(seq, common_name, status, source_id, reviewed_by, reviewed_at) "
+        "values (6, 'Acephate', 'published', 'mafw_160_2023', 'Owner', now()), "
+        "(7, 'Acifluorfen (sodium salt) [Acifluorfen-sodium]', 'published', 'mafw_160_2023', 'Owner', now())"
+    )
+    db.execute("insert into governorates(id, name_ar, name_en, source_id) select 'muscat','مسقط','Muscat', id from sources limit 1")
+    db.execute("insert into wilayats(id, governorate_id, name_ar, name_en, source_id) select 'seeb','muscat','السيب','Seeb', id from sources limit 1")
+    shop = db.execute(
+        "insert into shops(owner_id, name, wilayat_id, phone, status) values (%s, 'محل', 'seeb', '99999999', 'approved') returning id",
+        (A,),
+    ).fetchone()[0]
+    db.execute("savepoint s")
+    for ai in ('Acephate', 'acifluorfen'):
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "insert into shop_products(shop_id, name, category, active_ingredient) values (%s, 'x', 'pesticide', %s)",
+                (shop, ai),
+            )
+        db.execute("rollback to savepoint s")
+    db.execute(
+        "insert into shop_products(shop_id, name, category, active_ingredient, label_dose, dose_basis, phi_days) "
+        "values (%s, 'Abamectin 1.8', 'pesticide', 'Abamectin', 0.5, 'per_litre', 7)",
+        (shop,),
+    )

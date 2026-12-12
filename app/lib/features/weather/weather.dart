@@ -78,6 +78,22 @@ class DayWeather {
   }
 }
 
+/// One forecast hour (for the spray window, SPEC §8).
+@immutable
+class HourWeather {
+  const HourWeather({required this.time, required this.tempC, required this.windMs, required this.rainMm});
+  final DateTime time;
+  final double tempC, windMs, rainMm;
+
+  Map<String, dynamic> toJson() => {'t': time.toIso8601String(), 'c': tempC, 'w': windMs, 'r': rainMm};
+  static HourWeather fromJson(Map j) => HourWeather(
+        time: DateTime.parse(j['t'] as String),
+        tempC: (j['c'] as num).toDouble(),
+        windMs: (j['w'] as num).toDouble(),
+        rainMm: (j['r'] as num).toDouble(),
+      );
+}
+
 /// Where a forecast came from. Official warnings come only from the Omani
 /// Meteorology (CLAUDE.md); the open model is a backup for the numbers.
 enum WeatherOrigin { omanMet, openMeteo }
@@ -100,8 +116,12 @@ class WeatherReport {
     required this.fetchedAt,
     this.warnings = const [],
     this.fromCache = false,
+    this.hours = const [],
   });
   final List<DayWeather> days;
+
+  /// Hourly forecast, Asia/Muscat time (may be empty).
+  final List<HourWeather> hours;
   final WeatherOrigin origin;
   final double elevationM;
   final DateTime fetchedAt;
@@ -122,13 +142,20 @@ class WeatherReport {
   }
 
   WeatherReport cached() => WeatherReport(
-      days: days, origin: origin, elevationM: elevationM, fetchedAt: fetchedAt, warnings: warnings, fromCache: true);
+      days: days,
+      origin: origin,
+      elevationM: elevationM,
+      fetchedAt: fetchedAt,
+      warnings: warnings,
+      fromCache: true,
+      hours: hours);
 
   Map<String, dynamic> toJson() => {
         'origin': origin.name,
         'elevation': elevationM,
         'fetched_at': fetchedAt.toIso8601String(),
         'days': [for (final d in days) d.toJson()],
+        'hours': [for (final h in hours) h.toJson()],
       };
 
   static WeatherReport? tryParse(Object? j) {
@@ -139,6 +166,7 @@ class WeatherReport {
         origin: WeatherOrigin.values.byName(j['origin'] as String),
         elevationM: (j['elevation'] as num).toDouble(),
         fetchedAt: DateTime.parse(j['fetched_at'] as String),
+        hours: [for (final h in (j['hours'] as List? ?? const [])) HourWeather.fromJson(h as Map)],
       );
     } catch (_) {
       return null;
@@ -204,6 +232,7 @@ class OpenMeteoSource implements WeatherSource {
           'shortwave_radiation_sum',
           'precipitation_sum',
         ].join(','),
+        'hourly': 'temperature_2m,wind_speed_10m,precipitation',
         'wind_speed_unit': 'ms',
         'timezone': 'Asia/Muscat',
         'forecast_days': '7',
@@ -256,11 +285,23 @@ class OpenMeteoSource implements WeatherSource {
           ),
     ];
     if (days.isEmpty) throw const WeatherUnavailable('no days');
+    final hours = <HourWeather>[];
+    final hu = j['hourly_units'], h = j['hourly'];
+    if (hu is Map && h is Map && hu['wind_speed_10m'] == 'm/s' && hu['temperature_2m'] == '°C') {
+      List<double?> hc(String k) => [for (final v in (h[k] as List? ?? const [])) v is num ? v.toDouble() : null];
+      final ht = (h['time'] as List).cast<String>();
+      final tc = hc('temperature_2m'), ws = hc('wind_speed_10m'), pr = hc('precipitation');
+      for (var i = 0; i < ht.length; i++) {
+        if (at(tc, i) == null || at(ws, i) == null) continue;
+        hours.add(HourWeather(time: DateTime.parse(ht[i]), tempC: at(tc, i)!, windMs: at(ws, i)!, rainMm: at(pr, i) ?? 0));
+      }
+    }
     return WeatherReport(
       days: days,
       origin: WeatherOrigin.openMeteo,
       elevationM: (j['elevation'] as num?)?.toDouble() ?? 0,
       fetchedAt: fetchedAt,
+      hours: hours,
     );
   }
 }

@@ -47,6 +47,7 @@ class ShopProduct {
     this.available = true,
     this.genericId,
     this.packKg,
+    this.label,
   });
 
   final String id, shopId, name;
@@ -58,6 +59,9 @@ class ShopProduct {
   /// The generic fertilizer this is (fertilizer_products.id), and its pack.
   final String? genericId;
   final double? packKg;
+
+  /// Pesticides: what the label says (SPEC §8); null for other products.
+  final LabelInfo? label;
 
   /// Price per kg, when the price and the pack size are both known.
   double? get pricePerKg => priceOmr != null && packKg != null && packKg! > 0 ? priceOmr! / packKg! : null;
@@ -73,7 +77,60 @@ class ShopProduct {
         available: j['available'] as bool? ?? true,
         genericId: j['generic_id'] as String?,
         packKg: (j['pack_kg'] as num?)?.toDouble(),
+        label: LabelInfo.tryParse(j),
       );
+}
+
+/// A pesticide label as the shop entered it from the product.
+@immutable
+class LabelInfo {
+  const LabelInfo({
+    required this.activeIngredient,
+    required this.dose,
+    required this.perHectare,
+    required this.phiDays,
+    this.reiHours,
+    this.rainFreeHours,
+    this.moaGroup,
+    this.packSize,
+    this.packUnit,
+  });
+  final String activeIngredient;
+  final double dose;
+  final bool perHectare;
+  final int phiDays;
+  final int? reiHours, rainFreeHours;
+  final String? moaGroup;
+  final double? packSize;
+  final String? packUnit; // 'ml' or 'g'
+
+  static LabelInfo? tryParse(Map<String, dynamic> j) {
+    final ai = j['active_ingredient'], dose = j['label_dose'], phi = j['phi_days'];
+    if (ai is! String || dose is! num || phi is! num) return null;
+    return LabelInfo(
+      activeIngredient: ai,
+      dose: dose.toDouble(),
+      perHectare: j['dose_basis'] == 'per_hectare',
+      phiDays: phi.toInt(),
+      reiHours: (j['rei_hours'] as num?)?.toInt(),
+      rainFreeHours: (j['rain_free_hours'] as num?)?.toInt(),
+      moaGroup: j['moa_group'] as String?,
+      packSize: (j['pack_size'] as num?)?.toDouble(),
+      packUnit: j['pack_unit'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'active_ingredient': activeIngredient,
+        'label_dose': dose,
+        'dose_basis': perHectare ? 'per_hectare' : 'per_litre',
+        'phi_days': phiDays,
+        'rei_hours': reiHours,
+        'rain_free_hours': rainFreeHours,
+        'moa_group': moaGroup,
+        'pack_size': packSize,
+        'pack_unit': packUnit,
+      };
 }
 
 /// A shop's offer of one generic fertilizer.
@@ -110,6 +167,7 @@ class ProductDraft {
     this.available = true,
     this.genericId,
     this.packKg,
+    this.label,
   });
   final String name;
   final ProductCategory category;
@@ -118,6 +176,7 @@ class ProductDraft {
   final bool available;
   final String? genericId;
   final double? packKg;
+  final LabelInfo? label;
 
   Map<String, dynamic> toJson() => {
         'name': name,
@@ -127,6 +186,7 @@ class ProductDraft {
         'available': available,
         'generic_id': category == ProductCategory.fertilizer ? genericId : null,
         'pack_kg': category == ProductCategory.fertilizer ? packKg : null,
+        ...?(category == ProductCategory.pesticide ? label?.toJson() : null),
       };
 }
 
@@ -136,6 +196,9 @@ abstract class StoreRepository {
 
   /// Available offers of these generic fertilizers in approved shops.
   Future<List<FertOffer>> fertilizerOffers(Set<String> genericIds);
+
+  /// Pesticides with a label in approved shops.
+  Future<List<FertOffer>> pesticideOffers();
 
   String? get currentUserId;
   Future<void> signIn(String email, String password);
@@ -182,6 +245,18 @@ class SupabaseStoreRepository implements StoreRepository {
     return [
       for (final r in rows) FertOffer(Shop.fromJson(r['shops'] as Map<String, dynamic>), ShopProduct.fromJson(r)),
     ];
+  }
+
+  @override
+  Future<List<FertOffer>> pesticideOffers() async {
+    final rows = await _c
+        .from('shop_products')
+        .select('*, shops!inner(*)')
+        .eq('category', 'pesticide')
+        .eq('available', true)
+        .not('active_ingredient', 'is', null)
+        .eq('shops.status', 'approved');
+    return [for (final r in rows) FertOffer(Shop.fromJson(r['shops'] as Map<String, dynamic>), ShopProduct.fromJson(r))];
   }
 
   @override

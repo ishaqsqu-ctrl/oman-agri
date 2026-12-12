@@ -2535,4 +2535,151 @@ class AppLocalizationsEn extends AppLocalizations {
   String fOrderMessage(String items) {
     return 'Hello, I would like to order the season\'s fertilizer:\n$items\nFrom the Mazari Oman app.';
   }
+
+  @override
+  String get pAi => 'Active ingredient (as on the label)';
+
+  @override
+  String get pBanned =>
+      'This pesticide is prohibited in Oman (Ministerial Decision 160/2023) and cannot be listed.';
+
+  @override
+  String get pDose => 'Dose from the label';
+
+  @override
+  String get pPerLitre => 'Per litre of water (ml or g)';
+
+  @override
+  String get pPerHa => 'Per hectare (ml or g)';
+
+  @override
+  String get pPhi => 'Pre-harvest interval (days)';
+
+  @override
+  String get pRei => 'No entry after spraying (hours)';
+
+  @override
+  String get pRainFree => 'Rain-free hours after spraying';
+
+  @override
+  String get pMoa => 'IRAC or FRAC group';
+
+  @override
+  String get pPackSize => 'Pack size';
+
+  @override
+  String get pLabelNote =>
+      'Enter as on the pack label; the app never changes the dose.';
+
+  @override
+  String get spTitle => 'Spraying and protection';
+
+  @override
+  String get spOpen => 'Spraying';
+
+  @override
+  String get spAdd => 'Add a spray';
+
+  @override
+  String get spNone =>
+      'No sprays yet. Integrated pest management: watch the pest first, spray only when needed.';
+
+  @override
+  String get spPest => 'Pest or disease';
+
+  @override
+  String get spProduct => 'Pesticide';
+
+  @override
+  String get spFromStore => 'From the store';
+
+  @override
+  String get spManual => 'Enter the label myself';
+
+  @override
+  String get spProductName => 'Trade name';
+
+  @override
+  String get spTank => 'Sprayer tank (litres)';
+
+  @override
+  String get spPerTree => 'Litres of spray per tree';
+
+  @override
+  String get spPerHa => 'Litres of spray per hectare';
+
+  @override
+  String spDate(String date) {
+    return 'Spray date: $date';
+  }
+
+  @override
+  String get spHarvest => 'Planned harvest (optional)';
+
+  @override
+  String spResult(String litres, String tanks, String perTank, String unit) {
+    return '$litres L of spray = $tanks tanks, $perTank $unit of product per tank';
+  }
+
+  @override
+  String spPacks(String n) {
+    return 'Packs needed: $n';
+  }
+
+  @override
+  String spFirstHarvest(String date) {
+    return 'First day harvest is allowed: $date';
+  }
+
+  @override
+  String get spPhiConflict =>
+      'Warning: the planned harvest is inside the pre-harvest interval. Delay the harvest or choose a product with a shorter interval.';
+
+  @override
+  String spRei(String date) {
+    return 'No entry to the field before $date';
+  }
+
+  @override
+  String spRotation(String group) {
+    return 'Same group as the last spray ($group): change the group to avoid resistance.';
+  }
+
+  @override
+  String get spBees =>
+      'The crop may be in flower: spray at dusk or dawn to protect bees.';
+
+  @override
+  String spWindow(String from, String to, String wind, String temp) {
+    return 'Best time: $from–$to (wind $wind km/h, $temp°, no rain)';
+  }
+
+  @override
+  String get spNoWindow => 'No suitable spray window in the next two days.';
+
+  @override
+  String get spDone => 'Sprayed';
+
+  @override
+  String spDoneAt(String date) {
+    return 'Sprayed on $date';
+  }
+
+  @override
+  String get spSave => 'Save';
+
+  @override
+  String get spBanned =>
+      'This pesticide is prohibited in Oman (Ministerial Decision 160/2023).';
+
+  @override
+  String spReminder(String farm, String product, String pest) {
+    return 'Spray today at $farm: $product for $pest';
+  }
+
+  @override
+  String get spReminderTitle => 'Spraying';
+
+  @override
+  String get spHow => 'How was this calculated?';
 }
