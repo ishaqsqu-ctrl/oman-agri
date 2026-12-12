@@ -146,7 +146,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
   String _place(Map<String, Region> regions, Shop s, Locale l) {
     final w = regions[s.wilayatId];
     final g = w?.parentId == null ? null : regions[w!.parentId];
-    return [_regionName(w, l), _regionName(g, l)].where((x) => x.isNotEmpty).join(l.languageCode == 'ar' ? '، ' : ', ');
+    return [_regionName(w, l), _regionName(g, l)].where((x) => x.isNotEmpty).join(AppLocalizations.of(context).listSep);
   }
 }
 

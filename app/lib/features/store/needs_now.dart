@@ -132,7 +132,7 @@ class _StoreSearchState extends ConsumerState<StoreSearch> {
                       subtitle: Text([o.shop.name, if (o.product.label != null) o.product.label!.activeIngredient].join(' · ')),
                       trailing: o.product.priceOmr == null
                           ? null
-                          : Text('${_omr.format(o.product.priceOmr)} ر.ع', style: theme.textTheme.titleSmall),
+                          : Text(l.priceOmr(_omr.format(o.product.priceOmr)), style: theme.textTheme.titleSmall),
                       onTap: () => context.push('/store/shop/${o.shop.id}'),
                     ),
                 ];
