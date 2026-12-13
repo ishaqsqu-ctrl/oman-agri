@@ -4499,7 +4499,21 @@
           "year": 2025
         }
       ],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": "أخطر ضرر في بداية تكوّن البصلة. يزداد في الجو الحار الجاف، ويهاجر من حقول البرسيم عند حشّها. وجوده على بصل عُمان لم يُوثَّق في مصدر منشور.",
+          "months_note_en": "Most damaging at early bulbing; thrives in hot, dry weather and migrates from alfalfa when it is cut. Presence on onion in Oman not yet documented in a published source.",
+          "parts_ar": "الأوراق الداخلية وطيات الأوراق قرب البصلة",
+          "parts_en": "inner leaves and leaf folds near the bulb",
+          "pest_id": "thrips",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "ucipm_onion_thrips",
+          "source_page": "Damage; Cultural Control",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -4649,7 +4663,21 @@
           "year": 2025
         }
       ],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": "وجودها في عُمان مسجّل (EPPO: موجودة).",
+          "months_note_en": "Recorded present in Oman (EPPO: present).",
+          "parts_ar": "الدرنات والأوراق والسيقان",
+          "parts_en": "tubers, leaves, stems",
+          "pest_id": "potato_tuber_moth",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "eppo_gd",
+          "source_page": "PHTOOP distribution, Oman",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 2800,
         "alt_min": null,
@@ -5308,7 +5336,21 @@
           "year": 2025
         }
       ],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "المجموع الخضري كله",
+          "parts_en": "whole shoot system",
+          "pest_id": "alfalfa_witches_broom",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "khan2002_alfwb",
+          "source_page": "abstract",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 4000,
         "alt_min": null,
@@ -6083,7 +6125,21 @@
           "year": 2025
         }
       ],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": "وجوده في عُمان مسجّل (EPPO: موجود، دون تفاصيل).",
+          "months_note_en": "Recorded present in Oman (EPPO: present, no details).",
+          "parts_ar": "الجذور والريزوم والساق الكاذبة",
+          "parts_en": "roots, rhizome, pseudostem",
+          "pest_id": "banana_fusarium_tr4",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "eppo_gd",
+          "source_page": "FUSAC4 distribution, Oman",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -6443,7 +6499,34 @@
           "year": 2025
         }
       ],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والقمم النامية",
+          "parts_en": "leaves, growing tips",
+          "pest_id": "okra_leaf_curl",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "akhtar2014_olcomv",
+          "source_page": "abstract",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": "الذبابة البيضاء ناقلة لفيروس تجعد أوراق البامية.",
+          "months_note_en": "Whitefly is the vector of okra leaf curl begomoviruses.",
+          "parts_ar": "السطح السفلي للأوراق",
+          "parts_en": "leaf undersides",
+          "pest_id": "whiteflies",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "akhtar2014_olcomv",
+          "source_page": "abstract",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -8274,7 +8357,34 @@
           "year": 2025
         }
       ],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": "سُجّل في قريات في ديسمبر 2011 و2013.",
+          "months_note_en": "Recorded at Quriyat (2011; and 2013 for a related begomovirus).",
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "papaya_leaf_curl",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "khan2012_papaya",
+          "source_page": "abstract",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": "وُجد الذباب الأبيض في الحقول المصابة بتجعد الأوراق.",
+          "months_note_en": "Whiteflies were present in the leaf-curl fields.",
+          "parts_ar": "السطح السفلي للأوراق",
+          "parts_en": "leaf undersides",
+          "pest_id": "whiteflies",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "khan2012_papaya",
+          "source_page": "abstract",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 2100,
         "alt_min": null,
@@ -8336,7 +8446,21 @@
         "unit": "kg/t"
       },
       "omani_production": [],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": "المصدر من كاليفورنيا؛ وجوده في عُمان لم يُوثَّق بعد في مصدر منشور.",
+          "months_note_en": "Source is Californian; presence in Oman not yet documented in a published source.",
+          "parts_ar": "الأوراق والحبات والعناقيد والقصبات",
+          "parts_en": "leaves, berries, bunch stems, canes",
+          "pest_id": "grape_powdery_mildew",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "ucipm_grape_pm",
+          "source_page": "Symptoms and Signs",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -18094,7 +18218,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-12-13T19:33:25+00:00",
+  "generated_at": "2026-12-13T19:56:00+00:00",
   "governorates": [
     {
       "id": "muscat",
@@ -19127,6 +19251,120 @@
       "status": "draft",
       "symptoms_ar": "بقع صفراء بين العروق على الأوراق المسنة تتسع وتتصل حتى تصفر الورقة كلها مع بقاء العروق خضراء، وقد تلتف الأوراق وتصبح هشة. تنقله الذبابة البيضاء.",
       "symptoms_en": "Yellow spots between veins on mature leaves that grow and merge until the whole leaf yellows with green veins; leaves may roll and turn brittle. Spread by whiteflies."
+    },
+    {
+      "id": "banana_fusarium_tr4",
+      "kind": "fungus",
+      "name_ar": "ذبول الموز الفيوزاريومي (السلالة الاستوائية 4)",
+      "name_en": "Fusarium wilt of banana (Tropical Race 4)",
+      "prevention_ar": "لا تنقل فسائل أو تربة من مزرعة مصابة أو مجهولة؛ استخدم شتلات نسيجية سليمة. نظّف الأدوات والأحذية والمعدات قبل دخول المزرعة وبعده. امنع مرور الحيوانات من المواقع المصابة.",
+      "prevention_en": "Never move suckers or soil from an infected or unknown farm; use clean tissue-culture plants. Clean tools, footwear and machinery entering and leaving the farm. Keep animals from crossing infected sites.",
+      "referral": "ministry",
+      "referral_reason_ar": "مرض حجري خطير مسجَّل في عُمان، يبقى في التربة أكثر من 20 سنة وينتقل بالفسائل والتربة. يجب إبلاغ الوزارة لعزل الموقع.",
+      "referral_reason_en": "Serious quarantine disease recorded in Oman; survives in soil for more than 20 years and spreads with suckers and soil. Report to the Ministry so the site can be contained.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Fusarium oxysporum f. sp. cubense TR4",
+      "source_id": "dita2018_foc",
+      "source_page": "Introduction; Fig. 2; biosecurity section",
+      "status": "draft",
+      "symptoms_ar": "اصفرار يبدأ في الأوراق المسنّة ثم ذبول شديد للنبات كله، مع تلوّن الأوعية داخل الريزوم والساق الكاذبة. تموت الأم وتظهر الأعراض على الخلفة لأنها تصاب منها.",
+      "symptoms_en": "Yellowing starting in the older leaves, then severe wilting of the whole plant, with discoloured vascular tissue in the rhizome and pseudostem. The mother plant dies and the follower (daughter) shows symptoms because it is infected through it."
+    },
+    {
+      "id": "alfalfa_witches_broom",
+      "kind": "phytoplasma",
+      "name_ar": "مكنسة الساحرة في البرسيم",
+      "name_en": "Alfalfa witches' broom",
+      "prevention_ar": "ازرع بذوراً وتقاوي من مصدر سليم، واقلع النباتات المصابة مبكراً وأتلفها، ولا تطِل عمر الحقل القديم المصاب؛ جدّده بعد التأكيد.",
+      "prevention_en": "Sow seed from a clean source, rogue and destroy infected plants early, and do not keep an old infected stand; renew it after confirmation.",
+      "referral": "engineer",
+      "referral_reason_ar": "مرض فيتوبلازما لا علاج له، يحتاج تأكيداً مخبرياً (PCR)، ومنتشر في الباطنة والشرقية والبريمي والداخلية.",
+      "referral_reason_en": "Incurable phytoplasma disease that needs lab (PCR) confirmation; recorded in Al-Batinah, Al-Sharqiyah, Al-Buraimi and the interior.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Phytoplasma 16SrII-D",
+      "source_id": "khan2001_alfwb",
+      "source_page": "abstract",
+      "status": "draft",
+      "symptoms_ar": "تكاثر كثيف لأفرع صغيرة (شكل المكنسة) واصفرار الأوراق في النباتات بعمر سنة إلى سنتين، وتفرّع السيقان في النباتات بعمر 4–5 سنوات. الخسائر السنوية في عُمان قُدّرت بأكثر من 23 مليون دولار.",
+      "symptoms_en": "Proliferation of shoots (broom shape) and yellowing of leaves in 1–2-year-old plants, and tillering of stems in 4–5-year-old plants. Annual losses in Oman were estimated at more than US$23 million."
+    },
+    {
+      "id": "okra_leaf_curl",
+      "kind": "virus",
+      "name_ar": "تجعد أوراق البامية (فيروس تجعد أوراق البامية العُماني)",
+      "name_en": "Okra leaf curl disease (okra leaf curl Oman virus)",
+      "prevention_ar": "اقلع النباتات المصابة مبكراً، وكافح الذباب الأبيض بالوسائل الزراعية (شباك، مصائد صفراء، إزالة الأعشاب)، ولا تزرع البامية بجوار طماطم أو قطن مصاب.",
+      "prevention_en": "Rogue infected plants early, manage whitefly by non-chemical means (nets, yellow traps, weed removal), and do not plant okra next to infected tomato or cotton.",
+      "referral": "engineer",
+      "referral_reason_ar": "مرض فيروسي ينقله الذباب الأبيض، يتشابه مع أضرار أخرى ويحتاج تأكيداً مخبرياً.",
+      "referral_reason_en": "Viral disease spread by whitefly; it resembles other damage and needs lab confirmation.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Okra leaf curl Oman virus (OLCOMV) + satellites",
+      "source_id": "akhtar2014_olcomv",
+      "source_page": "abstract",
+      "status": "draft",
+      "symptoms_ar": "تجعد الأوراق وتشوهها وتقزم النبات. سُجّل في بركاء بالباطنة.",
+      "symptoms_en": "Curling and distortion of leaves with stunting. Recorded at Barka, Al-Batinah."
+    },
+    {
+      "id": "papaya_leaf_curl",
+      "kind": "virus",
+      "name_ar": "تجعد أوراق البابايا",
+      "name_en": "Papaya leaf curl disease",
+      "prevention_ar": "اقلع النباتات المصابة، وراقب الذباب الأبيض وكافحه بالوسائل الزراعية، وابدأ بشتلات سليمة بعيداً عن الحقول المصابة.",
+      "prevention_en": "Remove infected plants, monitor and manage whitefly by non-chemical means, and start with healthy seedlings away from infected fields.",
+      "referral": "engineer",
+      "referral_reason_ar": "مرض فيروسي ينقله الذباب الأبيض، ويحتاج تأكيداً مخبرياً.",
+      "referral_reason_en": "Viral disease spread by whitefly; needs lab confirmation.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Begomovirus (Cotton leaf curl Gezira virus)",
+      "source_id": "khan2012_papaya",
+      "source_page": "abstract",
+      "status": "draft",
+      "symptoms_ar": "تجعد شديد للأوراق مع اسوداد العروق وتغلّظها. في قريات أصاب 30–50% من النباتات خاصة الصغيرة، مع وجود الذباب الأبيض.",
+      "symptoms_en": "Severe leaf curling with vein darkening and vein thickening. In Quriyat 30–50% of plants were affected, especially young ones, with whiteflies present."
+    },
+    {
+      "id": "grape_powdery_mildew",
+      "kind": "fungus",
+      "name_ar": "البياض الدقيقي في العنب",
+      "name_en": "Grape powdery mildew",
+      "prevention_ar": "إزالة الأوراق القاعدية حول العناقيد تحسّن التهوية (وحدها تعطي نحو 50% مكافحة). راقب من تفتح البراعم: افحص أوراقاً قاعدية من عدة كرمات. الجو الجاف جداً يقلل العدوى، والحرارة فوق 35° لفترة طويلة تبطئ الفطر.",
+      "prevention_en": "Removing basal leaves around the bunches improves airflow (on its own about 50% control). Monitor from budbreak by checking basal leaves from several vines. Very dry conditions reduce infection, and long periods above 35°C slow the fungus.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Erysiphe necator",
+      "source_id": "ucipm_grape_pm",
+      "source_page": "Symptoms and Signs; Management",
+      "status": "draft",
+      "symptoms_ar": "بقع صفراء باهتة على سطح الورقة العلوي، ثم نمو أبيض كالغبار على السطح السفلي. على الحبات والعناقيد كتل بيضاء مسحوقية قد تغطي الحبة كلها، وتبقى ندوب بنية شبكية على الثمار. على القصبات الساكنة بقع حمراء.",
+      "symptoms_en": "Pale yellow spots on the upper leaf surface, then white dusty growth on the lower surface. On berries and bunch stems white powdery masses that may cover the whole berry, leaving brown web-like scars on mature fruit. Red blotches on dormant canes."
+    },
+    {
+      "id": "potato_tuber_moth",
+      "kind": "insect",
+      "name_ar": "فراشة درنات البطاطس",
+      "name_en": "Potato tuber moth",
+      "prevention_ar": "غطِّ الدرنات جيداً بالتربة وامنع تشقق المصاطب (الري بالرش أقل تشقيقاً من الري بالخطوط). احصد مبكراً وبسرعة، وأتلف أكوام البطاطس المستبعدة والنباتات النامية تلقائياً. راقب الفراشات بالمصائد الفرمونية.",
+      "prevention_en": "Keep tubers well covered and prevent bed cracking (sprinkler irrigation cracks soil less than furrows). Harvest promptly and thoroughly, destroy cull piles and volunteer potatoes. Monitor moths with pheromone traps.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Phthorimaea operculella",
+      "source_id": "ucipm_potato_ptm",
+      "source_page": "Damage; Cultural Control",
+      "status": "draft",
+      "symptoms_ar": "يرقات تحفر أنفاقاً في الأوراق والسيقان، وأخطر ضررها أنفاق داكنة مليئة بالبراز تحت قشرة الدرنة، تبدأ غالباً من العيون مع نسيج وبراز حولها. الدرنات المكشوفة بشقوق التربة أكثر إصابة، ويزداد الضرر كلما تأخر الحصاد.",
+      "symptoms_en": "Larvae mine leaves and stems; the main damage is dark, frass-filled tunnels just under the tuber skin, usually starting at the eyes with webbing and frass around them. Tubers exposed through soil cracks are most infested, and damage grows the longer tubers stay in the ground."
     }
   ],
   "schema_version": 1,
@@ -19481,6 +19719,87 @@
       "type": "peer_reviewed",
       "url": "https://doi.org/10.1017/S0007485317000487",
       "year": 2018
+    },
+    {
+      "id": "dita2018_foc",
+      "publisher": "Front. Plant Sci.",
+      "reliability": 2,
+      "title": "Dita M., Barquero M., Heck D., Mizubuti E.S.G., Staver C.P. (2018) Fusarium wilt of banana: current knowledge on epidemiology and research needs toward sustainable disease management. Frontiers in Plant Science 9: 1468. doi:10.3389/fpls.2018.01468",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.3389/fpls.2018.01468",
+      "year": 2018
+    },
+    {
+      "id": "eppo_gd",
+      "publisher": "EPPO",
+      "reliability": 2,
+      "title": "EPPO Global Database — world distribution records (Oman entries for Fusarium oxysporum f. sp. cubense TR4 [FUSAC4] and Phthorimaea operculella [PHTOOP])",
+      "type": "other",
+      "url": "https://gd.eppo.int/taxon/FUSAC4/distribution",
+      "year": 2026
+    },
+    {
+      "id": "khan2002_alfwb",
+      "publisher": "Phytopathology",
+      "reliability": 2,
+      "title": "Khan A.J., Botti S., Al-Subhi A.M., Gundersen-Rindal D.E., Bertaccini A.F. (2002) Molecular identification of a new phytoplasma associated with alfalfa witches'-broom in Oman. Phytopathology 92(10): 1038-1047. doi:10.1094/PHYTO.2002.92.10.1038",
+      "type": "university",
+      "url": "https://doi.org/10.1094/PHYTO.2002.92.10.1038",
+      "year": 2002
+    },
+    {
+      "id": "khan2001_alfwb",
+      "publisher": "Plant Disease",
+      "reliability": 2,
+      "title": "Khan A.J., Azam K.M., Deadman M.L., Al-Subhi A.M., Jones P. (2001) First report of alfalfa witches broom disease in Oman caused by a phytoplasma of the 16Sr II group. Plant Disease 85(12): 1287. doi:10.1094/PDIS.2001.85.12.1287A",
+      "type": "university",
+      "url": "https://doi.org/10.1094/PDIS.2001.85.12.1287A",
+      "year": 2001
+    },
+    {
+      "id": "akhtar2014_olcomv",
+      "publisher": "Arch. Virol.",
+      "reliability": 2,
+      "title": "Akhtar S., Khan A.J., Singh A.S., Briddon R.W. (2014) Identification of a disease complex involving a novel monopartite begomovirus with beta- and alphasatellites associated with okra leaf curl disease in Oman. Archives of Virology 159(5): 1199-1205. doi:10.1007/s00705-013-1926-x",
+      "type": "university",
+      "url": "https://doi.org/10.1007/s00705-013-1926-x",
+      "year": 2014
+    },
+    {
+      "id": "khan2012_papaya",
+      "publisher": "Plant Disease",
+      "reliability": 2,
+      "title": "Khan A.J., Akhtar S., Al-Shihi A.A., Al-Hinai F.M., Briddon R.W. (2012) Identification of Cotton leaf curl Gezira virus in papaya in Oman. Plant Disease 96(11): 1704. doi:10.1094/PDIS-05-12-0438-PDN",
+      "type": "university",
+      "url": "https://doi.org/10.1094/PDIS-05-12-0438-PDN",
+      "year": 2012
+    },
+    {
+      "id": "ucipm_grape_pm",
+      "publisher": "University of California",
+      "reliability": 2,
+      "title": "UC IPM Pest Management Guidelines: Grape — Powdery Mildew (Erysiphe necator). University of California Statewide IPM Program (text updated 12/14)",
+      "type": "university",
+      "url": "https://ipm.ucanr.edu/agriculture/grape/powdery-mildew/",
+      "year": 2014
+    },
+    {
+      "id": "ucipm_onion_thrips",
+      "publisher": "University of California",
+      "reliability": 2,
+      "title": "UC IPM Pest Management Guidelines: Onion and Garlic — Thrips. University of California Statewide IPM Program (text updated 10/18)",
+      "type": "university",
+      "url": "https://ipm.ucanr.edu/agriculture/onion-and-garlic/thrips",
+      "year": 2018
+    },
+    {
+      "id": "ucipm_potato_ptm",
+      "publisher": "University of California",
+      "reliability": 2,
+      "title": "UC IPM Pest Management Guidelines: Potato — Potato Tuberworm (Phthorimaea operculella). University of California Statewide IPM Program (text updated 04/19)",
+      "type": "university",
+      "url": "https://ipm.ucanr.edu/agriculture/potato/potato-tuberworm/",
+      "year": 2019
     }
   ],
   "wilayats": [
