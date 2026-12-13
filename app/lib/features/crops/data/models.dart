@@ -321,6 +321,7 @@ class Crop {
     this.nutrientUptake,
     this.treeRates = const [],
     this.omaniProduction = const [],
+    this.pests = const [],
     this.fieldTrialNoteAr,
     this.fieldTrialNoteEn,
     this.needsFieldTrial = false,
@@ -348,6 +349,9 @@ class Crop {
   final CropNutrientUptake? nutrientUptake;
   final List<TreeNutrientRate> treeRates;
   final List<OmaniProduction> omaniProduction;
+
+  /// Pests and diseases of this crop from the closed library (PLAN 3.1).
+  final List<CropPestLink> pests;
 
   /// Unfamiliar in Oman: shown with «يحتاج تجربة ميدانية» until Omani field
   /// trials are published (SPEC §4; data/crop_field_trials.csv).
@@ -389,6 +393,7 @@ class Crop {
       omaniProduction: [
         for (final r in (j['omani_production'] as List? ?? const [])) OmaniProduction.fromJson(r as Map<String, dynamic>)
       ],
+      pests: [for (final r in (j['pests'] as List? ?? const [])) CropPestLink.fromJson(r as Map<String, dynamic>)],
       needsFieldTrial: trial is Map,
       fieldTrialNoteAr: trial is Map ? trial['note_ar'] as String? : null,
       fieldTrialNoteEn: trial is Map ? trial['note_en'] as String? : null,
@@ -399,7 +404,8 @@ class Crop {
   Crop copyWith(
           {CropRequirements? Function()? requirements,
           List<CropStage>? stages,
-          List<CropKcMonth>? kcMonthly}) =>
+          List<CropKcMonth>? kcMonthly,
+          List<CropPestLink>? pests}) =>
       Crop(
         id: id,
         nameAr: nameAr,
@@ -416,6 +422,7 @@ class Crop {
         nutrientUptake: nutrientUptake,
         treeRates: treeRates,
         omaniProduction: omaniProduction,
+        pests: pests ?? this.pests,
         needsFieldTrial: needsFieldTrial,
         fieldTrialNoteAr: fieldTrialNoteAr,
         fieldTrialNoteEn: fieldTrialNoteEn,
@@ -433,6 +440,7 @@ class KnowledgeSnapshot {
     this.wilayats = const [],
     this.bannedPesticides = const [],
     this.fertilizerProducts = const [],
+    this.pests = const {},
     this.raw,
   });
 
@@ -448,6 +456,10 @@ class KnowledgeSnapshot {
 
   /// Fertilizer grades (FAO B16 Tables 16-18).
   final List<FertilizerProductInfo> fertilizerProducts;
+
+  /// The closed pest and disease library, by id (PLAN 3.1). Diagnosis may only
+  /// name a pest from here.
+  final Map<String, Pest> pests;
 
   /// The banned entry matching an active ingredient's name or CAS number.
   BannedPesticide? bannedMatch(String activeIngredient) {
@@ -472,6 +484,7 @@ class KnowledgeSnapshot {
       wilayats: list('wilayats', Region.fromJson),
       bannedPesticides: list('banned_pesticides', BannedPesticide.fromJson),
       fertilizerProducts: list('fertilizer_products', FertilizerProductInfo.fromJson),
+      pests: {for (final p in list('pests', Pest.fromJson)) p.id: p},
       raw: j,
     );
   }
@@ -480,6 +493,7 @@ class KnowledgeSnapshot {
     required List<Crop> crops,
     required List<Region> governorates,
     required List<Region> wilayats,
+    Map<String, Pest>? pests,
   }) =>
       KnowledgeSnapshot(
         generatedAt: generatedAt,
@@ -489,6 +503,7 @@ class KnowledgeSnapshot {
         wilayats: wilayats,
         bannedPesticides: bannedPesticides,
         fertilizerProducts: fertilizerProducts,
+        pests: pests ?? this.pests,
       );
 }
 
@@ -515,5 +530,100 @@ class BannedPesticide {
         useCodes: j['use_codes'] as String?,
         tradeExamples: j['trade_examples'] as String?,
         casRn: j['cas_rn'] as String?,
+      );
+}
+
+enum PestKind { insect, mite, fungus, oomycete, bacterium, phytoplasma, virus, nematode }
+
+/// Who must see the case before any pesticide is suggested (CLAUDE.md rule 6).
+enum PestReferral {
+  /// An engineer or a lab must confirm.
+  engineer,
+
+  /// Report to the Ministry (quarantine pest or national programme).
+  ministry,
+}
+
+@immutable
+class Pest {
+  const Pest({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    this.scientificName,
+    required this.kind,
+    this.referral,
+    this.referralReasonAr,
+    this.referralReasonEn,
+    this.symptomsAr,
+    this.symptomsEn,
+    this.preventionAr,
+    this.preventionEn,
+    required this.meta,
+  });
+
+  final String id, nameAr, nameEn;
+  final String? scientificName;
+  final PestKind kind;
+  final PestReferral? referral;
+  final String? referralReasonAr, referralReasonEn, symptomsAr, symptomsEn, preventionAr, preventionEn;
+  final KnowledgeMeta meta;
+
+  bool _ar(Locale l) => l.languageCode == 'ar';
+  String name(Locale l) => _ar(l) ? nameAr : nameEn;
+  String? symptoms(Locale l) => _ar(l) ? symptomsAr : symptomsEn;
+  String? prevention(Locale l) => _ar(l) ? preventionAr : preventionEn;
+  String? referralReason(Locale l) => _ar(l) ? referralReasonAr : referralReasonEn;
+
+  factory Pest.fromJson(Map<String, dynamic> j) => Pest(
+        id: j['id'] as String,
+        nameAr: j['name_ar'] as String? ?? '',
+        nameEn: j['name_en'] as String? ?? '',
+        scientificName: j['scientific_name'] as String?,
+        kind: PestKind.values.firstWhere((k) => k.name == j['kind'], orElse: () => PestKind.insect),
+        referral: PestReferral.values.where((r) => r.name == j['referral']).firstOrNull,
+        referralReasonAr: j['referral_reason_ar'] as String?,
+        referralReasonEn: j['referral_reason_en'] as String?,
+        symptomsAr: j['symptoms_ar'] as String?,
+        symptomsEn: j['symptoms_en'] as String?,
+        preventionAr: j['prevention_ar'] as String?,
+        preventionEn: j['prevention_en'] as String?,
+        meta: KnowledgeMeta.fromJson(j),
+      );
+}
+
+/// A pest of one crop: the part it attacks and, when a source gives it for
+/// Oman, the months it is active (the seasonal calendar).
+@immutable
+class CropPestLink {
+  const CropPestLink({
+    required this.pestId,
+    this.partsAr,
+    this.partsEn,
+    this.activeMonths = const [],
+    this.monthsNoteAr,
+    this.monthsNoteEn,
+    required this.meta,
+  });
+
+  final String pestId;
+  final String? partsAr, partsEn, monthsNoteAr, monthsNoteEn;
+
+  /// 1..12; empty when no Omani source gives the season.
+  final List<int> activeMonths;
+  final KnowledgeMeta meta;
+
+  bool activeIn(int month) => activeMonths.contains(month);
+  String? parts(Locale l) => l.languageCode == 'ar' ? partsAr : partsEn;
+  String? monthsNote(Locale l) => l.languageCode == 'ar' ? monthsNoteAr : monthsNoteEn;
+
+  factory CropPestLink.fromJson(Map<String, dynamic> j) => CropPestLink(
+        pestId: j['pest_id'] as String,
+        partsAr: j['parts_ar'] as String?,
+        partsEn: j['parts_en'] as String?,
+        activeMonths: [for (final m in (j['active_months'] as List? ?? const [])) (m as num).toInt()],
+        monthsNoteAr: j['months_note_ar'] as String?,
+        monthsNoteEn: j['months_note_en'] as String?,
+        meta: KnowledgeMeta.fromJson(j),
       );
 }

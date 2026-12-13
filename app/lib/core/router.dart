@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oman_agri/features/diagnose/pest_library.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/features/farm/journey/add_farm_screen.dart';
 import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
@@ -72,6 +73,16 @@ GoRouter buildRouter() => GoRouter(
           path: '/farm/spray/:id',
           parentNavigatorKey: _rootKey,
           builder: (c, s) => SprayScreen(farmId: s.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/pests',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => PestLibraryScreen(cropId: s.uri.queryParameters['crop']),
+        ),
+        GoRoute(
+          path: '/pest/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => PestDetailScreen(pestId: s.pathParameters['id']!, cropId: s.uri.queryParameters['crop']),
         ),
         GoRoute(
           path: '/calendar',

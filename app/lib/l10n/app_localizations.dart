@@ -4801,6 +4801,162 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قارن الأسعار'**
   String get needsCompare;
+
+  /// No description provided for @plTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة الآفات والأمراض'**
+  String get plTitle;
+
+  /// No description provided for @plOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآفات'**
+  String get plOpen;
+
+  /// No description provided for @plIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'آفات وأمراض كل محصول من مصادر علمية مراجَعة، مع علاماتها وطرق الوقاية منها. الآفات النشطة هذا الشهر تظهر أولاً.'**
+  String get plIntro;
+
+  /// No description provided for @plEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد آفات منشورة بعد. المكتبة قيد المراجعة.'**
+  String get plEmpty;
+
+  /// No description provided for @plActiveOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'النشطة هذا الشهر فقط'**
+  String get plActiveOnly;
+
+  /// No description provided for @plNoneActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد آفات مسجلة بأنها نشطة هذا الشهر لهذا المحصول.'**
+  String get plNoneActive;
+
+  /// No description provided for @plActiveNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشطة هذا الشهر'**
+  String get plActiveNow;
+
+  /// No description provided for @plReferMinistryShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلّغ الوزارة'**
+  String get plReferMinistryShort;
+
+  /// No description provided for @plReferEngineerShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج مهندساً'**
+  String get plReferEngineerShort;
+
+  /// No description provided for @plReferMinistry.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلّغ وزارة الثروة الزراعية فوراً، ولا تعالج بمبيد قبل التأكيد'**
+  String get plReferMinistry;
+
+  /// No description provided for @plReferEngineer.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرضها على مهندس زراعي أو مختبر للتأكيد قبل أي مبيد'**
+  String get plReferEngineer;
+
+  /// No description provided for @plSymptoms.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلامات'**
+  String get plSymptoms;
+
+  /// No description provided for @plPrevention.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقاية (بدون مبيدات)'**
+  String get plPrevention;
+
+  /// No description provided for @plOnCrop.
+  ///
+  /// In ar, this message translates to:
+  /// **'على {crop}'**
+  String plOnCrop(String crop);
+
+  /// No description provided for @plParts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء المصاب: {parts}'**
+  String plParts(String parts);
+
+  /// No description provided for @plMonthsUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'أشهر النشاط في عُمان غير موثقة في المصدر بعد.'**
+  String get plMonthsUnknown;
+
+  /// No description provided for @plNoPesticideNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يذكر التطبيق مبيداً قبل تأكيد التشخيص. بعد التأكيد: استخدم مبيداً غير محظور في عُمان، والجرعة وفترة الأمان قبل الحصاد من الملصق فقط.'**
+  String get plNoPesticideNote;
+
+  /// No description provided for @plLibraryCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفّح آفات وأمراض محاصيلك وعلاماتها'**
+  String get plLibraryCard;
+
+  /// No description provided for @pkInsect.
+  ///
+  /// In ar, this message translates to:
+  /// **'حشرة'**
+  String get pkInsect;
+
+  /// No description provided for @pkMite.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلم (أكاروس)'**
+  String get pkMite;
+
+  /// No description provided for @pkFungus.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرض فطري'**
+  String get pkFungus;
+
+  /// No description provided for @pkOomycete.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرض فطري (أوميسيت)'**
+  String get pkOomycete;
+
+  /// No description provided for @pkBacterium.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرض بكتيري'**
+  String get pkBacterium;
+
+  /// No description provided for @pkPhytoplasma.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيتوبلازما'**
+  String get pkPhytoplasma;
+
+  /// No description provided for @pkVirus.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرض فيروسي'**
+  String get pkVirus;
+
+  /// No description provided for @pkNematode.
+  ///
+  /// In ar, this message translates to:
+  /// **'نيماتودا'**
+  String get pkNematode;
 }
 
 class _AppLocalizationsDelegate

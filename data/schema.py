@@ -8,10 +8,13 @@ LIFECYCLES = ("annual", "perennial", "tree")
 SOURCE_TYPES = ("ministry", "university", "fao", "peer_reviewed", "dataset", "other")
 STAGES = ("initial", "development", "mid", "late")
 TEXTURES = ("sand", "loam", "clay")
+PEST_KINDS = ("insect", "mite", "fungus", "oomycete", "bacterium", "phytoplasma", "virus", "nematode")
+REFERRALS = ("engineer", "ministry")
 
 META = ["status", "source_id", "source_page", "reviewed_by", "reviewed_at"]
 
 # kind: text | int (int4) | smallint (int2) | num | enum:<NAME> | enums:<NAME> (pipe-separated array)
+#       | months (pipe-separated month numbers 1..12 -> smallint[])
 # A column is required when its DB column is NOT NULL.
 # (column, kind, required)
 COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
@@ -85,12 +88,25 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
         ("nutrient", "text", True), ("source_kind", "text", True), ("recovery_min_pct", "num", True),
         ("recovery_max_pct", "num", True),
     ],
+    # Closed pest and disease library (PLAN 3.1; migration 20261213000015_pest_library.sql).
+    "pests.csv": [
+        ("id", "text", True), ("name_ar", "text", True), ("name_en", "text", True),
+        ("scientific_name", "text", False), ("kind", "enum:PEST_KINDS", True),
+        ("referral", "enum:REFERRALS", False), ("referral_reason_ar", "text", False), ("referral_reason_en", "text", False),
+        ("symptoms_ar", "text", False), ("symptoms_en", "text", False),
+        ("prevention_ar", "text", False), ("prevention_en", "text", False),
+    ],
+    "crop_pests.csv": [
+        ("crop_id", "text", True), ("pest_id", "text", True), ("parts_ar", "text", False), ("parts_en", "text", False),
+        ("active_months", "months", False), ("months_note_ar", "text", False), ("months_note_en", "text", False),
+    ],
 }
 
 FILES = ["sources.csv", "governorates.csv", "wilayats.csv", "crops.csv", "crop_requirements.csv", "crop_stages.csv",
          "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv",
          "banned_pesticides.csv", "crop_nutrient_uptake.csv", "tree_nutrient_rates.csv", "fertilizer_products.csv",
-         "soil_test_classes.csv", "nutrient_recovery.csv", "omani_crop_production.csv"]
+         "soil_test_classes.csv", "nutrient_recovery.csv", "omani_crop_production.csv",
+         "pests.csv", "crop_pests.csv"]
 
 META_SPEC = [
     ("status", "enum:STATUSES", True), ("source_id", "text", True), ("source_page", "text", False),
@@ -102,4 +118,5 @@ for _f in FILES[1:]:
 ENUMS = {
     "STATUSES": STATUSES, "CATEGORIES": CATEGORIES, "LIFECYCLES": LIFECYCLES,
     "SOURCE_TYPES": SOURCE_TYPES, "STAGES": STAGES, "TEXTURES": TEXTURES,
+    "PEST_KINDS": PEST_KINDS, "REFERRALS": REFERRALS,
 }

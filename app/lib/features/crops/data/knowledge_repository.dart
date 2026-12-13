@@ -190,8 +190,13 @@ class KnowledgeRepository {
               stages: c.stages.every((x) => ok(x.meta)) ? c.stages : const [],
               // Each month stands alone (a source may cover only some months).
               kcMonthly: [for (final m in c.kcMonthly) if (ok(m.meta)) m],
+              pests: [
+                for (final l in c.pests)
+                  if (ok(l.meta) && (s.pests[l.pestId]?.meta.isPublished ?? false)) l
+              ],
             )
       ],
+      pests: {for (final p in s.pests.values) if (ok(p.meta)) p.id: p},
       governorates: s.governorates.where((r) => ok(r.meta)).toList(),
       wilayats: s.wilayats.where((r) => ok(r.meta)).toList(),
     );

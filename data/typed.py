@@ -18,6 +18,8 @@ def _convert(kind: str, raw: str):
         return parse_int(raw)
     if kind == "num":
         return parse_num(raw)
+    if kind == "months":
+        return [parse_int(p) for p in raw.split("|") if p.strip()]
     if kind.startswith("enums:"):
         return [p.strip() for p in raw.split("|") if p.strip()]
     return raw

@@ -313,3 +313,47 @@ def test_source_url_must_be_http(tmp_path, url):
 @pytest.mark.parametrize("url", ["", "http://example.invalid", "HTTPS://example.invalid/a"])
 def test_source_url_http_ok(tmp_path, url):
     assert validate_dir(broken(tmp_path, "sources.csv", 2, "url", url)) == []
+
+
+def _with_pests(tmp_path, pest_row, link_row):
+    d = tmp_path / "set"
+    shutil.copytree(FIX / "valid", d)
+    for name, row in (("pests.csv", pest_row), ("crop_pests.csv", link_row)):
+        with (d / name).open("a", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(row)
+    return d
+
+
+CROP = read_rows(FIX / "valid" / "crops.csv")[0]["id"]
+SRC = read_rows(FIX / "valid" / "sources.csv")[0]["id"]
+
+
+def _pest(**kw):
+    p = dict(id="aphids", name_ar="المن", name_en="Aphids", scientific_name="", kind="insect", referral="",
+             referral_reason_ar="", referral_reason_en="", symptoms_ar="", symptoms_en="", prevention_ar="",
+             prevention_en="", status="draft", source_id=SRC, source_page="", reviewed_by="", reviewed_at="")
+    p.update(kw)
+    return list(p.values())
+
+
+def _link(**kw):
+    c = dict(crop_id=CROP, pest_id="aphids", parts_ar="", parts_en="", active_months="2|3", months_note_ar="",
+             months_note_en="", status="draft", source_id=SRC, source_page="", reviewed_by="", reviewed_at="")
+    c.update(kw)
+    return list(c.values())
+
+
+def test_pest_library_valid(tmp_path):
+    assert validate_dir(_with_pests(tmp_path, _pest(), _link())) == []
+
+
+@pytest.mark.parametrize("pest,link,file,column", [
+    (dict(kind="weed"), {}, "pests.csv", "kind"),
+    (dict(referral="ministry"), {}, "pests.csv", "referral_reason_ar"),
+    (dict(name_ar="Aphids"), {}, "pests.csv", "name_ar"),
+    ({}, dict(active_months="2|13"), "crop_pests.csv", "active_months"),
+    ({}, dict(pest_id="ghost"), "crop_pests.csv", "pest_id"),
+    ({}, dict(crop_id="ghost"), "crop_pests.csv", "crop_id"),
+])
+def test_pest_library_errors(tmp_path, pest, link, file, column):
+    one_issue(_with_pests(tmp_path, _pest(**pest), _link(**link)), file, 2, column)

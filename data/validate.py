@@ -118,6 +118,15 @@ def validate_dir(path: Path) -> list[Issue]:
                     if v not in allowed:
                         add(fname, n, col, f"قيمة غير مسموحة «{v}»، المسموح: {', '.join(allowed)}",
                             f"Invalid value '{v}'; allowed: {', '.join(allowed)}")
+                elif kind == "months":
+                    for part in (s_.strip() for s_ in v.split("|")):
+                        try:
+                            m_ = parse_int(part)
+                        except ValueError:
+                            m_ = None
+                        if m_ is None or not 1 <= m_ <= 12:
+                            add(fname, n, col, f"الشهر يجب أن يكون بين 1 و12: {part}", f"month must be within 1..12: {part}")
+                            break
                 elif kind.startswith("enums:"):
                     allowed = ENUMS[kind[6:]]
                     for part in (s.strip() for s in v.split("|")):
@@ -173,8 +182,28 @@ def validate_dir(path: Path) -> list[Issue]:
             if r["crop_id"] and r["crop_id"] not in crops and "crops.csv" not in unusable:
                 add(f, n, "crop_id", f"المحصول غير موجود: {r['crop_id']}", f"Unknown crop: {r['crop_id']}")
 
+    # pest library
+    seen = set()
+    for n, r in tables["pests.csv"]:
+        if r["id"] and r["id"] in seen:
+            add("pests.csv", n, "id", f"المعرّف مكرر: {r['id']}", f"Duplicate id: {r['id']}")
+        seen.add(r["id"])
+        if r["referral"] and not r["referral_reason_ar"]:
+            add("pests.csv", n, "referral_reason_ar", "التحويل يحتاج سبباً بالعربية", "A referral needs referral_reason_ar")
+    pests = ids("pests.csv")
+    seen = set()
+    for n, r in tables["crop_pests.csv"]:
+        if r["crop_id"] and r["crop_id"] not in crops and "crops.csv" not in unusable:
+            add("crop_pests.csv", n, "crop_id", f"المحصول غير موجود: {r['crop_id']}", f"Unknown crop: {r['crop_id']}")
+        if r["pest_id"] and r["pest_id"] not in pests and "pests.csv" not in unusable:
+            add("crop_pests.csv", n, "pest_id", f"الآفة غير موجودة: {r['pest_id']}", f"Unknown pest: {r['pest_id']}")
+        k = (r["crop_id"], r["pest_id"])
+        if k in seen:
+            add("crop_pests.csv", n, "pest_id", f"الربط مكرر: {k[0]} / {k[1]}", f"Duplicate link: {k[0]} / {k[1]}")
+        seen.add(k)
+
     # names
-    for f in ("governorates.csv", "wilayats.csv", "crops.csv"):
+    for f in ("governorates.csv", "wilayats.csv", "crops.csv", "pests.csv"):
         for n, r in tables[f]:
             if r["name_ar"] and not ARABIC_LETTER.search(r["name_ar"]):
                 add(f, n, "name_ar", f"الاسم العربي يجب أن يحتوي حروفًا عربية: {r['name_ar']}", f"name_ar must contain Arabic letters: {r['name_ar']}")

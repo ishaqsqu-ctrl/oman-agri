@@ -2754,4 +2754,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get needsCompare => 'Compare prices';
+
+  @override
+  String get plTitle => 'Pest and disease library';
+
+  @override
+  String get plOpen => 'Pests';
+
+  @override
+  String get plIntro =>
+      'Pests and diseases of each crop from reviewed scientific sources, with their signs and how to prevent them. Pests active this month come first.';
+
+  @override
+  String get plEmpty =>
+      'No pests are published yet. The library is under review.';
+
+  @override
+  String get plActiveOnly => 'Active this month only';
+
+  @override
+  String get plNoneActive =>
+      'No pest of this crop is recorded as active this month.';
+
+  @override
+  String get plActiveNow => 'Active this month';
+
+  @override
+  String get plReferMinistryShort => 'Report to Ministry';
+
+  @override
+  String get plReferEngineerShort => 'Needs an engineer';
+
+  @override
+  String get plReferMinistry =>
+      'Report to the Ministry of Agriculture at once; do not spray before it is confirmed';
+
+  @override
+  String get plReferEngineer =>
+      'Show it to an agricultural engineer or a lab to confirm before any pesticide';
+
+  @override
+  String get plSymptoms => 'Signs';
+
+  @override
+  String get plPrevention => 'Prevention (no pesticides)';
+
+  @override
+  String plOnCrop(String crop) {
+    return 'On $crop';
+  }
+
+  @override
+  String plParts(String parts) {
+    return 'Part attacked: $parts';
+  }
+
+  @override
+  String get plMonthsUnknown =>
+      'Months of activity in Oman are not yet documented in the source.';
+
+  @override
+  String get plNoPesticideNote =>
+      'The app names no pesticide before the diagnosis is confirmed. After that: use a pesticide not banned in Oman, with the dose and pre-harvest interval from the label only.';
+
+  @override
+  String get plLibraryCard =>
+      'Browse the pests and diseases of your crops and their signs';
+
+  @override
+  String get pkInsect => 'Insect';
+
+  @override
+  String get pkMite => 'Mite';
+
+  @override
+  String get pkFungus => 'Fungal disease';
+
+  @override
+  String get pkOomycete => 'Fungal-like disease (oomycete)';
+
+  @override
+  String get pkBacterium => 'Bacterial disease';
+
+  @override
+  String get pkPhytoplasma => 'Phytoplasma';
+
+  @override
+  String get pkVirus => 'Viral disease';
+
+  @override
+  String get pkNematode => 'Nematode';
 }

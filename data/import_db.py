@@ -20,11 +20,13 @@ PKS = {
     "tree_nutrient_rates": ["crop_id", "age_from_years"], "fertilizer_products": ["id"],
     "soil_test_classes": ["nutrient"], "nutrient_recovery": ["nutrient", "source_kind"],
     "omani_crop_production": ["crop_id", "year"],
+    "pests": ["id"], "crop_pests": ["crop_id", "pest_id"],
 }
 ENUM_TYPES = {
     "enum:STATUSES": "knowledge_status", "enum:SOURCE_TYPES": "source_type",
     "enum:LIFECYCLES": "lifecycle", "enum:STAGES": "growth_stage",
     "enums:CATEGORIES": "crop_category[]", "enums:TEXTURES": "soil_texture[]",
+    "months": "smallint[]",
 }
 
 

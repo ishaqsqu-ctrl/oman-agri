@@ -305,3 +305,41 @@ def test_store_refuses_a_prohibited_pesticide(db):
         "values (%s, 'Abamectin 1.8', 'pesticide', 'Abamectin', 0.5, 'per_litre', 7)",
         (shop,),
     )
+
+
+def test_pest_library_follows_the_review_rule(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('fao_ppp217', 'GAP', 'FAO', 'fao')")
+    db.execute(
+        "insert into crops(id, name_ar, name_en, categories, source_id) values "
+        "('tomato', 'طماطم', 'Tomato', '{vegetable}', 'fao_ppp217')"
+    )
+    db.execute(
+        "insert into pests(id, name_ar, name_en, kind, source_id) values "
+        "('tuta_absoluta', 'توتا', 'Tuta', 'insect', 'fao_ppp217')"
+    )
+    db.execute(
+        "insert into crop_pests(crop_id, pest_id, active_months, source_id) values "
+        "('tomato', 'tuta_absoluta', '{1,2,12}', 'fao_ppp217')"
+    )
+    with as_role(db, "anon"):
+        assert db.execute("select count(*) from pests").fetchone()[0] == 0  # draft
+        assert db.execute("select count(*) from crop_pests").fetchone()[0] == 0
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into pests(id, name_ar, name_en, kind, source_id) "
+                       "values ('x', 'س', 'x', 'insect', 'fao_ppp217')")
+    for bad in (
+        "update crop_pests set active_months = '{13}'",
+        "update pests set kind = 'weed'",
+        "update pests set referral = 'ministry'",  # a referral needs its reason
+        "update pests set status = 'published'",  # publishing needs a reviewer and date
+    ):
+        db.execute("savepoint s")
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(bad)
+        db.execute("rollback to savepoint s")
+    db.execute("update pests set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
+    db.execute("update crop_pests set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
+    with as_role(db, "anon"):
+        assert db.execute("select active_months from crop_pests").fetchone()[0] == [1, 2, 12]

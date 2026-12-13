@@ -3806,6 +3806,268 @@
           "year": 2025
         }
       ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "القمم الحديثة وتحت الأوراق",
+          "parts_en": "new tips, leaf undersides",
+          "pest_id": "aphids",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 415",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الساق والأوراق والثمار",
+          "parts_en": "stems, leaves, fruit",
+          "pest_id": "bacterial_canker",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 410–411",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "bacterial_speck",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 410",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "bacterial_spot",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 410",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "القمم والأوراق الحديثة",
+          "parts_en": "tips, young leaves",
+          "pest_id": "broad_mite",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 423",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والنبات",
+          "parts_en": "leaves, whole plant",
+          "pest_id": "cmv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 412",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "البادرات والجذور",
+          "parts_en": "seedlings, roots",
+          "pest_id": "damping_off",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 409",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والساق",
+          "parts_en": "leaves, stems",
+          "pest_id": "early_blight",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 406",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والساق والثمار",
+          "parts_en": "leaves, stems, fruit",
+          "pest_id": "grey_mould",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 405 (Table 1)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والساق والثمار",
+          "parts_en": "leaves, stems, fruit",
+          "pest_id": "late_blight",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 403, 406",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والسيقان",
+          "parts_en": "leaves, stems",
+          "pest_id": "powdery_mildew",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 408",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "pvy",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 414 (Table 2)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "تحت الأوراق",
+          "parts_en": "leaf undersides",
+          "pest_id": "spider_mite",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 422",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "البراعم والأوراق الحديثة",
+          "parts_en": "buds, new leaves",
+          "pest_id": "thrips",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 421",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "tmv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 412, 414",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والساق والثمار",
+          "parts_en": "leaves, stems, fruit",
+          "pest_id": "tswv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 413",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والساق والثمار",
+          "parts_en": "leaves, stems, fruit",
+          "pest_id": "tuta_absoluta",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 422",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": "زراعة الطماطم الشتوية في الباطنة؛ ينقله الذبابة البيضاء.",
+          "months_note_en": "Winter tomato crop on Al Batinah; whitefly-borne.",
+          "parts_ar": "النبات كاملاً",
+          "parts_en": "whole plant",
+          "pest_id": "tylcv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "khan2008_tylcv",
+          "source_page": "Abstract (Oman isolate TYLCV-OM); symptoms: FAO PPP 217 p. 413",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الساق والأوراق والثمار",
+          "parts_en": "stems, leaves, fruit",
+          "pest_id": "white_mould",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 404 (Table 1)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "تحت الأوراق الحديثة",
+          "parts_en": "undersides of young leaves",
+          "pest_id": "whiteflies",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 419, 421",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -3941,6 +4203,151 @@
           "source_row": "Cucumbers",
           "status": "draft",
           "year": 2025
+        }
+      ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "angular_leaf_spot",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 411",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "cgmmv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 413–414",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "cmv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 413",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "cvyv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 414 (Table 2)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "cysdv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 414 (Table 2 lists 'CYCDV', read as CYSDV — check)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "downy_mildew_cucurbits",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 408",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والساق والثمار",
+          "parts_en": "leaves, stems, fruit",
+          "pest_id": "grey_mould",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 404–405 (Table 1)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والسيقان",
+          "parts_en": "leaves, stems",
+          "pest_id": "powdery_mildew",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 408 (cucurbit crops)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "thrips",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 419 (Table 4)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الساق والأوراق والثمار",
+          "parts_en": "stems, leaves, fruit",
+          "pest_id": "white_mould",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 404 (Table 1)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "zymv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 414 (Table 2)",
+          "status": "draft"
         }
       ],
       "requirements": {
@@ -4092,6 +4499,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -4241,6 +4649,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2800,
         "alt_min": null,
@@ -4378,6 +4787,34 @@
           "year": 2025
         }
       ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "downy_mildew_cucurbits",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 408 (cucurbits)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والسيقان",
+          "parts_en": "leaves, stems",
+          "pest_id": "powdery_mildew",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 408 (cucurbit crops)",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -4513,6 +4950,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -4571,6 +5009,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -4720,6 +5159,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 4500,
         "alt_min": null,
@@ -4868,6 +5308,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 4000,
         "alt_min": null,
@@ -5113,6 +5554,238 @@
           "year": 2025
         }
       ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الجذور والسعف والنخلة كاملة",
+          "parts_en": "roots, fronds, whole palm",
+          "pest_id": "bayoud",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §2.1",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "السعف والطلع والقلب",
+          "parts_en": "fronds, inflorescences, heart",
+          "pest_id": "black_scorch",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §2.2",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الثمار في البستان والمخزن",
+          "parts_en": "fruit in grove and store",
+          "pest_id": "carob_moth",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.4",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الثمار",
+          "parts_en": "fruit",
+          "pest_id": "date_fruit_rot",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §2.9",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الثمار والشماريخ",
+          "parts_en": "fruit, fruit strands",
+          "pest_id": "date_mite",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.3",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "السعف والثمار والفسائل",
+          "parts_en": "fronds, fruit, offshoots",
+          "pest_id": "desert_locust",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.7",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "قواعد السعف والفسائل",
+          "parts_en": "leaf bases, offshoots",
+          "pest_id": "diplodia_date",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §2.4",
+          "status": "draft"
+        },
+        {
+          "active_months": [
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            11
+          ],
+          "months_note_ar": "جيلان في عُمان: فقس الربيع من فبراير إلى أبريل ثم 6–7 أسابيع حتى البلوغ؛ وفقس الخريف من أواخر أغسطس إلى أكتوبر ثم نحو 6 أسابيع.",
+          "months_note_en": "Two generations in Oman: spring hatch Feb–Apr then 6–7 weeks to adult; autumn hatch late Aug–Oct then about 6 weeks.",
+          "parts_ar": "الخوص والجريد والعذوق",
+          "parts_en": "leaflets, rachis, bunches",
+          "pest_id": "dubas_bug",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "alkindi2017_dubas",
+          "source_page": "§1 Introduction",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الخوص والجريد",
+          "parts_en": "leaflets, rachis",
+          "pest_id": "graphiola_leaf_spot",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §2.5",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الطلع",
+          "parts_en": "inflorescences",
+          "pest_id": "khamedj",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §2.6",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الثمار",
+          "parts_en": "fruit",
+          "pest_id": "lesser_date_moth",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "levizada2018_ldm",
+          "source_page": "Abstract",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الجذع وقاعدة النخلة والقلب",
+          "parts_en": "trunk, base, crown",
+          "pest_id": "red_palm_weevil",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.6",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "قواعد السعف والعذوق والجذور",
+          "parts_en": "frond and fruit-stalk bases, roots",
+          "pest_id": "red_scale",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.2",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "قلب النخلة والجريد الطري والعذوق",
+          "parts_en": "heart, tender fronds, fruit stalks",
+          "pest_id": "rhinoceros_beetle",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.5",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الجذور",
+          "parts_en": "roots",
+          "pest_id": "root_knot_nematode",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.11",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الجذور وقاعدة الفسائل والجذع",
+          "parts_en": "roots, offshoot base, trunk",
+          "pest_id": "termites",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.9",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الخوص والعرق الوسطي والثمار",
+          "parts_en": "leaflets, midribs, fruit",
+          "pest_id": "white_scale",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.1",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -5244,6 +5917,21 @@
           "source_row": "Lemon",
           "status": "draft",
           "year": 2025
+        }
+      ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأفرع والأوراق والشجرة كاملة",
+          "parts_en": "shoots, leaves, whole tree",
+          "pest_id": "lime_witches_broom",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "alghaithi2018_wbdl",
+          "source_page": "Introduction",
+          "status": "draft"
         }
       ],
       "requirements": {
@@ -5395,6 +6083,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -5553,6 +6242,28 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [
+        {
+          "active_months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "months_note_ar": "موسم الإثمار في الجبل الأخضر من أبريل إلى سبتمبر، ويُجمع البيض من الثمار خلاله.",
+          "months_note_en": "Fruiting season on Al Jabal Al Akhdar is April–September, when eggs are found on the fruit.",
+          "parts_ar": "الثمار",
+          "parts_en": "fruit",
+          "pest_id": "pomegranate_butterfly",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "polaszek2021_deudorix",
+          "source_page": "Materials and methods",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 1600,
         "alt_min": null,
@@ -5602,6 +6313,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -5651,6 +6363,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -5730,6 +6443,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -5811,6 +6525,73 @@
           "source_row": "Eggplant",
           "status": "draft",
           "year": 2025
+        }
+      ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "القمم الحديثة وتحت الأوراق",
+          "parts_en": "new tips, leaf undersides",
+          "pest_id": "aphids",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 415, 420",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والسيقان",
+          "parts_en": "leaves, stems",
+          "pest_id": "powdery_mildew",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 408",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "تحت الأوراق",
+          "parts_en": "leaf undersides",
+          "pest_id": "spider_mite",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 422",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "thrips",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 419, 421",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "تحت الأوراق الحديثة",
+          "parts_en": "undersides of young leaves",
+          "pest_id": "whiteflies",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 419 (Table 4)",
+          "status": "draft"
         }
       ],
       "requirements": {
@@ -5962,6 +6743,125 @@
           "year": 2025
         }
       ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "القمم الحديثة وتحت الأوراق",
+          "parts_en": "new tips, leaf undersides",
+          "pest_id": "aphids",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 415, 420",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "bacterial_spot",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 410",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "القمم والأوراق الحديثة",
+          "parts_en": "tips, young leaves",
+          "pest_id": "broad_mite",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 423",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "cmv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 413",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "البادرات والجذور",
+          "parts_en": "seedlings, roots",
+          "pest_id": "damping_off",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 409",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "pvy",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 414 (Table 2)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "البراعم والأوراق الحديثة",
+          "parts_en": "buds, new leaves",
+          "pest_id": "thrips",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "pp. 419, 421",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والثمار",
+          "parts_en": "leaves, fruit",
+          "pest_id": "tmv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 414 (Table 2)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والساق والثمار",
+          "parts_en": "leaves, stems, fruit",
+          "pest_id": "tswv",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 413",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -6110,6 +7010,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2600,
         "alt_min": null,
@@ -6247,6 +7148,34 @@
           "year": 2025
         }
       ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "downy_mildew_cucurbits",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 408 (cucurbits)",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق والسيقان",
+          "parts_en": "leaves, stems",
+          "pest_id": "powdery_mildew",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_ppp217",
+          "source_page": "p. 408 (cucurbit crops)",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -6350,6 +7279,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2700,
         "alt_min": null,
@@ -6454,6 +7384,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -6549,6 +7480,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -6686,6 +7618,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -6888,6 +7821,21 @@
           "source_row": "Mango",
           "status": "draft",
           "year": 2025
+        }
+      ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأفرع والجذع والجذور",
+          "parts_en": "branches, trunk, roots",
+          "pest_id": "mango_sudden_decline",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "galdino2016_msd",
+          "source_page": "Introduction",
+          "status": "draft"
         }
       ],
       "requirements": {
@@ -7094,6 +8042,34 @@
           "year": 2025
         }
       ],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الجذع والقلب",
+          "parts_en": "trunk, crown",
+          "pest_id": "red_palm_weevil",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.6",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "قلب النخلة والسعف",
+          "parts_en": "heart, fronds",
+          "pest_id": "rhinoceros_beetle",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "fao_datepalm_ch12",
+          "source_page": "Ch. XII §6.5 ('also a pest of coconut')",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -7298,6 +8274,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2100,
         "alt_min": null,
@@ -7359,6 +8336,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -7462,6 +8440,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3650,
         "alt_min": null,
@@ -7566,6 +8545,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -7612,6 +8592,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -7661,6 +8642,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -7721,6 +8703,7 @@
         "unit": "kg/t hay"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -7778,6 +8761,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -7849,6 +8833,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -7952,6 +8937,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3300,
         "alt_min": null,
@@ -8001,6 +8987,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -8050,6 +9037,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1400,
         "alt_min": null,
@@ -8111,6 +9099,7 @@
         "unit": "kg/t dry matter"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -8160,6 +9149,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -8222,6 +9212,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -8325,6 +9316,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2600,
         "alt_min": null,
@@ -8421,6 +9413,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 4000,
         "alt_min": null,
@@ -8475,6 +9468,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -8524,6 +9518,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2300,
         "alt_min": null,
@@ -8573,6 +9568,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -8634,6 +9630,7 @@
         "unit": "kg/t hay"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -8683,6 +9680,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -8732,6 +9730,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1600,
         "alt_min": null,
@@ -8777,6 +9776,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -8826,6 +9826,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -8897,6 +9898,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -8954,6 +9956,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2100,
         "alt_min": null,
@@ -9003,6 +10006,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -9051,6 +10055,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -9100,6 +10105,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -9149,6 +10155,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -9198,6 +10205,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -9259,6 +10267,7 @@
         "unit": "kg/t hay"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -9321,6 +10330,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -9424,6 +10434,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 600,
         "alt_min": null,
@@ -9485,6 +10496,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -9546,6 +10558,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2700,
         "alt_min": null,
@@ -9649,6 +10662,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 740,
         "alt_min": null,
@@ -9710,6 +10724,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2300,
         "alt_min": null,
@@ -9780,6 +10795,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3800,
         "alt_min": null,
@@ -9883,6 +10899,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -9986,6 +11003,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -10034,6 +11052,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -10083,6 +11102,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 500,
         "alt_min": null,
@@ -10131,6 +11151,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -10180,6 +11201,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -10229,6 +11251,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -10286,6 +11309,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1700,
         "alt_min": null,
@@ -10334,6 +11358,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1900,
         "alt_min": null,
@@ -10383,6 +11408,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 600,
         "alt_min": null,
@@ -10431,6 +11457,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -10480,6 +11507,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -10529,6 +11557,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -10577,6 +11606,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -10626,6 +11656,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -10684,6 +11715,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -10733,6 +11765,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -10780,6 +11813,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -10828,6 +11862,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 900,
         "alt_min": null,
@@ -10889,6 +11924,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2800,
         "alt_min": null,
@@ -10988,6 +12024,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1900,
         "alt_min": null,
@@ -11036,6 +12073,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2700,
         "alt_min": null,
@@ -11096,6 +12134,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -11199,6 +12238,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -11247,6 +12287,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -11296,6 +12337,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3500,
         "alt_min": null,
@@ -11356,6 +12398,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -11410,6 +12453,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2800,
         "alt_min": null,
@@ -11459,6 +12503,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -11519,6 +12564,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -11580,6 +12626,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1800,
         "alt_min": null,
@@ -11682,6 +12729,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -11731,6 +12779,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -11780,6 +12829,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -11829,6 +12879,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -11889,6 +12940,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -11983,6 +13035,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 4400,
         "alt_min": null,
@@ -12098,6 +13151,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 4300,
         "alt_min": null,
@@ -12147,6 +13201,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 4000,
         "alt_min": null,
@@ -12196,6 +13251,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -12299,6 +13355,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -12348,6 +13405,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -12396,6 +13454,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -12454,6 +13513,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -12557,6 +13617,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -12660,6 +13721,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -12709,6 +13771,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2900,
         "alt_min": null,
@@ -12770,6 +13833,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3600,
         "alt_min": null,
@@ -12873,6 +13937,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -12922,6 +13987,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3600,
         "alt_min": null,
@@ -13005,6 +14071,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -13108,6 +14175,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2400,
         "alt_min": null,
@@ -13211,6 +14279,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -13259,6 +14328,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -13308,6 +14378,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -13357,6 +14428,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -13458,6 +14530,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -13507,6 +14580,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3000,
         "alt_min": null,
@@ -13556,6 +14630,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -13647,6 +14722,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -13796,6 +14872,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -13899,6 +14976,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -13948,6 +15026,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2600,
         "alt_min": null,
@@ -14050,6 +15129,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -14098,6 +15178,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -14147,6 +15228,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2700,
         "alt_min": null,
@@ -14196,6 +15278,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -14245,6 +15328,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -14294,6 +15378,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 200,
         "alt_min": null,
@@ -14342,6 +15427,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -14390,6 +15476,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -14439,6 +15526,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -14488,6 +15576,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 900,
         "alt_min": null,
@@ -14537,6 +15626,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -14585,6 +15675,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -14634,6 +15725,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -14682,6 +15774,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -14743,6 +15836,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1800,
         "alt_min": null,
@@ -14858,6 +15952,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2100,
         "alt_min": null,
@@ -14961,6 +16056,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -15018,6 +16114,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -15076,6 +16173,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -15148,6 +16246,7 @@
           "year": 2025
         }
       ],
+      "pests": [],
       "requirements": {
         "alt_max": 1200,
         "alt_min": null,
@@ -15197,6 +16296,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1600,
         "alt_min": null,
@@ -15258,6 +16358,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 800,
         "alt_min": null,
@@ -15373,6 +16474,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -15422,6 +16524,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 200,
         "alt_min": null,
@@ -15470,6 +16573,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -15519,6 +16623,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -15567,6 +16672,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -15616,6 +16722,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -15673,6 +16780,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -15743,6 +16851,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1200,
         "alt_min": null,
@@ -15792,6 +16901,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2300,
         "alt_min": null,
@@ -15841,6 +16951,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -15902,6 +17013,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 500,
         "alt_min": null,
@@ -16005,6 +17117,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 2000,
         "alt_min": null,
@@ -16066,6 +17179,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1800,
         "alt_min": null,
@@ -16123,6 +17237,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1800,
         "alt_min": null,
@@ -16168,6 +17283,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 3300,
         "alt_min": null,
@@ -16217,6 +17333,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1600,
         "alt_min": null,
@@ -16266,6 +17383,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": null,
         "alt_min": null,
@@ -16311,6 +17429,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -16360,6 +17479,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1000,
         "alt_min": null,
@@ -16409,6 +17529,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -16458,6 +17579,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1500,
         "alt_min": null,
@@ -16507,6 +17629,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1200,
         "alt_min": null,
@@ -16618,6 +17741,7 @@
         "unit": "kg/t"
       },
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1650,
         "alt_min": null,
@@ -16721,6 +17845,7 @@
       "notes_en": null,
       "nutrient_uptake": null,
       "omani_production": [],
+      "pests": [],
       "requirements": {
         "alt_max": 1300,
         "alt_min": null,
@@ -16969,7 +18094,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-12-12T07:18:23+00:00",
+  "generated_at": "2026-12-13T19:33:25+00:00",
   "governorates": [
     {
       "id": "muscat",
@@ -17126,6 +18251,882 @@
       "source_kind": "mineral",
       "source_page": "Table 31, p. 160",
       "status": "draft"
+    }
+  ],
+  "pests": [
+    {
+      "id": "dubas_bug",
+      "kind": "insect",
+      "name_ar": "حشرة الدوباس",
+      "name_en": "Dubas bug",
+      "prevention_ar": "مسافات الزراعة الواسعة (لا تقل عن 10×10 م) لدخول الشمس والهواء، والري بالتنقيط بدل الغمر لتقليل الرطوبة، وإزالة الفسائل غير المرغوبة والنخيل غير المنتج، والتقليم والتنظيف المنتظم.",
+      "prevention_en": "Wide spacing (at least 10 × 10 m) for sun and air movement; drip instead of flood irrigation to cut grove humidity; remove unwanted offshoots and unproductive palms; regular pruning and cleaning.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Ommatissus lybicus",
+      "source_id": "alkindi2017_dubas",
+      "source_page": "§1 Introduction (biology, damage); Conclusions (IPM list)",
+      "status": "draft",
+      "symptoms_ar": "حشرة صغيرة صفراء مخضرة (5–6 مم) وحورياتها عليها خيوط شمعية، تمتص العصارة من الخوص والجريد. تفرز ندوة عسلية لزجة تلتصق بها الأتربة ويظهر عليها العفن الأسود، فيصفرّ السعف بعد أشهر وتضعف النخلة وتتلوث الثمار والمزروعات تحتها.",
+      "symptoms_en": "Small yellowish-green bug (5–6 mm); nymphs carry waxy filaments. Sucks sap from leaflets and rachis. Sticky honeydew collects dust and black sooty mould; fronds turn chlorotic after months, the palm weakens, and fruit and crops below are soiled."
+    },
+    {
+      "id": "lesser_date_moth",
+      "kind": "insect",
+      "name_ar": "حميرة النخيل الصغرى",
+      "name_en": "Lesser date moth",
+      "prevention_ar": "المراقبة بالمصائد الفرمونية (مصيدة دلتا لاصقة) لمعرفة وقت ظهور الفراشات وكثافتها.",
+      "prevention_en": "Monitoring with pheromone traps (sticky delta traps) to time and gauge moth flights.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Batrachedra amydraula",
+      "source_id": "levizada2018_ldm",
+      "source_page": "Abstract; also listed in FAO PPP156 ch. XII §6.10",
+      "status": "draft",
+      "symptoms_ar": "يرقة فراشة صغيرة تصيب ثمار النخيل.",
+      "symptoms_en": "Small moth whose larvae attack date fruits."
+    },
+    {
+      "id": "date_mite",
+      "kind": "mite",
+      "name_ar": "غبيراء النخيل (عنكبوت الغبار)",
+      "name_en": "Old World date mite",
+      "prevention_ar": "الضرر أشد في البساتين المهملة، فالعناية بالبستان ونظافته أساس الوقاية. يقضي الشتاء في الألياف وقواعد السعف.",
+      "prevention_en": "Damage is worst in neglected groves, so grove care and sanitation come first. It overwinters in fibre and frond bases.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Oligonychus afrasiaticus",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.3",
+      "status": "draft",
+      "symptoms_ar": "أكاروس دقيق يتغذى على الثمار بعد العقد ويغطيها بنسيج عنكبوتي يحبس حبيبات الرمل والغبار، ويتجمع قرب القمع. تتساقط الثمار المصابة وتفقد الناضجة قيمتها التجارية.",
+      "symptoms_en": "Tiny mite feeding on fruit after set; covers bunches with webbing that traps sand, mostly near the calyx. Infested fruit drops and ripe fruit loses market value."
+    },
+    {
+      "id": "red_palm_weevil",
+      "kind": "insect",
+      "name_ar": "سوسة النخيل الحمراء",
+      "name_en": "Red palm weevil",
+      "prevention_ar": "منع نقل الفسائل من المناطق المصابة، عدم إجهاد النخلة بالعطش أو نقص التسميد، دهان أماكن قطع الفسائل والتقليم ووضع تراب حولها، عدم عمل درجات في الجذع، إزالة النخيل الميت وحرقه ودفنه، المسح الدوري (شهرياً في البرد ومرتين شهرياً في الصيف)، والمصائد الفرمونية الغذائية (مصيدة لكل 100 م عند الاشتباه).",
+      "prevention_en": "No movement of offshoots from infested areas; avoid water or nutrient stress; seal offshoot and pruning cuts and bank soil over them; never cut climbing steps; remove, burn and bury dead palms; survey monthly in cool months and twice monthly in summer; pheromone-food traps (one per 100 m where suspected).",
+      "referral": "ministry",
+      "referral_reason_ar": "آفة خطيرة تخضع للحجر ويجب حصر الإصابات والتخلص من النخيل المصاب بإشراف الجهات المختصة.",
+      "referral_reason_en": "Serious quarantine pest: infestations must be surveyed and infested palms destroyed under official supervision.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Rhynchophorus ferrugineus",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.6",
+      "status": "draft",
+      "symptoms_ar": "لا تظهر الإصابة غالباً إلا بعد ضرر كبير: ذبول أو اصفرار السعف الداخلي، رائحة تخمر، ثقوب مستديرة عند أماكن الفسائل المقطوعة يخرج منها ألياف ممضوغة وسائل بني، ووجود شرانق في قواعد السعف. أكثر من 80% من الإصابات عند قاعدة النخلة قرب الفسائل.",
+      "symptoms_en": "Often unseen until damage is advanced: wilted or yellow inner fronds, a fermenting odour, round holes where offshoots were removed with chewed fibres and brown fluid oozing, and cocoons in the frond bases. Over 80 % of attacks are at the palm base near offshoots."
+    },
+    {
+      "id": "rhinoceros_beetle",
+      "kind": "insect",
+      "name_ar": "خنافس وحيد القرن (حفارات النخيل)",
+      "name_en": "Rhinoceros beetles (palm borers)",
+      "prevention_ar": "اليرقات تعيش في السماد والمخلفات المتحللة وجذوع النخيل الميتة: إزالتها ونظافة البستان. مصائد ضوئية لجذب الحشرات الكاملة.",
+      "prevention_en": "Larvae breed in manure, decaying matter and dead palm trunks: remove them and keep the grove clean. Light traps attract and catch adults.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Oryctes spp.",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.5 (O. rhinoceros); §6.10 lists O. elegans (fruit stalk borer)",
+      "status": "draft",
+      "symptoms_ar": "خنفساء سوداء لامعة نحو 5 سم ذات قرن على الرأس. الحشرة الكاملة تحفر ليلاً ثقوباً كبيرة قرب قاعدة القلب وفي الجريد الطري وتخرج ألياف مطحونة، فينكسر السعف وقد تموت النخلة إذا وصلت للقمة النامية. ثقوبها مدخل لسوسة النخيل الحمراء.",
+      "symptoms_en": "Shiny black beetle about 5 cm with a head horn. Adults bore at night into the heart-leaf base and tender fronds, pushing out shredded fibre; fronds break and the palm dies if the growing point is reached. Its holes let red palm weevil in."
+    },
+    {
+      "id": "white_scale",
+      "kind": "insect",
+      "name_ar": "الحشرة القشرية البيضاء (البارلاتوريا)",
+      "name_en": "Parlatoria date scale (white scale)",
+      "prevention_ar": "الأعداء الطبيعية (خنافس أبو العيد وغيرها) مع التقليم تبقي الآفة غالباً في حدود مقبولة.",
+      "prevention_en": "Natural enemies (ladybird beetles and others) together with pruning usually keep it at tolerable levels.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Parlatoria blanchardii",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.1 (Oman lists it as a moderate pest)",
+      "status": "draft",
+      "symptoms_ar": "قشور صغيرة على الخوص والعرق الوسطي والثمار، وتحت كل قشرة بقعة باهتة. الإصابة الشديدة تصفّر الخوص وتميت السعف مبكراً وتفقد الثمار قيمتها. أشد ضرراً على النخيل بين 2 و8 سنوات.",
+      "symptoms_en": "Small scales on leaflets, midribs and fruit, each with a discoloured spot beneath. Heavy attack yellows leaflets, kills fronds early and spoils fruit. Most serious on palms 2–8 years old."
+    },
+    {
+      "id": "red_scale",
+      "kind": "insect",
+      "name_ar": "الحشرة القشرية الحمراء",
+      "name_en": "Red date scale",
+      "prevention_ar": "قص السعف المصاب وحرقه لوقف الانتشار.",
+      "prevention_en": "Cut out and burn infested fronds to stop spread.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Phoenicococcus marlatti",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.2",
+      "status": "draft",
+      "symptoms_ar": "قشور دقيقة حمراء مغطاة بإفراز شمعي أبيض قطني، تختبئ عند القواعد البيضاء للسعف وعناقيد الثمار تحت الليف، فلا تُرى إلا بقطع قاعدة السعفة.",
+      "symptoms_en": "Minute red scales covered by white cottony wax, hidden on the white tissue at frond and fruit-stalk bases under the fibre; only seen when a frond base is cut."
+    },
+    {
+      "id": "carob_moth",
+      "kind": "insect",
+      "name_ar": "دودة التمر (فراشة الخروب)",
+      "name_en": "Carob moth",
+      "prevention_ar": "تغطية العذوق، جمع الثمار المتساقطة، تبخير التمر المخزن، والمصائد الفرمونية لمعرفة وقت ظهور الفراشات ومستوى الإصابة. المكافحة الحيوية بالبكتيريا Bacillus thuringiensis.",
+      "prevention_en": "Protect bunches, collect fallen fruit, fumigate stored dates, and use pheromone traps to time emergence and gauge population. Biological control with Bacillus thuringiensis.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Ectomyelois ceratoniae",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.4",
+      "status": "draft",
+      "symptoms_ar": "يرقة تتغذى داخل الثمار في البستان وفي مخازن التعبئة والتخزين.",
+      "symptoms_en": "Larvae feed inside dates in the grove, packing houses and stores."
+    },
+    {
+      "id": "termites",
+      "kind": "insect",
+      "name_ar": "النمل الأبيض (الأرضة)",
+      "name_en": "Termites",
+      "prevention_ar": "إزالة الفسائل المتلفة وحرقها، تنظيف الأنفاق الطينية، وقلب التربة حول الفسيلة لعمق نحو 50 سم لتخريب الأنفاق.",
+      "prevention_en": "Remove and burn destroyed offshoots, clear the soil tunnels, and turn the soil around the offshoot to about 50 cm to break the galleries.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Microcerotermes diversus",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.9",
+      "status": "draft",
+      "symptoms_ar": "تبدأ من منطقة الجذور وقاعدة الفسائل بأنفاق طينية تصعد على الجذع، وتقتل الفسائل حديثة الزراعة، وقد تحفر في جذوع النخيل الضعيف فيسقط.",
+      "symptoms_en": "Attack starts at the root zone and offshoot base, with soil tunnels up the stem; kills newly planted offshoots and can hollow weak trunks until they collapse."
+    },
+    {
+      "id": "desert_locust",
+      "kind": "insect",
+      "name_ar": "الجراد الصحراوي",
+      "name_en": "Desert locust",
+      "prevention_ar": null,
+      "prevention_en": null,
+      "referral": "ministry",
+      "referral_reason_ar": "مكافحة الأسراب تتم بحملات رش أرضية وجوية منظمة في توقيت مناسب.",
+      "referral_reason_en": "Swarms are controlled by organised, well-timed ground and aerial spraying campaigns.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Schistocerca gregaria",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.7",
+      "status": "draft",
+      "symptoms_ar": "أسراب تأكل السعف والثمار وقد تعرّي النخلة تماماً، والجراد الصغير يأكل الفسائل الصغيرة. تحتاج النخلة 3 سنوات لاستعادة سعفها.",
+      "symptoms_en": "Swarms eat fronds and fruit and can strip a palm bare; young hoppers eat small offshoots. A palm needs about three years to regrow its canopy."
+    },
+    {
+      "id": "bayoud",
+      "kind": "fungus",
+      "name_ar": "مرض البيوض",
+      "name_en": "Bayoud disease",
+      "prevention_ar": "منع إدخال الفسائل وأجزاء النخيل والسماد والتربة من المناطق المصابة، ومنع بذور البرسيم والحناء منها لأنها تحمل الفطر دون أعراض.",
+      "prevention_en": "Ban offshoots, palm parts, manure and soil from infected areas, and alfalfa and henna seed from there, since they carry the fungus without symptoms.",
+      "referral": "ministry",
+      "referral_reason_ar": "مرض حجري لا علاج له؛ يجب الإبلاغ فوراً عن أي أعراض مشابهة، والتأكد منه يحتاج مختبراً متخصصاً.",
+      "referral_reason_en": "Quarantine disease with no cure; any similar symptoms must be reported at once, and only a specialised laboratory can confirm it.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Fusarium oxysporum f. sp. albedinis",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §2.1",
+      "status": "draft",
+      "symptoms_ar": "تبدأ بسعفة في وسط التاج يصبح لونها رمادياً رصاصياً، ويجف الخوص من جهة واحدة من القاعدة للأعلى ثم من الجهة الأخرى، مع خط بني على ظهر الجريد، ثم تنحني السعفة كالريشة المبللة. تنتقل لسعف مجاور وتموت النخلة عند إصابة القمة النامية. القطع في الجريد بلون بني محمر.",
+      "symptoms_en": "Starts on a middle-crown frond that turns ash grey; leaflets on one side wither from base upward, then the other side, with a brown streak along the rachis back; the frond arches like a wet feather. Adjacent fronds follow and the palm dies when the bud is reached. Cut tissue is reddish brown."
+    },
+    {
+      "id": "black_scorch",
+      "kind": "fungus",
+      "name_ar": "اللفحة السوداء (المجنونة)",
+      "name_en": "Black scorch (Medjnoon)",
+      "prevention_ar": "النظافة أولاً: تقليم السعف وقواعده والطلع المصاب وجمعه وحرقه فوراً، وإزالة النخيل شديد الإصابة.",
+      "prevention_en": "Sanitation first: prune affected fronds, leaf bases and inflorescences, collect and burn them at once; remove severely affected palms.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Ceratocystis paradoxa (Thielaviopsis paradoxa)",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §2.2",
+      "status": "draft",
+      "symptoms_ar": "تقرحات بنية داكنة إلى سوداء صلبة كالفحم على السعف والطلع والعذوق، وقد يتعفن القلب أو البرعم فتموت النخلة أو تنمو منحنية عند موضع الإصابة.",
+      "symptoms_en": "Hard dark-brown to black charcoal-like lesions on fronds, inflorescences and fruit stalks; heart or bud rot can kill the palm or leave it bent at the infection point."
+    },
+    {
+      "id": "graphiola_leaf_spot",
+      "kind": "fungus",
+      "name_ar": "التبقع الجرافيولي (التفحم الكاذب)",
+      "name_en": "Graphiola leaf spot (false smut)",
+      "prevention_ar": "تقليم السعف المصاب. بعض الأصناف متحملة.",
+      "prevention_en": "Prune infected fronds. Some varieties are tolerant.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Graphiola phoenicis",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §2.5",
+      "status": "draft",
+      "symptoms_ar": "بثرات صغيرة صفراء إلى سوداء (1–3 مم) على وجهي الخوص والجريد، أكثرها على السعف بعمر سنتين وثلاث، فيقصر عمر السعفة ويقل الإنتاج. ينتشر في المناطق الرطبة.",
+      "symptoms_en": "Small yellow-brown to black pustules (1–3 mm) on both leaflet faces and the rachis, mostly on 2–3-year-old fronds; frond life shortens and yield falls. Common in humid areas."
+    },
+    {
+      "id": "khamedj",
+      "kind": "fungus",
+      "name_ar": "خياس طلع النخيل (الخامج)",
+      "name_en": "Inflorescence rot (Khamedj)",
+      "prevention_ar": "جمع كل الطلع والأغلفة المصابة وحرقها، والعناية بنظافة البستان. التلقيح بطلع ذكري مصاب ينقل المرض.",
+      "prevention_en": "Collect and burn all infected inflorescences and spathes and keep the grove clean. Pollen from infected male spathes spreads the disease.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Mauginiella scaettae",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §2.6",
+      "status": "draft",
+      "symptoms_ar": "بقعة بنية أو صدئية على الغلاف الخارجي للطلع قبل تفتحه، وعند انشقاقه تظهر الأزهار والشماريخ متلفة جزئياً أو كلياً ومغطاة بمسحوق الفطر. يتكرر كل سنة على النخلة نفسها، ويكثر في البساتين المهملة الحارة الرطبة أو بعد أمطار طويلة.",
+      "symptoms_en": "Brown or rusty patch on the outside of unopened spathes; when they split, flowers and strands are partly or wholly destroyed and covered with powdery spores. Recurs yearly on the same palm; worst in neglected hot, humid groves or after long rains."
+    },
+    {
+      "id": "diplodia_date",
+      "kind": "fungus",
+      "name_ar": "مرض الدبلوديا",
+      "name_en": "Diplodia disease",
+      "prevention_ar": "تعقيم أدوات التقليم وفصل الفسائل وأسطح القطع، لأن الفطر يدخل من الجروح.",
+      "prevention_en": "Disinfect pruning and offshoot-cutting tools and the cut surfaces; the fungus enters through wounds.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Diplodia phoenicum",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §2.4",
+      "status": "draft",
+      "symptoms_ar": "خطوط صفراء بنية على قاعدة السعف والجريد، وموت الفسائل وهي على الأم أو بعد غرسها.",
+      "symptoms_en": "Yellowish-brown streaks along leaf bases and rachis; offshoots die while attached or after planting."
+    },
+    {
+      "id": "date_fruit_rot",
+      "kind": "fungus",
+      "name_ar": "أعفان ثمار التمر",
+      "name_en": "Date fruit rot",
+      "prevention_ar": "تهوية العذق بحلقات سلكية أو إزالة بعض الشماريخ من وسطه، وتغطية العذوق بأكياس ورقية في بداية الخلال للحماية من المطر والندى.",
+      "prevention_en": "Ventilate bunches with wire rings or by removing some central strands; cover bunches with paper bags early in khalal against rain and dew.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Aspergillus niger; Alternaria sp.",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §2.9",
+      "status": "draft",
+      "symptoms_ar": "تعفن الثمار من طرف القمع أو بقع جانبية، ويزداد مع الرطوبة والمطر من مرحلة الخلال حتى النضج.",
+      "symptoms_en": "Fruit rots from the calyx end or in side spots; worse with humidity and rain from the khalal stage to ripening."
+    },
+    {
+      "id": "root_knot_nematode",
+      "kind": "nematode",
+      "name_ar": "نيماتودا تعقد الجذور",
+      "name_en": "Root-knot nematodes",
+      "prevention_ar": "تنتقل غالباً مع الفسائل والمشاتل: الشراء من مشتل سليم.",
+      "prevention_en": "Spread mainly with offshoots and nursery stock: buy from clean nurseries.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Meloidogyne spp.",
+      "source_id": "fao_datepalm_ch12",
+      "source_page": "Ch. XII §6.11",
+      "status": "draft",
+      "symptoms_ar": "عقد على الجذور وضعف عام في النمو قد يُنسب خطأً لأسباب أخرى.",
+      "symptoms_en": "Galls on roots and general poor growth that may be blamed on other causes."
+    },
+    {
+      "id": "lime_witches_broom",
+      "kind": "phytoplasma",
+      "name_ar": "مكنسة الساحرة في الليمون",
+      "name_en": "Witches' broom disease of lime",
+      "prevention_ar": "ينتقل بحشرات النطاط (نطاطات الأوراق) الماصة، والمكانس المصابة تجذبها وتحمل كمية أكبر من المسبب. الشتلات من مشاتل سليمة.",
+      "prevention_en": "Spread by sap-sucking leafhoppers; the brooms attract the vector and carry higher pathogen titres. Use seedlings from clean nurseries.",
+      "referral": "ministry",
+      "referral_reason_ar": "مرض لا علاج له ينهي الشجرة خلال 4–5 سنوات؛ التأكد منه بفحص مخبري (PCR).",
+      "referral_reason_en": "Incurable disease that kills the tree within 4–5 years; confirmation needs a lab test (PCR).",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Candidatus Phytoplasma aurantifolia",
+      "source_id": "alghaithi2018_wbdl",
+      "source_page": "Introduction; vector attraction: Al-Subhi et al. 2021 (Plant Dis. 105:2637) abstract",
+      "status": "draft",
+      "symptoms_ar": "نموات كثيفة متزاحمة من أفرع قصيرة بأوراق صغيرة جداً خضراء فاتحة، بلا أزهار ولا ثمار، ثم تدهور الشجرة وجفافها وموتها خلال 4–5 سنوات من ظهور الأعراض.",
+      "symptoms_en": "Dense clusters of short shoots with very small light-green leaves, no flowers or fruit, then decline, dieback and collapse within 4–5 years of first symptoms."
+    },
+    {
+      "id": "mango_sudden_decline",
+      "kind": "fungus",
+      "name_ar": "التدهور المفاجئ للمانجو",
+      "name_en": "Mango sudden decline",
+      "prevention_ar": "تقليم الأفرع المصابة وحرقها أو إزالة الشجرة فوراً عند أول الأعراض أو ظهور الخنفساء، قبل أن يصل الفطر للتربة فيبقى فيها طويلاً.",
+      "prevention_en": "Prune and burn affected branches, or remove the whole tree, as soon as symptoms or beetle attack appear, before the fungus reaches the soil where it survives for years.",
+      "referral": "ministry",
+      "referral_reason_ar": "مرض خطير في عُمان طبّقت له الوزارة إجراءات صحة نباتية؛ يحتاج تأكيداً من مهندس.",
+      "referral_reason_en": "Serious disease in Oman under Ministry phytosanitary measures; needs confirmation by an engineer.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Ceratocystis fimbriata s.l. (incl. C. manginecans)",
+      "source_id": "galdino2016_msd",
+      "source_page": "Introduction; Fig 1; Methods (occurrence data symptoms)",
+      "status": "draft",
+      "symptoms_ar": "موت الأفرع وذبول الأوراق، تلون القلف وتلون الخشب الداخلي، ثقوب صغيرة في القلف من خنفساء قلف المانجو، وخروج عصارة. قد تموت الشجرة خلال شهرين من بداية الإصابة.",
+      "symptoms_en": "Branch dieback and wilting foliage, bark and internal wood discoloration, small holes in the bark made by the mango bark beetle, and sap oozing. Trees can die within two months of infection."
+    },
+    {
+      "id": "pomegranate_butterfly",
+      "kind": "insect",
+      "name_ar": "فراشة الرمان (دودة ثمار الرمان)",
+      "name_en": "Pomegranate butterfly",
+      "prevention_ar": "تكييس الثمار، والمكافحة الحيوية بطفيليات البيض (تريكوجراما المستوردة، وطفيل تيلينوموس نزوى الموجود طبيعياً في الجبل الأخضر).",
+      "prevention_en": "Fruit bagging, and biological control with egg parasitoids (imported Trichogramma, and the native Telenomus nizwaensis of Al Jabal Al Akhdar).",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Deudorix (Virachola) livia",
+      "source_id": "polaszek2021_deudorix",
+      "source_page": "Introduction; Materials and methods",
+      "status": "draft",
+      "symptoms_ar": "اليرقة تحفر داخل الثمرة فتتلف البذور وتدخلها البكتيريا والأعفان، فتتعفن الثمرة كلها أو جزء منها وقد تسقط. البيض يوضع على الثمار والأوراق.",
+      "symptoms_en": "The larva bores into the fruit, spoiling seeds and letting bacteria and moulds in; part or all of the fruit rots and may drop. Eggs are laid on fruit and leaves."
+    },
+    {
+      "id": "aphids",
+      "kind": "insect",
+      "name_ar": "المن",
+      "name_en": "Aphids",
+      "prevention_ar": "الفحص الأسبوعي للنباتات (المصائد الصفراء تكشف المجنح فقط)، إزالة الأعشاب، وأعداء حيوية: ذبابة المن المفترسة، طفيليات المن، أسد المن، وفطر بوفيريا.",
+      "prevention_en": "Weekly plant inspection (yellow cards only catch winged forms), weed control, and natural enemies: aphid midge, aphid parasitoids, lacewings, Beauveria fungus.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Myzus persicae; Aphis gossypii; Aulacorthum solani",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 415, 418 (Table 4), 420",
+      "status": "draft",
+      "symptoms_ar": "حشرات صغيرة طرية (1.5 مم) خضراء إلى وردية أو سوداء على القمم الحديثة وتحت الأوراق، مع جلود بيضاء منسلخة وندوة عسلية لامعة وعفن أسود ونمل، وتجعد الأوراق الحديثة وتشوه النمو.",
+      "symptoms_en": "Small soft insects (1.5 mm), green to pink or black, on new tips and leaf undersides; white cast skins, shiny honeydew, sooty mould, ants, curled new leaves and distorted growth."
+    },
+    {
+      "id": "whiteflies",
+      "kind": "insect",
+      "name_ar": "الذبابة البيضاء",
+      "name_en": "Whiteflies",
+      "prevention_ar": "فحص 10 مواقع لكل 100 م² تحت الأوراق، مصائد صفراء لاصقة، شبك مانع للحشرات وباب مزدوج للبيت المحمي، وأعداء حيوية: طفيليات إنكارسيا وإريتموسيرس، أكاروس سويرسكي، وفطر بوفيريا.",
+      "prevention_en": "Check 10 spots per 100 m² under leaves; yellow sticky cards; insect-proof screens and a double-door entry; natural enemies: Encarsia and Eretmocerus parasitoids, A. swirskii mites, Beauveria fungus.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Bemisia tabaci; Trialeurodes vaporariorum",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 399–400, 415, 419 (Table 4), 420–421",
+      "status": "draft",
+      "symptoms_ar": "حشرات بيضاء مجنحة (1.5 مم) على السطح السفلي للأوراق الحديثة، وأطوار غير متحركة تحت الأوراق، مع ندوة عسلية وعفن أسود. تنقل فيروسات خطيرة مثل تجعد واصفرار أوراق الطماطم.",
+      "symptoms_en": "White winged insects (1.5 mm) under young leaves, with stationary immature stages beneath leaves, honeydew and sooty mould. Vectors serious viruses such as tomato yellow leaf curl."
+    },
+    {
+      "id": "thrips",
+      "kind": "insect",
+      "name_ar": "التربس",
+      "name_en": "Thrips",
+      "prevention_ar": "مصائد زرقاء لاصقة فوق النباتات، نفض القمم على ورقة بيضاء، نباتات دالة (الفول)، وأعداء حيوية: أكاروسات مفترسة، بق الأوريس، أسد المن، وفطر بوفيريا.",
+      "prevention_en": "Blue sticky cards just above the canopy, tapping tips over white paper, indicator plants (faba bean), and natural enemies: predatory mites, Orius bugs, lacewings, Beauveria fungus.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Frankliniella occidentalis; Thrips spp.",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 415–416, 419 (Table 4), 421–422",
+      "status": "draft",
+      "symptoms_ar": "حشرات دقيقة نحيلة (1.5 مم) تختبئ في البراعم، تترك خطوطاً فضية بيضاء وبقعاً سوداء صغيرة على الأوراق، وتلتف الأوراق الحديثة وتتشوه. تنقل فيروس الذبول المتبقع.",
+      "symptoms_en": "Tiny slender insects (1.5 mm) hiding in buds; leave silvery-white streaks and small black specks; new leaves curl and deform. Vectors tomato spotted wilt virus."
+    },
+    {
+      "id": "tuta_absoluta",
+      "kind": "insect",
+      "name_ar": "حافرة أوراق الطماطم (توتا)",
+      "name_en": "Tomato leafminer (Tuta absoluta)",
+      "prevention_ar": "مصائد فرمونية داخل البيت المحمي وخارجه لكشف أول ظهور، فحص النباتات لأول الأنفاق، وأعداء حيوية: بكتيريا Bacillus thuringiensis، بق نيسيديوكوريس، وتريكوجراما.",
+      "prevention_en": "Sex-pheromone traps inside and outside the greenhouse for first detection; scout for the first mines; natural enemies: Bacillus thuringiensis, Nesidiocoris tenuis, Trichogramma.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Tuta absoluta",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 419 (Table 4), 422",
+      "status": "draft",
+      "symptoms_ar": "أنفاق على شكل بقع داخل الأوراق، وقد تموت الأوراق كلها في الإصابة الشديدة، ويرقات تحفر في الساق والثمار فتدخلها الأعفان. قد تتلف 50–100% من المحصول.",
+      "symptoms_en": "Blotch-shaped mines inside leaves; whole leaves die in heavy attack; larvae also bore into stems and fruit, letting rots in. Can cause 50–100 % yield loss."
+    },
+    {
+      "id": "spider_mite",
+      "kind": "mite",
+      "name_ar": "العنكبوت الأحمر (الأكاروس ذو البقعتين)",
+      "name_en": "Two-spotted spider mite",
+      "prevention_ar": "فحص السطح السفلي للأوراق بعدسة مكبرة (لا يُصاد بالمصائد اللاصقة)، وأكاروسات مفترسة مثل فيتوسيلس.",
+      "prevention_en": "Check leaf undersides with a hand lens (not caught on sticky cards); predatory mites such as Phytoseiulus persimilis.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Tetranychus urticae",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 419 (Table 4), 422–423",
+      "status": "draft",
+      "symptoms_ar": "تبقع وتنقيط باهت على الأوراق يتحول للاصفرار والسقوط، ونسيج عنكبوتي عند الإصابة الكثيفة. يكثر في الجو الحار الجاف، ويوجد تحت الأوراق.",
+      "symptoms_en": "Pale speckling that turns yellow before leaves drop; webbing when numbers are high. Favoured by hot, dry conditions; found under leaves."
+    },
+    {
+      "id": "broad_mite",
+      "kind": "mite",
+      "name_ar": "الأكاروس العريض",
+      "name_en": "Broad mite",
+      "prevention_ar": "فحص تحت الأوراق بعدسة 20×، وأكاروسات مفترسة (نيوسيولس).",
+      "prevention_en": "Inspect leaf undersides with a 20× lens; predatory Neoseiulus mites.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Polyphagotarsonemus latus",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 418 (Table 4), 423",
+      "status": "draft",
+      "symptoms_ar": "انحناء حواف الأوراق للأسفل، التواء النمو وتشوهه، وموت البراعم الطرفية. قد يُخلط مع ضرر مبيدات الأعشاب أو نقص البورون.",
+      "symptoms_en": "Leaf edges curl downward, twisted distorted growth, dying terminal buds. Can be mistaken for herbicide injury or boron deficiency."
+    },
+    {
+      "id": "late_blight",
+      "kind": "oomycete",
+      "name_ar": "اللفحة المتأخرة",
+      "name_en": "Late blight",
+      "prevention_ar": "إزالة الأعشاب ومخلفات النباتات، إخراج النباتات المصابة في أكياس مغلقة، خفض الرطوبة ومدة بلل الأوراق وتحسين التهوية.",
+      "prevention_en": "Weed control, remove plant debris, bag and remove diseased plants, cut humidity and leaf-wetness time and improve air movement.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Phytophthora infestans",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 403, 406",
+      "status": "draft",
+      "symptoms_ar": "بقع بنية مائية متفرقة تتسع بسرعة على الساق والأوراق والثمار، وثمار بنية داكنة كأنها محروقة، ونمو أبيض ناعم صباحاً. قد تتلف المحصول في أيام، وتزداد مع رطوبة 90–100%.",
+      "symptoms_en": "Scattered water-soaked brown spots that spread fast over stems, leaves and fruit; dark-brown burnt-looking fruit with soft white mould in the morning. Can wipe out a crop in days; favoured by 90–100 % humidity."
+    },
+    {
+      "id": "early_blight",
+      "kind": "fungus",
+      "name_ar": "اللفحة المبكرة",
+      "name_en": "Early blight",
+      "prevention_ar": "الدورة الزراعية، النظافة، قوة النبات، خفض الرطوبة ومدة بلل الأوراق.",
+      "prevention_en": "Crop rotation, sanitation, plant vigour, lower humidity and leaf wetness.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Alternaria solani",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 406–407",
+      "status": "draft",
+      "symptoms_ar": "بقع داكنة على الأوراق المسنة أولاً تتسع بحلقات متداخلة كلوحة الهدف، ثم تجف الأوراق وتسقط، وقد يصيب رقبة الشتلات.",
+      "symptoms_en": "Dark spots on older leaves first, enlarging with concentric target rings; leaves blight and drop; can rot the collar of seedlings."
+    },
+    {
+      "id": "grey_mould",
+      "kind": "fungus",
+      "name_ar": "العفن الرمادي",
+      "name_en": "Grey mould (Botrytis)",
+      "prevention_ar": "إزالة الأعشاب والمخلفات، إخراج المصاب في أكياس مغلقة، خفض الرطوبة والتهوية الجيدة وتجنب التزاحم.",
+      "prevention_en": "Weed and debris removal, bag diseased plants, lower humidity, good ventilation, avoid crowding.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Botrytis cinerea",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 407, 418 (Table 4)",
+      "status": "draft",
+      "symptoms_ar": "نمو فطري رمادي زغبي على الأنسجة المصابة، لفحة أوراق وتقرحات بنية فاتحة على الساق، ويصيب النموات الطرية والجروح.",
+      "symptoms_en": "Grey fuzzy spores on infected tissue, leaf blight and tan stem cankers; attacks tender growth and wounds."
+    },
+    {
+      "id": "powdery_mildew",
+      "kind": "fungus",
+      "name_ar": "البياض الدقيقي",
+      "name_en": "Powdery mildew",
+      "prevention_ar": "مسافات مناسبة بين النباتات، إبقاء الرطوبة في البيت المحمي أقل من 90% بالتهوية صباحاً ومساءً، وتنظيف البيت والأعشاب بين المواسم.",
+      "prevention_en": "Proper spacing, keep greenhouse humidity below 90 % by venting early morning and late afternoon, clean the house and weeds between crops.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Leveillula taurica and others",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 408, 419 (Table 4)",
+      "status": "draft",
+      "symptoms_ar": "نمو أبيض كالبودرة على الأوراق والسيقان مع حواف صفراء، ينتشر بسرعة كأنه ظهر في ليلة. لا يحتاج بللاً على الورقة.",
+      "symptoms_en": "White talc-like growth on leaves and stems with yellow margins; spreads fast and seems to appear overnight. Needs no free water on the leaf."
+    },
+    {
+      "id": "downy_mildew_cucurbits",
+      "kind": "oomycete",
+      "name_ar": "البياض الزغبي في القرعيات",
+      "name_en": "Cucurbit downy mildew",
+      "prevention_ar": "التحكم في الحرارة والرطوبة ومدة بلل الأوراق (يحتاج 6 ساعات رطوبة 100%)، والممارسات الزراعية السليمة.",
+      "prevention_en": "Manage temperature, humidity and leaf-wetness time (it needs 6 h at 100 % humidity) and use sound cultural practices.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Pseudoperonospora cubensis",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 408–409",
+      "status": "draft",
+      "symptoms_ar": "بقع صفراء صغيرة زاوية على السطح العلوي للأوراق يقابلها نمو رمادي مسود على السطح السفلي، تبدأ بالأوراق المسنة ثم يعم الاصفرار وتجف الأوراق. أهم أمراض أوراق القرعيات.",
+      "symptoms_en": "Small, often angular yellow spots on the upper leaf with grey-black growth beneath; starts on older leaves, then general yellowing and leaf death. The most important foliar disease of cucurbits."
+    },
+    {
+      "id": "damping_off",
+      "kind": "fungus",
+      "name_ar": "سقوط البادرات (موت البادرات)",
+      "name_en": "Damping-off",
+      "prevention_ar": "الوقاية هي الحل: بذور معتمدة، تربة معقمة أو بيئة زراعة نظيفة، عدم الإفراط في الري والتسميد والتزاحم، والإضاءة الكافية.",
+      "prevention_en": "Prevention is the only remedy: certified seed, pasteurised or soilless media, avoid over-watering, excess fertilizer and crowding, enough light.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Pythium, Rhizoctonia, Fusarium, Phytophthora spp.",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 409, 419 (Table 4)",
+      "status": "draft",
+      "symptoms_ar": "بذور لا تنبت أو بادرات تذبل وتسقط مع بقعة مائية داكنة غائرة عند سطح التربة، وتموت في دوائر متسعة.",
+      "symptoms_en": "Seeds fail to emerge or seedlings wilt and fall with a dark water-soaked sunken lesion at the soil line, dying in spreading circles."
+    },
+    {
+      "id": "white_mould",
+      "kind": "fungus",
+      "name_ar": "العفن الأبيض (سكليروتينيا)",
+      "name_en": "White mould",
+      "prevention_ar": "نظافة صارمة وإزالة المخلفات، وضبط كمية ومدة الري لتقليل بلل التربة.",
+      "prevention_en": "Strict sanitation and debris removal; control irrigation amount and duration to keep soil less wet.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Sclerotinia sclerotiorum",
+      "source_id": "fao_ppp217",
+      "source_page": "p. 410",
+      "status": "draft",
+      "symptoms_ar": "نمو أبيض كالقطن على الساق والأوراق والثمار، وأجسام سوداء صلبة داخل الساق المتلون. يكثر شتاءً وربيعاً.",
+      "symptoms_en": "Cottony white growth on stems, leaves and fruit, with hard black sclerotia inside discoloured stems. Most common in winter and spring."
+    },
+    {
+      "id": "bacterial_spot",
+      "kind": "bacterium",
+      "name_ar": "التبقع البكتيري",
+      "name_en": "Bacterial leaf spot",
+      "prevention_ar": "بذور وشتلات معتمدة، إزالة النباتات المصابة وما حولها، الري صباحاً ليجف المجموع الخضري خلال 1–2 ساعة، التهوية الجيدة، وتعقيم الأدوات والدعامات.",
+      "prevention_en": "Certified seed and transplants, remove infected and neighbouring plants, irrigate early so foliage dries in 1–2 h, good ventilation, disinfect tools and stakes.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Xanthomonas campestris pv. vesicatoria",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 410, 412, 418 (Table 4)",
+      "status": "draft",
+      "symptoms_ar": "بقع بنية شوكولاتية غير منتظمة أقل من 6 مم على الأوراق، مائية المظهر، وتبدو الأوراق المصابة بشدة محروقة وتسقط. على الثمار الخضراء بقع بارزة بهالة بيضاء مخضرة تصبح جربية.",
+      "symptoms_en": "Irregular chocolate-brown water-soaked leaf spots under 6 mm; badly spotted leaves look scorched and drop. On green fruit, raised spots with a greenish-white halo that turn scabby."
+    },
+    {
+      "id": "bacterial_speck",
+      "kind": "bacterium",
+      "name_ar": "التبقع البكتيري الدقيق",
+      "name_en": "Bacterial speck",
+      "prevention_ar": "بذور معتمدة، إزالة المصاب، تقليل بلل الأوراق والتهوية الجيدة، وتعقيم الأدوات.",
+      "prevention_en": "Certified seed, remove infected plants, reduce leaf wetness, ventilate, disinfect tools.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Pseudomonas syringae pv. tomato",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 410, 412",
+      "status": "draft",
+      "symptoms_ar": "بقع صغيرة كثيرة بنية داكنة إلى سوداء بحافة صفراء على الأوراق، ونقاط داكنة دقيقة على الثمار. يكثر في الجو الرطب المعتدل البرودة.",
+      "symptoms_en": "Many small dark-brown to black leaf spots with a yellow margin, and minute dark spots on fruit. Favoured by humid, mild weather."
+    },
+    {
+      "id": "bacterial_canker",
+      "kind": "bacterium",
+      "name_ar": "التقرح البكتيري",
+      "name_en": "Bacterial canker",
+      "prevention_ar": "بذور معتمدة، إزالة المصاب، وتعقيم الدعامات والأدوات (يعيش البكتيريا على الخشب والصواني).",
+      "prevention_en": "Certified seed, remove infected plants, disinfect stakes and tools (it survives on wood and flats).",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Clavibacter michiganensis",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 410–412",
+      "status": "draft",
+      "symptoms_ar": "ذبول يبدأ من جهة واحدة من الورقة أو النبات، تقرحات داكنة مائية على الساق، احتراق حواف الأوراق مع حد أصفر وانحناء أعناق الأوراق للأسفل. قد تتأخر الأعراض 6–8 أسابيع بعد العدوى.",
+      "symptoms_en": "Wilting on one side of a leaf or plant, dark water-soaked stem cankers, leaf-edge scorch with a yellow border and petioles bending down. Symptoms may take 6–8 weeks to appear."
+    },
+    {
+      "id": "angular_leaf_spot",
+      "kind": "bacterium",
+      "name_ar": "تبقع الأوراق الزاوي",
+      "name_en": "Angular leaf spot",
+      "prevention_ar": "بذور معتمدة، إزالة المخلفات، تقليل بلل الأوراق، والتهوية.",
+      "prevention_en": "Certified seed, remove residues, reduce leaf wetness, ventilate.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Pseudomonas syringae pv. lachrymans",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 411–412",
+      "status": "draft",
+      "symptoms_ar": "بقع مائية على الأوراق تصبح صفراء ميتة محصورة بين العروق فتأخذ شكلاً زاوياً، وقد يسقط وسطها تاركاً ثقوباً.",
+      "symptoms_en": "Water-soaked leaf spots turning yellow and dead, confined by veins into angular shapes; the dead centre may fall out."
+    },
+    {
+      "id": "tylcv",
+      "kind": "virus",
+      "name_ar": "فيروس تجعد واصفرار أوراق الطماطم",
+      "name_en": "Tomato yellow leaf curl virus",
+      "prevention_ar": "لا علاج للنبات المصاب: شتلات سليمة، أصناف مقاومة، مكافحة الذبابة البيضاء والأعشاب، إزالة المحصول القديم فوراً وعدم تداخل الزراعات، والأغطية العاكسة.",
+      "prevention_en": "Infected plants cannot be cured: virus-free transplants, resistant varieties, control whiteflies and weeds, destroy old crops promptly and avoid overlapping crops, reflective mulches.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Tomato yellow leaf curl virus (TYLCV)",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 413–414",
+      "status": "draft",
+      "symptoms_ar": "تقزم ونمو قائم، أوراق صغيرة ملتفة للأعلى ومجعدة مع اصفرار بين العروق وعلى الحواف، قصر السلاميات فيبدو النبات كالشجيرة، وسقوط الأزهار ونقص كبير في الإنتاج خاصة عند الإصابة المبكرة. تنقله الذبابة البيضاء.",
+      "symptoms_en": "Stunted upright growth; small upward-curled crumpled leaves with yellowing between veins and at margins; short internodes give a bushy look; flowers drop and yield falls sharply, especially with early infection. Spread by whiteflies."
+    },
+    {
+      "id": "tswv",
+      "kind": "virus",
+      "name_ar": "فيروس الذبول المتبقع في الطماطم",
+      "name_en": "Tomato spotted wilt virus",
+      "prevention_ar": "لا علاج للنبات المصاب: مكافحة التربس، إزالة الأعشاب، ونباتات دالة (الفول أو البطونيا) لكشف التربس الحامل للفيروس.",
+      "prevention_en": "No cure for infected plants: control thrips, remove weeds, and use indicator plants (faba bean, petunia) to detect virus-carrying thrips.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Tomato spotted wilt virus (TSWV)",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 413–416",
+      "status": "draft",
+      "symptoms_ar": "في الطماطم: بقع بنية صغيرة على الأوراق الحديثة، خطوط بنية على الساق، موت القمم وتقزم، وحلقات خضراء فاتحة على الثمار غير الناضجة وألوان برتقالية وحمراء غير منتظمة على الناضجة. في الفلفل: اصفرار مفاجئ للأوراق الحديثة وخطوط ميتة على الساق وبقع ميتة على الثمار. ينقله التربس.",
+      "symptoms_en": "Tomato: small brown spots on young leaves, brown stem streaks, dying tips and stunting; light-green rings on unripe fruit and blotchy orange-red ripe fruit. Pepper: sudden yellowing of young leaves, necrotic stem streaks and fruit spots. Spread by thrips."
+    },
+    {
+      "id": "cmv",
+      "kind": "virus",
+      "name_ar": "فيروس موزاييك الخيار",
+      "name_en": "Cucumber mosaic virus",
+      "prevention_ar": "لا علاج للنبات المصاب: مكافحة المن والأعشاب، شتلات سليمة، أصناف متحملة، والزيوت والأغطية العاكسة لطرد الحشرات.",
+      "prevention_en": "No cure: control aphids and weeds, virus-free transplants, tolerant varieties, oil sprays and reflective mulches to deter vectors.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Cucumber mosaic virus (CMV)",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 412–414",
+      "status": "draft",
+      "symptoms_ar": "الطماطم: تقزم وقصر السلاميات وأوراق مشوهة رفيعة كالسرخس. الخيار: تبرقش الأوراق وتجعدها والتفاف حوافها وتلون داخل الثمرة بالبني. الفلفل: موزاييك شديد وحلقات ميتة على الأوراق المسنة وحلقات صفراء على الثمار. ينقله المن.",
+      "symptoms_en": "Tomato: stunting, short internodes, narrow distorted 'fern' leaves. Cucumber: mottled, wrinkled leaves with down-curled edges and browned fruit flesh. Pepper: severe mosaic, necrotic rings on old leaves, yellow rings on fruit. Spread by aphids."
+    },
+    {
+      "id": "pvy",
+      "kind": "virus",
+      "name_ar": "فيروس واي البطاطس",
+      "name_en": "Potato virus Y",
+      "prevention_ar": "لا علاج للنبات المصاب: مكافحة المن والأعشاب وشتلات سليمة.",
+      "prevention_en": "No cure: control aphids and weeds; virus-free transplants.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Potato virus Y (PVY)",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 413–414",
+      "status": "draft",
+      "symptoms_ar": "موزاييك يتطور على امتداد العروق (تحزّم العروق)، تقزم وقلة العقد وثمار مبرقشة غير صالحة للتسويق. ينقله المن.",
+      "symptoms_en": "Mosaic developing along the veins (vein banding); stunting, poor fruit set and mottled unmarketable fruit. Spread by aphids."
+    },
+    {
+      "id": "tmv",
+      "kind": "virus",
+      "name_ar": "فيروس موزاييك التبغ",
+      "name_en": "Tobacco mosaic virus",
+      "prevention_ar": "بذور وشتلات خالية من الفيروس وتقليل لمس النباتات وتعقيم الأدوات.",
+      "prevention_en": "Virus-free seed and transplants, minimal handling, disinfected tools.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Tobacco mosaic virus (TMV)",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 412, 414",
+      "status": "draft",
+      "symptoms_ar": "تبرقش أخضر فاتح وداكن على الأوراق وتلون بني على الثمار يجعلها غير صالحة. ينتقل بالبذور واللمس والأدوات.",
+      "symptoms_en": "Light and dark green mottling on leaves and brown discoloration of fruit, making it unfit. Spread by seed, handling and tools."
+    },
+    {
+      "id": "cgmmv",
+      "kind": "virus",
+      "name_ar": "فيروس الموزاييك الأخضر المبرقش للخيار",
+      "name_en": "Cucumber green mottle mosaic virus",
+      "prevention_ar": "بذور خالية من الفيروس وتقليل اللمس وتعقيم الأدوات.",
+      "prevention_en": "Virus-free seed, minimal handling, disinfected tools.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Cucumber green mottle mosaic virus (CGMMV)",
+      "source_id": "fao_ppp217",
+      "source_page": "pp. 413–414",
+      "status": "draft",
+      "symptoms_ar": "بقع صفراء باهتة على الأوراق العلوية في البداية وتقزم، ثم موزاييك على الأوراق وتبرقش على الثمار. ينتقل بالبذور واللمس.",
+      "symptoms_en": "Pale yellow spots on top leaves early, with stunting; later leaf mosaic and fruit mottling. Spread by seed and handling."
+    },
+    {
+      "id": "zymv",
+      "kind": "virus",
+      "name_ar": "فيروس موزاييك الكوسا الأصفر",
+      "name_en": "Zucchini yellow mosaic virus",
+      "prevention_ar": "لا علاج للنبات المصاب: مكافحة المن والأعشاب وعدم تداخل الزراعات.",
+      "prevention_en": "No cure: control aphids and weeds, avoid overlapping crops.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Zucchini yellow mosaic virus (ZYMV)",
+      "source_id": "fao_ppp217",
+      "source_page": "p. 414 (Table 2)",
+      "status": "draft",
+      "symptoms_ar": "موزاييك أصفر وتشوه شديد في الأوراق والثمار وموت أنسجة وتقزم شديد. ينقله المن.",
+      "symptoms_en": "Yellow mosaic, severe leaf and fruit distortion, necrosis and severe stunting. Spread by aphids."
+    },
+    {
+      "id": "cvyv",
+      "kind": "virus",
+      "name_ar": "فيروس اصفرار عروق الخيار",
+      "name_en": "Cucumber vein yellowing virus",
+      "prevention_ar": "لا علاج للنبات المصاب: مكافحة الذبابة البيضاء والأعشاب.",
+      "prevention_en": "No cure: control whiteflies and weeds.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Cucumber vein yellowing virus (CVYV)",
+      "source_id": "fao_ppp217",
+      "source_page": "p. 414",
+      "status": "draft",
+      "symptoms_ar": "اصفرار واضح للعروق ثم اصفرار عام وموت الأنسجة، وموزاييك أخضر فاتح وداكن على الثمار. تنقله الذبابة البيضاء.",
+      "symptoms_en": "Pronounced vein clearing, then chlorosis and general necrosis; light-to-dark green mosaic on fruit. Spread by whiteflies."
+    },
+    {
+      "id": "cysdv",
+      "kind": "virus",
+      "name_ar": "فيروس اصفرار وتقزم القرعيات",
+      "name_en": "Cucurbit yellow stunting disorder virus",
+      "prevention_ar": "لا علاج للنبات المصاب: مكافحة الذبابة البيضاء والأعشاب.",
+      "prevention_en": "No cure: control whiteflies and weeds.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Cucurbit yellow stunting disorder virus (CYSDV)",
+      "source_id": "fao_ppp217",
+      "source_page": "p. 414",
+      "status": "draft",
+      "symptoms_ar": "بقع صفراء بين العروق على الأوراق المسنة تتسع وتتصل حتى تصفر الورقة كلها مع بقاء العروق خضراء، وقد تلتف الأوراق وتصبح هشة. تنقله الذبابة البيضاء.",
+      "symptoms_en": "Yellow spots between veins on mature leaves that grow and merge until the whole leaf yellows with green veins; leaves may roll and turn brittle. Spread by whiteflies."
     }
   ],
   "schema_version": 1,
@@ -17399,6 +19400,87 @@
       "type": "ministry",
       "url": "https://api.ncsi.gov.om/uploads/pdfs/statistical_year_book_2026___issue_54_1777550341.pdf",
       "year": 2026
+    },
+    {
+      "id": "fao_datepalm_ch12",
+      "publisher": "FAO",
+      "reliability": 3,
+      "title": "Date palm cultivation (Zaid & Arias-Jiménez, eds.), FAO Plant Production and Protection Paper 156 Rev.1 — Chapter XII: Diseases and pests of date palm (Zaid, de Wet, Djerbi & Oihabi)",
+      "type": "fao",
+      "url": "https://www.fao.org/4/y4360e/y4360e0g.htm",
+      "year": 2002
+    },
+    {
+      "id": "fao_ppp217",
+      "publisher": "FAO",
+      "reliability": 3,
+      "title": "Good Agricultural Practices for greenhouse vegetable crops: principles for Mediterranean climate areas, FAO Plant Production and Protection Paper 217 — Chapter 15: Integrated pest management and plant hygiene under protected cultivation (Abdel Wali)",
+      "type": "fao",
+      "url": "https://www.fao.org/3/i3284e/i3284e.pdf",
+      "year": 2013
+    },
+    {
+      "id": "alkindi2017_dubas",
+      "publisher": "PLoS ONE",
+      "reliability": 2,
+      "title": "Al-Kindi K.M., Kwan P., Andrew N.R., Welch M. (2017) Impacts of human-related practices on Ommatissus lybicus infestations of date palm in Oman. PLoS ONE 12(2): e0171103. doi:10.1371/journal.pone.0171103",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1371/journal.pone.0171103",
+      "year": 2017
+    },
+    {
+      "id": "alghaithi2018_wbdl",
+      "publisher": "PeerJ",
+      "reliability": 2,
+      "title": "Al-Ghaithi A.G. et al. (2018) Genetic analysis of 'Candidatus Phytoplasma aurantifolia' associated with witches' broom on acid lime trees. PeerJ 6: e4480. doi:10.7717/peerj.4480",
+      "type": "university",
+      "url": "https://doi.org/10.7717/peerj.4480",
+      "year": 2018
+    },
+    {
+      "id": "alsubhi2021_wbdl",
+      "publisher": "Plant Disease",
+      "reliability": 2,
+      "title": "Al-Subhi A.M., Al-Sadi A.M., Al-Yahyai R.A. et al. (2021) Witches' broom disease of lime contributes to phytoplasma epidemics and attracts insect vectors. Plant Disease 105(9): 2637-2648. doi:10.1094/PDIS-10-20-2112-RE",
+      "type": "university",
+      "url": "https://doi.org/10.1094/PDIS-10-20-2112-RE",
+      "year": 2021
+    },
+    {
+      "id": "galdino2016_msd",
+      "publisher": "PLoS ONE",
+      "reliability": 2,
+      "title": "Galdino T.V.S. et al. (2016) Mapping global potential risk of mango sudden decline disease caused by Ceratocystis fimbriata. PLoS ONE 11(7): e0159450. doi:10.1371/journal.pone.0159450",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1371/journal.pone.0159450",
+      "year": 2016
+    },
+    {
+      "id": "polaszek2021_deudorix",
+      "publisher": "PLoS ONE",
+      "reliability": 2,
+      "title": "Polaszek A., Al-Riyami A., Lahey Z., Al-Khatri S.A., Al-Shidi R.H., Hardy I.C.W. (2021) Telenomus nizwaensis, an important egg parasitoid of the pomegranate butterfly Deudorix livia in Oman. PLoS ONE 16(5): e0250464. doi:10.1371/journal.pone.0250464",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1371/journal.pone.0250464",
+      "year": 2021
+    },
+    {
+      "id": "khan2008_tylcv",
+      "publisher": "Virus Genes",
+      "reliability": 2,
+      "title": "Khan A.J., Idris A.M., Al-Saady N.A. et al. (2008) A divergent isolate of tomato yellow leaf curl virus from Oman with an associated DNA beta satellite. Virus Genes 36(1): 169-176. doi:10.1007/s11262-007-0163-3",
+      "type": "university",
+      "url": "https://doi.org/10.1007/s11262-007-0163-3",
+      "year": 2008
+    },
+    {
+      "id": "levizada2018_ldm",
+      "publisher": "Bull. Entomol. Res.",
+      "reliability": 2,
+      "title": "Levi-Zada A. et al. (2018) Monitoring and mass-trapping methodologies using pheromones: the lesser date moth Batrachedra amydraula. Bulletin of Entomological Research 108(1): 58-68. doi:10.1017/S0007485317000487",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1017/S0007485317000487",
+      "year": 2018
     }
   ],
   "wilayats": [

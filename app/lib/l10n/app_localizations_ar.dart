@@ -2718,4 +2718,91 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get needsCompare => 'قارن الأسعار';
+
+  @override
+  String get plTitle => 'مكتبة الآفات والأمراض';
+
+  @override
+  String get plOpen => 'الآفات';
+
+  @override
+  String get plIntro =>
+      'آفات وأمراض كل محصول من مصادر علمية مراجَعة، مع علاماتها وطرق الوقاية منها. الآفات النشطة هذا الشهر تظهر أولاً.';
+
+  @override
+  String get plEmpty => 'لا توجد آفات منشورة بعد. المكتبة قيد المراجعة.';
+
+  @override
+  String get plActiveOnly => 'النشطة هذا الشهر فقط';
+
+  @override
+  String get plNoneActive =>
+      'لا توجد آفات مسجلة بأنها نشطة هذا الشهر لهذا المحصول.';
+
+  @override
+  String get plActiveNow => 'نشطة هذا الشهر';
+
+  @override
+  String get plReferMinistryShort => 'بلّغ الوزارة';
+
+  @override
+  String get plReferEngineerShort => 'يحتاج مهندساً';
+
+  @override
+  String get plReferMinistry =>
+      'بلّغ وزارة الثروة الزراعية فوراً، ولا تعالج بمبيد قبل التأكيد';
+
+  @override
+  String get plReferEngineer =>
+      'اعرضها على مهندس زراعي أو مختبر للتأكيد قبل أي مبيد';
+
+  @override
+  String get plSymptoms => 'العلامات';
+
+  @override
+  String get plPrevention => 'الوقاية (بدون مبيدات)';
+
+  @override
+  String plOnCrop(String crop) {
+    return 'على $crop';
+  }
+
+  @override
+  String plParts(String parts) {
+    return 'الجزء المصاب: $parts';
+  }
+
+  @override
+  String get plMonthsUnknown => 'أشهر النشاط في عُمان غير موثقة في المصدر بعد.';
+
+  @override
+  String get plNoPesticideNote =>
+      'لا يذكر التطبيق مبيداً قبل تأكيد التشخيص. بعد التأكيد: استخدم مبيداً غير محظور في عُمان، والجرعة وفترة الأمان قبل الحصاد من الملصق فقط.';
+
+  @override
+  String get plLibraryCard => 'تصفّح آفات وأمراض محاصيلك وعلاماتها';
+
+  @override
+  String get pkInsect => 'حشرة';
+
+  @override
+  String get pkMite => 'حلم (أكاروس)';
+
+  @override
+  String get pkFungus => 'مرض فطري';
+
+  @override
+  String get pkOomycete => 'مرض فطري (أوميسيت)';
+
+  @override
+  String get pkBacterium => 'مرض بكتيري';
+
+  @override
+  String get pkPhytoplasma => 'فيتوبلازما';
+
+  @override
+  String get pkVirus => 'مرض فيروسي';
+
+  @override
+  String get pkNematode => 'نيماتودا';
 }

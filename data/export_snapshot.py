@@ -42,10 +42,14 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
     tree_rates: dict[str, list] = {}
     for r in sorted(d.get("tree_nutrient_rates", []), key=lambda r: r["age_from_years"]):
         tree_rates.setdefault(r["crop_id"], []).append(_row(r, "crop_id"))
+    crop_pests: dict[str, list] = {}
+    for r in sorted(d.get("crop_pests", []), key=lambda r: r["pest_id"]):
+        crop_pests.setdefault(r["crop_id"], []).append(_row(r, "crop_id"))
     crops = [{**_row(c), "requirements": reqs.get(c["id"]), "stages": stages.get(c["id"], []),
               "kc_monthly": kc_monthly.get(c["id"], []), "water": water.get(c["id"]),
               "field_trial": trials.get(c["id"]), "nutrient_uptake": uptake.get(c["id"]),
-              "tree_rates": tree_rates.get(c["id"], []), "omani_production": production.get(c["id"], [])}
+              "tree_rates": tree_rates.get(c["id"], []), "omani_production": production.get(c["id"], []),
+              "pests": crop_pests.get(c["id"], [])}
              for c in d["crops"]]
     return {
         "schema_version": 1,
@@ -58,6 +62,7 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
         "fertilizer_products": [_row(r) for r in d.get("fertilizer_products", [])],
         "soil_test_classes": [_row(r) for r in d.get("soil_test_classes", [])],
         "nutrient_recovery": [_row(r) for r in d.get("nutrient_recovery", [])],
+        "pests": [_row(r) for r in d.get("pests", [])],
     }
 
 
