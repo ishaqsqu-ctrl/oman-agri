@@ -4,6 +4,7 @@
 /// here, with tests, and never in the interface or by the AI advisor.
 library;
 
+export 'src/diagnosis.dart';
 export 'src/et0.dart';
 export 'src/fertilizer.dart';
 export 'src/geometry.dart';
