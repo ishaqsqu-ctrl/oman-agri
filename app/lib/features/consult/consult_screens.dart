@@ -136,9 +136,12 @@ class _CaseTile extends ConsumerWidget {
 // Farmer: ask
 
 class AskEngineerScreen extends ConsumerStatefulWidget {
-  const AskEngineerScreen({super.key, this.topic, this.cropId, this.pestId, this.farmId});
+  const AskEngineerScreen({super.key, this.topic, this.cropId, this.pestId, this.farmId, this.question});
   final ConsultTopic? topic;
   final String? cropId, pestId, farmId;
+
+  /// Pre-filled question, e.g. the advisor's summary; the farmer can edit it.
+  final String? question;
 
   @override
   ConsumerState<AskEngineerScreen> createState() => _AskEngineerScreenState();
@@ -147,7 +150,7 @@ class AskEngineerScreen extends ConsumerStatefulWidget {
 class _AskEngineerScreenState extends ConsumerState<AskEngineerScreen> {
   late ConsultTopic _topic = widget.topic ?? ConsultTopic.diagnosis;
   late String? _farmId = widget.farmId;
-  final _question = TextEditingController();
+  late final _question = TextEditingController(text: widget.question);
   final _photos = <ConsultPhoto>[];
   bool _consent = false;
   bool _busy = false;

@@ -10,6 +10,7 @@ import 'package:oman_agri/features/farm/spray/spray_screen.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/features/admin/admin_screen.dart';
 import 'package:oman_agri/features/advisor/advisor_screen.dart';
+import 'package:oman_agri/features/advisor/advisor_chat_screen.dart';
 import 'package:oman_agri/features/diagnose/diagnose_screen.dart';
 import 'package:oman_agri/features/calendar/calendar_screen.dart';
 import 'package:oman_agri/features/crops/ui/crop_detail_screen.dart';
@@ -87,6 +88,11 @@ GoRouter buildRouter() => GoRouter(
           builder: (c, s) => PestDetailScreen(pestId: s.pathParameters['id']!, cropId: s.uri.queryParameters['crop']),
         ),
         GoRoute(
+          path: '/advisor/chat',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => const AdvisorChatScreen(),
+        ),
+        GoRoute(
           path: '/consult',
           parentNavigatorKey: _rootKey,
           builder: (c, s) => const MyConsultationsScreen(),
@@ -101,6 +107,7 @@ GoRouter buildRouter() => GoRouter(
               cropId: q['crop'],
               pestId: q['pest'],
               farmId: q['farm'],
+              question: q['q'],
             );
           },
         ),

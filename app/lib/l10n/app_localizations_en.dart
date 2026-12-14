@@ -3147,4 +3147,81 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get csDiagnoseCardSub =>
       'Automatic photo diagnosis opens once its accuracy is proven on Omani photos. Until then an agricultural engineer diagnoses.';
+
+  @override
+  String get advChatTitle => 'Smart advisor';
+
+  @override
+  String get advChatEntrySub =>
+      'Ask about your farm: irrigation, fertilizer, pests';
+
+  @override
+  String get advChatDisclaimer =>
+      'Automatic answers from the app\'s library. Amounts come from the tested calculation engine; any disease is confirmed by an engineer.';
+
+  @override
+  String get advChatHint => 'Type your question…';
+
+  @override
+  String get advChatSend => 'Send';
+
+  @override
+  String get advChatNew => 'New conversation';
+
+  @override
+  String get advChatThinking => 'The advisor is searching the library…';
+
+  @override
+  String get advChatEx1 => 'How much water does my farm need this week?';
+
+  @override
+  String get advChatEx2 => 'My tomato leaves are yellow. What could cause it?';
+
+  @override
+  String get advChatEx3 => 'When is my next fertilizer dose?';
+
+  @override
+  String get advChatReferTitle =>
+      'An agricultural engineer should look at this';
+
+  @override
+  String get advChatReferButton => 'Write to an engineer';
+
+  @override
+  String get advNoticeRefused =>
+      'The advisor can\'t answer this question. Try rewording it or ask an engineer.';
+
+  @override
+  String get advNoticeUnfinished =>
+      'The advisor didn\'t finish. Ask again more briefly.';
+
+  @override
+  String get advNoticeCutShort =>
+      'The answer was too long and stopped. Type “continue” for the rest.';
+
+  @override
+  String get advFailNotConfigured =>
+      'The smart advisor isn\'t switched on yet.';
+
+  @override
+  String get advFailSignIn => 'Sign in to use the advisor.';
+
+  @override
+  String get advFailDailyLimit =>
+      'You\'ve reached today\'s question limit. Try again tomorrow.';
+
+  @override
+  String get advFailBusy => 'The advisor is busy. Try again shortly.';
+
+  @override
+  String get advFailTooLong =>
+      'This conversation is too long. Start a new one.';
+
+  @override
+  String get advFailNetwork =>
+      'Couldn\'t connect. Check the internet and try again.';
+
+  @override
+  String get advChatFull =>
+      'This conversation is long. Start a new one to keep asking.';
 }

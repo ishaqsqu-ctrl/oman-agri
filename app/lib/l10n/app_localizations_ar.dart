@@ -3103,4 +3103,74 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get csDiagnoseCardSub =>
       'التشخيص الآلي بالصور يعمل بعد أن تثبت دقته على صور عُمانية. حتى ذلك الحين يشخّص مهندس زراعي.';
+
+  @override
+  String get advChatTitle => 'المرشد الذكي';
+
+  @override
+  String get advChatEntrySub => 'اسأل عن مزرعتك: الري والتسميد والآفات';
+
+  @override
+  String get advChatDisclaimer =>
+      'إجابات آلية من مكتبة التطبيق. الكميات من محرك الحسابات المختبَر، وتأكيد أي مرض يكون من مهندس.';
+
+  @override
+  String get advChatHint => 'اكتب سؤالك…';
+
+  @override
+  String get advChatSend => 'إرسال';
+
+  @override
+  String get advChatNew => 'محادثة جديدة';
+
+  @override
+  String get advChatThinking => 'المرشد يبحث في المكتبة…';
+
+  @override
+  String get advChatEx1 => 'كم ماء تحتاج مزرعتي هذا الأسبوع؟';
+
+  @override
+  String get advChatEx2 => 'أوراق الطماطم صفراء، ما الأسباب المحتملة؟';
+
+  @override
+  String get advChatEx3 => 'متى أضع السماد القادم؟';
+
+  @override
+  String get advChatReferTitle => 'يُنصح باستشارة مهندس زراعي';
+
+  @override
+  String get advChatReferButton => 'اكتب للمهندس';
+
+  @override
+  String get advNoticeRefused =>
+      'لا يستطيع المرشد الإجابة عن هذا السؤال. جرّب صياغة أخرى أو اسأل مهندساً.';
+
+  @override
+  String get advNoticeUnfinished =>
+      'لم يكمل المرشد الإجابة. أعد السؤال بصيغة أقصر.';
+
+  @override
+  String get advNoticeCutShort => 'توقفت الإجابة لطولها. اكتب «أكمل» لتكملتها.';
+
+  @override
+  String get advFailNotConfigured => 'المرشد الذكي غير مفعّل بعد.';
+
+  @override
+  String get advFailSignIn => 'سجّل الدخول لاستخدام المرشد.';
+
+  @override
+  String get advFailDailyLimit => 'وصلت إلى حد الأسئلة اليومي. حاول غداً.';
+
+  @override
+  String get advFailBusy => 'المرشد مشغول الآن. حاول بعد قليل.';
+
+  @override
+  String get advFailTooLong => 'المحادثة طويلة. ابدأ محادثة جديدة.';
+
+  @override
+  String get advFailNetwork =>
+      'تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get advChatFull => 'المحادثة طويلة. ابدأ محادثة جديدة لتسأل مجدداً.';
 }

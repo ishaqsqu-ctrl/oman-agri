@@ -5515,6 +5515,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التشخيص الآلي بالصور يعمل بعد أن تثبت دقته على صور عُمانية. حتى ذلك الحين يشخّص مهندس زراعي.'**
   String get csDiagnoseCardSub;
+
+  /// No description provided for @advChatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد الذكي'**
+  String get advChatTitle;
+
+  /// No description provided for @advChatEntrySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل عن مزرعتك: الري والتسميد والآفات'**
+  String get advChatEntrySub;
+
+  /// No description provided for @advChatDisclaimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابات آلية من مكتبة التطبيق. الكميات من محرك الحسابات المختبَر، وتأكيد أي مرض يكون من مهندس.'**
+  String get advChatDisclaimer;
+
+  /// No description provided for @advChatHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سؤالك…'**
+  String get advChatHint;
+
+  /// No description provided for @advChatSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get advChatSend;
+
+  /// No description provided for @advChatNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة جديدة'**
+  String get advChatNew;
+
+  /// No description provided for @advChatThinking.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد يبحث في المكتبة…'**
+  String get advChatThinking;
+
+  /// No description provided for @advChatEx1.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم ماء تحتاج مزرعتي هذا الأسبوع؟'**
+  String get advChatEx1;
+
+  /// No description provided for @advChatEx2.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوراق الطماطم صفراء، ما الأسباب المحتملة؟'**
+  String get advChatEx2;
+
+  /// No description provided for @advChatEx3.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى أضع السماد القادم؟'**
+  String get advChatEx3;
+
+  /// No description provided for @advChatReferTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُنصح باستشارة مهندس زراعي'**
+  String get advChatReferTitle;
+
+  /// No description provided for @advChatReferButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب للمهندس'**
+  String get advChatReferButton;
+
+  /// No description provided for @advNoticeRefused.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يستطيع المرشد الإجابة عن هذا السؤال. جرّب صياغة أخرى أو اسأل مهندساً.'**
+  String get advNoticeRefused;
+
+  /// No description provided for @advNoticeUnfinished.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يكمل المرشد الإجابة. أعد السؤال بصيغة أقصر.'**
+  String get advNoticeUnfinished;
+
+  /// No description provided for @advNoticeCutShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقفت الإجابة لطولها. اكتب «أكمل» لتكملتها.'**
+  String get advNoticeCutShort;
+
+  /// No description provided for @advFailNotConfigured.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد الذكي غير مفعّل بعد.'**
+  String get advFailNotConfigured;
+
+  /// No description provided for @advFailSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول لاستخدام المرشد.'**
+  String get advFailSignIn;
+
+  /// No description provided for @advFailDailyLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت إلى حد الأسئلة اليومي. حاول غداً.'**
+  String get advFailDailyLimit;
+
+  /// No description provided for @advFailBusy.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد مشغول الآن. حاول بعد قليل.'**
+  String get advFailBusy;
+
+  /// No description provided for @advFailTooLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة طويلة. ابدأ محادثة جديدة.'**
+  String get advFailTooLong;
+
+  /// No description provided for @advFailNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.'**
+  String get advFailNetwork;
+
+  /// No description provided for @advChatFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة طويلة. ابدأ محادثة جديدة لتسأل مجدداً.'**
+  String get advChatFull;
 }
 
 class _AppLocalizationsDelegate
