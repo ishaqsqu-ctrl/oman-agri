@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:oman_agri/features/consult/consult_screens.dart';
 import 'package:oman_agri/core/config.dart';
 import 'package:oman_agri/features/admin/admin_repository.dart';
 import 'package:oman_agri/features/calendar/omani_hijri.dart';
@@ -336,6 +337,8 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const EngineerApplicationsCard(),
+        const SizedBox(height: 12),
         if (_countsFailed)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),

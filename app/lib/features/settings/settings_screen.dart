@@ -112,6 +112,18 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           section(
+            title: l10n.csEntryEngineer,
+            child: ListTile(
+              key: const ValueKey('settings-engineer'),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+              leading: const Icon(Icons.engineering_outlined),
+              title: Text(l10n.csEntryEngineer),
+              subtitle: Text(l10n.csEntryEngineerSub),
+              trailing: Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push('/engineer'),
+            ),
+          ),
+          section(
             title: l10n.photoCredits,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               for (final sc in scenes)

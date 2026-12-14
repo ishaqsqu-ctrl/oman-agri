@@ -1,23 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/coming_soon.dart';
 import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
-/// المرشد: the smart advisor, human consultations, lab tests and the
-/// agricultural library (SPEC §10). Built in phases 3 and 4.
+/// المرشد: the smart advisor (3.3), human consultations (3.4), and later
+/// lab tests and the agricultural library (SPEC §10).
 class AdvisorScreen extends StatelessWidget {
   const AdvisorScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    Widget entry({required Key key, required IconData icon, required String title, String? subtitle, required String to}) =>
+        Card(
+          child: ListTile(
+            key: key,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            leading: Icon(icon, color: theme.colorScheme.primary),
+            title: Text(title, style: theme.textTheme.titleMedium),
+            subtitle: subtitle == null ? null : Text(subtitle),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => context.push(to),
+          ),
+        );
     return TabPage(
       header: TerraceHeader(title: l10n.advisorTitle, subtitle: l10n.advisorSubtitle, seed: 7),
       children: [
-        ComingSoonCard(
+        entry(
+          key: const ValueKey('adv-ask'),
+          icon: Icons.support_agent_outlined,
+          title: l10n.csEntryAsk,
+          subtitle: l10n.csEntryAskSub,
+          to: '/consult/new',
+        ),
+        entry(
+          key: const ValueKey('adv-mine'),
           icon: Icons.forum_outlined,
+          title: l10n.csEntryMine,
+          to: '/consult',
+        ),
+        const SizedBox(height: 12),
+        ComingSoonCard(
+          icon: Icons.chat_outlined,
           title: l10n.advisorComingTitle,
-          points: [l10n.advisorPoint1, l10n.advisorPoint2, l10n.advisorPoint3],
+          points: [l10n.advisorPoint1, l10n.advisorPoint3],
           phase: l10n.comingInPhase(3),
         ),
       ],

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:oman_agri/features/diagnose/pest_library.dart';
+import 'package:oman_agri/features/consult/consult_repository.dart';
+import 'package:oman_agri/features/consult/consult_screens.dart';
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/features/farm/journey/add_farm_screen.dart';
 import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
@@ -83,6 +85,34 @@ GoRouter buildRouter() => GoRouter(
           path: '/pest/:id',
           parentNavigatorKey: _rootKey,
           builder: (c, s) => PestDetailScreen(pestId: s.pathParameters['id']!, cropId: s.uri.queryParameters['crop']),
+        ),
+        GoRoute(
+          path: '/consult',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => const MyConsultationsScreen(),
+        ),
+        GoRoute(
+          path: '/consult/new',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) {
+            final q = s.uri.queryParameters;
+            return AskEngineerScreen(
+              topic: ConsultTopic.values.where((t) => t.name == q['topic']).firstOrNull,
+              cropId: q['crop'],
+              pestId: q['pest'],
+              farmId: q['farm'],
+            );
+          },
+        ),
+        GoRoute(
+          path: '/consult/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => ConsultThreadScreen(id: s.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/engineer',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => const EngineerDashboardScreen(),
         ),
         GoRoute(
           path: '/calendar',

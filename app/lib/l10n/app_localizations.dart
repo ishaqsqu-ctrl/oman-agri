@@ -4957,6 +4957,564 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'نيماتودا'**
   String get pkNematode;
+
+  /// No description provided for @csTopicDiagnosis.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرض أو آفة'**
+  String get csTopicDiagnosis;
+
+  /// No description provided for @csTopicIrrigation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الري'**
+  String get csTopicIrrigation;
+
+  /// No description provided for @csTopicFertilizer.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسميد'**
+  String get csTopicFertilizer;
+
+  /// No description provided for @csTopicSpray.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرش والوقاية'**
+  String get csTopicSpray;
+
+  /// No description provided for @csTopicOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤال آخر'**
+  String get csTopicOther;
+
+  /// No description provided for @csStatusOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار مهندس'**
+  String get csStatusOpen;
+
+  /// No description provided for @csStatusClaimed.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند المهندس'**
+  String get csStatusClaimed;
+
+  /// No description provided for @csStatusAnswered.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الرد'**
+  String get csStatusAnswered;
+
+  /// No description provided for @csStatusClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلقة'**
+  String get csStatusClosed;
+
+  /// No description provided for @csOutcomeConfirmedPest.
+  ///
+  /// In ar, this message translates to:
+  /// **'آفة أو مرض من المكتبة'**
+  String get csOutcomeConfirmedPest;
+
+  /// No description provided for @csOutcomeUnlistedPest.
+  ///
+  /// In ar, this message translates to:
+  /// **'آفة أو مرض ليس في المكتبة'**
+  String get csOutcomeUnlistedPest;
+
+  /// No description provided for @csOutcomeNutrient.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقص أو زيادة عناصر غذائية'**
+  String get csOutcomeNutrient;
+
+  /// No description provided for @csOutcomeWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'عطش أو غرق أو ملوحة'**
+  String get csOutcomeWater;
+
+  /// No description provided for @csOutcomeOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب آخر (حرارة، رياح، مبيد أعشاب...)'**
+  String get csOutcomeOther;
+
+  /// No description provided for @csOutcomeUnsure.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متأكد: يحتاج زيارة'**
+  String get csOutcomeUnsure;
+
+  /// No description provided for @csNeedAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستشارة تحتاج حساباً حتى يعرف المهندس من يجيب. سجّل الدخول أو أنشئ حساباً.'**
+  String get csNeedAccount;
+
+  /// No description provided for @csAskTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل مهندساً'**
+  String get csAskTitle;
+
+  /// No description provided for @csAskIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'يصل سؤالك وصورك وبيانات مزرعتك إلى مهندس زراعي معتمد، ويرد عليك هنا.'**
+  String get csAskIntro;
+
+  /// No description provided for @csTopic.
+  ///
+  /// In ar, this message translates to:
+  /// **'موضوع السؤال'**
+  String get csTopic;
+
+  /// No description provided for @csSuspected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشتبه في: {pest}'**
+  String csSuspected(String pest);
+
+  /// No description provided for @csMinistryNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه آفة يجب إبلاغ وزارة الثروة الزراعية عنها. لا تنقل أجزاء النبات المصاب ولا تعالجه بنفسك. سيتابع المهندس الحالة، ويمكنك أيضاً إبلاغ دائرة وقاية النبات في مديرية ولايتك مباشرة.'**
+  String get csMinistryNote;
+
+  /// No description provided for @csMinistryEngineer.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتباه بآفة حجرية: أكّد التشخيص وأبلغ الوزارة، ثم سجّل ذلك عند التأكيد.'**
+  String get csMinistryEngineer;
+
+  /// No description provided for @csFarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزرعة'**
+  String get csFarm;
+
+  /// No description provided for @csFarmHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'نرسل للمهندس بيانات المزرعة (المساحة، الري، التربة، ملوحة الماء) حتى لا يسألك عنها.'**
+  String get csFarmHelp;
+
+  /// No description provided for @csNoFarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون مزرعة'**
+  String get csNoFarm;
+
+  /// No description provided for @csQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤالك'**
+  String get csQuestion;
+
+  /// No description provided for @csQuestionHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'صف ما تراه: منذ متى؟ أي جزء من النبات؟ هل انتشر؟'**
+  String get csQuestionHint;
+
+  /// No description provided for @csQuestionTooShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سؤالك أولاً.'**
+  String get csQuestionTooShort;
+
+  /// No description provided for @csPhotos.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور (حتى 3)'**
+  String get csPhotos;
+
+  /// No description provided for @csPhotosHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة للنبات كاملاً، وصورة قريبة للجزء المصاب، وصورة لظهر الورقة، في ضوء النهار.'**
+  String get csPhotosHint;
+
+  /// No description provided for @csCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر'**
+  String get csCamera;
+
+  /// No description provided for @csGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'من المعرض'**
+  String get csGallery;
+
+  /// No description provided for @csRemovePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف الصورة'**
+  String get csRemovePhoto;
+
+  /// No description provided for @csConsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسمح باستخدام صوري لتحسين التشخيص'**
+  String get csConsent;
+
+  /// No description provided for @csConsentHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد أن يؤكد المهندس التشخيص، تُستخدم الصور دون اسمك لاختبار دقة التشخيص بالصور على آفات عُمان.'**
+  String get csConsentHelp;
+
+  /// No description provided for @csSendFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم الإرسال. تحقق من الاتصال وحاول مرة أخرى.'**
+  String get csSendFailed;
+
+  /// No description provided for @csSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل للمهندس'**
+  String get csSubmit;
+
+  /// No description provided for @csEmergency.
+  ///
+  /// In ar, this message translates to:
+  /// **'في حالة تسمم بمبيد اتصل بالطوارئ فوراً: 9999.'**
+  String get csEmergency;
+
+  /// No description provided for @csMineTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استشاراتي'**
+  String get csMineTitle;
+
+  /// No description provided for @csMineEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد استشارات بعد. اسأل مهندساً عن أي مشكلة في مزرعتك.'**
+  String get csMineEmpty;
+
+  /// No description provided for @csLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر التحميل. تحقق من الاتصال.'**
+  String get csLoadFailed;
+
+  /// No description provided for @csCaseTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستشارة'**
+  String get csCaseTitle;
+
+  /// No description provided for @csRateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف كانت الإجابة؟'**
+  String get csRateTitle;
+
+  /// No description provided for @csRateSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق دون تقييم'**
+  String get csRateSkip;
+
+  /// No description provided for @csConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ التشخيص المؤكد.'**
+  String get csConfirmed;
+
+  /// No description provided for @csWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'سؤالك في قائمة المهندسين. ستصلك الإجابة هنا.'**
+  String get csWaiting;
+
+  /// No description provided for @csNoMessages.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد رسائل بعد.'**
+  String get csNoMessages;
+
+  /// No description provided for @csReplyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسالة'**
+  String get csReplyHint;
+
+  /// No description provided for @csSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل'**
+  String get csSend;
+
+  /// No description provided for @csClaim.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلم الحالة'**
+  String get csClaim;
+
+  /// No description provided for @csRelease.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعدها للقائمة'**
+  String get csRelease;
+
+  /// No description provided for @csConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل التشخيص المؤكد'**
+  String get csConfirm;
+
+  /// No description provided for @csClose.
+  ///
+  /// In ar, this message translates to:
+  /// **'أغلق الاستشارة'**
+  String get csClose;
+
+  /// No description provided for @csFarmContext.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات المزرعة'**
+  String get csFarmContext;
+
+  /// No description provided for @csCtxArea.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساحة'**
+  String get csCtxArea;
+
+  /// No description provided for @csCtxPlanted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الزراعة'**
+  String get csCtxPlanted;
+
+  /// No description provided for @csCtxIrrigation.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة الري'**
+  String get csCtxIrrigation;
+
+  /// No description provided for @csCtxWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'الماء'**
+  String get csCtxWater;
+
+  /// No description provided for @csCtxSoil.
+  ///
+  /// In ar, this message translates to:
+  /// **'التربة'**
+  String get csCtxSoil;
+
+  /// No description provided for @csCtxTrees.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأشجار'**
+  String get csCtxTrees;
+
+  /// No description provided for @csCtxLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع'**
+  String get csCtxLocation;
+
+  /// No description provided for @csConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التشخيص المؤكد'**
+  String get csConfirmTitle;
+
+  /// No description provided for @csOutcome.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتيجة'**
+  String get csOutcome;
+
+  /// No description provided for @csPest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآفة أو المرض'**
+  String get csPest;
+
+  /// No description provided for @csOtherName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم أو الوصف'**
+  String get csOtherName;
+
+  /// No description provided for @csMinistryReported.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُبلغت الوزارة'**
+  String get csMinistryReported;
+
+  /// No description provided for @csNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة للفريق (لا تظهر للمزارع)'**
+  String get csNote;
+
+  /// No description provided for @csSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ'**
+  String get csSave;
+
+  /// No description provided for @csEngineerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المهندس'**
+  String get csEngineerTitle;
+
+  /// No description provided for @csQueue.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار مهندس ({n})'**
+  String csQueue(int n);
+
+  /// No description provided for @csAssigned.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالاتي ({n})'**
+  String csAssigned(int n);
+
+  /// No description provided for @csQueueEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد استشارات جديدة.'**
+  String get csQueueEmpty;
+
+  /// No description provided for @csAssignedEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تستلم أي حالة بعد.'**
+  String get csAssignedEmpty;
+
+  /// No description provided for @csPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك باسم {name} قيد المراجعة. ستفتح لوحة المهندس بعد أن تعتمدك الإدارة.'**
+  String csPending(String name);
+
+  /// No description provided for @csApplyIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'للمهندسين والمرشدين الزراعيين: سجّل بياناتك، وتراجعها الإدارة قبل أن تستقبل الاستشارات.'**
+  String get csApplyIntro;
+
+  /// No description provided for @csFullName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الكامل'**
+  String get csFullName;
+
+  /// No description provided for @csBio.
+  ///
+  /// In ar, this message translates to:
+  /// **'خبرتك وجهة عملك'**
+  String get csBio;
+
+  /// No description provided for @csApply.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل الطلب'**
+  String get csApply;
+
+  /// No description provided for @csSpecProtection.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقاية النبات'**
+  String get csSpecProtection;
+
+  /// No description provided for @csSpecIrrigation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الري'**
+  String get csSpecIrrigation;
+
+  /// No description provided for @csSpecSoil.
+  ///
+  /// In ar, this message translates to:
+  /// **'التربة والتسميد'**
+  String get csSpecSoil;
+
+  /// No description provided for @csSpecPalm.
+  ///
+  /// In ar, this message translates to:
+  /// **'النخيل'**
+  String get csSpecPalm;
+
+  /// No description provided for @csSpecVegetables.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخضروات'**
+  String get csSpecVegetables;
+
+  /// No description provided for @csSpecFruit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأشجار المثمرة'**
+  String get csSpecFruit;
+
+  /// No description provided for @csAdminEngineers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهندسون'**
+  String get csAdminEngineers;
+
+  /// No description provided for @csAdminNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات.'**
+  String get csAdminNone;
+
+  /// No description provided for @csEntryAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل مهندساً'**
+  String get csEntryAsk;
+
+  /// No description provided for @csEntryAskSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل سؤالك وصورك لمهندس زراعي معتمد.'**
+  String get csEntryAskSub;
+
+  /// No description provided for @csEntryMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'استشاراتي'**
+  String get csEntryMine;
+
+  /// No description provided for @csEntryEngineer.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المهندس'**
+  String get csEntryEngineer;
+
+  /// No description provided for @csEntryEngineerSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'للمهندسين: استقبال الاستشارات والرد عليها.'**
+  String get csEntryEngineerSub;
+
+  /// No description provided for @csDiagnoseCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوّر النبات وأرسله لمهندس'**
+  String get csDiagnoseCard;
+
+  /// No description provided for @csDiagnoseCardSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'التشخيص الآلي بالصور يعمل بعد أن تثبت دقته على صور عُمانية. حتى ذلك الحين يشخّص مهندس زراعي.'**
+  String get csDiagnoseCardSub;
 }
 
 class _AppLocalizationsDelegate

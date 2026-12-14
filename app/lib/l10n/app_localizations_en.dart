@@ -2844,4 +2844,307 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pkNematode => 'Nematode';
+
+  @override
+  String get csTopicDiagnosis => 'Pest or disease';
+
+  @override
+  String get csTopicIrrigation => 'Irrigation';
+
+  @override
+  String get csTopicFertilizer => 'Fertilizer';
+
+  @override
+  String get csTopicSpray => 'Spraying and protection';
+
+  @override
+  String get csTopicOther => 'Other question';
+
+  @override
+  String get csStatusOpen => 'Waiting for an engineer';
+
+  @override
+  String get csStatusClaimed => 'With the engineer';
+
+  @override
+  String get csStatusAnswered => 'Answered';
+
+  @override
+  String get csStatusClosed => 'Closed';
+
+  @override
+  String get csOutcomeConfirmedPest => 'Pest or disease in the library';
+
+  @override
+  String get csOutcomeUnlistedPest => 'Pest or disease not in the library';
+
+  @override
+  String get csOutcomeNutrient => 'Nutrient deficiency or excess';
+
+  @override
+  String get csOutcomeWater => 'Thirst, waterlogging or salinity';
+
+  @override
+  String get csOutcomeOther => 'Other cause (heat, wind, herbicide...)';
+
+  @override
+  String get csOutcomeUnsure => 'Not sure: needs a visit';
+
+  @override
+  String get csNeedAccount =>
+      'A consultation needs an account so the engineer knows whom to answer. Sign in or create an account.';
+
+  @override
+  String get csAskTitle => 'Ask an engineer';
+
+  @override
+  String get csAskIntro =>
+      'Your question, photos and farm details go to a verified agricultural engineer, who answers you here.';
+
+  @override
+  String get csTopic => 'Topic';
+
+  @override
+  String csSuspected(String pest) {
+    return 'You suspect: $pest';
+  }
+
+  @override
+  String get csMinistryNote =>
+      'This pest must be reported to the Ministry of Agriculture. Do not move infected plant parts or treat it yourself. The engineer will follow up; you can also report it to the plant protection section of your wilayat directorate.';
+
+  @override
+  String get csMinistryEngineer =>
+      'Suspected quarantine pest: confirm the diagnosis and report it to the Ministry, then record that when confirming.';
+
+  @override
+  String get csFarm => 'Farm';
+
+  @override
+  String get csFarmHelp =>
+      'We send the engineer the farm details (area, irrigation, soil, water salinity) so they don\'t have to ask.';
+
+  @override
+  String get csNoFarm => 'No farm';
+
+  @override
+  String get csQuestion => 'Your question';
+
+  @override
+  String get csQuestionHint =>
+      'Describe what you see: since when? Which part of the plant? Is it spreading?';
+
+  @override
+  String get csQuestionTooShort => 'Write your question first.';
+
+  @override
+  String get csPhotos => 'Photos (up to 3)';
+
+  @override
+  String get csPhotosHint =>
+      'The whole plant, a close-up of the affected part, and the underside of a leaf, in daylight.';
+
+  @override
+  String get csCamera => 'Take photo';
+
+  @override
+  String get csGallery => 'From gallery';
+
+  @override
+  String get csRemovePhoto => 'Remove photo';
+
+  @override
+  String get csConsent => 'Allow my photos to be used to improve diagnosis';
+
+  @override
+  String get csConsentHelp =>
+      'After the engineer confirms the diagnosis, the photos are used without your name to test photo diagnosis on Omani pests.';
+
+  @override
+  String get csSendFailed => 'Not sent. Check the connection and try again.';
+
+  @override
+  String get csSubmit => 'Send to the engineer';
+
+  @override
+  String get csEmergency =>
+      'In case of pesticide poisoning call emergency at once: 9999.';
+
+  @override
+  String get csMineTitle => 'My consultations';
+
+  @override
+  String get csMineEmpty =>
+      'No consultations yet. Ask an engineer about any problem on your farm.';
+
+  @override
+  String get csLoadFailed => 'Could not load. Check the connection.';
+
+  @override
+  String get csCaseTitle => 'Consultation';
+
+  @override
+  String get csRateTitle => 'How was the answer?';
+
+  @override
+  String get csRateSkip => 'Close without rating';
+
+  @override
+  String get csConfirmed => 'Confirmed diagnosis saved.';
+
+  @override
+  String get csWaiting =>
+      'Your question is in the engineers\' queue. The answer will arrive here.';
+
+  @override
+  String get csNoMessages => 'No messages yet.';
+
+  @override
+  String get csReplyHint => 'Write a message';
+
+  @override
+  String get csSend => 'Send';
+
+  @override
+  String get csClaim => 'Take this case';
+
+  @override
+  String get csRelease => 'Return to queue';
+
+  @override
+  String get csConfirm => 'Record confirmed diagnosis';
+
+  @override
+  String get csClose => 'Close consultation';
+
+  @override
+  String get csFarmContext => 'Farm details';
+
+  @override
+  String get csCtxArea => 'Area';
+
+  @override
+  String get csCtxPlanted => 'Planted on';
+
+  @override
+  String get csCtxIrrigation => 'Irrigation';
+
+  @override
+  String get csCtxWater => 'Water';
+
+  @override
+  String get csCtxSoil => 'Soil';
+
+  @override
+  String get csCtxTrees => 'Trees';
+
+  @override
+  String get csCtxLocation => 'Location';
+
+  @override
+  String get csConfirmTitle => 'Confirmed diagnosis';
+
+  @override
+  String get csOutcome => 'Outcome';
+
+  @override
+  String get csPest => 'Pest or disease';
+
+  @override
+  String get csOtherName => 'Name or description';
+
+  @override
+  String get csMinistryReported => 'Reported to the Ministry';
+
+  @override
+  String get csNote => 'Note for the team (not shown to the farmer)';
+
+  @override
+  String get csSave => 'Save';
+
+  @override
+  String get csEngineerTitle => 'Engineer dashboard';
+
+  @override
+  String csQueue(int n) {
+    return 'Waiting ($n)';
+  }
+
+  @override
+  String csAssigned(int n) {
+    return 'My cases ($n)';
+  }
+
+  @override
+  String get csQueueEmpty => 'No new consultations.';
+
+  @override
+  String get csAssignedEmpty => 'You have not taken any case yet.';
+
+  @override
+  String csPending(String name) {
+    return 'Your application as $name is under review. The dashboard opens once the admin verifies you.';
+  }
+
+  @override
+  String get csApplyIntro =>
+      'For agricultural engineers and extension officers: register your details; the admin reviews them before you receive consultations.';
+
+  @override
+  String get csFullName => 'Full name';
+
+  @override
+  String get csBio => 'Experience and employer';
+
+  @override
+  String get csApply => 'Send application';
+
+  @override
+  String get csSpecProtection => 'Plant protection';
+
+  @override
+  String get csSpecIrrigation => 'Irrigation';
+
+  @override
+  String get csSpecSoil => 'Soil and fertility';
+
+  @override
+  String get csSpecPalm => 'Date palm';
+
+  @override
+  String get csSpecVegetables => 'Vegetables';
+
+  @override
+  String get csSpecFruit => 'Fruit trees';
+
+  @override
+  String get csAdminEngineers => 'Engineers';
+
+  @override
+  String get csAdminNone => 'No applications.';
+
+  @override
+  String get csEntryAsk => 'Ask an engineer';
+
+  @override
+  String get csEntryAskSub =>
+      'Send your question and photos to a verified agricultural engineer.';
+
+  @override
+  String get csEntryMine => 'My consultations';
+
+  @override
+  String get csEntryEngineer => 'Engineer dashboard';
+
+  @override
+  String get csEntryEngineerSub =>
+      'For engineers: receive and answer consultations.';
+
+  @override
+  String get csDiagnoseCard =>
+      'Photograph the plant and send it to an engineer';
+
+  @override
+  String get csDiagnoseCardSub =>
+      'Automatic photo diagnosis opens once its accuracy is proven on Omani photos. Until then an agricultural engineer diagnoses.';
 }

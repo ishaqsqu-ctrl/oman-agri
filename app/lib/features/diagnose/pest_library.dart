@@ -231,6 +231,14 @@ class PestDetailScreen extends ConsumerWidget {
                       Text(pest.referralReason(loc)!,
                           style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onErrorContainer)),
                     ],
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      key: const ValueKey('pd-ask'),
+                      onPressed: () => context.push(
+                          '/consult/new?topic=diagnosis&pest=${pest.id}${cropId == null ? '' : '&crop=$cropId'}'),
+                      icon: const Icon(Icons.support_agent_outlined),
+                      label: Text(l.csEntryAsk),
+                    ),
                   ]),
                 ),
               ),

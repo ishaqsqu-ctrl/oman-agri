@@ -823,5 +823,126 @@
   "pkBacterium": "Bacterial disease",
   "pkPhytoplasma": "Phytoplasma",
   "pkVirus": "Viral disease",
-  "pkNematode": "Nematode"
+  "pkNematode": "Nematode",
+  "csTopicDiagnosis": "Pest or disease",
+  "csTopicIrrigation": "Irrigation",
+  "csTopicFertilizer": "Fertilizer",
+  "csTopicSpray": "Spraying and protection",
+  "csTopicOther": "Other question",
+  "csStatusOpen": "Waiting for an engineer",
+  "csStatusClaimed": "With the engineer",
+  "csStatusAnswered": "Answered",
+  "csStatusClosed": "Closed",
+  "csOutcomeConfirmedPest": "Pest or disease in the library",
+  "csOutcomeUnlistedPest": "Pest or disease not in the library",
+  "csOutcomeNutrient": "Nutrient deficiency or excess",
+  "csOutcomeWater": "Thirst, waterlogging or salinity",
+  "csOutcomeOther": "Other cause (heat, wind, herbicide...)",
+  "csOutcomeUnsure": "Not sure: needs a visit",
+  "csNeedAccount": "A consultation needs an account so the engineer knows whom to answer. Sign in or create an account.",
+  "csAskTitle": "Ask an engineer",
+  "csAskIntro": "Your question, photos and farm details go to a verified agricultural engineer, who answers you here.",
+  "csTopic": "Topic",
+  "csSuspected": "You suspect: {pest}",
+  "@csSuspected": {
+    "placeholders": {
+      "pest": {
+        "type": "String"
+      }
+    }
+  },
+  "csMinistryNote": "This pest must be reported to the Ministry of Agriculture. Do not move infected plant parts or treat it yourself. The engineer will follow up; you can also report it to the plant protection section of your wilayat directorate.",
+  "csMinistryEngineer": "Suspected quarantine pest: confirm the diagnosis and report it to the Ministry, then record that when confirming.",
+  "csFarm": "Farm",
+  "csFarmHelp": "We send the engineer the farm details (area, irrigation, soil, water salinity) so they don't have to ask.",
+  "csNoFarm": "No farm",
+  "csQuestion": "Your question",
+  "csQuestionHint": "Describe what you see: since when? Which part of the plant? Is it spreading?",
+  "csQuestionTooShort": "Write your question first.",
+  "csPhotos": "Photos (up to 3)",
+  "csPhotosHint": "The whole plant, a close-up of the affected part, and the underside of a leaf, in daylight.",
+  "csCamera": "Take photo",
+  "csGallery": "From gallery",
+  "csRemovePhoto": "Remove photo",
+  "csConsent": "Allow my photos to be used to improve diagnosis",
+  "csConsentHelp": "After the engineer confirms the diagnosis, the photos are used without your name to test photo diagnosis on Omani pests.",
+  "csSendFailed": "Not sent. Check the connection and try again.",
+  "csSubmit": "Send to the engineer",
+  "csEmergency": "In case of pesticide poisoning call emergency at once: 9999.",
+  "csMineTitle": "My consultations",
+  "csMineEmpty": "No consultations yet. Ask an engineer about any problem on your farm.",
+  "csLoadFailed": "Could not load. Check the connection.",
+  "csCaseTitle": "Consultation",
+  "csRateTitle": "How was the answer?",
+  "csRateSkip": "Close without rating",
+  "csConfirmed": "Confirmed diagnosis saved.",
+  "csWaiting": "Your question is in the engineers' queue. The answer will arrive here.",
+  "csNoMessages": "No messages yet.",
+  "csReplyHint": "Write a message",
+  "csSend": "Send",
+  "csClaim": "Take this case",
+  "csRelease": "Return to queue",
+  "csConfirm": "Record confirmed diagnosis",
+  "csClose": "Close consultation",
+  "csFarmContext": "Farm details",
+  "csCtxArea": "Area",
+  "csCtxPlanted": "Planted on",
+  "csCtxIrrigation": "Irrigation",
+  "csCtxWater": "Water",
+  "csCtxSoil": "Soil",
+  "csCtxTrees": "Trees",
+  "csCtxLocation": "Location",
+  "csConfirmTitle": "Confirmed diagnosis",
+  "csOutcome": "Outcome",
+  "csPest": "Pest or disease",
+  "csOtherName": "Name or description",
+  "csMinistryReported": "Reported to the Ministry",
+  "csNote": "Note for the team (not shown to the farmer)",
+  "csSave": "Save",
+  "csEngineerTitle": "Engineer dashboard",
+  "csQueue": "Waiting ({n})",
+  "@csQueue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "csAssigned": "My cases ({n})",
+  "@csAssigned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "csQueueEmpty": "No new consultations.",
+  "csAssignedEmpty": "You have not taken any case yet.",
+  "csPending": "Your application as {name} is under review. The dashboard opens once the admin verifies you.",
+  "@csPending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "csApplyIntro": "For agricultural engineers and extension officers: register your details; the admin reviews them before you receive consultations.",
+  "csFullName": "Full name",
+  "csBio": "Experience and employer",
+  "csApply": "Send application",
+  "csSpecProtection": "Plant protection",
+  "csSpecIrrigation": "Irrigation",
+  "csSpecSoil": "Soil and fertility",
+  "csSpecPalm": "Date palm",
+  "csSpecVegetables": "Vegetables",
+  "csSpecFruit": "Fruit trees",
+  "csAdminEngineers": "Engineers",
+  "csAdminNone": "No applications.",
+  "csEntryAsk": "Ask an engineer",
+  "csEntryAskSub": "Send your question and photos to a verified agricultural engineer.",
+  "csEntryMine": "My consultations",
+  "csEntryEngineer": "Engineer dashboard",
+  "csEntryEngineerSub": "For engineers: receive and answer consultations.",
+  "csDiagnoseCard": "Photograph the plant and send it to an engineer",
+  "csDiagnoseCardSub": "Automatic photo diagnosis opens once its accuracy is proven on Omani photos. Until then an agricultural engineer diagnoses."
 }

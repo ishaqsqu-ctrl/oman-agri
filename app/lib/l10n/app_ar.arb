@@ -1810,5 +1810,126 @@
   "pkBacterium": "مرض بكتيري",
   "pkPhytoplasma": "فيتوبلازما",
   "pkVirus": "مرض فيروسي",
-  "pkNematode": "نيماتودا"
+  "pkNematode": "نيماتودا",
+  "csTopicDiagnosis": "مرض أو آفة",
+  "csTopicIrrigation": "الري",
+  "csTopicFertilizer": "التسميد",
+  "csTopicSpray": "الرش والوقاية",
+  "csTopicOther": "سؤال آخر",
+  "csStatusOpen": "بانتظار مهندس",
+  "csStatusClaimed": "عند المهندس",
+  "csStatusAnswered": "تم الرد",
+  "csStatusClosed": "مغلقة",
+  "csOutcomeConfirmedPest": "آفة أو مرض من المكتبة",
+  "csOutcomeUnlistedPest": "آفة أو مرض ليس في المكتبة",
+  "csOutcomeNutrient": "نقص أو زيادة عناصر غذائية",
+  "csOutcomeWater": "عطش أو غرق أو ملوحة",
+  "csOutcomeOther": "سبب آخر (حرارة، رياح، مبيد أعشاب...)",
+  "csOutcomeUnsure": "غير متأكد: يحتاج زيارة",
+  "csNeedAccount": "الاستشارة تحتاج حساباً حتى يعرف المهندس من يجيب. سجّل الدخول أو أنشئ حساباً.",
+  "csAskTitle": "اسأل مهندساً",
+  "csAskIntro": "يصل سؤالك وصورك وبيانات مزرعتك إلى مهندس زراعي معتمد، ويرد عليك هنا.",
+  "csTopic": "موضوع السؤال",
+  "csSuspected": "تشتبه في: {pest}",
+  "@csSuspected": {
+    "placeholders": {
+      "pest": {
+        "type": "String"
+      }
+    }
+  },
+  "csMinistryNote": "هذه آفة يجب إبلاغ وزارة الثروة الزراعية عنها. لا تنقل أجزاء النبات المصاب ولا تعالجه بنفسك. سيتابع المهندس الحالة، ويمكنك أيضاً إبلاغ دائرة وقاية النبات في مديرية ولايتك مباشرة.",
+  "csMinistryEngineer": "اشتباه بآفة حجرية: أكّد التشخيص وأبلغ الوزارة، ثم سجّل ذلك عند التأكيد.",
+  "csFarm": "المزرعة",
+  "csFarmHelp": "نرسل للمهندس بيانات المزرعة (المساحة، الري، التربة، ملوحة الماء) حتى لا يسألك عنها.",
+  "csNoFarm": "بدون مزرعة",
+  "csQuestion": "سؤالك",
+  "csQuestionHint": "صف ما تراه: منذ متى؟ أي جزء من النبات؟ هل انتشر؟",
+  "csQuestionTooShort": "اكتب سؤالك أولاً.",
+  "csPhotos": "الصور (حتى 3)",
+  "csPhotosHint": "صورة للنبات كاملاً، وصورة قريبة للجزء المصاب، وصورة لظهر الورقة، في ضوء النهار.",
+  "csCamera": "صوّر",
+  "csGallery": "من المعرض",
+  "csRemovePhoto": "احذف الصورة",
+  "csConsent": "أسمح باستخدام صوري لتحسين التشخيص",
+  "csConsentHelp": "بعد أن يؤكد المهندس التشخيص، تُستخدم الصور دون اسمك لاختبار دقة التشخيص بالصور على آفات عُمان.",
+  "csSendFailed": "لم يتم الإرسال. تحقق من الاتصال وحاول مرة أخرى.",
+  "csSubmit": "أرسل للمهندس",
+  "csEmergency": "في حالة تسمم بمبيد اتصل بالطوارئ فوراً: 9999.",
+  "csMineTitle": "استشاراتي",
+  "csMineEmpty": "لا توجد استشارات بعد. اسأل مهندساً عن أي مشكلة في مزرعتك.",
+  "csLoadFailed": "تعذر التحميل. تحقق من الاتصال.",
+  "csCaseTitle": "الاستشارة",
+  "csRateTitle": "كيف كانت الإجابة؟",
+  "csRateSkip": "إغلاق دون تقييم",
+  "csConfirmed": "حُفظ التشخيص المؤكد.",
+  "csWaiting": "سؤالك في قائمة المهندسين. ستصلك الإجابة هنا.",
+  "csNoMessages": "لا توجد رسائل بعد.",
+  "csReplyHint": "اكتب رسالة",
+  "csSend": "أرسل",
+  "csClaim": "استلم الحالة",
+  "csRelease": "أعدها للقائمة",
+  "csConfirm": "سجّل التشخيص المؤكد",
+  "csClose": "أغلق الاستشارة",
+  "csFarmContext": "بيانات المزرعة",
+  "csCtxArea": "المساحة",
+  "csCtxPlanted": "تاريخ الزراعة",
+  "csCtxIrrigation": "طريقة الري",
+  "csCtxWater": "الماء",
+  "csCtxSoil": "التربة",
+  "csCtxTrees": "عدد الأشجار",
+  "csCtxLocation": "الموقع",
+  "csConfirmTitle": "التشخيص المؤكد",
+  "csOutcome": "النتيجة",
+  "csPest": "الآفة أو المرض",
+  "csOtherName": "الاسم أو الوصف",
+  "csMinistryReported": "أُبلغت الوزارة",
+  "csNote": "ملاحظة للفريق (لا تظهر للمزارع)",
+  "csSave": "احفظ",
+  "csEngineerTitle": "لوحة المهندس",
+  "csQueue": "بانتظار مهندس ({n})",
+  "@csQueue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "csAssigned": "حالاتي ({n})",
+  "@csAssigned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "csQueueEmpty": "لا توجد استشارات جديدة.",
+  "csAssignedEmpty": "لم تستلم أي حالة بعد.",
+  "csPending": "طلبك باسم {name} قيد المراجعة. ستفتح لوحة المهندس بعد أن تعتمدك الإدارة.",
+  "@csPending": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "csApplyIntro": "للمهندسين والمرشدين الزراعيين: سجّل بياناتك، وتراجعها الإدارة قبل أن تستقبل الاستشارات.",
+  "csFullName": "الاسم الكامل",
+  "csBio": "خبرتك وجهة عملك",
+  "csApply": "أرسل الطلب",
+  "csSpecProtection": "وقاية النبات",
+  "csSpecIrrigation": "الري",
+  "csSpecSoil": "التربة والتسميد",
+  "csSpecPalm": "النخيل",
+  "csSpecVegetables": "الخضروات",
+  "csSpecFruit": "الأشجار المثمرة",
+  "csAdminEngineers": "المهندسون",
+  "csAdminNone": "لا توجد طلبات.",
+  "csEntryAsk": "اسأل مهندساً",
+  "csEntryAskSub": "أرسل سؤالك وصورك لمهندس زراعي معتمد.",
+  "csEntryMine": "استشاراتي",
+  "csEntryEngineer": "لوحة المهندس",
+  "csEntryEngineerSub": "للمهندسين: استقبال الاستشارات والرد عليها.",
+  "csDiagnoseCard": "صوّر النبات وأرسله لمهندس",
+  "csDiagnoseCardSub": "التشخيص الآلي بالصور يعمل بعد أن تثبت دقته على صور عُمانية. حتى ذلك الحين يشخّص مهندس زراعي."
 }

@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>لتصوير النبات المصاب وإرساله إلى المهندس الزراعي. To photograph an affected plant for the agricultural engineer.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>لاختيار صورة النبات من المعرض وإرسالها إلى المهندس الزراعي. To choose a plant photo for the agricultural engineer.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>لتحديد موقع مزرعتك على الخريطة / To place your farm on the map</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

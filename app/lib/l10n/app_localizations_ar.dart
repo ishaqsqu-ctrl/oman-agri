@@ -2805,4 +2805,302 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pkNematode => 'نيماتودا';
+
+  @override
+  String get csTopicDiagnosis => 'مرض أو آفة';
+
+  @override
+  String get csTopicIrrigation => 'الري';
+
+  @override
+  String get csTopicFertilizer => 'التسميد';
+
+  @override
+  String get csTopicSpray => 'الرش والوقاية';
+
+  @override
+  String get csTopicOther => 'سؤال آخر';
+
+  @override
+  String get csStatusOpen => 'بانتظار مهندس';
+
+  @override
+  String get csStatusClaimed => 'عند المهندس';
+
+  @override
+  String get csStatusAnswered => 'تم الرد';
+
+  @override
+  String get csStatusClosed => 'مغلقة';
+
+  @override
+  String get csOutcomeConfirmedPest => 'آفة أو مرض من المكتبة';
+
+  @override
+  String get csOutcomeUnlistedPest => 'آفة أو مرض ليس في المكتبة';
+
+  @override
+  String get csOutcomeNutrient => 'نقص أو زيادة عناصر غذائية';
+
+  @override
+  String get csOutcomeWater => 'عطش أو غرق أو ملوحة';
+
+  @override
+  String get csOutcomeOther => 'سبب آخر (حرارة، رياح، مبيد أعشاب...)';
+
+  @override
+  String get csOutcomeUnsure => 'غير متأكد: يحتاج زيارة';
+
+  @override
+  String get csNeedAccount =>
+      'الاستشارة تحتاج حساباً حتى يعرف المهندس من يجيب. سجّل الدخول أو أنشئ حساباً.';
+
+  @override
+  String get csAskTitle => 'اسأل مهندساً';
+
+  @override
+  String get csAskIntro =>
+      'يصل سؤالك وصورك وبيانات مزرعتك إلى مهندس زراعي معتمد، ويرد عليك هنا.';
+
+  @override
+  String get csTopic => 'موضوع السؤال';
+
+  @override
+  String csSuspected(String pest) {
+    return 'تشتبه في: $pest';
+  }
+
+  @override
+  String get csMinistryNote =>
+      'هذه آفة يجب إبلاغ وزارة الثروة الزراعية عنها. لا تنقل أجزاء النبات المصاب ولا تعالجه بنفسك. سيتابع المهندس الحالة، ويمكنك أيضاً إبلاغ دائرة وقاية النبات في مديرية ولايتك مباشرة.';
+
+  @override
+  String get csMinistryEngineer =>
+      'اشتباه بآفة حجرية: أكّد التشخيص وأبلغ الوزارة، ثم سجّل ذلك عند التأكيد.';
+
+  @override
+  String get csFarm => 'المزرعة';
+
+  @override
+  String get csFarmHelp =>
+      'نرسل للمهندس بيانات المزرعة (المساحة، الري، التربة، ملوحة الماء) حتى لا يسألك عنها.';
+
+  @override
+  String get csNoFarm => 'بدون مزرعة';
+
+  @override
+  String get csQuestion => 'سؤالك';
+
+  @override
+  String get csQuestionHint =>
+      'صف ما تراه: منذ متى؟ أي جزء من النبات؟ هل انتشر؟';
+
+  @override
+  String get csQuestionTooShort => 'اكتب سؤالك أولاً.';
+
+  @override
+  String get csPhotos => 'الصور (حتى 3)';
+
+  @override
+  String get csPhotosHint =>
+      'صورة للنبات كاملاً، وصورة قريبة للجزء المصاب، وصورة لظهر الورقة، في ضوء النهار.';
+
+  @override
+  String get csCamera => 'صوّر';
+
+  @override
+  String get csGallery => 'من المعرض';
+
+  @override
+  String get csRemovePhoto => 'احذف الصورة';
+
+  @override
+  String get csConsent => 'أسمح باستخدام صوري لتحسين التشخيص';
+
+  @override
+  String get csConsentHelp =>
+      'بعد أن يؤكد المهندس التشخيص، تُستخدم الصور دون اسمك لاختبار دقة التشخيص بالصور على آفات عُمان.';
+
+  @override
+  String get csSendFailed => 'لم يتم الإرسال. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get csSubmit => 'أرسل للمهندس';
+
+  @override
+  String get csEmergency => 'في حالة تسمم بمبيد اتصل بالطوارئ فوراً: 9999.';
+
+  @override
+  String get csMineTitle => 'استشاراتي';
+
+  @override
+  String get csMineEmpty =>
+      'لا توجد استشارات بعد. اسأل مهندساً عن أي مشكلة في مزرعتك.';
+
+  @override
+  String get csLoadFailed => 'تعذر التحميل. تحقق من الاتصال.';
+
+  @override
+  String get csCaseTitle => 'الاستشارة';
+
+  @override
+  String get csRateTitle => 'كيف كانت الإجابة؟';
+
+  @override
+  String get csRateSkip => 'إغلاق دون تقييم';
+
+  @override
+  String get csConfirmed => 'حُفظ التشخيص المؤكد.';
+
+  @override
+  String get csWaiting => 'سؤالك في قائمة المهندسين. ستصلك الإجابة هنا.';
+
+  @override
+  String get csNoMessages => 'لا توجد رسائل بعد.';
+
+  @override
+  String get csReplyHint => 'اكتب رسالة';
+
+  @override
+  String get csSend => 'أرسل';
+
+  @override
+  String get csClaim => 'استلم الحالة';
+
+  @override
+  String get csRelease => 'أعدها للقائمة';
+
+  @override
+  String get csConfirm => 'سجّل التشخيص المؤكد';
+
+  @override
+  String get csClose => 'أغلق الاستشارة';
+
+  @override
+  String get csFarmContext => 'بيانات المزرعة';
+
+  @override
+  String get csCtxArea => 'المساحة';
+
+  @override
+  String get csCtxPlanted => 'تاريخ الزراعة';
+
+  @override
+  String get csCtxIrrigation => 'طريقة الري';
+
+  @override
+  String get csCtxWater => 'الماء';
+
+  @override
+  String get csCtxSoil => 'التربة';
+
+  @override
+  String get csCtxTrees => 'عدد الأشجار';
+
+  @override
+  String get csCtxLocation => 'الموقع';
+
+  @override
+  String get csConfirmTitle => 'التشخيص المؤكد';
+
+  @override
+  String get csOutcome => 'النتيجة';
+
+  @override
+  String get csPest => 'الآفة أو المرض';
+
+  @override
+  String get csOtherName => 'الاسم أو الوصف';
+
+  @override
+  String get csMinistryReported => 'أُبلغت الوزارة';
+
+  @override
+  String get csNote => 'ملاحظة للفريق (لا تظهر للمزارع)';
+
+  @override
+  String get csSave => 'احفظ';
+
+  @override
+  String get csEngineerTitle => 'لوحة المهندس';
+
+  @override
+  String csQueue(int n) {
+    return 'بانتظار مهندس ($n)';
+  }
+
+  @override
+  String csAssigned(int n) {
+    return 'حالاتي ($n)';
+  }
+
+  @override
+  String get csQueueEmpty => 'لا توجد استشارات جديدة.';
+
+  @override
+  String get csAssignedEmpty => 'لم تستلم أي حالة بعد.';
+
+  @override
+  String csPending(String name) {
+    return 'طلبك باسم $name قيد المراجعة. ستفتح لوحة المهندس بعد أن تعتمدك الإدارة.';
+  }
+
+  @override
+  String get csApplyIntro =>
+      'للمهندسين والمرشدين الزراعيين: سجّل بياناتك، وتراجعها الإدارة قبل أن تستقبل الاستشارات.';
+
+  @override
+  String get csFullName => 'الاسم الكامل';
+
+  @override
+  String get csBio => 'خبرتك وجهة عملك';
+
+  @override
+  String get csApply => 'أرسل الطلب';
+
+  @override
+  String get csSpecProtection => 'وقاية النبات';
+
+  @override
+  String get csSpecIrrigation => 'الري';
+
+  @override
+  String get csSpecSoil => 'التربة والتسميد';
+
+  @override
+  String get csSpecPalm => 'النخيل';
+
+  @override
+  String get csSpecVegetables => 'الخضروات';
+
+  @override
+  String get csSpecFruit => 'الأشجار المثمرة';
+
+  @override
+  String get csAdminEngineers => 'المهندسون';
+
+  @override
+  String get csAdminNone => 'لا توجد طلبات.';
+
+  @override
+  String get csEntryAsk => 'اسأل مهندساً';
+
+  @override
+  String get csEntryAskSub => 'أرسل سؤالك وصورك لمهندس زراعي معتمد.';
+
+  @override
+  String get csEntryMine => 'استشاراتي';
+
+  @override
+  String get csEntryEngineer => 'لوحة المهندس';
+
+  @override
+  String get csEntryEngineerSub => 'للمهندسين: استقبال الاستشارات والرد عليها.';
+
+  @override
+  String get csDiagnoseCard => 'صوّر النبات وأرسله لمهندس';
+
+  @override
+  String get csDiagnoseCardSub =>
+      'التشخيص الآلي بالصور يعمل بعد أن تثبت دقته على صور عُمانية. حتى ذلك الحين يشخّص مهندس زراعي.';
 }
