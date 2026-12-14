@@ -81,6 +81,7 @@ class _AdvisorChatScreenState extends ConsumerState<AdvisorChatScreen> {
         ],
       ),
       body: SignedInGate(
+        message: l10n.advNeedAccount,
         child: Column(
           children: [
             Expanded(

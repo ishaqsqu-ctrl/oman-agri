@@ -59,8 +59,11 @@ String outcomeLabel(AppLocalizations l, DiagnosisOutcome o) => switch (o) {
 
 /// Consultations need an account: the engineer must know whom to answer.
 class SignedInGate extends ConsumerWidget {
-  const SignedInGate({super.key, required this.child});
+  const SignedInGate({super.key, required this.child, this.message});
   final Widget child;
+
+  /// Why an account is needed; defaults to the consultation wording.
+  final String? message;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -73,7 +76,7 @@ class SignedInGate extends ConsumerWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.lock_outline, size: 48),
           const SizedBox(height: 12),
-          Text(l10n.csNeedAccount, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
+          Text(message ?? l10n.csNeedAccount, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 16),
           FilledButton(
             key: const ValueKey('cs-signin'),

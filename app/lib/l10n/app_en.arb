@@ -966,5 +966,6 @@
   "advFailBusy": "The advisor is busy. Try again shortly.",
   "advFailTooLong": "This conversation is too long. Start a new one.",
   "advFailNetwork": "Couldn't connect. Check the internet and try again.",
-  "advChatFull": "This conversation is long. Start a new one to keep asking."
+  "advChatFull": "This conversation is long. Start a new one to keep asking.",
+  "advNeedAccount": "The smart advisor needs an account, as each account has a daily number of questions. Sign in or create an account."
 }

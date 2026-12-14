@@ -5647,6 +5647,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المحادثة طويلة. ابدأ محادثة جديدة لتسأل مجدداً.'**
   String get advChatFull;
+
+  /// No description provided for @advNeedAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرشد الذكي يحتاج حساباً، فلكل حساب عدد محدود من الأسئلة يومياً. سجّل الدخول أو أنشئ حساباً.'**
+  String get advNeedAccount;
 }
 
 class _AppLocalizationsDelegate
