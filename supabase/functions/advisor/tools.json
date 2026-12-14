@@ -1,0 +1,91 @@
+[
+  {
+    "name": "search_library",
+    "description": "Search the app's agricultural library (crops, pests and diseases, fertilizer products) for Oman. Returns the best matching entries with their source citation and needs_review flag. Use it before any agricultural recommendation.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string", "description": "Words to search for, in Arabic or English, e.g. 'دوباس' or 'salinity tomato'."},
+        "crop_id": {"type": ["string", "null"], "description": "Limit to one crop's pests when known (an id from list_farms or crop_info), else null."}
+      },
+      "required": ["query", "crop_id"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "crop_info",
+    "description": "The library card of one crop: temperature range, salinity tolerance, pH, soils, growth stages, season length, its pests, with sources.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {"crop_id": {"type": "string"}},
+      "required": ["crop_id"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pest_info",
+    "description": "The library card of one pest or disease: kind, signs, non-chemical prevention, whether it must be referred to an engineer or reported to the Ministry, crops and active months, with source.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {"pest_id": {"type": "string"}},
+      "required": ["pest_id"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_farms",
+    "description": "The user's farms as they entered them: id, name, crop, area, planting date, irrigation method, water source and salinity, soil details, trees.",
+    "strict": true,
+    "input_schema": {"type": "object", "properties": {}, "required": [], "additionalProperties": false}
+  },
+  {
+    "name": "irrigation_plan",
+    "description": "The next irrigations of one farm from the app's tested calculation engine: date, litres for the whole plot, pump minutes when the system flow is known, confidence. The only allowed source of irrigation amounts.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {"farm_id": {"type": "string"}},
+      "required": ["farm_id"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "fertilizer_plan",
+    "description": "The next fertilizer doses of one farm from the app's tested calculation engine: date, product and kilograms for the whole plot, method. The only allowed source of fertilizer amounts.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {"farm_id": {"type": "string"}},
+      "required": ["farm_id"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "check_pesticide",
+    "description": "Check an active ingredient or trade name against Oman's banned pesticide list (Ministerial Decision 160/2023, list A).",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {"name": {"type": "string"}},
+      "required": ["name"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "refer_to_engineer",
+    "description": "Offer the farmer a button to open a consultation with a verified agricultural engineer, pre-filled with a short summary. Use when the library has no answer, a diagnosis needs confirmation, or a Ministry-reportable pest is suspected. The farmer decides whether to send it.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "topic": {"type": "string", "enum": ["diagnosis", "irrigation", "fertilizer", "spray", "other"]},
+        "summary": {"type": "string", "description": "The farmer's problem in one or two sentences, in the farmer's language."}
+      },
+      "required": ["topic", "summary"],
+      "additionalProperties": false
+    }
+  }
+]
