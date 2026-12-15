@@ -7563,7 +7563,60 @@
           "year": 2025
         }
       ],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": "تزداد الإصابة مع تقدم الموسم، فالزراعة المتأخرة أكثر عرضة.",
+          "months_note_en": "Numbers rise as the season goes on, so late plantings are at greater risk.",
+          "parts_ar": "قلب النبات والأوراق والسنبلة",
+          "parts_en": "whorl, leaves, head",
+          "pest_id": "fall_armyworm",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "uga_b1283_sorghum",
+          "source_page": "Whorl-worms; Headworms",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": null,
+          "months_note_en": null,
+          "parts_ar": "الأوراق ثم السنبلة",
+          "parts_en": "leaves, then head",
+          "pest_id": "sorghum_aphid",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "uga_b1283_sorghum",
+          "source_page": "Sorghum aphid",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": "وقت التزهير فقط.",
+          "months_note_en": "At flowering only.",
+          "parts_ar": "الأزهار والحبوب",
+          "parts_en": "flowers, seed",
+          "pest_id": "sorghum_midge",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "uga_b1283_sorghum",
+          "source_page": "Sorghum midge",
+          "status": "draft"
+        },
+        {
+          "active_months": null,
+          "months_note_ar": "يكثر في الجو الحار الجاف.",
+          "months_note_en": "Favoured by hot, dry weather.",
+          "parts_ar": "السطح السفلي للأوراق",
+          "parts_en": "leaf undersides",
+          "pest_id": "spider_mite",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "uga_b1283_sorghum",
+          "source_page": "Mites",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 2500,
         "alt_min": null,
@@ -7701,7 +7754,21 @@
           "year": 2025
         }
       ],
-      "pests": [],
+      "pests": [
+        {
+          "active_months": null,
+          "months_note_ar": "المزارع الحديثة أكثر عرضة لديدان الحشد، وكذلك الحقول المسمَّدة بكثرة بالنيتروجين في الصيف.",
+          "months_note_en": "Young stands are more susceptible to armyworms, as are fields heavily fertilised with nitrogen in summer.",
+          "parts_ar": "الأوراق",
+          "parts_en": "leaves",
+          "pest_id": "fall_armyworm",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "source_id": "ufifas_aa197_rhodes",
+          "source_page": "Pests: Insects and Diseases; Hay (armyworms, grass loopers)",
+          "status": "draft"
+        }
+      ],
       "requirements": {
         "alt_max": 2200,
         "alt_min": null,
@@ -18218,7 +18285,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-12-13T19:56:00+00:00",
+  "generated_at": "2026-12-15T18:00:57+00:00",
   "governorates": [
     {
       "id": "muscat",
@@ -19365,6 +19432,63 @@
       "status": "draft",
       "symptoms_ar": "يرقات تحفر أنفاقاً في الأوراق والسيقان، وأخطر ضررها أنفاق داكنة مليئة بالبراز تحت قشرة الدرنة، تبدأ غالباً من العيون مع نسيج وبراز حولها. الدرنات المكشوفة بشقوق التربة أكثر إصابة، ويزداد الضرر كلما تأخر الحصاد.",
       "symptoms_en": "Larvae mine leaves and stems; the main damage is dark, frass-filled tunnels just under the tuber skin, usually starting at the eyes with webbing and frass around them. Tubers exposed through soil cracks are most infested, and damage grows the longer tubers stay in the ground."
+    },
+    {
+      "id": "sorghum_aphid",
+      "kind": "insect",
+      "name_ar": "من الذرة الرفيعة (من قصب السكر)",
+      "name_en": "Sorghum aphid",
+      "prevention_ar": "الزراعة المبكرة، اختيار أصناف متحملة للمن، الفحص الأسبوعي لسطح الأوراق السفلي، وحماية الأعداء الطبيعية (أبو العيد وأسد المن والطفيليات).",
+      "prevention_en": "Early planting, aphid-tolerant hybrids, weekly checks of lower leaf undersides, and protecting natural enemies (lady beetles, lacewings, parasitoids).",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Melanaphis sacchari",
+      "source_id": "uga_b1283_sorghum",
+      "source_page": "Leaf and stalk pests: Sorghum aphid; Figs. 11–12",
+      "status": "draft",
+      "symptoms_ar": "حشرات صغيرة صفراء باهتة بأرجل وأنابيب خلفية سوداء، تتجمع تحت الأوراق السفلية ثم تصعد. تفرز ندوة عسلية لامعة يظهر عليها العفن الأسود، وتظهر على الأوراق بقع وخطوط بنية محمرة. تتكاثر بسرعة كبيرة في الجو الحار الجاف وقد تُضعف السنبلة وتعيق الحصاد.",
+      "symptoms_en": "Small pale-yellow aphids with black feet and cornicles, clustering under lower leaves then moving up. Shiny honeydew with black sooty mould; reddish-brown spots and streaks on leaves. Builds up very fast in hot, dry weather and can weaken heads and hinder harvest."
+    },
+    {
+      "id": "fall_armyworm",
+      "kind": "insect",
+      "name_ar": "دودة الحشد الخريفية",
+      "name_en": "Fall armyworm",
+      "prevention_ar": "الزراعة المبكرة (الزراعة المتأخرة أكثر عرضة)، الفحص المنتظم لقلب النبات، وإزالة الحشائش النجيلية. الذرة الرفيعة تتحمل فقد جزء من الأوراق.",
+      "prevention_en": "Early planting (late plantings are at greater risk), regular whorl checks, and control of grassy weeds. Sorghum tolerates some leaf loss.",
+      "referral": "ministry",
+      "referral_reason_ar": "آفة غازية لم تُسجَّل في عُمان حسب سجلات EPPO؛ عند الاشتباه أبلغ وزارة الثروة الزراعية فوراً ليتأكد مختصوها منها.",
+      "referral_reason_en": "Invasive pest not recorded in Oman per EPPO records; if suspected, report it to the Ministry of Agriculture at once so its specialists can confirm it.",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Spodoptera frugiperda",
+      "source_id": "uga_b1283_sorghum",
+      "source_page": "Whorl-worms, budworms, fall armyworm in whorls; Headworms; Fig. 13",
+      "status": "draft",
+      "symptoms_ar": "اليرقات الصغيرة تكشط الورقة فتظهر «نوافذ» شفافة، ثم تدخل قلب النبات وتأكل الأوراق الملتفة فتظهر ثقوب كبيرة غير منتظمة مع فضلات نشارة. اليرقة داكنة عليها ثلاثة خطوط فاتحة وعلامة Y مقلوبة بيضاء على الرأس وأربع نقاط مربعة على آخر الجسم. قد تأكل الحبوب في السنبلة.",
+      "symptoms_en": "Small larvae scrape leaves leaving transparent “windows”, then move into the whorl and chew large irregular holes with sawdust-like frass. Larva dark with three pale lines, a white inverted Y on the head and four dots in a square near the tail. May also feed on grain in the head."
+    },
+    {
+      "id": "sorghum_midge",
+      "kind": "insect",
+      "name_ar": "ذبابة أزهار الذرة الرفيعة",
+      "name_en": "Sorghum midge",
+      "prevention_ar": "الزراعة المبكرة والمتجانسة حتى يزهر الحقل كله معاً، إزالة حشيشة الجونسون (السورغم البري)، الدورة الزراعية، وحرث المخلفات بعد الحصاد. الحماية ممكنة فقط أثناء التزهير؛ بعده يكون الوقت قد فات.",
+      "prevention_en": "Early, uniform planting so the field flowers together, control of johnsongrass, crop rotation, and ploughing under residue. Protection only works during bloom; after bloom is too late.",
+      "referral": null,
+      "referral_reason_ar": null,
+      "referral_reason_en": null,
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "scientific_name": "Stenodiplosis sorghicola",
+      "source_id": "uga_b1283_sorghum",
+      "source_page": "Panicle and seed pests: Sorghum midge; Figs. 15–16",
+      "status": "draft",
+      "symptoms_ar": "ذبابة صغيرة جداً برتقالية اللون تضع بيضها في الأزهار وقت التزهير، ويرقتها البرتقالية تأكل الحبة النامية. تبدو السنبلة «فارغة» أو محترقة مع أغلفة عذارى بارزة من القنابع.",
+      "symptoms_en": "Tiny orange gnat-like fly lays eggs in flowers at bloom; orange maggot eats the developing seed. Heads look “blasted” or empty, with pupal cases sticking out of the glumes."
     }
   ],
   "schema_version": 1,
@@ -19800,6 +19924,24 @@
       "type": "university",
       "url": "https://ipm.ucanr.edu/agriculture/potato/potato-tuberworm/",
       "year": 2019
+    },
+    {
+      "id": "uga_b1283_sorghum",
+      "publisher": "University of Georgia Extension",
+      "reliability": 2,
+      "title": "Buntin G.D. Sorghum Insect Pests and Their Management. UGA Cooperative Extension Bulletin B1283 (revised 2024)",
+      "type": "university",
+      "url": "https://fieldreport.caes.uga.edu/publications/B1283/sorghum-insect-pests-and-their-management/",
+      "year": 2024
+    },
+    {
+      "id": "ufifas_aa197_rhodes",
+      "publisher": "University of Florida IFAS",
+      "reliability": 2,
+      "title": "Blount A., Dubeux J. et al. 'Callide' Rhodesgrass. UF/IFAS EDIS SS-AGR-59/AA197",
+      "type": "university",
+      "url": "https://edis.ifas.ufl.edu/publication/AA197",
+      "year": 2023
     }
   ],
   "wilayats": [
