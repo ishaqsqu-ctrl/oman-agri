@@ -37,39 +37,74 @@ class BundledSnapshotSource implements SnapshotSource {
 }
 
 class SupabaseSnapshotSource implements SnapshotSource {
-  SupabaseSnapshotSource(this.client);
+  SupabaseSnapshotSource(this.client, {this.pageSize = 1000});
   final SupabaseClient client;
 
-  // TODO: PostgREST returns at most 1000 rows per request by default; page
-  // with .range() once any table can exceed that.
-  Future<List<Map<String, dynamic>>> _all(String table) async =>
-      List<Map<String, dynamic>>.from(await client.from(table).select());
+  /// PostgREST returns at most 1000 rows per request by default, so read in
+  /// pages until a short page comes back.
+  final int pageSize;
+
+  Future<List<Map<String, dynamic>>> _all(String table) async {
+    final out = <Map<String, dynamic>>[];
+    for (var from = 0; ; from += pageSize) {
+      final page = List<Map<String, dynamic>>.from(await client.from(table).select().range(from, from + pageSize - 1));
+      out.addAll(page);
+      if (page.length < pageSize) return out;
+    }
+  }
+
+  /// Every table the bundled snapshot has (data/export_snapshot.py), so the
+  /// server copy never silently lacks pests, fertilizers or banned pesticides.
+  static const tables = [
+    'sources',
+    'governorates',
+    'wilayats',
+    'crops',
+    'crop_requirements',
+    'crop_stages',
+    'crop_kc_monthly',
+    'crop_water_params',
+    'crop_field_trials',
+    'crop_nutrient_uptake',
+    'tree_nutrient_rates',
+    'omani_crop_production',
+    'crop_pests',
+    'pests',
+    'banned_pesticides',
+    'fertilizer_products',
+    'soil_test_classes',
+    'nutrient_recovery',
+  ];
 
   @override
   Future<KnowledgeSnapshot> load() async {
-    final results = await Future.wait([
-      _all('sources'),
-      _all('governorates'),
-      _all('wilayats'),
-      _all('crops'),
-      _all('crop_requirements'),
-      _all('crop_stages'),
-      _all('crop_kc_monthly'),
-    ]);
+    final results = await Future.wait([for (final t in tables) _all(t)]);
+    final r = {for (var i = 0; i < tables.length; i++) tables[i]: results[i]};
     return assembleSnapshot(
-      sources: results[0],
-      governorates: results[1],
-      wilayats: results[2],
-      crops: results[3],
-      cropRequirements: results[4],
-      cropStages: results[5],
-      cropKcMonthly: results[6],
+      sources: r['sources']!,
+      governorates: r['governorates']!,
+      wilayats: r['wilayats']!,
+      crops: r['crops']!,
+      cropRequirements: r['crop_requirements']!,
+      cropStages: r['crop_stages']!,
+      cropKcMonthly: r['crop_kc_monthly']!,
+      cropWater: r['crop_water_params']!,
+      cropTrials: r['crop_field_trials']!,
+      cropUptake: r['crop_nutrient_uptake']!,
+      treeRates: r['tree_nutrient_rates']!,
+      production: r['omani_crop_production']!,
+      cropPests: r['crop_pests']!,
+      pests: r['pests']!,
+      bannedPesticides: r['banned_pesticides']!,
+      fertilizerProducts: r['fertilizer_products']!,
+      soilTestClasses: r['soil_test_classes']!,
+      nutrientRecovery: r['nutrient_recovery']!,
     );
   }
 }
 
-/// Joins the knowledge table row-sets into a snapshot (stages sorted by seq,
-/// monthly kc sorted by month).
+/// Joins the knowledge table row-sets into a snapshot, in the same shape as
+/// data/export_snapshot.py builds the bundled one.
 /// generatedAt is the fetch time: server data is authoritative at that moment.
 KnowledgeSnapshot assembleSnapshot({
   required List<Map<String, dynamic>> sources,
@@ -79,20 +114,44 @@ KnowledgeSnapshot assembleSnapshot({
   required List<Map<String, dynamic>> cropRequirements,
   required List<Map<String, dynamic>> cropStages,
   List<Map<String, dynamic>> cropKcMonthly = const [],
+  List<Map<String, dynamic>> cropWater = const [],
+  List<Map<String, dynamic>> cropTrials = const [],
+  List<Map<String, dynamic>> cropUptake = const [],
+  List<Map<String, dynamic>> treeRates = const [],
+  List<Map<String, dynamic>> production = const [],
+  List<Map<String, dynamic>> cropPests = const [],
+  List<Map<String, dynamic>> pests = const [],
+  List<Map<String, dynamic>> bannedPesticides = const [],
+  List<Map<String, dynamic>> fertilizerProducts = const [],
+  List<Map<String, dynamic>> soilTestClasses = const [],
+  List<Map<String, dynamic>> nutrientRecovery = const [],
   DateTime? now,
 }) {
-  final reqs = {for (final r in cropRequirements) r['crop_id'] as String: r};
-  final stages = <String, List<Map<String, dynamic>>>{};
-  for (final s in cropStages) {
-    stages.putIfAbsent(s['crop_id'] as String, () => []).add(s);
+  Map<String, Map<String, dynamic>> one(List<Map<String, dynamic>> rows) => {
+    for (final r in rows) r['crop_id'] as String: r,
+  };
+  Map<String, List<Map<String, dynamic>>> many(List<Map<String, dynamic>> rows, [String? sortBy]) {
+    final m = <String, List<Map<String, dynamic>>>{};
+    for (final r in rows) {
+      m.putIfAbsent(r['crop_id'] as String, () => []).add(r);
+    }
+    if (sortBy != null) {
+      for (final l in m.values) {
+        l.sort((a, b) => Comparable.compare(a[sortBy] as Comparable, b[sortBy] as Comparable));
+      }
+    }
+    return m;
   }
-  for (final l in stages.values) {
-    l.sort((a, b) => (a['seq'] as num).compareTo(b['seq'] as num));
-  }
-  final months = <String, List<Map<String, dynamic>>>{};
-  for (final m in cropKcMonthly) {
-    months.putIfAbsent(m['crop_id'] as String, () => []).add(m);
-  }
+
+  final reqs = one(cropRequirements);
+  final water = one(cropWater);
+  final trials = one(cropTrials);
+  final uptake = one(cropUptake);
+  final stages = many(cropStages, 'seq');
+  final months = many(cropKcMonthly, 'month');
+  final rates = many(treeRates, 'age_from_years');
+  final prod = many(production, 'year');
+  final links = many(cropPests, 'pest_id');
   return KnowledgeSnapshot.fromJson({
     'schema_version': 1,
     'generated_at': (now ?? DateTime.now()).toUtc().toIso8601String(),
@@ -106,8 +165,19 @@ KnowledgeSnapshot assembleSnapshot({
           'requirements': reqs[c['id']],
           'stages': stages[c['id']] ?? const [],
           'kc_monthly': months[c['id']] ?? const [],
-        }
+          'water': water[c['id']],
+          'field_trial': trials[c['id']],
+          'nutrient_uptake': uptake[c['id']],
+          'tree_rates': rates[c['id']] ?? const [],
+          'omani_production': prod[c['id']] ?? const [],
+          'pests': links[c['id']] ?? const [],
+        },
     ],
+    'banned_pesticides': bannedPesticides,
+    'fertilizer_products': fertilizerProducts,
+    'soil_test_classes': soilTestClasses,
+    'nutrient_recovery': nutrientRecovery,
+    'pests': pests,
   });
 }
 
@@ -124,8 +194,7 @@ class KnowledgeRepository {
   final SnapshotCache? cache;
   final Duration networkTimeout;
 
-  static bool _isLocal(SnapshotSource s) =>
-      s is CachedSnapshotSource || s is BundledSnapshotSource;
+  static bool _isLocal(SnapshotSource s) => s is CachedSnapshotSource || s is BundledSnapshotSource;
 
   /// Network sources are tried first (with a timeout). If they all fail, the
   /// cached and bundled snapshots are both loaded and the later generatedAt
@@ -184,19 +253,24 @@ class KnowledgeRepository {
         for (final c in s.crops)
           if (ok(c.meta))
             c.copyWith(
-              requirements: () =>
-                  c.requirements != null && ok(c.requirements!.meta) ? c.requirements : null,
+              requirements: () => c.requirements != null && ok(c.requirements!.meta) ? c.requirements : null,
               // A partial Kc curve misstates water needs: all or nothing.
               stages: c.stages.every((x) => ok(x.meta)) ? c.stages : const [],
               // Each month stands alone (a source may cover only some months).
-              kcMonthly: [for (final m in c.kcMonthly) if (ok(m.meta)) m],
+              kcMonthly: [
+                for (final m in c.kcMonthly)
+                  if (ok(m.meta)) m,
+              ],
               pests: [
                 for (final l in c.pests)
-                  if (ok(l.meta) && (s.pests[l.pestId]?.meta.isPublished ?? false)) l
+                  if (ok(l.meta) && (s.pests[l.pestId]?.meta.isPublished ?? false)) l,
               ],
-            )
+            ),
       ],
-      pests: {for (final p in s.pests.values) if (ok(p.meta)) p.id: p},
+      pests: {
+        for (final p in s.pests.values)
+          if (ok(p.meta)) p.id: p,
+      },
       governorates: s.governorates.where((r) => ok(r.meta)).toList(),
       wilayats: s.wilayats.where((r) => ok(r.meta)).toList(),
     );
@@ -204,20 +278,24 @@ class KnowledgeRepository {
 }
 
 final snapshotCacheProvider = FutureProvider<SnapshotCache>(
-    (ref) => createSnapshotCache(ref.watch(sharedPreferencesProvider)));
+  (ref) => createSnapshotCache(ref.watch(sharedPreferencesProvider)),
+);
 
 /// Whether this build shows draft rows (and the draft banner). Tests override.
 final includeDraftsProvider = Provider<bool>((ref) => showDrafts);
 
 final knowledgeProvider = FutureProvider<KnowledgeSnapshot>((ref) async {
   final cache = await ref.watch(snapshotCacheProvider.future);
+  final drafts = ref.watch(includeDraftsProvider);
   final repo = KnowledgeRepository(
     chain: [
-      if (hasBackend) SupabaseSnapshotSource(Supabase.instance.client),
+      // The server only serves published rows to the app, so a review build
+      // that shows drafts reads the bundled file (which has every row).
+      if (hasBackend && !drafts) SupabaseSnapshotSource(Supabase.instance.client),
       CachedSnapshotSource(cache),
       BundledSnapshotSource(),
     ],
-    includeDrafts: ref.watch(includeDraftsProvider),
+    includeDrafts: drafts,
     cache: cache,
   );
   return repo.load();

@@ -1020,15 +1020,6 @@ class _EngineerApplyState extends ConsumerState<_EngineerApply> {
     super.dispose();
   }
 
-  String _specLabel(AppLocalizations l, String s) => switch (s) {
-    'plant_protection' => l.csSpecProtection,
-    'irrigation' => l.csSpecIrrigation,
-    'soil_fertility' => l.csSpecSoil,
-    'date_palm' => l.csSpecPalm,
-    'vegetables' => l.csSpecVegetables,
-    _ => l.csSpecFruit,
-  };
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -1067,7 +1058,7 @@ class _EngineerApplyState extends ConsumerState<_EngineerApply> {
                       for (final s in specialties)
                         FilterChip(
                           key: ValueKey('eng-spec-$s'),
-                          label: Text(_specLabel(l10n, s)),
+                          label: Text(specialtyLabel(l10n, s)),
                           selected: _spec.contains(s),
                           onSelected: (v) => setState(() => v ? _spec.add(s) : _spec.remove(s)),
                         ),
@@ -1146,7 +1137,7 @@ class EngineerApplicationsCard extends ConsumerWidget {
                         contentPadding: EdgeInsets.zero,
                         value: e.verified,
                         title: Text(e.fullName),
-                        subtitle: Text(e.specialties.join('، ')),
+                        subtitle: Text(e.specialties.map((s) => specialtyLabel(l10n, s)).join(l10n.listSeparator)),
                         onChanged: (v) async {
                           await ref.read(consultRepositoryProvider).verifyEngineer(e.id, v);
                           ref.read(consultRefreshProvider.notifier).bump();
@@ -1160,3 +1151,13 @@ class EngineerApplicationsCard extends ConsumerWidget {
         );
   }
 }
+
+String specialtyLabel(AppLocalizations l, String s) => switch (s) {
+  'plant_protection' => l.csSpecProtection,
+  'irrigation' => l.csSpecIrrigation,
+  'soil_fertility' => l.csSpecSoil,
+  'date_palm' => l.csSpecPalm,
+  'vegetables' => l.csSpecVegetables,
+  'fruit_trees' => l.csSpecFruit,
+  _ => s,
+};

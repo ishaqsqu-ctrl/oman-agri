@@ -81,11 +81,50 @@ def import_dir(path: Path, conn) -> dict[str, int]:
     return counts
 
 
+def import_sql(path: Path) -> list[str]:
+    """The same upserts as import_dir, as literal SQL statements (one per table),
+    for applying through a SQL console when no direct connection is available.
+    Raises ValueError before producing anything if validation fails."""
+    from psycopg import sql
+
+    data = load_all(Path(path))
+    out = []
+    for f in FILES:
+        table = f[:-4]
+        rows = data[table]
+        if not rows:
+            continue
+        spec = COLUMNS[f]
+        head = _upsert_sql(table, f)
+        prefix, rest = head.split(" values (", 1)
+        conflict = rest[rest.index(" on conflict"):]
+        vals = []
+        for r in rows:
+            cells = []
+            for c, k, _ in spec:
+                lit = sql.Literal(r[c]).as_string(None)
+                cast = _placeholder(c, k)[2:]  # "::type" or ""
+                cells.append(lit + cast if r[c] is not None or cast else lit)
+            vals.append("(" + ", ".join(cells) + ")")
+        out.append(f"{prefix} values\n" + ",\n".join(vals) + conflict + ";")
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("path", type=Path)
     ap.add_argument("--dsn", default=os.environ.get("DATABASE_URL"))
+    ap.add_argument("--sql-out", type=Path, help="write the upserts as SQL instead of connecting")
     a = ap.parse_args(argv)
+    if a.sql_out:
+        try:
+            stmts = import_sql(a.path)
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return 1
+        a.sql_out.write_text("begin;\n" + "\n\n".join(stmts) + "\ncommit;\n", encoding="utf-8")
+        print(f"wrote {len(stmts)} statements to {a.sql_out}")
+        return 0
     if not a.dsn:
         print("error: --dsn or DATABASE_URL required", file=sys.stderr)
         return 2

@@ -57,3 +57,16 @@ def test_seed_review_stamps_and_known_sources():
         else:
             assert r["status"] in ("reviewed", "published")
             assert r["reviewed_by"] and r["reviewed_at"]
+
+
+def test_sql_export_matches_direct_import(db):
+    """--sql-out (for applying through a SQL console) loads the same rows."""
+    from data.import_db import import_sql
+
+    for stmt in import_sql(DATA):
+        db.execute(stmt)
+    via_sql = {t: db.execute(f"select count(*) from {t}").fetchone()[0] for t in ("crops", "pests", "crop_pests", "banned_pesticides", "fertilizer_products")}
+    dump = db.execute("select md5(string_agg(p::text, '|' order by id)) from pests p").fetchone()[0]
+    counts = import_dir(DATA, db)  # upsert again: nothing changes
+    assert via_sql == {t: counts[t] for t in via_sql}
+    assert db.execute("select md5(string_agg(p::text, '|' order by id)) from pests p").fetchone()[0] == dump

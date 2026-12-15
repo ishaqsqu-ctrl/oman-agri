@@ -53,8 +53,7 @@ KnowledgeSnapshot snapWith(List<String> cropIds, {String stamp = '2026-11-03T00:
   final j = fixtureJson();
   j['generated_at'] = stamp;
   j['crops'] = [
-    for (final id in cropIds)
-      {...(j['crops'] as List).first as Map<String, dynamic>, 'id': id}
+    for (final id in cropIds) {...(j['crops'] as List).first as Map<String, dynamic>, 'id': id},
   ];
   return KnowledgeSnapshot.fromJson(j);
 }
@@ -121,16 +120,23 @@ void main() {
       final cache = MemCache();
       final net = FakeSource(snapWith(['net_crop']));
       final repo = KnowledgeRepository(
-          chain: [net, FakeSource(snapWith(['b']))], includeDrafts: false, cache: cache);
+        chain: [
+          net,
+          FakeSource(snapWith(['b'])),
+        ],
+        includeDrafts: false,
+        cache: cache,
+      );
       await repo.load();
       expect(cache.writes, 1);
       expect(cache.stored!.crops.single.id, 'net_crop');
 
       final cache2 = MemCache()..stored = snapWith(['c']);
       final repo2 = KnowledgeRepository(
-          chain: [FakeSource(snapWith([]), fail: true), CachedSnapshotSource(cache2)],
-          includeDrafts: false,
-          cache: cache2);
+        chain: [FakeSource(snapWith([]), fail: true), CachedSnapshotSource(cache2)],
+        includeDrafts: false,
+        cache: cache2,
+      );
       expect((await repo2.load()).crops.single.id, 'c');
       expect(cache2.writes, 0);
     });
@@ -155,7 +161,10 @@ void main() {
 
     test('hung network times out and falls through', () async {
       final repo = KnowledgeRepository(
-        chain: [HangingSource(), FakeBundled(snapWith(['bundled']))],
+        chain: [
+          HangingSource(),
+          FakeBundled(snapWith(['bundled'])),
+        ],
         includeDrafts: false,
         networkTimeout: const Duration(milliseconds: 50),
       );
@@ -164,8 +173,7 @@ void main() {
 
     test('empty network snapshot does not overwrite non-empty cache', () async {
       final cache = MemCache()..stored = snapWith(['cached']);
-      final repo = KnowledgeRepository(
-          chain: [FakeSource(snapWith([]))], includeDrafts: false, cache: cache);
+      final repo = KnowledgeRepository(chain: [FakeSource(snapWith([]))], includeDrafts: false, cache: cache);
       expect((await repo.load()).crops, isEmpty);
       expect(cache.writes, 0);
       expect(cache.stored!.crops.single.id, 'cached');
@@ -173,14 +181,18 @@ void main() {
 
     test('hides drafts by default', () async {
       final repo = KnowledgeRepository(
-          chain: [FakeSource(KnowledgeSnapshot.fromJson(fixtureJson()))], includeDrafts: false);
+        chain: [FakeSource(KnowledgeSnapshot.fromJson(fixtureJson()))],
+        includeDrafts: false,
+      );
       final s = await repo.load();
       expect(s.crops.map((c) => c.id), ['tomato']);
     });
 
     test('shows drafts when includeDrafts', () async {
       final repo = KnowledgeRepository(
-          chain: [FakeSource(KnowledgeSnapshot.fromJson(fixtureJson()))], includeDrafts: true);
+        chain: [FakeSource(KnowledgeSnapshot.fromJson(fixtureJson()))],
+        includeDrafts: true,
+      );
       expect((await repo.load()).crops, hasLength(3));
     });
 
@@ -189,16 +201,14 @@ void main() {
       for (final c in j['crops'] as List) {
         (c as Map<String, dynamic>)['status'] = 'draft';
       }
-      final repo = KnowledgeRepository(
-          chain: [FakeSource(KnowledgeSnapshot.fromJson(j))], includeDrafts: false);
+      final repo = KnowledgeRepository(chain: [FakeSource(KnowledgeSnapshot.fromJson(j))], includeDrafts: false);
       expect((await repo.load()).crops, isEmpty);
     });
 
     test('partial stages: any draft stage drops the whole curve', () async {
       final j = fixtureJson();
       (((j['crops'] as List).first as Map)['stages'] as List).last['status'] = 'draft';
-      final repo = KnowledgeRepository(
-          chain: [FakeSource(KnowledgeSnapshot.fromJson(j))], includeDrafts: false);
+      final repo = KnowledgeRepository(chain: [FakeSource(KnowledgeSnapshot.fromJson(j))], includeDrafts: false);
       expect((await repo.load()).crops.single.stages, isEmpty);
     });
 
@@ -206,43 +216,52 @@ void main() {
       final j = fixtureJson();
       final crop = (j['crops'] as List).first as Map<String, dynamic>;
       Map<String, dynamic> month(int m, String status) => {
-            'month': m, 'kc': 0.7, 'status': status, 'source_id': crop['source_id'],
-            'reviewed_by': status == 'published' ? 'r' : null,
-            'reviewed_at': status == 'published' ? '2026-11-04' : null,
-          };
+        'month': m,
+        'kc': 0.7,
+        'status': status,
+        'source_id': crop['source_id'],
+        'reviewed_by': status == 'published' ? 'r' : null,
+        'reviewed_at': status == 'published' ? '2026-11-04' : null,
+      };
       crop['kc_monthly'] = [month(6, 'published'), month(5, 'published'), month(7, 'draft')];
-      final hidden = KnowledgeRepository(
-          chain: [FakeSource(KnowledgeSnapshot.fromJson(j))], includeDrafts: false);
+      final hidden = KnowledgeRepository(chain: [FakeSource(KnowledgeSnapshot.fromJson(j))], includeDrafts: false);
       expect((await hidden.load()).crops.single.kcMonthly.map((m) => m.month), [5, 6]);
-      final shown = KnowledgeRepository(
-          chain: [FakeSource(KnowledgeSnapshot.fromJson(j))], includeDrafts: true);
-      expect(
-          (await shown.load()).crops.firstWhere((c) => c.id == crop['id']).kcMonthly.map((m) => m.month),
-          [5, 6, 7]);
+      final shown = KnowledgeRepository(chain: [FakeSource(KnowledgeSnapshot.fromJson(j))], includeDrafts: true);
+      expect((await shown.load()).crops.firstWhere((c) => c.id == crop['id']).kcMonthly.map((m) => m.month), [5, 6, 7]);
     });
 
     test('throws when every source fails', () async {
-      final repo = KnowledgeRepository(
-          chain: [FakeSource(snapWith([]), fail: true)], includeDrafts: false);
+      final repo = KnowledgeRepository(chain: [FakeSource(snapWith([]), fail: true)], includeDrafts: false);
       expect(repo.load(), throwsA(isA<Exception>()));
     });
   });
 
   group('assembleSnapshot', () {
     test('joins requirements and stages by crop and sorts stages by seq', () {
-      Map<String, dynamic> m(Map<String, dynamic> x) =>
-          {'status': 'published', 'source_id': 'src_a', ...x};
+      Map<String, dynamic> m(Map<String, dynamic> x) => {'status': 'published', 'source_id': 'src_a', ...x};
       final s = assembleSnapshot(
         sources: [
-          {'id': 'src_a', 'title': 't', 'publisher': 'Test publisher', 'type': 'other'}
+          {'id': 'src_a', 'title': 't', 'publisher': 'Test publisher', 'type': 'other'},
         ],
         governorates: [],
         wilayats: [],
         crops: [
-          m({'id': 'a', 'name_ar': 'أ', 'name_en': 'A', 'categories': ['fruit']}),
-          m({'id': 'b', 'name_ar': 'ب', 'name_en': 'B', 'categories': ['fruit']}),
+          m({
+            'id': 'a',
+            'name_ar': 'أ',
+            'name_en': 'A',
+            'categories': ['fruit'],
+          }),
+          m({
+            'id': 'b',
+            'name_ar': 'ب',
+            'name_en': 'B',
+            'categories': ['fruit'],
+          }),
         ],
-        cropRequirements: [m({'crop_id': 'b', 't_min': 5})],
+        cropRequirements: [
+          m({'crop_id': 'b', 't_min': 5}),
+        ],
         cropStages: [
           m({'crop_id': 'a', 'seq': 2, 'stage': 'mid', 'duration_days': 5, 'kc': 1}),
           m({'crop_id': 'a', 'seq': 1, 'stage': 'initial', 'duration_days': 5, 'kc': 0.4}),
@@ -265,6 +284,65 @@ void main() {
       expect(b.kcMonthly.first.kc, 0.75);
       expect(s.generatedAt, DateTime.utc(2026, 11, 3));
     });
+  });
+
+  test('server tables assemble into the same snapshot as the bundled file', () {
+    final j = jsonDecode(File('assets/seed/knowledge.json').readAsStringSync()) as Map<String, dynamic>;
+    final crops = [for (final c in j['crops'] as List) c as Map<String, dynamic>];
+    List<Map<String, dynamic>> flatOne(String key) => [
+      for (final c in crops)
+        if (c[key] != null) {...(c[key] as Map<String, dynamic>), 'crop_id': c['id']},
+    ];
+    List<Map<String, dynamic>> flatMany(String key) => [
+      for (final c in crops)
+        for (final r in (c[key] as List? ?? const [])) {...(r as Map<String, dynamic>), 'crop_id': c['id']},
+    ];
+    List<Map<String, dynamic>> top(String key) => [for (final r in j[key] as List) r as Map<String, dynamic>];
+    const nested = {
+      'requirements', 'stages', 'kc_monthly', 'water', 'field_trial', 'nutrient_uptake', 'tree_rates', //
+      'omani_production', 'pests',
+    };
+    // Rows come back from the server in any order.
+    final s = assembleSnapshot(
+      sources: top('sources').reversed.toList(),
+      governorates: top('governorates'),
+      wilayats: top('wilayats'),
+      crops: [
+        for (final c in crops)
+          {
+            for (final e in c.entries)
+              if (!nested.contains(e.key)) e.key: e.value,
+          },
+      ],
+      cropRequirements: flatOne('requirements'),
+      cropStages: flatMany('stages').reversed.toList(),
+      cropKcMonthly: flatMany('kc_monthly').reversed.toList(),
+      cropWater: flatOne('water'),
+      cropTrials: flatOne('field_trial'),
+      cropUptake: flatOne('nutrient_uptake'),
+      treeRates: flatMany('tree_rates').reversed.toList(),
+      production: flatMany('omani_production').reversed.toList(),
+      cropPests: flatMany('pests').reversed.toList(),
+      pests: top('pests'),
+      bannedPesticides: top('banned_pesticides'),
+      fertilizerProducts: top('fertilizer_products'),
+      soilTestClasses: top('soil_test_classes'),
+      nutrientRecovery: top('nutrient_recovery'),
+    );
+    final bundled = KnowledgeSnapshot.fromJson(j);
+    expect(s.crops.length, bundled.crops.length);
+    expect(s.pests.keys.toSet(), bundled.pests.keys.toSet());
+    expect(s.fertilizerProducts.length, bundled.fertilizerProducts.length);
+    expect(s.bannedPesticides.length, bundled.bannedPesticides.length);
+    for (final c in bundled.crops) {
+      final x = s.crops.firstWhere((y) => y.id == c.id);
+      expect([for (final p in x.pests) p.pestId], [for (final p in c.pests) p.pestId], reason: c.id);
+      expect([for (final st in x.stages) st.seq], [for (final st in c.stages) st.seq], reason: c.id);
+      expect([for (final m in x.kcMonthly) m.month], [for (final m in c.kcMonthly) m.month], reason: c.id);
+      expect(x.water == null, c.water == null, reason: c.id);
+      expect(x.nutrientUptake == null, c.nutrientUptake == null, reason: c.id);
+      expect(x.treeRates.length, c.treeRates.length, reason: c.id);
+    }
   });
 
   group('SnapshotCache', () {
