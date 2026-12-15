@@ -7,6 +7,7 @@ import 'package:oman_agri/features/farm/journey/add_farm_screen.dart';
 import 'package:oman_agri/features/farm/journey/irrigation_schedule.dart';
 import 'package:oman_agri/features/farm/fertilizer/fertilizer_screen.dart';
 import 'package:oman_agri/features/farm/spray/spray_screen.dart';
+import 'package:oman_agri/features/labs/lab_screen.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/features/admin/admin_screen.dart';
 import 'package:oman_agri/features/advisor/advisor_screen.dart';
@@ -76,6 +77,16 @@ GoRouter buildRouter() => GoRouter(
           path: '/farm/spray/:id',
           parentNavigatorKey: _rootKey,
           builder: (c, s) => SprayScreen(farmId: s.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/farm/labs/:id',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => LabScreen(farmId: s.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/labs',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => const LabsHomeScreen(),
         ),
         GoRoute(
           path: '/pests',

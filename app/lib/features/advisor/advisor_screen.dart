@@ -64,6 +64,13 @@ class AdvisorScreen extends ConsumerWidget {
           to: '/consult',
           badge: unreadSummary(ref.watch(unreadNotesProvider).asData?.value ?? const []).farmer,
         ),
+        entry(
+          key: const ValueKey('adv-labs'),
+          icon: Icons.science_outlined,
+          title: l10n.labTitle,
+          subtitle: l10n.labEntrySub,
+          to: '/labs',
+        ),
         if (!ref.watch(advisorEnabledProvider)) ...[
           const SizedBox(height: 12),
           ComingSoonCard(

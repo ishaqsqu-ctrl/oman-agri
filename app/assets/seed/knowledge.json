@@ -18285,7 +18285,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-12-15T18:00:57+00:00",
+  "generated_at": "2026-12-15T18:30:07+00:00",
   "governorates": [
     {
       "id": "muscat",
@@ -19942,6 +19942,24 @@
       "type": "university",
       "url": "https://edis.ifas.ufl.edu/publication/AA197",
       "year": 2023
+    },
+    {
+      "id": "nmsu_cr676_soil_tests",
+      "publisher": "New Mexico State University Cooperative Extension",
+      "reliability": 2,
+      "title": "Flynn R. Interpreting Soil Tests: Unlock the Secrets of Your Soil. NMSU Circular CR-676 (Tables 1, 2, 5 and the soil-lime text)",
+      "type": "university",
+      "url": "https://pubs.nmsu.edu/_circulars/CR676/index.html",
+      "year": 2015
+    },
+    {
+      "id": "csiro_pacsoils_sampling",
+      "publisher": "CSIRO",
+      "reliability": 2,
+      "title": "Soil Sampling Guidelines. Pacific Soils Portal (CSIRO / ACIAR / SPC)",
+      "type": "other",
+      "url": "https://research.csiro.au/pacsoils/wp-content/uploads/sites/404/2021/12/2-Soil-sampling-manual.pdf",
+      "year": 2021
     }
   ],
   "wilayats": [

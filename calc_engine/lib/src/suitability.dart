@@ -12,6 +12,7 @@ import 'dart:math' as math;
 
 import 'trace.dart';
 import 'units.dart';
+import 'soil_test.dart';
 
 enum SuitClass {
   s1,
@@ -222,7 +223,7 @@ FactorRating? rateSalinity(CropProfile c, SiteData s) {
   final ece = [s.soilEce, fromWater].whereType<double>().fold<double?>(null, (a, b) => a == null ? b : math.max(a, b));
   if (ece == null) return null;
   if (ece < 0 || ece > 200) throw CalcInputError('ece', 'salinity $ece dS/m is not plausible');
-  final yieldPct = (100 - c.eceSlope! * math.max(0, ece - c.eceThreshold!)).clamp(0.0, 100.0);
+  final yieldPct = salinityYieldPct(ece: ece, threshold: c.eceThreshold!, slope: c.eceSlope)!;
   final k = classOfResponse(yieldPct / 100);
   return k == SuitClass.s1
       ? const FactorRating(SuitFactor.salinity, SuitClass.s1)

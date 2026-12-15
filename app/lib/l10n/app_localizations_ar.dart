@@ -3180,4 +3180,327 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csNew => 'جديد';
+
+  @override
+  String get labTitle => 'التحاليل';
+
+  @override
+  String get labEntrySub => 'تربة ومياه وأوراق: أدخل النتائج واعرف معناها';
+
+  @override
+  String get labOpen => 'التحاليل';
+
+  @override
+  String get labPickFarm => 'اختر المزرعة';
+
+  @override
+  String get labNoFarm => 'أضف مزرعتك أولاً لتربط التحاليل بها.';
+
+  @override
+  String get labSoil => 'تحليل التربة';
+
+  @override
+  String get labWater => 'تحليل المياه';
+
+  @override
+  String get labLeaf => 'تحليل الأوراق';
+
+  @override
+  String get labLeafBody =>
+      'تفسير تحليل الأوراق يحتاج مديات كفاية خاصة بكل محصول لم نعتمدها بعد. أرسل التقرير لمهندس ليقرأه لك.';
+
+  @override
+  String get labLeafAsk => 'اسأل مهندساً عن تحليل الأوراق';
+
+  @override
+  String get labAddSoil => 'أضف نتيجة تحليل تربة';
+
+  @override
+  String get labNoSoil => 'لا يوجد تحليل تربة محفوظ لهذه المزرعة بعد.';
+
+  @override
+  String labLatest(String date) {
+    return 'آخر تحليل: $date';
+  }
+
+  @override
+  String get labHistory => 'التحاليل السابقة';
+
+  @override
+  String get labDelete => 'حذف هذا التحليل';
+
+  @override
+  String get labDate => 'تاريخ أخذ العينة';
+
+  @override
+  String get labName => 'اسم المختبر (اختياري)';
+
+  @override
+  String get labEc => 'ملوحة التربة EC (dS/m)';
+
+  @override
+  String get labEcBasis => 'طريقة قياس الملوحة كما في التقرير';
+
+  @override
+  String get labBasisPaste => 'عجينة مشبعة (ECe)';
+
+  @override
+  String get labBasis11 => 'مستخلص 1:1';
+
+  @override
+  String get labBasis15 => 'مستخلص 1:5';
+
+  @override
+  String get labBasisUnknown => 'غير مذكورة';
+
+  @override
+  String get labPh => 'حموضة التربة pH';
+
+  @override
+  String get labOm => 'المادة العضوية %';
+
+  @override
+  String get labLime => 'الجير (كربونات الكالسيوم) %';
+
+  @override
+  String get labP => 'الفوسفور المتاح (أولسن) mg/kg';
+
+  @override
+  String get labK => 'البوتاسيوم المتبادل mg/kg';
+
+  @override
+  String get labSand => 'الرمل %';
+
+  @override
+  String get labSilt => 'السلت %';
+
+  @override
+  String get labClay => 'الطين %';
+
+  @override
+  String get labSave => 'احفظ النتيجة';
+
+  @override
+  String get labEmpty => 'أدخل قيمة واحدة على الأقل من التقرير.';
+
+  @override
+  String get labBadValue => 'قيمة غير معقولة؛ راجعها من التقرير.';
+
+  @override
+  String get labSumBad => 'مجموع الرمل والسلت والطين يجب أن يقارب 100.';
+
+  @override
+  String get labSaved => 'حُفظ التحليل وحُدّثت بيانات تربة المزرعة.';
+
+  @override
+  String get labToneGood => 'مناسب';
+
+  @override
+  String get labToneWatch => 'انتبه';
+
+  @override
+  String get labToneProblem => 'مشكلة';
+
+  @override
+  String get labSalinity => 'الملوحة';
+
+  @override
+  String get labSalNeedsPaste =>
+      'هذه القراءة ليست بطريقة العجينة المشبعة، فلا تُقارن بتحمّل المحصول. اطلب من المختبر قيمة ECe.';
+
+  @override
+  String get labSalClassVeryLow => 'منخفضة جداً: تناسب حتى النباتات الحساسة.';
+
+  @override
+  String get labSalClassLow => 'منخفضة: تناسب النباتات متوسطة الحساسية.';
+
+  @override
+  String get labSalClassModerate => 'متوسطة: تناسب النباتات متوسطة التحمّل.';
+
+  @override
+  String get labSalClassHigh => 'عالية: تناسب النباتات المتحمّلة فقط.';
+
+  @override
+  String get labSalClassVeryHigh =>
+      'عالية جداً: تناسب النباتات شديدة التحمّل فقط.';
+
+  @override
+  String labSalYield(String crop, int pct) {
+    return 'عند هذه الملوحة يُتوقع أن يعطي $crop نحو $pct% من إنتاجه الكامل.';
+  }
+
+  @override
+  String labSalFull(String crop) {
+    return 'أقل من حد تحمّل $crop: لا يُتوقع نقص في الإنتاج بسبب الملوحة.';
+  }
+
+  @override
+  String get labSalAction =>
+      'اغسل الأملاح بري إضافي بماء أقل ملوحة إذا كان صرف التربة جيداً، وأدخل تحليل مياه الري ليحسب جدول الري ماء الغسيل.';
+
+  @override
+  String get labPhLabel => 'الحموضة';
+
+  @override
+  String get labPhStronglyAcid => 'حامضية قوية';
+
+  @override
+  String get labPhModeratelyAcid => 'حامضية متوسطة';
+
+  @override
+  String get labPhSlightlyAcid => 'حامضية خفيفة';
+
+  @override
+  String get labPhNeutral => 'متعادلة';
+
+  @override
+  String get labPhSlightlyAlkaline => 'قلوية خفيفة';
+
+  @override
+  String get labPhModeratelyAlkaline => 'قلوية متوسطة';
+
+  @override
+  String get labPhStronglyAlkaline => 'قلوية قوية';
+
+  @override
+  String labPhAbove(String crop) {
+    return 'أعلى من المدى المناسب لـ$crop.';
+  }
+
+  @override
+  String labPhBelow(String crop) {
+    return 'أقل من المدى المناسب لـ$crop.';
+  }
+
+  @override
+  String labPhWithin(String crop) {
+    return 'داخل المدى المناسب لـ$crop.';
+  }
+
+  @override
+  String get labPhIronZinc =>
+      'فوق 7.5 قد يظهر نقص الحديد والزنك (اصفرار بين عروق الأوراق الحديثة) في المحاصيل الحساسة.';
+
+  @override
+  String get labLimeLabel => 'الجير';
+
+  @override
+  String get labLimeLow => 'منخفض';
+
+  @override
+  String get labLimeMedium => 'متوسط';
+
+  @override
+  String get labLimeHigh =>
+      'مرتفع: يصعب تغيير حموضة هذه التربة، وقد يسبب اصفرار الأوراق في النباتات الحساسة.';
+
+  @override
+  String get labOmLabel => 'المادة العضوية';
+
+  @override
+  String get labOmVeryLow => 'منخفضة جداً';
+
+  @override
+  String get labOmLow => 'منخفضة';
+
+  @override
+  String get labOmMedium => 'متوسطة';
+
+  @override
+  String get labOmHigh => 'مرتفعة';
+
+  @override
+  String get labOmVeryHigh => 'مرتفعة جداً';
+
+  @override
+  String get labOmNeedsTexture =>
+      'نحتاج قوام التربة (الرمل والسلت والطين) لتقييمها.';
+
+  @override
+  String get labOmAction =>
+      'السماد العضوي المتحلل وبقايا المحاصيل ترفعها وتحسّن حفظ الماء في التربة الرملية.';
+
+  @override
+  String get labPLabel => 'الفوسفور';
+
+  @override
+  String get labKLabel => 'البوتاسيوم';
+
+  @override
+  String get labClassVeryLow => 'منخفض جداً';
+
+  @override
+  String get labClassLow => 'منخفض';
+
+  @override
+  String get labClassMedium => 'متوسط';
+
+  @override
+  String get labClassHigh => 'مرتفع';
+
+  @override
+  String get labClassVeryHigh => 'مرتفع جداً';
+
+  @override
+  String get labNutrientEffect =>
+      'جدول التسميد يأخذ هذه القيمة تلقائياً ويعدّل الكمية.';
+
+  @override
+  String get labOpenFert => 'افتح جدول التسميد';
+
+  @override
+  String get labSources =>
+      'المصادر: جامعة ولاية نيومكسيكو، النشرة CR-676 (2015) للحموضة والجير والملوحة والمادة العضوية؛ FAO النشرة 16 الجدول 13 للفوسفور والبوتاسيوم؛ FAO 29 لتحمّل المحاصيل للملوحة. قيم أولية تنتظر مراجعة المهندس.';
+
+  @override
+  String get labCompare => 'مقارنة السنوات';
+
+  @override
+  String get labGuide => 'كيف تأخذ عينة التربة';
+
+  @override
+  String get labGuide1 =>
+      'قسّم المزرعة إلى أجزاء متشابهة (نوع التربة، المحصول، الميل) وخذ عينة مركّبة من كل جزء: واحدة لكل نصف هكتار تقريباً، ولا تزيد عن واحدة لكل 4 هكتارات.';
+
+  @override
+  String get labGuide2 =>
+      'امشِ في الجزء على شكل متعرّج وخذ 10 إلى 20 عينة صغيرة متساوية الحجم، بعد إزالة ما على السطح من بقايا.';
+
+  @override
+  String get labGuide3Field =>
+      'العمق للخضار والمحاصيل الحقلية: من 0 إلى 15 سم.';
+
+  @override
+  String get labGuide3Tree =>
+      'العمق للنخيل والأشجار: ثلاث عينات منفصلة من 0–30 و30–60 و60–90 سم.';
+
+  @override
+  String get labGuide4 =>
+      'تجنب أطراف الحقل والممرات وأماكن السماد الحديث والمواضع الرطبة أو الحجرية.';
+
+  @override
+  String get labGuide5 =>
+      'اخلط العينات الصغيرة في دلو بلاستيك نظيف، وجففها في الظل لا في الشمس، ثم ضعها في كيس بلاستيك مزدوج.';
+
+  @override
+  String get labGuide6 =>
+      'اكتب على الكيس: اسم المزرعة والموقع، التاريخ، العمق، المحصول السابق والقادم، والأسمدة المضافة.';
+
+  @override
+  String get labGuide7 =>
+      'اطلب من المختبر: الملوحة بطريقة العجينة المشبعة (ECe)، والحموضة، والجير، والمادة العضوية، والفوسفور (أولسن)، والبوتاسيوم، والقوام. واسأل المديرية الزراعية في ولايتك عن أقرب مختبر.';
+
+  @override
+  String get labGuideSource =>
+      'المصدر: إرشادات أخذ عينات التربة، شبكة مختبرات تحليل التربة في المحيط الهادئ (CSIRO/ACIAR، 2021).';
+
+  @override
+  String get labUnitDsm => 'ديسيسيمنز/م';
+
+  @override
+  String get labUnitMgKg => 'ملغم/كغم';
+
+  @override
+  String get labFarmsHint =>
+      'اختر المزرعة لترى نتائج تحاليلها أو تضيف نتيجة جديدة.';
 }

@@ -96,6 +96,12 @@ class FarmsSection extends ConsumerWidget {
                             icon: const Icon(Icons.pest_control_outlined),
                             label: Text(l.spOpen),
                           ),
+                          OutlinedButton.icon(
+                            key: ValueKey('labs-${f.id}'),
+                            onPressed: () => context.push('/farm/labs/${f.id}'),
+                            icon: const Icon(Icons.science_outlined),
+                            label: Text(l.labOpen),
+                          ),
                           if (f.cropId != null)
                             OutlinedButton.icon(
                               key: ValueKey('pests-${f.id}'),

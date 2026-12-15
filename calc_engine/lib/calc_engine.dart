@@ -9,6 +9,7 @@ export 'src/et0.dart';
 export 'src/fertilizer.dart';
 export 'src/geometry.dart';
 export 'src/schedule.dart';
+export 'src/soil_test.dart';
 export 'src/spray.dart';
 export 'src/suitability.dart';
 export 'src/texture.dart';

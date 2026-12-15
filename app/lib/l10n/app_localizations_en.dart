@@ -3231,4 +3231,329 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csNew => 'New';
+
+  @override
+  String get labTitle => 'Lab tests';
+
+  @override
+  String get labEntrySub =>
+      'Soil, water and leaves: enter results and see what they mean';
+
+  @override
+  String get labOpen => 'Lab tests';
+
+  @override
+  String get labPickFarm => 'Choose the farm';
+
+  @override
+  String get labNoFarm => 'Add your farm first to link tests to it.';
+
+  @override
+  String get labSoil => 'Soil test';
+
+  @override
+  String get labWater => 'Water test';
+
+  @override
+  String get labLeaf => 'Leaf test';
+
+  @override
+  String get labLeafBody =>
+      'Reading a leaf test needs crop-specific sufficiency ranges we have not approved yet. Send the report to an engineer to read it for you.';
+
+  @override
+  String get labLeafAsk => 'Ask an engineer about a leaf test';
+
+  @override
+  String get labAddSoil => 'Add a soil test result';
+
+  @override
+  String get labNoSoil => 'No soil test saved for this farm yet.';
+
+  @override
+  String labLatest(String date) {
+    return 'Latest test: $date';
+  }
+
+  @override
+  String get labHistory => 'Earlier tests';
+
+  @override
+  String get labDelete => 'Delete this test';
+
+  @override
+  String get labDate => 'Sampling date';
+
+  @override
+  String get labName => 'Laboratory (optional)';
+
+  @override
+  String get labEc => 'Soil salinity EC (dS/m)';
+
+  @override
+  String get labEcBasis => 'How salinity was measured, as on the report';
+
+  @override
+  String get labBasisPaste => 'Saturated paste (ECe)';
+
+  @override
+  String get labBasis11 => '1:1 extract';
+
+  @override
+  String get labBasis15 => '1:5 extract';
+
+  @override
+  String get labBasisUnknown => 'Not stated';
+
+  @override
+  String get labPh => 'Soil pH';
+
+  @override
+  String get labOm => 'Organic matter %';
+
+  @override
+  String get labLime => 'Lime (calcium carbonate) %';
+
+  @override
+  String get labP => 'Available phosphorus (Olsen) mg/kg';
+
+  @override
+  String get labK => 'Exchangeable potassium mg/kg';
+
+  @override
+  String get labSand => 'Sand %';
+
+  @override
+  String get labSilt => 'Silt %';
+
+  @override
+  String get labClay => 'Clay %';
+
+  @override
+  String get labSave => 'Save result';
+
+  @override
+  String get labEmpty => 'Enter at least one value from the report.';
+
+  @override
+  String get labBadValue => 'Implausible value; check it on the report.';
+
+  @override
+  String get labSumBad => 'Sand, silt and clay should add up to about 100.';
+
+  @override
+  String get labSaved => 'Test saved and the farm\'s soil updated.';
+
+  @override
+  String get labToneGood => 'Fine';
+
+  @override
+  String get labToneWatch => 'Watch';
+
+  @override
+  String get labToneProblem => 'Problem';
+
+  @override
+  String get labSalinity => 'Salinity';
+
+  @override
+  String get labSalNeedsPaste =>
+      'This reading is not from a saturated paste, so it cannot be compared with crop tolerance. Ask the lab for ECe.';
+
+  @override
+  String get labSalClassVeryLow => 'Very low: suits even sensitive plants.';
+
+  @override
+  String get labSalClassLow => 'Low: suits moderately sensitive plants.';
+
+  @override
+  String get labSalClassModerate =>
+      'Moderate: suits moderately tolerant plants.';
+
+  @override
+  String get labSalClassHigh => 'High: suits tolerant plants only.';
+
+  @override
+  String get labSalClassVeryHigh =>
+      'Very high: suits very tolerant plants only.';
+
+  @override
+  String labSalYield(String crop, int pct) {
+    return 'At this salinity $crop is expected to give about $pct% of its full yield.';
+  }
+
+  @override
+  String labSalFull(String crop) {
+    return 'Below $crop\'s tolerance: no yield loss from salinity is expected.';
+  }
+
+  @override
+  String get labSalAction =>
+      'Wash salts down with extra irrigation of less salty water if the soil drains well, and enter an irrigation-water test so the schedule adds leaching water.';
+
+  @override
+  String get labPhLabel => 'pH';
+
+  @override
+  String get labPhStronglyAcid => 'Strongly acid';
+
+  @override
+  String get labPhModeratelyAcid => 'Moderately acid';
+
+  @override
+  String get labPhSlightlyAcid => 'Slightly acid';
+
+  @override
+  String get labPhNeutral => 'Neutral';
+
+  @override
+  String get labPhSlightlyAlkaline => 'Slightly alkaline';
+
+  @override
+  String get labPhModeratelyAlkaline => 'Moderately alkaline';
+
+  @override
+  String get labPhStronglyAlkaline => 'Strongly alkaline';
+
+  @override
+  String labPhAbove(String crop) {
+    return 'Above the range that suits $crop.';
+  }
+
+  @override
+  String labPhBelow(String crop) {
+    return 'Below the range that suits $crop.';
+  }
+
+  @override
+  String labPhWithin(String crop) {
+    return 'Within the range that suits $crop.';
+  }
+
+  @override
+  String get labPhIronZinc =>
+      'Above 7.5, iron and zinc deficiency (yellowing between the veins of young leaves) can show in sensitive crops.';
+
+  @override
+  String get labLimeLabel => 'Lime';
+
+  @override
+  String get labLimeLow => 'Low';
+
+  @override
+  String get labLimeMedium => 'Medium';
+
+  @override
+  String get labLimeHigh =>
+      'High: this soil\'s pH is hard to change, and sensitive plants may yellow.';
+
+  @override
+  String get labOmLabel => 'Organic matter';
+
+  @override
+  String get labOmVeryLow => 'Very low';
+
+  @override
+  String get labOmLow => 'Low';
+
+  @override
+  String get labOmMedium => 'Medium';
+
+  @override
+  String get labOmHigh => 'High';
+
+  @override
+  String get labOmVeryHigh => 'Very high';
+
+  @override
+  String get labOmNeedsTexture =>
+      'We need the soil texture (sand, silt, clay) to rate it.';
+
+  @override
+  String get labOmAction =>
+      'Well-rotted manure and crop residues raise it and help sandy soil hold water.';
+
+  @override
+  String get labPLabel => 'Phosphorus';
+
+  @override
+  String get labKLabel => 'Potassium';
+
+  @override
+  String get labClassVeryLow => 'Very low';
+
+  @override
+  String get labClassLow => 'Low';
+
+  @override
+  String get labClassMedium => 'Medium';
+
+  @override
+  String get labClassHigh => 'High';
+
+  @override
+  String get labClassVeryHigh => 'Very high';
+
+  @override
+  String get labNutrientEffect =>
+      'The fertilizer schedule takes this value automatically and adjusts the amount.';
+
+  @override
+  String get labOpenFert => 'Open the fertilizer schedule';
+
+  @override
+  String get labSources =>
+      'Sources: New Mexico State University Circular CR-676 (2015) for pH, lime, salinity and organic matter; FAO Bulletin 16 Table 13 for phosphorus and potassium; FAO 29 for crop salt tolerance. Draft values awaiting engineer review.';
+
+  @override
+  String get labCompare => 'Compare years';
+
+  @override
+  String get labGuide => 'How to take a soil sample';
+
+  @override
+  String get labGuide1 =>
+      'Split the farm into similar parts (soil type, crop, slope) and take one composite sample from each: about one per half hectare, and no more than 4 hectares per sample.';
+
+  @override
+  String get labGuide2 =>
+      'Walk each part in a zigzag and take 10 to 20 small, equal-sized cores, after scraping away surface litter.';
+
+  @override
+  String get labGuide3Field =>
+      'Depth for vegetables and field crops: 0 to 15 cm.';
+
+  @override
+  String get labGuide3Tree =>
+      'Depth for palms and trees: three separate samples, 0–30, 30–60 and 60–90 cm.';
+
+  @override
+  String get labGuide4 =>
+      'Avoid field edges, paths, freshly fertilized spots and wet or stony places.';
+
+  @override
+  String get labGuide5 =>
+      'Mix the cores in a clean plastic bucket, dry in the shade, not the sun, then pack in a double plastic bag.';
+
+  @override
+  String get labGuide6 =>
+      'Write on the bag: farm name and place, date, depth, previous and next crop, and fertilizers used.';
+
+  @override
+  String get labGuide7 =>
+      'Ask the lab for: salinity by saturated paste (ECe), pH, lime, organic matter, phosphorus (Olsen), potassium and texture. Ask your wilayat\'s agriculture directorate for the nearest lab.';
+
+  @override
+  String get labGuideSource =>
+      'Source: Soil Sampling Guidelines, Pacific soil analysis network (CSIRO/ACIAR, 2021).';
+
+  @override
+  String get labUnitDsm => 'dS/m';
+
+  @override
+  String get labUnitMgKg => 'mg/kg';
+
+  @override
+  String get labFarmsHint =>
+      'Choose a farm to see its test results or add a new one.';
 }

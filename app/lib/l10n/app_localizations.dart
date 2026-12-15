@@ -5659,6 +5659,588 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'جديد'**
   String get csNew;
+
+  /// No description provided for @labTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحاليل'**
+  String get labTitle;
+
+  /// No description provided for @labEntrySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تربة ومياه وأوراق: أدخل النتائج واعرف معناها'**
+  String get labEntrySub;
+
+  /// No description provided for @labOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحاليل'**
+  String get labOpen;
+
+  /// No description provided for @labPickFarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المزرعة'**
+  String get labPickFarm;
+
+  /// No description provided for @labNoFarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مزرعتك أولاً لتربط التحاليل بها.'**
+  String get labNoFarm;
+
+  /// No description provided for @labSoil.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليل التربة'**
+  String get labSoil;
+
+  /// No description provided for @labWater.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليل المياه'**
+  String get labWater;
+
+  /// No description provided for @labLeaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليل الأوراق'**
+  String get labLeaf;
+
+  /// No description provided for @labLeafBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفسير تحليل الأوراق يحتاج مديات كفاية خاصة بكل محصول لم نعتمدها بعد. أرسل التقرير لمهندس ليقرأه لك.'**
+  String get labLeafBody;
+
+  /// No description provided for @labLeafAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل مهندساً عن تحليل الأوراق'**
+  String get labLeafAsk;
+
+  /// No description provided for @labAddSoil.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف نتيجة تحليل تربة'**
+  String get labAddSoil;
+
+  /// No description provided for @labNoSoil.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد تحليل تربة محفوظ لهذه المزرعة بعد.'**
+  String get labNoSoil;
+
+  /// No description provided for @labLatest.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحليل: {date}'**
+  String labLatest(String date);
+
+  /// No description provided for @labHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحاليل السابقة'**
+  String get labHistory;
+
+  /// No description provided for @labDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف هذا التحليل'**
+  String get labDelete;
+
+  /// No description provided for @labDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ أخذ العينة'**
+  String get labDate;
+
+  /// No description provided for @labName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المختبر (اختياري)'**
+  String get labName;
+
+  /// No description provided for @labEc.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملوحة التربة EC (dS/m)'**
+  String get labEc;
+
+  /// No description provided for @labEcBasis.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة قياس الملوحة كما في التقرير'**
+  String get labEcBasis;
+
+  /// No description provided for @labBasisPaste.
+  ///
+  /// In ar, this message translates to:
+  /// **'عجينة مشبعة (ECe)'**
+  String get labBasisPaste;
+
+  /// No description provided for @labBasis11.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستخلص 1:1'**
+  String get labBasis11;
+
+  /// No description provided for @labBasis15.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستخلص 1:5'**
+  String get labBasis15;
+
+  /// No description provided for @labBasisUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مذكورة'**
+  String get labBasisUnknown;
+
+  /// No description provided for @labPh.
+  ///
+  /// In ar, this message translates to:
+  /// **'حموضة التربة pH'**
+  String get labPh;
+
+  /// No description provided for @labOm.
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة العضوية %'**
+  String get labOm;
+
+  /// No description provided for @labLime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجير (كربونات الكالسيوم) %'**
+  String get labLime;
+
+  /// No description provided for @labP.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفوسفور المتاح (أولسن) mg/kg'**
+  String get labP;
+
+  /// No description provided for @labK.
+  ///
+  /// In ar, this message translates to:
+  /// **'البوتاسيوم المتبادل mg/kg'**
+  String get labK;
+
+  /// No description provided for @labSand.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمل %'**
+  String get labSand;
+
+  /// No description provided for @labSilt.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلت %'**
+  String get labSilt;
+
+  /// No description provided for @labClay.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطين %'**
+  String get labClay;
+
+  /// No description provided for @labSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ النتيجة'**
+  String get labSave;
+
+  /// No description provided for @labEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل قيمة واحدة على الأقل من التقرير.'**
+  String get labEmpty;
+
+  /// No description provided for @labBadValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة غير معقولة؛ راجعها من التقرير.'**
+  String get labBadValue;
+
+  /// No description provided for @labSumBad.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموع الرمل والسلت والطين يجب أن يقارب 100.'**
+  String get labSumBad;
+
+  /// No description provided for @labSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ التحليل وحُدّثت بيانات تربة المزرعة.'**
+  String get labSaved;
+
+  /// No description provided for @labToneGood.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسب'**
+  String get labToneGood;
+
+  /// No description provided for @labToneWatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتبه'**
+  String get labToneWatch;
+
+  /// No description provided for @labToneProblem.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشكلة'**
+  String get labToneProblem;
+
+  /// No description provided for @labSalinity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملوحة'**
+  String get labSalinity;
+
+  /// No description provided for @labSalNeedsPaste.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه القراءة ليست بطريقة العجينة المشبعة، فلا تُقارن بتحمّل المحصول. اطلب من المختبر قيمة ECe.'**
+  String get labSalNeedsPaste;
+
+  /// No description provided for @labSalClassVeryLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفضة جداً: تناسب حتى النباتات الحساسة.'**
+  String get labSalClassVeryLow;
+
+  /// No description provided for @labSalClassLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفضة: تناسب النباتات متوسطة الحساسية.'**
+  String get labSalClassLow;
+
+  /// No description provided for @labSalClassModerate.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة: تناسب النباتات متوسطة التحمّل.'**
+  String get labSalClassModerate;
+
+  /// No description provided for @labSalClassHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'عالية: تناسب النباتات المتحمّلة فقط.'**
+  String get labSalClassHigh;
+
+  /// No description provided for @labSalClassVeryHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'عالية جداً: تناسب النباتات شديدة التحمّل فقط.'**
+  String get labSalClassVeryHigh;
+
+  /// No description provided for @labSalYield.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند هذه الملوحة يُتوقع أن يعطي {crop} نحو {pct}% من إنتاجه الكامل.'**
+  String labSalYield(String crop, int pct);
+
+  /// No description provided for @labSalFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من حد تحمّل {crop}: لا يُتوقع نقص في الإنتاج بسبب الملوحة.'**
+  String labSalFull(String crop);
+
+  /// No description provided for @labSalAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'اغسل الأملاح بري إضافي بماء أقل ملوحة إذا كان صرف التربة جيداً، وأدخل تحليل مياه الري ليحسب جدول الري ماء الغسيل.'**
+  String get labSalAction;
+
+  /// No description provided for @labPhLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحموضة'**
+  String get labPhLabel;
+
+  /// No description provided for @labPhStronglyAcid.
+  ///
+  /// In ar, this message translates to:
+  /// **'حامضية قوية'**
+  String get labPhStronglyAcid;
+
+  /// No description provided for @labPhModeratelyAcid.
+  ///
+  /// In ar, this message translates to:
+  /// **'حامضية متوسطة'**
+  String get labPhModeratelyAcid;
+
+  /// No description provided for @labPhSlightlyAcid.
+  ///
+  /// In ar, this message translates to:
+  /// **'حامضية خفيفة'**
+  String get labPhSlightlyAcid;
+
+  /// No description provided for @labPhNeutral.
+  ///
+  /// In ar, this message translates to:
+  /// **'متعادلة'**
+  String get labPhNeutral;
+
+  /// No description provided for @labPhSlightlyAlkaline.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلوية خفيفة'**
+  String get labPhSlightlyAlkaline;
+
+  /// No description provided for @labPhModeratelyAlkaline.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلوية متوسطة'**
+  String get labPhModeratelyAlkaline;
+
+  /// No description provided for @labPhStronglyAlkaline.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلوية قوية'**
+  String get labPhStronglyAlkaline;
+
+  /// No description provided for @labPhAbove.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعلى من المدى المناسب لـ{crop}.'**
+  String labPhAbove(String crop);
+
+  /// No description provided for @labPhBelow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من المدى المناسب لـ{crop}.'**
+  String labPhBelow(String crop);
+
+  /// No description provided for @labPhWithin.
+  ///
+  /// In ar, this message translates to:
+  /// **'داخل المدى المناسب لـ{crop}.'**
+  String labPhWithin(String crop);
+
+  /// No description provided for @labPhIronZinc.
+  ///
+  /// In ar, this message translates to:
+  /// **'فوق 7.5 قد يظهر نقص الحديد والزنك (اصفرار بين عروق الأوراق الحديثة) في المحاصيل الحساسة.'**
+  String get labPhIronZinc;
+
+  /// No description provided for @labLimeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجير'**
+  String get labLimeLabel;
+
+  /// No description provided for @labLimeLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفض'**
+  String get labLimeLow;
+
+  /// No description provided for @labLimeMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط'**
+  String get labLimeMedium;
+
+  /// No description provided for @labLimeHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفع: يصعب تغيير حموضة هذه التربة، وقد يسبب اصفرار الأوراق في النباتات الحساسة.'**
+  String get labLimeHigh;
+
+  /// No description provided for @labOmLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المادة العضوية'**
+  String get labOmLabel;
+
+  /// No description provided for @labOmVeryLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفضة جداً'**
+  String get labOmVeryLow;
+
+  /// No description provided for @labOmLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفضة'**
+  String get labOmLow;
+
+  /// No description provided for @labOmMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get labOmMedium;
+
+  /// No description provided for @labOmHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفعة'**
+  String get labOmHigh;
+
+  /// No description provided for @labOmVeryHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفعة جداً'**
+  String get labOmVeryHigh;
+
+  /// No description provided for @labOmNeedsTexture.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج قوام التربة (الرمل والسلت والطين) لتقييمها.'**
+  String get labOmNeedsTexture;
+
+  /// No description provided for @labOmAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'السماد العضوي المتحلل وبقايا المحاصيل ترفعها وتحسّن حفظ الماء في التربة الرملية.'**
+  String get labOmAction;
+
+  /// No description provided for @labPLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفوسفور'**
+  String get labPLabel;
+
+  /// No description provided for @labKLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'البوتاسيوم'**
+  String get labKLabel;
+
+  /// No description provided for @labClassVeryLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفض جداً'**
+  String get labClassVeryLow;
+
+  /// No description provided for @labClassLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'منخفض'**
+  String get labClassLow;
+
+  /// No description provided for @labClassMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط'**
+  String get labClassMedium;
+
+  /// No description provided for @labClassHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفع'**
+  String get labClassHigh;
+
+  /// No description provided for @labClassVeryHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتفع جداً'**
+  String get labClassVeryHigh;
+
+  /// No description provided for @labNutrientEffect.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول التسميد يأخذ هذه القيمة تلقائياً ويعدّل الكمية.'**
+  String get labNutrientEffect;
+
+  /// No description provided for @labOpenFert.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح جدول التسميد'**
+  String get labOpenFert;
+
+  /// No description provided for @labSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر: جامعة ولاية نيومكسيكو، النشرة CR-676 (2015) للحموضة والجير والملوحة والمادة العضوية؛ FAO النشرة 16 الجدول 13 للفوسفور والبوتاسيوم؛ FAO 29 لتحمّل المحاصيل للملوحة. قيم أولية تنتظر مراجعة المهندس.'**
+  String get labSources;
+
+  /// No description provided for @labCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقارنة السنوات'**
+  String get labCompare;
+
+  /// No description provided for @labGuide.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تأخذ عينة التربة'**
+  String get labGuide;
+
+  /// No description provided for @labGuide1.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسّم المزرعة إلى أجزاء متشابهة (نوع التربة، المحصول، الميل) وخذ عينة مركّبة من كل جزء: واحدة لكل نصف هكتار تقريباً، ولا تزيد عن واحدة لكل 4 هكتارات.'**
+  String get labGuide1;
+
+  /// No description provided for @labGuide2.
+  ///
+  /// In ar, this message translates to:
+  /// **'امشِ في الجزء على شكل متعرّج وخذ 10 إلى 20 عينة صغيرة متساوية الحجم، بعد إزالة ما على السطح من بقايا.'**
+  String get labGuide2;
+
+  /// No description provided for @labGuide3Field.
+  ///
+  /// In ar, this message translates to:
+  /// **'العمق للخضار والمحاصيل الحقلية: من 0 إلى 15 سم.'**
+  String get labGuide3Field;
+
+  /// No description provided for @labGuide3Tree.
+  ///
+  /// In ar, this message translates to:
+  /// **'العمق للنخيل والأشجار: ثلاث عينات منفصلة من 0–30 و30–60 و60–90 سم.'**
+  String get labGuide3Tree;
+
+  /// No description provided for @labGuide4.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجنب أطراف الحقل والممرات وأماكن السماد الحديث والمواضع الرطبة أو الحجرية.'**
+  String get labGuide4;
+
+  /// No description provided for @labGuide5.
+  ///
+  /// In ar, this message translates to:
+  /// **'اخلط العينات الصغيرة في دلو بلاستيك نظيف، وجففها في الظل لا في الشمس، ثم ضعها في كيس بلاستيك مزدوج.'**
+  String get labGuide5;
+
+  /// No description provided for @labGuide6.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب على الكيس: اسم المزرعة والموقع، التاريخ، العمق، المحصول السابق والقادم، والأسمدة المضافة.'**
+  String get labGuide6;
+
+  /// No description provided for @labGuide7.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب من المختبر: الملوحة بطريقة العجينة المشبعة (ECe)، والحموضة، والجير، والمادة العضوية، والفوسفور (أولسن)، والبوتاسيوم، والقوام. واسأل المديرية الزراعية في ولايتك عن أقرب مختبر.'**
+  String get labGuide7;
+
+  /// No description provided for @labGuideSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: إرشادات أخذ عينات التربة، شبكة مختبرات تحليل التربة في المحيط الهادئ (CSIRO/ACIAR، 2021).'**
+  String get labGuideSource;
+
+  /// No description provided for @labUnitDsm.
+  ///
+  /// In ar, this message translates to:
+  /// **'ديسيسيمنز/م'**
+  String get labUnitDsm;
+
+  /// No description provided for @labUnitMgKg.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغم/كغم'**
+  String get labUnitMgKg;
+
+  /// No description provided for @labFarmsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المزرعة لترى نتائج تحاليلها أو تضيف نتيجة جديدة.'**
+  String get labFarmsHint;
 }
 
 class _AppLocalizationsDelegate
