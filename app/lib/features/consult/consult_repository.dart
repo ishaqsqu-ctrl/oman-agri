@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:oman_agri/core/auth.dart';
+import 'package:oman_agri/core/config.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/farm/journey/farm_record.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -75,26 +79,30 @@ class Consultation {
     );
   }
 
-  Consultation copyWith({ConsultStatus? status, String? Function()? engineerId, int? farmerRating, List<String>? photoPaths}) =>
-      Consultation(
-        id: id,
-        farmerId: farmerId,
-        topic: topic,
-        question: question,
-        status: status ?? this.status,
-        createdAt: createdAt,
-        cropId: cropId,
-        wilayatId: wilayatId,
-        farmContext: farmContext,
-        photoPaths: photoPaths ?? this.photoPaths,
-        aiRoute: aiRoute,
-        aiReasons: aiReasons,
-        suspectedPestId: suspectedPestId,
-        trainingConsent: trainingConsent,
-        engineerId: engineerId != null ? engineerId() : this.engineerId,
-        farmerRating: farmerRating ?? this.farmerRating,
-        answeredAt: answeredAt,
-      );
+  Consultation copyWith({
+    ConsultStatus? status,
+    String? Function()? engineerId,
+    int? farmerRating,
+    List<String>? photoPaths,
+  }) => Consultation(
+    id: id,
+    farmerId: farmerId,
+    topic: topic,
+    question: question,
+    status: status ?? this.status,
+    createdAt: createdAt,
+    cropId: cropId,
+    wilayatId: wilayatId,
+    farmContext: farmContext,
+    photoPaths: photoPaths ?? this.photoPaths,
+    aiRoute: aiRoute,
+    aiReasons: aiReasons,
+    suspectedPestId: suspectedPestId,
+    trainingConsent: trainingConsent,
+    engineerId: engineerId != null ? engineerId() : this.engineerId,
+    farmerRating: farmerRating ?? this.farmerRating,
+    answeredAt: answeredAt,
+  );
 }
 
 @immutable
@@ -104,11 +112,11 @@ class ConsultMessage {
   final DateTime createdAt;
 
   factory ConsultMessage.fromJson(Map<String, dynamic> j) => ConsultMessage(
-        id: j['id'] as String,
-        authorId: j['author_id'] as String,
-        body: j['body'] as String,
-        createdAt: DateTime.parse(j['created_at'] as String),
-      );
+    id: j['id'] as String,
+    authorId: j['author_id'] as String,
+    body: j['body'] as String,
+    createdAt: DateTime.parse(j['created_at'] as String),
+  );
 }
 
 @immutable
@@ -127,13 +135,13 @@ class EngineerProfile {
   final bool verified;
 
   factory EngineerProfile.fromJson(Map<String, dynamic> j) => EngineerProfile(
-        id: j['id'] as String,
-        fullName: j['full_name'] as String,
-        specialties: [...?(j['specialties'] as List?)?.cast<String>()],
-        governorateId: j['governorate_id'] as String?,
-        bio: j['bio'] as String?,
-        verified: j['verified'] as bool? ?? false,
-      );
+    id: j['id'] as String,
+    fullName: j['full_name'] as String,
+    specialties: [...?(j['specialties'] as List?)?.cast<String>()],
+    governorateId: j['governorate_id'] as String?,
+    bio: j['bio'] as String?,
+    verified: j['verified'] as bool? ?? false,
+  );
 }
 
 @immutable
@@ -141,7 +149,11 @@ class ConsultPhoto {
   const ConsultPhoto(this.bytes, {this.mime = 'image/jpeg'});
   final Uint8List bytes;
   final String mime;
-  String get ext => switch (mime) { 'image/png' => 'png', 'image/webp' => 'webp', _ => 'jpg' };
+  String get ext => switch (mime) {
+    'image/png' => 'png',
+    'image/webp' => 'webp',
+    _ => 'jpg',
+  };
 }
 
 @immutable
@@ -166,17 +178,17 @@ class NewConsultation {
   final bool trainingConsent;
 
   Map<String, Object?> toInsert() => {
-        'topic': dbName(topic),
-        'question': question.trim(),
-        'crop_id': cropId,
-        'farm_context': farmContext,
-        'ai_route': aiRoute,
-        'ai_reasons': aiReasons,
-        'ai_candidates': [
-          if (suspectedPestId != null) {'pest_id': suspectedPestId, 'source': 'farmer'},
-        ],
-        'training_consent': trainingConsent,
-      };
+    'topic': dbName(topic),
+    'question': question.trim(),
+    'crop_id': cropId,
+    'farm_context': farmContext,
+    'ai_route': aiRoute,
+    'ai_reasons': aiReasons,
+    'ai_candidates': [
+      if (suspectedPestId != null) {'pest_id': suspectedPestId, 'source': 'farmer'},
+    ],
+    'training_consent': trainingConsent,
+  };
 }
 
 /// Where a new case goes (rule 6). Automatic photo answers stay closed until
@@ -189,33 +201,38 @@ class NewConsultation {
   }
   return (
     route: 'referEngineer',
-    reasons: [
-      'validationPending',
-      if (suspected?.referral == PestReferral.engineer) 'needsConfirmation',
-    ],
+    reasons: ['validationPending', if (suspected?.referral == PestReferral.engineer) 'needsConfirmation'],
   );
 }
 
 /// The farm details the engineer needs, so they do not have to ask again.
 /// Numbers are copied as the farmer entered them; nothing is computed here.
 Map<String, Object?> farmContextOf(FarmRecord f) => {
-      'name': f.name,
-      'area_m2': f.areaM2.round(),
-      'lat': double.parse(f.location.lat.toStringAsFixed(3)),
-      'lon': double.parse(f.location.lon.toStringAsFixed(3)),
-      'crop_id': f.cropId,
-      if (f.plantedOn != null) 'planted_on': f.plantedOn!.toIso8601String().substring(0, 10),
-      'irrigation': f.irrigation.name,
-      if (f.waterSource != null) 'water_source': f.waterSource!.name,
-      if (f.waterEc != null) 'water_ec_dsm': f.waterEc,
-      'soil_level': f.soil.level.name,
-      if (f.soil.texture != null) 'soil_texture': f.soil.texture!.name,
-      if (f.soil.hand != null) 'soil_hand': f.soil.hand!.name,
-      if (f.soil.ecDsm != null) 'soil_ec_dsm': f.soil.ecDsm,
-      if (f.soil.ph != null) 'soil_ph': f.soil.ph,
-      if (f.trees != null) 'trees': f.trees,
-      if (f.treeAgeYears != null) 'tree_age_years': f.treeAgeYears,
-    };
+  'name': f.name,
+  'area_m2': f.areaM2.round(),
+  'lat': double.parse(f.location.lat.toStringAsFixed(3)),
+  'lon': double.parse(f.location.lon.toStringAsFixed(3)),
+  'crop_id': f.cropId,
+  if (f.plantedOn != null) 'planted_on': f.plantedOn!.toIso8601String().substring(0, 10),
+  'irrigation': f.irrigation.name,
+  if (f.waterSource != null) 'water_source': f.waterSource!.name,
+  if (f.waterEc != null) 'water_ec_dsm': f.waterEc,
+  'soil_level': f.soil.level.name,
+  if (f.soil.texture != null) 'soil_texture': f.soil.texture!.name,
+  if (f.soil.hand != null) 'soil_hand': f.soil.hand!.name,
+  if (f.soil.ecDsm != null) 'soil_ec_dsm': f.soil.ecDsm,
+  if (f.soil.ph != null) 'soil_ph': f.soil.ph,
+  if (f.trees != null) 'trees': f.trees,
+  if (f.treeAgeYears != null) 'tree_age_years': f.treeAgeYears,
+};
+
+/// One unread notification: which case, and whether it is for the person as
+/// the farmer who asked or as an engineer.
+class UnreadNote {
+  const UnreadNote(this.consultationId, {required this.asFarmer});
+  final String consultationId;
+  final bool asFarmer;
+}
 
 abstract class ConsultRepository {
   String? get userId;
@@ -239,8 +256,18 @@ abstract class ConsultRepository {
   Future<List<Consultation>> assigned();
   Future<void> claim(String id);
   Future<void> release(String id);
-  Future<void> confirm(String id, DiagnosisOutcome outcome,
-      {String? pestId, String? otherName, bool ministryReported = false, String? note});
+  Future<void> confirm(
+    String id,
+    DiagnosisOutcome outcome, {
+    String? pestId,
+    String? otherName,
+    bool ministryReported = false,
+    String? note,
+  });
+
+  // Notifications (migration 019): unread items, and marking a case read.
+  Future<List<UnreadNote>> unread();
+  Future<void> markRead(String consultationId);
 
   // Admin
   Future<List<EngineerProfile>> engineerApplications();
@@ -290,9 +317,9 @@ class SupabaseConsultRepository implements ConsultRepository {
 
   @override
   Future<List<ConsultMessage>> messages(String id) async => [
-        for (final r in await _c.from('consultation_messages').select().eq('consultation_id', id).order('created_at'))
-          ConsultMessage.fromJson(r),
-      ];
+    for (final r in await _c.from('consultation_messages').select().eq('consultation_id', id).order('created_at'))
+      ConsultMessage.fromJson(r),
+  ];
 
   @override
   Future<void> send(String id, String body) =>
@@ -315,12 +342,12 @@ class SupabaseConsultRepository implements ConsultRepository {
 
   @override
   Future<void> applyAsEngineer(EngineerProfile p) => _c.from('engineer_profiles').upsert({
-        'id': userId,
-        'full_name': p.fullName.trim(),
-        'specialties': p.specialties,
-        'governorate_id': p.governorateId,
-        'bio': p.bio,
-      });
+    'id': userId,
+    'full_name': p.fullName.trim(),
+    'specialties': p.specialties,
+    'governorate_id': p.governorateId,
+    'bio': p.bio,
+  });
 
   @override
   Future<bool> isEngineer() async => (await _c.rpc('is_engineer')) == true;
@@ -330,12 +357,9 @@ class SupabaseConsultRepository implements ConsultRepository {
       _list(await _c.from('consultations').select().eq('status', 'open').order('created_at'));
 
   @override
-  Future<List<Consultation>> assigned() async => _list(await _c
-      .from('consultations')
-      .select()
-      .eq('engineer_id', userId!)
-      .neq('status', 'closed')
-      .order('created_at'));
+  Future<List<Consultation>> assigned() async => _list(
+    await _c.from('consultations').select().eq('engineer_id', userId!).neq('status', 'closed').order('created_at'),
+  );
 
   @override
   Future<void> claim(String id) => _c.rpc('claim_consultation', params: {'p_id': id});
@@ -344,22 +368,44 @@ class SupabaseConsultRepository implements ConsultRepository {
   Future<void> release(String id) => _c.rpc('release_consultation', params: {'p_id': id});
 
   @override
-  Future<void> confirm(String id, DiagnosisOutcome outcome,
-          {String? pestId, String? otherName, bool ministryReported = false, String? note}) =>
-      _c.rpc('confirm_diagnosis', params: {
-        'p_id': id,
-        'p_outcome': dbName(outcome),
-        'p_pest_id': pestId,
-        'p_other_name': otherName,
-        'p_ministry_reported': ministryReported,
-        'p_note': note,
-      });
+  Future<void> confirm(
+    String id,
+    DiagnosisOutcome outcome, {
+    String? pestId,
+    String? otherName,
+    bool ministryReported = false,
+    String? note,
+  }) => _c.rpc(
+    'confirm_diagnosis',
+    params: {
+      'p_id': id,
+      'p_outcome': dbName(outcome),
+      'p_pest_id': pestId,
+      'p_other_name': otherName,
+      'p_ministry_reported': ministryReported,
+      'p_note': note,
+    },
+  );
+
+  @override
+  Future<List<UnreadNote>> unread() async => [
+    for (final r
+        in await _c
+            .from('user_notifications')
+            .select('consultation_id, as_farmer')
+            .eq('user_id', userId!)
+            .isFilter('read_at', null))
+      UnreadNote(r['consultation_id'] as String, asFarmer: r['as_farmer'] == true),
+  ];
+
+  @override
+  Future<void> markRead(String consultationId) =>
+      _c.rpc('mark_notifications_read', params: {'p_consultation': consultationId});
 
   @override
   Future<List<EngineerProfile>> engineerApplications() async => [
-        for (final r in await _c.from('engineer_profiles').select().order('created_at'))
-          EngineerProfile.fromJson(r),
-      ];
+    for (final r in await _c.from('engineer_profiles').select().order('created_at')) EngineerProfile.fromJson(r),
+  ];
 
   @override
   Future<void> verifyEngineer(String id, bool verified) =>
@@ -411,3 +457,31 @@ final engineerAssignedProvider = FutureProvider<List<Consultation>>((ref) {
   ref.watch(consultRefreshProvider);
   return ref.watch(consultRepositoryProvider).assigned();
 });
+
+/// Unread consultation notifications, refreshed with the consultation lists
+/// and every two minutes while something watches it. Empty when signed out.
+final unreadNotesProvider = FutureProvider<List<UnreadNote>>((ref) async {
+  ref.watch(consultRefreshProvider);
+  if (!ref.watch(hasBackendProvider) || ref.watch(accountProvider).asData?.value == null) return const [];
+  final timer = Timer(const Duration(minutes: 2), ref.invalidateSelf);
+  ref.onDispose(timer.cancel);
+  try {
+    return await ref.watch(consultRepositoryProvider).unread();
+  } catch (_) {
+    return const [];
+  }
+});
+
+/// Unread counts: as the farmer (استشاراتي) and as an engineer (لوحة المهندس),
+/// and the set of cases with something new.
+({int farmer, int engineer, Set<String> cases}) unreadSummary(List<UnreadNote> notes) => (
+  farmer: {
+    for (final n in notes)
+      if (n.asFarmer) n.consultationId,
+  }.length,
+  engineer: {
+    for (final n in notes)
+      if (!n.asFarmer) n.consultationId,
+  }.length,
+  cases: {for (final n in notes) n.consultationId},
+);

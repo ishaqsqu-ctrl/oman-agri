@@ -5653,6 +5653,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المرشد الذكي يحتاج حساباً، فلكل حساب عدد محدود من الأسئلة يومياً. سجّل الدخول أو أنشئ حساباً.'**
   String get advNeedAccount;
+
+  /// No description provided for @csNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد'**
+  String get csNew;
 }
 
 class _AppLocalizationsDelegate

@@ -3228,4 +3228,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get advNeedAccount =>
       'The smart advisor needs an account, as each account has a daily number of questions. Sign in or create an account.';
+
+  @override
+  String get csNew => 'New';
 }

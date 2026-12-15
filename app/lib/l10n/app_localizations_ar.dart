@@ -3177,4 +3177,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get advNeedAccount =>
       'المرشد الذكي يحتاج حساباً، فلكل حساب عدد محدود من الأسئلة يومياً. سجّل الدخول أو أنشئ حساباً.';
+
+  @override
+  String get csNew => 'جديد';
 }

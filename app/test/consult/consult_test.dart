@@ -88,7 +88,9 @@ class FakeConsultRepo implements ConsultRepository {
   Future<void> send(String id, String body) async {
     final c = _get(id);
     if (c.farmerId != me && c.engineerId != me) throw StateError('outsider');
-    (msgs[id] ??= []).add(ConsultMessage(id: 'm${++_n}', authorId: me!, body: body, createdAt: DateTime.utc(2026, 12, 14, 9)));
+    (msgs[id] ??= []).add(
+      ConsultMessage(id: 'm${++_n}', authorId: me!, body: body, createdAt: DateTime.utc(2026, 12, 14, 9)),
+    );
     _set(c.copyWith(status: me == c.engineerId ? ConsultStatus.answered : ConsultStatus.claimed));
   }
 
@@ -123,10 +125,29 @@ class FakeConsultRepo implements ConsultRepository {
   Future<void> release(String id) async => _set(_get(id).copyWith(status: ConsultStatus.open, engineerId: () => null));
 
   @override
-  Future<void> confirm(String id, DiagnosisOutcome outcome,
-      {String? pestId, String? otherName, bool ministryReported = false, String? note}) async {
+  Future<void> confirm(
+    String id,
+    DiagnosisOutcome outcome, {
+    String? pestId,
+    String? otherName,
+    bool ministryReported = false,
+    String? note,
+  }) async {
     if (_get(id).engineerId != me) throw StateError('not the engineer');
     confirmations[id] = (outcome, pestId, ministryReported);
+  }
+
+  /// Unread notifications per user (the triggers of migration 019 write them).
+  final notes = <String, List<UnreadNote>>{};
+  final readCalls = <String>[];
+
+  @override
+  Future<List<UnreadNote>> unread() async => [...?notes[me]];
+
+  @override
+  Future<void> markRead(String consultationId) async {
+    readCalls.add(consultationId);
+    notes[me]?.removeWhere((n) => n.consultationId == consultationId);
   }
 
   @override
@@ -136,8 +157,8 @@ class FakeConsultRepo implements ConsultRepository {
   Future<void> verifyEngineer(String id, bool verified) async {}
 }
 
-KnowledgeMeta get _pub => const KnowledgeMeta(
-    status: KnowledgeStatus.published, sourceId: 's', reviewedBy: 'r', reviewedAt: '2026-12-01');
+KnowledgeMeta get _pub =>
+    const KnowledgeMeta(status: KnowledgeStatus.published, sourceId: 's', reviewedBy: 'r', reviewedAt: '2026-12-01');
 
 final _snap = KnowledgeSnapshot(
   generatedAt: DateTime.utc(2026, 12, 1),
@@ -145,18 +166,26 @@ final _snap = KnowledgeSnapshot(
   pests: {
     'dubas_bug': Pest(id: 'dubas_bug', nameAr: 'دوباس النخيل', nameEn: 'Dubas bug', kind: PestKind.insect, meta: _pub),
     'red_palm_weevil': Pest(
-        id: 'red_palm_weevil',
-        nameAr: 'سوسة النخيل الحمراء',
-        nameEn: 'Red palm weevil',
-        kind: PestKind.insect,
-        referral: PestReferral.ministry,
-        meta: _pub),
+      id: 'red_palm_weevil',
+      nameAr: 'سوسة النخيل الحمراء',
+      nameEn: 'Red palm weevil',
+      kind: PestKind.insect,
+      referral: PestReferral.ministry,
+      meta: _pub,
+    ),
   },
   crops: [
-    Crop(id: 'date_palm', nameAr: 'نخيل التمر', nameEn: 'Date palm', categories: const [CropCategory.tree], meta: _pub, pests: [
-      CropPestLink(pestId: 'dubas_bug', meta: _pub),
-      CropPestLink(pestId: 'red_palm_weevil', meta: _pub),
-    ]),
+    Crop(
+      id: 'date_palm',
+      nameAr: 'نخيل التمر',
+      nameEn: 'Date palm',
+      categories: const [CropCategory.tree],
+      meta: _pub,
+      pests: [
+        CropPestLink(pestId: 'dubas_bug', meta: _pub),
+        CropPestLink(pestId: 'red_palm_weevil', meta: _pub),
+      ],
+    ),
   ],
 );
 
@@ -174,7 +203,12 @@ final _farm = FarmRecord(
   createdAt: DateTime(2026, 12, 1),
 );
 
-Future<(GoRouter, FakeConsultRepo)> _pump(WidgetTester t, {FakeConsultRepo? repo, bool signedIn = true, String start = '/'}) async {
+Future<(GoRouter, FakeConsultRepo)> _pump(
+  WidgetTester t, {
+  FakeConsultRepo? repo,
+  bool signedIn = true,
+  String start = '/',
+}) async {
   t.view.physicalSize = const Size(600, 2000);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -185,18 +219,22 @@ Future<(GoRouter, FakeConsultRepo)> _pump(WidgetTester t, {FakeConsultRepo? repo
   final prefs = await SharedPreferences.getInstance();
   final r = repo ?? FakeConsultRepo();
   final router = buildRouter();
-  await t.pumpWidget(ProviderScope(
-    overrides: [
-      sharedPreferencesProvider.overrideWithValue(prefs),
-      includeDraftsProvider.overrideWithValue(false),
-      knowledgeProvider.overrideWith((ref) async => _snap),
-      hasBackendProvider.overrideWithValue(true),
-      accountProvider.overrideWith((ref) => Stream.value(signedIn ? Account(id: r.me ?? _farmer, email: 'a@b.om') : null)),
-      consultRepositoryProvider.overrideWithValue(r),
-      photoPickerProvider.overrideWithValue((camera) async => ConsultPhoto(Uint8List.fromList([1, 2, 3]))),
-    ],
-    child: OmanAgriApp(router: router),
-  ));
+  await t.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        includeDraftsProvider.overrideWithValue(false),
+        knowledgeProvider.overrideWith((ref) async => _snap),
+        hasBackendProvider.overrideWithValue(true),
+        accountProvider.overrideWith(
+          (ref) => Stream.value(signedIn ? Account(id: r.me ?? _farmer, email: 'a@b.om') : null),
+        ),
+        consultRepositoryProvider.overrideWithValue(r),
+        photoPickerProvider.overrideWithValue((camera) async => ConsultPhoto(Uint8List.fromList([1, 2, 3]))),
+      ],
+      child: OmanAgriApp(router: router),
+    ),
+  );
   await t.pumpAndSettle();
   if (start != '/') {
     router.push(start);
@@ -230,12 +268,15 @@ void main() {
 
     test('insert row: snake_case topic, suspected pest as a farmer candidate', () {
       final row = const NewConsultation(
-              topic: ConsultTopic.diagnosis, question: '  سؤال  ', suspectedPestId: 'dubas_bug', aiRoute: 'referEngineer')
-          .toInsert();
+        topic: ConsultTopic.diagnosis,
+        question: '  سؤال  ',
+        suspectedPestId: 'dubas_bug',
+        aiRoute: 'referEngineer',
+      ).toInsert();
       expect(row['topic'], 'diagnosis');
       expect(row['question'], 'سؤال');
       expect(row['ai_candidates'], [
-        {'pest_id': 'dubas_bug', 'source': 'farmer'}
+        {'pest_id': 'dubas_bug', 'source': 'farmer'},
       ]);
       expect(dbName(DiagnosisOutcome.waterSalinity), 'water_salinity');
     });
@@ -305,14 +346,16 @@ void main() {
 
   testWidgets('engineer: queue, claim, farm details, answer, confirm diagnosis; farmer closes with rating', (t) async {
     final repo = FakeConsultRepo();
-    final asked = await repo.open(NewConsultation(
-      topic: ConsultTopic.diagnosis,
-      question: 'مادة لزجة على السعف',
-      cropId: 'date_palm',
-      farmContext: farmContextOf(_farm),
-      suspectedPestId: 'dubas_bug',
-      aiRoute: 'referEngineer',
-    ));
+    final asked = await repo.open(
+      NewConsultation(
+        topic: ConsultTopic.diagnosis,
+        question: 'مادة لزجة على السعف',
+        cropId: 'date_palm',
+        farmContext: farmContextOf(_farm),
+        suspectedPestId: 'dubas_bug',
+        aiRoute: 'referEngineer',
+      ),
+    );
     repo
       ..me = _engineer
       ..engineer = true;
@@ -365,6 +408,33 @@ void main() {
     await t.tap(find.byKey(const ValueKey('eng-apply')));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('eng-pending')), findsOneWidget);
+  });
+
+  testWidgets('unread: badges on the entries and the case; opening the case reads it', (t) async {
+    final repo = FakeConsultRepo();
+    final c = await repo.open(const NewConsultation(topic: ConsultTopic.irrigation, question: 'كم أسقي النخلة؟'));
+    repo.notes[_farmer] = [UnreadNote(c.id, asFarmer: true)];
+    final (router, _) = await _pump(t, repo: repo, start: '/advisor');
+    expect(find.descendant(of: find.byKey(const ValueKey('adv-mine')), matching: find.text('1')), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('adv-mine')));
+    await t.pumpAndSettle();
+    expect(find.byKey(ValueKey('cs-new-${c.id}')), findsOneWidget);
+    await t.tap(find.byKey(ValueKey('cs-case-${c.id}')));
+    await t.pumpAndSettle();
+    expect(repo.readCalls, contains(c.id));
+    router.pop();
+    await t.pumpAndSettle();
+    expect(find.byKey(ValueKey('cs-new-${c.id}')), findsNothing);
+  });
+
+  testWidgets('engineer: new-case badge in settings', (t) async {
+    final repo = FakeConsultRepo(engineer: true)..me = _engineer;
+    repo.notes[_engineer] = [const UnreadNote('c9', asFarmer: false), const UnreadNote('c8', asFarmer: false)];
+    await _pump(t, repo: repo, start: '/settings');
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('settings-engineer-badge')), matching: find.text('2')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('entry points: advisor tab and diagnose tab', (t) async {

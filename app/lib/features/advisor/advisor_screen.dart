@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/coming_soon.dart';
 import 'package:oman_agri/core/terrace_header.dart';
 import 'package:oman_agri/features/advisor/advisor_chat.dart';
+import 'package:oman_agri/features/consult/consult_repository.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 /// المرشد: the smart advisor (3.3), human consultations (3.4), and later
@@ -21,11 +22,17 @@ class AdvisorScreen extends ConsumerWidget {
       required String title,
       String? subtitle,
       required String to,
+      int badge = 0,
     }) => Card(
       child: ListTile(
         key: key,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: Icon(icon, color: theme.colorScheme.primary),
+        leading: badge > 0
+            ? Badge(
+                label: Text('$badge'),
+                child: Icon(icon, color: theme.colorScheme.primary),
+              )
+            : Icon(icon, color: theme.colorScheme.primary),
         title: Text(title, style: theme.textTheme.titleMedium),
         subtitle: subtitle == null ? null : Text(subtitle),
         trailing: const Icon(Icons.chevron_right_rounded),
@@ -50,7 +57,13 @@ class AdvisorScreen extends ConsumerWidget {
           subtitle: l10n.csEntryAskSub,
           to: '/consult/new',
         ),
-        entry(key: const ValueKey('adv-mine'), icon: Icons.forum_outlined, title: l10n.csEntryMine, to: '/consult'),
+        entry(
+          key: const ValueKey('adv-mine'),
+          icon: Icons.forum_outlined,
+          title: l10n.csEntryMine,
+          to: '/consult',
+          badge: unreadSummary(ref.watch(unreadNotesProvider).asData?.value ?? const []).farmer,
+        ),
         if (!ref.watch(advisorEnabledProvider)) ...[
           const SizedBox(height: 12),
           ComingSoonCard(
