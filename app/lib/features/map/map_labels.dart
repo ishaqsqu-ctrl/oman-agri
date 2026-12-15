@@ -29,6 +29,8 @@ class PlaceName {
 
   bool get isWilayat => kind == 'wilayat';
 
+  String localizedName(Locale l) => l.languageCode == 'ar' ? nameAr : nameEn;
+
   factory PlaceName.fromJson(Map<String, dynamic> j) => PlaceName(
         kind: j['kind'] as String,
         id: j['id'] as String,

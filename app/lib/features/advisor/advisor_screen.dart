@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:oman_agri/features/pest_map/pest_map.dart' show pestAlertsUnreadProvider;
 import 'package:go_router/go_router.dart';
 import 'package:oman_agri/core/coming_soon.dart';
 import 'package:oman_agri/core/terrace_header.dart';
@@ -63,6 +64,14 @@ class AdvisorScreen extends ConsumerWidget {
           title: l10n.csEntryMine,
           to: '/consult',
           badge: unreadSummary(ref.watch(unreadNotesProvider).asData?.value ?? const []).farmer,
+        ),
+        entry(
+          key: const ValueKey('adv-pestmap'),
+          icon: Icons.coronavirus_outlined,
+          title: l10n.pmTitle,
+          subtitle: l10n.pmEntrySub,
+          to: '/pest-map',
+          badge: ref.watch(pestAlertsUnreadProvider).asData?.value ?? 0,
         ),
         entry(
           key: const ValueKey('adv-labs'),

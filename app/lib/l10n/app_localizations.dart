@@ -6241,6 +6241,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختر المزرعة لترى نتائج تحاليلها أو تضيف نتيجة جديدة.'**
   String get labFarmsHint;
+
+  /// No description provided for @pmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خريطة الإصابات'**
+  String get pmTitle;
+
+  /// No description provided for @pmEntrySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'آفات أكدها مهندس في ولايات عُمان، وتنبيه إذا ظهرت في ولايتك'**
+  String get pmEntrySub;
+
+  /// No description provided for @pmPeriod7.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع'**
+  String get pmPeriod7;
+
+  /// No description provided for @pmPeriod30.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهر'**
+  String get pmPeriod30;
+
+  /// No description provided for @pmPeriod90.
+  ///
+  /// In ar, this message translates to:
+  /// **'3 أشهر'**
+  String get pmPeriod90;
+
+  /// No description provided for @pmMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولايتك'**
+  String get pmMine;
+
+  /// No description provided for @pmMineNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا إصابات مؤكدة في ولايتك خلال هذه الفترة.'**
+  String get pmMineNone;
+
+  /// No description provided for @pmMineNoFarm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف مزرعتك لنخبرك بالإصابات المؤكدة في ولايتك.'**
+  String get pmMineNoFarm;
+
+  /// No description provided for @pmCases.
+  ///
+  /// In ar, this message translates to:
+  /// **'حالات مؤكدة: {n} · آخرها {date}'**
+  String pmCases(int n, String date);
+
+  /// No description provided for @pmAlert.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظهور {pest} في ولايتك هذا الأسبوع'**
+  String pmAlert(String pest);
+
+  /// No description provided for @pmAlertMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'افحص مزرعتك، واسأل مهندساً إذا رأيت أعراضاً.'**
+  String get pmAlertMore;
+
+  /// No description provided for @pmEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا إصابات مؤكدة في هذه الفترة.'**
+  String get pmEmpty;
+
+  /// No description provided for @pmOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'دون إنترنت: آخر تحديث {date}'**
+  String pmOffline(String date);
+
+  /// No description provided for @pmAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر هنا فقط التشخيصات التي أكدها مهندس، مجمّعة حسب الولاية، دون اسم المزارع أو موقع مزرعته. الآفات الحجرية تعلن عنها الوزارة رسمياً ولا تظهر في هذه الخريطة.'**
+  String get pmAbout;
+
+  /// No description provided for @pmApprox.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحدَّد الولاية بأقرب مركز ولاية لموقع المزرعة، فقد تختلف قرب الحدود.'**
+  String get pmApprox;
+
+  /// No description provided for @pmLegend.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم الدائرة يزيد مع عدد الحالات المؤكدة'**
+  String get pmLegend;
+
+  /// No description provided for @pmOpenPest.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن الآفة'**
+  String get pmOpenPest;
+
+  /// No description provided for @pmAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل مهندساً'**
+  String get pmAsk;
+
+  /// No description provided for @pmAllWilayats.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الولايات'**
+  String get pmAllWilayats;
 }
 
 class _AppLocalizationsDelegate

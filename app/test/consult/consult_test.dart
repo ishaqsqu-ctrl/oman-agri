@@ -16,6 +16,7 @@ import 'package:oman_agri/features/consult/consult_screens.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
 import 'package:oman_agri/features/farm/journey/farm_record.dart';
+import 'package:oman_agri/features/map/map_labels.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _farmer = 'farmer-1';
@@ -230,6 +231,28 @@ Future<(GoRouter, FakeConsultRepo)> _pump(
           (ref) => Stream.value(signedIn ? Account(id: r.me ?? _farmer, email: 'a@b.om') : null),
         ),
         consultRepositoryProvider.overrideWithValue(r),
+        placeNamesProvider.overrideWith(
+          (ref) async => const [
+            PlaceName(
+              kind: 'wilayat',
+              id: 'nizwa',
+              nameAr: 'نزوى',
+              nameEn: 'Nizwa',
+              lat: 22.9333,
+              lon: 57.5333,
+              rank: 1,
+            ),
+            PlaceName(
+              kind: 'wilayat',
+              id: 'sohar',
+              nameAr: 'صحار',
+              nameEn: 'Sohar',
+              lat: 24.3474,
+              lon: 56.7094,
+              rank: 1,
+            ),
+          ],
+        ),
         photoPickerProvider.overrideWithValue((camera) async => ConsultPhoto(Uint8List.fromList([1, 2, 3]))),
       ],
       child: OmanAgriApp(router: router),
@@ -324,6 +347,7 @@ void main() {
     expect(sent.photos, hasLength(2));
     expect(sent.trainingConsent, isTrue);
     expect(sent.farmContext['water_ec_dsm'], 2.4);
+    expect(sent.wilayatId, 'nizwa'); // the infestation map's only place
     // Now on the case page, waiting.
     expect(find.byKey(const ValueKey('cs-question-text')), findsOneWidget);
     expect(find.byKey(const ValueKey('cs-waiting')), findsOneWidget);

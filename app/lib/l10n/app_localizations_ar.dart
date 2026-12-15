@@ -3503,4 +3503,70 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get labFarmsHint =>
       'اختر المزرعة لترى نتائج تحاليلها أو تضيف نتيجة جديدة.';
+
+  @override
+  String get pmTitle => 'خريطة الإصابات';
+
+  @override
+  String get pmEntrySub =>
+      'آفات أكدها مهندس في ولايات عُمان، وتنبيه إذا ظهرت في ولايتك';
+
+  @override
+  String get pmPeriod7 => 'أسبوع';
+
+  @override
+  String get pmPeriod30 => 'شهر';
+
+  @override
+  String get pmPeriod90 => '3 أشهر';
+
+  @override
+  String get pmMine => 'ولايتك';
+
+  @override
+  String get pmMineNone => 'لا إصابات مؤكدة في ولايتك خلال هذه الفترة.';
+
+  @override
+  String get pmMineNoFarm => 'أضف مزرعتك لنخبرك بالإصابات المؤكدة في ولايتك.';
+
+  @override
+  String pmCases(int n, String date) {
+    return 'حالات مؤكدة: $n · آخرها $date';
+  }
+
+  @override
+  String pmAlert(String pest) {
+    return 'ظهور $pest في ولايتك هذا الأسبوع';
+  }
+
+  @override
+  String get pmAlertMore => 'افحص مزرعتك، واسأل مهندساً إذا رأيت أعراضاً.';
+
+  @override
+  String get pmEmpty => 'لا إصابات مؤكدة في هذه الفترة.';
+
+  @override
+  String pmOffline(String date) {
+    return 'دون إنترنت: آخر تحديث $date';
+  }
+
+  @override
+  String get pmAbout =>
+      'تظهر هنا فقط التشخيصات التي أكدها مهندس، مجمّعة حسب الولاية، دون اسم المزارع أو موقع مزرعته. الآفات الحجرية تعلن عنها الوزارة رسمياً ولا تظهر في هذه الخريطة.';
+
+  @override
+  String get pmApprox =>
+      'تُحدَّد الولاية بأقرب مركز ولاية لموقع المزرعة، فقد تختلف قرب الحدود.';
+
+  @override
+  String get pmLegend => 'حجم الدائرة يزيد مع عدد الحالات المؤكدة';
+
+  @override
+  String get pmOpenPest => 'عن الآفة';
+
+  @override
+  String get pmAsk => 'اسأل مهندساً';
+
+  @override
+  String get pmAllWilayats => 'كل الولايات';
 }

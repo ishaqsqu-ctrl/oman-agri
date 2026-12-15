@@ -1065,5 +1065,48 @@
   "labGuideSource": "Source: Soil Sampling Guidelines, Pacific soil analysis network (CSIRO/ACIAR, 2021).",
   "labUnitDsm": "dS/m",
   "labUnitMgKg": "mg/kg",
-  "labFarmsHint": "Choose a farm to see its test results or add a new one."
+  "labFarmsHint": "Choose a farm to see its test results or add a new one.",
+  "pmTitle": "Infestation map",
+  "pmEntrySub": "Pests confirmed by engineers across Oman's wilayats, and an alert when one appears in yours",
+  "pmPeriod7": "Week",
+  "pmPeriod30": "Month",
+  "pmPeriod90": "3 months",
+  "pmMine": "Your wilayat",
+  "pmMineNone": "No confirmed infestations in your wilayat in this period.",
+  "pmMineNoFarm": "Add your farm and we will tell you about confirmed infestations in your wilayat.",
+  "pmCases": "Confirmed cases: {n} · latest {date}",
+  "@pmCases": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pmAlert": "{pest} appeared in your wilayat this week",
+  "@pmAlert": {
+    "placeholders": {
+      "pest": {
+        "type": "String"
+      }
+    }
+  },
+  "pmAlertMore": "Check your farm, and ask an engineer if you see symptoms.",
+  "pmEmpty": "No confirmed infestations in this period.",
+  "pmOffline": "Offline: last updated {date}",
+  "@pmOffline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pmAbout": "Only diagnoses an engineer confirmed appear here, grouped by wilayat, with no farmer name or farm location. Quarantine pests are announced officially by the Ministry and are not on this map.",
+  "pmApprox": "The wilayat is taken as the nearest wilayat centre to the farm, so it may differ near borders.",
+  "pmLegend": "Bigger circles mean more confirmed cases",
+  "pmOpenPest": "About the pest",
+  "pmAsk": "Ask an engineer",
+  "pmAllWilayats": "All wilayats"
 }

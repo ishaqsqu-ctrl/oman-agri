@@ -27,20 +27,37 @@ import 'package:shared_preferences/shared_preferences.dart';
 // Crops exactly as the app ships them.
 final _crops = [
   for (final c in (jsonDecode(File('assets/seed/knowledge.json').readAsStringSync())['crops'] as List))
-    Crop.fromJson(c as Map<String, dynamic>)
+    Crop.fromJson(c as Map<String, dynamic>),
 ];
 Crop _crop(String id) => _crops.firstWhere((c) => c.id == id);
 
 // A Batinah-like coast: mild winter, hot summer; loamy, slightly alkaline.
 const _tavg = [20.0, 21.0, 24.0, 28.0, 32.0, 34.0, 34.0, 33.0, 31.0, 28.0, 24.0, 21.0];
 EnvCell _cell(int col, int row) => EnvCell(
-    col: col, row: row, elev: 20, tavg: _tavg, tmin: [for (final t in _tavg) t - 5], tmax: [for (final t in _tavg) t + 6],
-    sand: 50, silt: 30, clay: 20, ph: 7.4, ec: 1.0);
+  col: col,
+  row: row,
+  elev: 20,
+  tavg: _tavg,
+  tmin: [for (final t in _tavg) t - 5],
+  tmax: [for (final t in _tavg) t + 6],
+  sand: 50,
+  silt: 30,
+  clay: 20,
+  ph: 7.4,
+  ec: 1.0,
+);
 
 // Lon 55–59, lat 20–24: covers the journey's starting view of Oman.
 final _map = MapData(
-  originLon: 55, originLat: 24, cellDeg: 1, cols: 4, rows: 4,
-  cells: [for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) _cell(c, r)],
+  originLon: 55,
+  originLat: 24,
+  cellDeg: 1,
+  cols: 4,
+  rows: 4,
+  cells: [
+    for (var r = 0; r < 4; r++)
+      for (var c = 0; c < 4; c++) _cell(c, r),
+  ],
   outline: const [],
 );
 
@@ -58,56 +75,71 @@ Widget _fakeMap({
   return GestureDetector(
     key: const ValueKey('fake-map'),
     behavior: HitTestBehavior.opaque,
-    onTapUp: (d) => onTap(LatLon(center.lat - (d.localPosition.dy - 150) * k, center.lon + (d.localPosition.dx - 150) * k)),
+    onTapUp: (d) =>
+        onTap(LatLon(center.lat - (d.localPosition.dy - 150) * k, center.lon + (d.localPosition.dx - 150) * k)),
     child: Container(color: const Color(0xFF9DB8A0), child: Text('${corners.length}')),
   );
 }
 
 class _FakeSync implements FarmSync {
   final pushed = <FarmRecord>[];
+  final wilayats = <String?>[];
   @override
-  Future<String> push(FarmRecord f) async {
+  Future<String> push(FarmRecord f, {String? wilayatId}) async {
     pushed.add(f);
+    wilayats.add(wilayatId);
     return 'remote-1';
   }
 }
 
-Future<(SharedPreferences, ProviderContainer)> _pump(WidgetTester tester,
-    {LatLon? located, Account? account, FarmSync? sync}) async {
+Future<(SharedPreferences, ProviderContainer)> _pump(
+  WidgetTester tester, {
+  LatLon? located,
+  Account? account,
+  FarmSync? sync,
+}) async {
   tester.view.physicalSize = const Size(420, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({localePrefKey: 'ar'});
   final sp = await SharedPreferences.getInstance();
-  final container = ProviderContainer(overrides: [
-    sharedPreferencesProvider.overrideWithValue(sp),
-    todayProvider.overrideWithValue(DateTime(2026, 11, 29)),
-    mapDataProvider.overrideWith((ref) async => _map),
-    placeNamesProvider.overrideWith((ref) async => const [
+  final container = ProviderContainer(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(sp),
+      todayProvider.overrideWithValue(DateTime(2026, 11, 29)),
+      mapDataProvider.overrideWith((ref) async => _map),
+      placeNamesProvider.overrideWith(
+        (ref) async => const [
           PlaceName(kind: 'wilayat', id: 'sohar', nameAr: 'صحار', nameEn: 'Sohar', lat: 21.0, lon: 57.0, rank: 1),
-        ]),
-    knowledgeProvider.overrideWith((ref) async => KnowledgeSnapshot(generatedAt: DateTime.utc(2026), sources: const {}, crops: _crops)),
-    farmMapBuilderProvider.overrideWithValue(_fakeMap),
-    locateProvider.overrideWithValue(() async => located),
-    accountProvider.overrideWith((ref) => Stream.value(account)),
-    if (sync != null) farmSyncProvider.overrideWithValue(sync),
-  ]);
+        ],
+      ),
+      knowledgeProvider.overrideWith(
+        (ref) async => KnowledgeSnapshot(generatedAt: DateTime.utc(2026), sources: const {}, crops: _crops),
+      ),
+      farmMapBuilderProvider.overrideWithValue(_fakeMap),
+      locateProvider.overrideWithValue(() async => located),
+      accountProvider.overrideWith((ref) => Stream.value(account)),
+      if (sync != null) farmSyncProvider.overrideWithValue(sync),
+    ],
+  );
   addTearDown(container.dispose);
-  await tester.pumpWidget(UncontrolledProviderScope(
-    container: container,
-    child: MaterialApp(
-      theme: buildTheme(),
-      locale: const Locale('ar'),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: const AddFarmScreen(),
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp(
+        theme: buildTheme(),
+        locale: const Locale('ar'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: const AddFarmScreen(),
+      ),
     ),
-  ));
+  );
   await tester.pumpAndSettle();
   return (sp, container);
 }
@@ -130,16 +162,21 @@ void main() {
 
   /// The first crop the engine suggests, and its id.
   Future<String> pickFirstSuggestion(WidgetTester t) async {
-    final f = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.endsWith('-s'));
-    final id = (t.widget(f.first).key! as ValueKey<String>).value.replaceFirst('j-crop-', '').replaceFirst(RegExp(r'-s$'), '');
+    final f = find.byWidgetPredicate(
+      (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.endsWith('-s'),
+    );
+    final id = (t.widget(f.first).key! as ValueKey<String>).value
+        .replaceFirst('j-crop-', '')
+        .replaceFirst(RegExp(r'-s$'), '');
     await tap(t, f.first);
     return id;
   }
 
   bool nextEnabled(WidgetTester t) => t.widget<FilledButton>(find.byKey(const ValueKey('j-next'))).onPressed != null;
 
-  testWidgets('the whole journey in a dozen taps: place, drawn plot, suggested crop, drip, defaults, save',
-      (tester) async {
+  testWidgets('the whole journey in a dozen taps: place, drawn plot, suggested crop, drip, defaults, save', (
+    tester,
+  ) async {
     taps = 0;
     final (sp, c) = await _pump(tester);
     expect(find.text('أين مزرعتك؟'), findsOneWidget);
@@ -156,7 +193,10 @@ void main() {
     await tapMapAt(tester, const Offset(200, 100));
     await tapMapAt(tester, const Offset(200, 200));
     expect(find.byKey(const ValueKey('j-area-result')), findsOneWidget);
-    expect(tester.widget<Text>(find.byKey(const ValueKey('j-area-result'))).data, matches(RegExp(r'المساحة: [\d,]+ م²')));
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('j-area-result'))).data,
+      matches(RegExp(r'المساحة: [\d,]+ م²')),
+    );
     await tap(tester, find.byKey(const ValueKey('j-next')));
 
     // Step 3: the suggestions list the engine's suitable crops for November.
@@ -200,8 +240,12 @@ void main() {
 
   testWidgets('typed area, lab soil with a bad sum is held back, signed in: synced to the account', (tester) async {
     final sync = _FakeSync();
-    final (_, c) = await _pump(tester,
-        located: const LatLon(21.5, 57.5), account: const Account(id: 'u1', email: null), sync: sync);
+    final (_, c) = await _pump(
+      tester,
+      located: const LatLon(21.5, 57.5),
+      account: const Account(id: 'u1', email: null),
+      sync: sync,
+    );
     await tap(tester, find.byKey(const ValueKey('j-locate')));
     await tap(tester, find.byKey(const ValueKey('j-next')));
     await tap(tester, find.text('اكتب المساحة'));
@@ -209,7 +253,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('المساحة: 2,500 م² (0.60 فدان)'), findsOneWidget);
     await tap(tester, find.byKey(const ValueKey('j-next')));
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('j-search')), 200, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('j-search')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.enterText(find.byKey(const ValueKey('j-search')), 'طماطم');
     await tester.pumpAndSettle();
     await tap(tester, find.byKey(const ValueKey('j-crop-tomato')));
@@ -230,7 +278,11 @@ void main() {
     // With them, the engine works out the USDA class: loamy sand.
     expect(find.byKey(const ValueKey('j-texture-computed')), findsOneWidget);
     expect(find.text('رملية طميية'), findsOneWidget);
-    await tester.scrollUntilVisible(find.byKey(const ValueKey('j-water-ec')), 200, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('j-water-ec')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.enterText(find.byKey(const ValueKey('j-water-ec')), '3');
     await tester.pumpAndSettle();
     expect(nextEnabled(tester), isTrue);
@@ -249,6 +301,7 @@ void main() {
     expect(f.soil.confidence, Confidence.precise);
     expect(f.waterEc, 3);
     expect(sync.pushed, hasLength(1));
+    expect(sync.wilayats.single, isNotNull); // nearest wilayat, for the infestation alerts
     expect(f.remoteId, 'remote-1');
   });
 
@@ -321,7 +374,12 @@ void main() {
       expect(r.litresPerIrrigation, closeTo(r.litresPerDay * r.result.intervalDays, 1e-6));
       expect(r.result.confidence, Confidence.estimate);
       expect(r.result.steps.map((s) => s.id), contains('etc'));
-      const bare = Crop(id: 'x', nameAr: 'س', nameEn: 'X', meta: KnowledgeMeta(status: KnowledgeStatus.draft, sourceId: 's'));
+      const bare = Crop(
+        id: 'x',
+        nameAr: 'س',
+        nameEn: 'X',
+        meta: KnowledgeMeta(status: KnowledgeStatus.draft, sourceId: 's'),
+      );
       expect(firstIrrigation(farm: farm, crop: bare, cell: _cell(0, 0), today: DateTime(2026, 11, 29)), isNull);
     });
 

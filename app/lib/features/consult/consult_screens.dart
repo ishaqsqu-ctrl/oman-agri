@@ -8,7 +8,9 @@ import 'package:oman_agri/core/config.dart';
 import 'package:oman_agri/features/consult/consult_repository.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
+import 'package:oman_agri/features/farm/farm_location.dart' show nearestWilayat;
 import 'package:oman_agri/features/farm/journey/farm_record.dart';
+import 'package:oman_agri/features/map/map_labels.dart' show PlaceName, placeNamesProvider;
 import 'package:oman_agri/l10n/app_localizations.dart';
 
 /// Picks one photo (camera or gallery), already reduced for upload.
@@ -200,6 +202,11 @@ class _AskEngineerScreenState extends ConsumerState<AskEngineerScreen> {
     final snap = ref.read(knowledgeProvider).asData?.value;
     final farm = ref.read(farmRecordsProvider).where((f) => f.id == _farmId).firstOrNull;
     final cropId = farm?.cropId ?? widget.cropId;
+    var places = const <PlaceName>[];
+    try {
+      places = await ref.read(placeNamesProvider.future);
+    } catch (_) {}
+    final wilayatId = farm == null ? null : nearestWilayat(places, farm.location.lat, farm.location.lon)?.id;
     final suspected = widget.pestId == null ? null : snap?.pests[widget.pestId];
     final route = consultRoute(_topic, suspected);
     try {
@@ -210,6 +217,7 @@ class _AskEngineerScreenState extends ConsumerState<AskEngineerScreen> {
               topic: _topic,
               question: _question.text,
               cropId: cropId,
+              wilayatId: wilayatId,
               farmContext: farm == null ? const {} : farmContextOf(farm),
               photos: List.of(_photos),
               suspectedPestId: widget.pestId,

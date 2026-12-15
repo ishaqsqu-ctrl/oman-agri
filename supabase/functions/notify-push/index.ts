@@ -10,16 +10,17 @@
 //   HMS_APP_ID, HMS_CLIENT_SECRET  Huawei Push Kit (Huawei phones)
 //
 // The push says only what kind of thing happened and the topic, never the
-// farmer's name, place or question.
+// farmer's name, place or question. A pest alert (4.2) names neither the pest
+// nor the case: the farmer opens the map in the app to see it.
 
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 type Note = {
   id: string;
   user_id: string;
-  kind: "consult_new" | "consult_claimed" | "consult_reply";
-  consultation_id: string;
-  topic: string;
+  kind: "consult_new" | "consult_claimed" | "consult_reply" | "pest_nearby";
+  consultation_id: string | null;
+  topic: string | null;
 };
 type Token = { token: string; user_id: string; platform: "fcm" | "hms"; locale: "ar" | "en" };
 
@@ -28,11 +29,13 @@ const TEXT = {
     consult_new: ["استشارة جديدة", "مزارع ينتظر رأي مهندس: {topic}"],
     consult_claimed: ["مهندس استلم سؤالك", "سيرد عليك قريباً: {topic}"],
     consult_reply: ["رد جديد", "رسالة جديدة في استشارة: {topic}"],
+    pest_nearby: ["إصابة مؤكدة في ولايتك", "افحص مزرعتك، وافتح خريطة الإصابات لترى الآفة وطرق الوقاية"],
   },
   en: {
     consult_new: ["New consultation", "A farmer is waiting for an engineer: {topic}"],
     consult_claimed: ["An engineer took your question", "You will get a reply soon: {topic}"],
     consult_reply: ["New reply", "New message in a consultation: {topic}"],
+    pest_nearby: ["Confirmed infestation in your wilayat", "Check your farm, and open the infestation map to see the pest and how to prevent it"],
   },
 } as const;
 
@@ -46,7 +49,7 @@ const TOPIC: Record<string, { ar: string; en: string }> = {
 
 export function message(n: Pick<Note, "kind" | "topic">, locale: "ar" | "en") {
   const [title, body] = TEXT[locale][n.kind];
-  const topic = (TOPIC[n.topic] ?? TOPIC.other)[locale];
+  const topic = (TOPIC[n.topic ?? "other"] ?? TOPIC.other)[locale];
   return { title, body: body.replace("{topic}", topic) };
 }
 
@@ -151,7 +154,9 @@ Deno.serve(async (req) => {
     let err = targets.length ? "no_credentials_for_platform" : "no_device";
     for (const t of targets) {
       const { title, body } = message(n, t.locale);
-      const data = { kind: n.kind, consultation_id: n.consultation_id };
+      // FCM data values must be strings: leave out what a pest alert lacks.
+      const data: Record<string, string> = { kind: n.kind };
+      if (n.consultation_id) data.consultation_id = n.consultation_id;
       let res: Response | null = null;
       if (t.platform === "fcm" && fcm) {
         res = await fetch(`https://fcm.googleapis.com/v1/projects/${fcm.project}/messages:send`, {

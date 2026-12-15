@@ -3556,4 +3556,73 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get labFarmsHint =>
       'Choose a farm to see its test results or add a new one.';
+
+  @override
+  String get pmTitle => 'Infestation map';
+
+  @override
+  String get pmEntrySub =>
+      'Pests confirmed by engineers across Oman\'s wilayats, and an alert when one appears in yours';
+
+  @override
+  String get pmPeriod7 => 'Week';
+
+  @override
+  String get pmPeriod30 => 'Month';
+
+  @override
+  String get pmPeriod90 => '3 months';
+
+  @override
+  String get pmMine => 'Your wilayat';
+
+  @override
+  String get pmMineNone =>
+      'No confirmed infestations in your wilayat in this period.';
+
+  @override
+  String get pmMineNoFarm =>
+      'Add your farm and we will tell you about confirmed infestations in your wilayat.';
+
+  @override
+  String pmCases(int n, String date) {
+    return 'Confirmed cases: $n · latest $date';
+  }
+
+  @override
+  String pmAlert(String pest) {
+    return '$pest appeared in your wilayat this week';
+  }
+
+  @override
+  String get pmAlertMore =>
+      'Check your farm, and ask an engineer if you see symptoms.';
+
+  @override
+  String get pmEmpty => 'No confirmed infestations in this period.';
+
+  @override
+  String pmOffline(String date) {
+    return 'Offline: last updated $date';
+  }
+
+  @override
+  String get pmAbout =>
+      'Only diagnoses an engineer confirmed appear here, grouped by wilayat, with no farmer name or farm location. Quarantine pests are announced officially by the Ministry and are not on this map.';
+
+  @override
+  String get pmApprox =>
+      'The wilayat is taken as the nearest wilayat centre to the farm, so it may differ near borders.';
+
+  @override
+  String get pmLegend => 'Bigger circles mean more confirmed cases';
+
+  @override
+  String get pmOpenPest => 'About the pest';
+
+  @override
+  String get pmAsk => 'Ask an engineer';
+
+  @override
+  String get pmAllWilayats => 'All wilayats';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:oman_agri/features/pest_map/pest_map_screen.dart' show PestNearbyBanner;
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:oman_agri/core/terrace_header.dart';
@@ -46,6 +47,7 @@ class FarmScreen extends ConsumerWidget {
         ],
       ),
       children: [
+        const PestNearbyBanner(),
         const FarmsSection(),
         if (shown.isEmpty)
           _Empty(onAdd: () => showAddPlanting(context))

@@ -162,6 +162,7 @@ class NewConsultation {
     required this.topic,
     required this.question,
     this.cropId,
+    this.wilayatId,
     this.farmContext = const {},
     this.photos = const [],
     this.suspectedPestId,
@@ -172,6 +173,10 @@ class NewConsultation {
   final ConsultTopic topic;
   final String question;
   final String? cropId, suspectedPestId, aiRoute;
+
+  /// The farm's wilayat: the only place a confirmed case shows on the
+  /// infestation map (4.2).
+  final String? wilayatId;
   final Map<String, Object?> farmContext;
   final List<ConsultPhoto> photos;
   final List<String> aiReasons;
@@ -181,6 +186,7 @@ class NewConsultation {
     'topic': dbName(topic),
     'question': question.trim(),
     'crop_id': cropId,
+    'wilayat_id': ?wilayatId,
     'farm_context': farmContext,
     'ai_route': aiRoute,
     'ai_reasons': aiReasons,
@@ -394,7 +400,8 @@ class SupabaseConsultRepository implements ConsultRepository {
             .from('user_notifications')
             .select('consultation_id, as_farmer')
             .eq('user_id', userId!)
-            .isFilter('read_at', null))
+            .isFilter('read_at', null)
+            .not('consultation_id', 'is', null))
       UnreadNote(r['consultation_id'] as String, asFarmer: r['as_farmer'] == true),
   ];
 

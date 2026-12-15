@@ -8,6 +8,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oman_agri/core/auth.dart';
 import 'package:oman_agri/core/locale_controller.dart';
+import 'package:oman_agri/features/farm/farm_location.dart' show nearestWilayat;
+import 'package:oman_agri/features/map/map_labels.dart' show PlaceName, placeNamesProvider;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// How much the farmer told us about the soil (SPEC §5): each level raises
@@ -304,11 +306,16 @@ class FarmRecordsController extends Notifier<List<FarmRecord>> {
     final account = ref.read(accountProvider).asData?.value;
     if (account == null) return false;
     final sync = ref.read(farmSyncProvider);
+    // The farm's wilayat, for the infestation alerts (4.2); nearest centre.
+    List<PlaceName> places = const [];
+    try {
+      places = await ref.read(placeNamesProvider.future);
+    } catch (_) {}
     var all = true;
     for (final f in [...state]) {
       if (f.remoteId != null) continue;
       try {
-        final remote = await sync.push(f);
+        final remote = await sync.push(f, wilayatId: nearestWilayat(places, f.location.lat, f.location.lon)?.id);
         state = [for (final x in state) x.id == f.id ? x.synced(remote) : x];
         await _save();
       } catch (_) {
@@ -322,7 +329,7 @@ class FarmRecordsController extends Notifier<List<FarmRecord>> {
 /// Writes one farm to the account's tables (migration 20261130000006_farms.sql).
 abstract class FarmSync {
   /// Returns the new farms.id.
-  Future<String> push(FarmRecord f);
+  Future<String> push(FarmRecord f, {String? wilayatId});
 }
 
 final farmSyncProvider = Provider<FarmSync>((ref) => SupabaseFarmSync());
@@ -338,10 +345,10 @@ class SupabaseFarmSync implements FarmSync {
   SupabaseClient get _c => Supabase.instance.client;
 
   @override
-  Future<String> push(FarmRecord f) async {
+  Future<String> push(FarmRecord f, {String? wilayatId}) async {
     final farm = await _c
         .from('farms')
-        .insert({'name': f.name, 'location': pointWkt(f.location)})
+        .insert({'name': f.name, 'location': pointWkt(f.location), 'wilayat_id': ?wilayatId})
         .select('id')
         .single();
     final farmId = farm['id'] as String;
