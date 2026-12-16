@@ -67,6 +67,17 @@ class FakeAuth implements AuthRepository {
 
   @override
   Future<void> signOut() async => _set(null);
+
+  bool failDelete = false;
+  final deleted = <String>[];
+
+  @override
+  Future<void> deleteAccount() async {
+    if (failDelete) throw const AuthFailure(AuthProblem.network);
+    deleted.add(_current!.id);
+    _users.remove(_current!.email);
+    _set(null);
+  }
 }
 
 Future<FakeAuth> _pump(
@@ -214,5 +225,35 @@ void main() {
     await _fill(tester, 'new@b.om', 'another123');
     final info = tester.widget<Text>(find.byKey(const ValueKey('account-info')));
     expect(info.data, contains('new@b.om'));
+  });
+
+  testWidgets('delete my account: asks first, cancel keeps it, confirm deletes and signs out', (tester) async {
+    final fake = await _pump(tester);
+    await _fill(tester, 'a@b.om', 'secret123');
+
+    await tester.tap(find.byKey(const ValueKey('account-delete')));
+    await tester.pumpAndSettle();
+    expect(find.text('حذف الحساب نهائياً؟'), findsOneWidget);
+    await tester.tap(find.text('تراجع'));
+    await tester.pumpAndSettle();
+    expect(fake.deleted, isEmpty);
+    expect(find.byKey(const ValueKey('account-email')), findsOneWidget);
+
+    fake.failDelete = true;
+    await tester.tap(find.byKey(const ValueKey('account-delete')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('account-delete-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('account-delete-error')), findsOneWidget);
+    expect(fake.deleted, isEmpty);
+
+    fake.failDelete = false;
+    await tester.tap(find.byKey(const ValueKey('account-delete')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('account-delete-confirm')));
+    await tester.pumpAndSettle();
+    expect(fake.deleted, ['u-a@b.om']);
+    expect(find.text('حُذف حسابك وبياناتك من الخادم.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('account-submit')), findsOneWidget);
   });
 }

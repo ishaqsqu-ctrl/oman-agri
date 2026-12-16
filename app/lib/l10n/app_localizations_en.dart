@@ -3679,4 +3679,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authPhoneNote =>
       'Your number is used to sign in only; no engineer or shop sees it.';
+
+  @override
+  String get accountDelete => 'Delete my account';
+
+  @override
+  String get accountDeleteTitle => 'Delete your account for good?';
+
+  @override
+  String get accountDeleteBody =>
+      'We will delete from the server your account, saved farms, consultations and their photos, and your alerts. This cannot be undone. Diagnoses an engineer confirmed stay on the infestation map without your name. Data saved on this phone stays until you clear it or remove the app.';
+
+  @override
+  String get accountDeleteCancel => 'Cancel';
+
+  @override
+  String get accountDeleteConfirm => 'Delete for good';
+
+  @override
+  String get accountDeleted =>
+      'Your account and data were deleted from the server.';
+
+  @override
+  String get privacyTitle => 'Privacy and terms of use';
+
+  @override
+  String get privacyEntry => 'Privacy and terms of use';
+
+  @override
+  String get privacyUpdated => 'Last updated: 16 December 2026';
+
+  @override
+  String get privacyCollectH => 'What we collect';
+
+  @override
+  String get privacyCollect =>
+      '• Without an account: nothing about you is sent; your farms and schedules stay on your phone.\n• With an account: your email or phone number, your farms (name, location, crops), your consultations and their photos, and lab results if you save them.\n• Location: used only when you place your farm on the map; never tracked in the background.\n• Notifications: a device token to send irrigation reminders and engineer replies.';
+
+  @override
+  String get privacyUseH => 'How we use it';
+
+  @override
+  String get privacyUse =>
+      '• To work out irrigation and fertilizer schedules for your farm, and crop suitability for your location.\n• To pass your consultation and photos to an agricultural engineer and send you the reply.\n• The infestation map shows only counts of confirmed cases per wilayat, without your name or farm location.\n• We do not sell your data and show no ads.';
+
+  @override
+  String get privacyShareH => 'Who we share it with';
+
+  @override
+  String get privacyShare =>
+      '• The engineer who takes your consultation sees your question, photos, crop and wilayat.\n• Service providers that run the app: Supabase (database and storage), notification services (Firebase and Huawei), the SMS provider for sign-in codes, and Anthropic for the smart advisor\'s answers (your questions are sent without your name).\n• Official bodies when Omani law requires it, or to report a quarantine pest without your personal data.';
+
+  @override
+  String get privacyKeepH => 'Keeping and deleting';
+
+  @override
+  String get privacyKeep =>
+      'Your data is kept while your account exists. You can delete your account and all its server data at any time from Account → Delete my account.';
+
+  @override
+  String get privacyTermsH => 'Terms of use';
+
+  @override
+  String get privacyTerms =>
+      '• The app gives guidance; its figures are estimates from cited scientific sources, and the final decision is yours or an engineer\'s who sees your farm.\n• Pesticides: follow the product label and the pre-harvest interval, and never use a pesticide banned in Oman.\n• Do not send photos or text that are not yours or that harm others.';
+
+  @override
+  String get privacyContactH => 'Contact';
+
+  @override
+  String privacyContact(String email) {
+    return 'Questions about your privacy: $email';
+  }
 }

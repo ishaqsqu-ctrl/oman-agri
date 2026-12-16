@@ -21,6 +21,7 @@ import 'package:oman_agri/features/farm/farm_screen.dart';
 import 'package:oman_agri/features/map/map_screen.dart';
 import 'package:oman_agri/features/settings/account_screen.dart';
 import 'package:oman_agri/features/settings/design_showcase_screen.dart';
+import 'package:oman_agri/features/settings/privacy_screen.dart';
 import 'package:oman_agri/features/settings/settings_screen.dart';
 import 'package:oman_agri/features/store/store_repository.dart';
 import 'package:oman_agri/features/store/store_screens.dart';
@@ -147,6 +148,11 @@ GoRouter buildRouter() => GoRouter(
           path: '/account',
           parentNavigatorKey: _rootKey,
           builder: (c, s) => const AccountScreen(),
+        ),
+        GoRoute(
+          path: '/privacy',
+          parentNavigatorKey: _rootKey,
+          builder: (c, s) => const PrivacyScreen(),
         ),
         GoRoute(
           path: '/design',

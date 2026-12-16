@@ -50,6 +50,10 @@ abstract class AuthRepository {
   Future<void> sendPhoneCode(String e164);
   Future<void> verifyPhoneCode(String e164, String code);
   Future<void> signOut();
+
+  /// Deletes the account and its server data for good (store requirement),
+  /// then signs out. Throws [AuthFailure] when the server refuses.
+  Future<void> deleteAccount();
 }
 
 class SupabaseAuthRepository implements AuthRepository {
@@ -91,6 +95,21 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() => _auth.signOut();
+
+  @override
+  Future<void> deleteAccount() async {
+    try {
+      final res = await Supabase.instance.client.functions.invoke('delete-account', body: {'confirm': 'DELETE'});
+      if (res.status != 200) throw const AuthFailure(AuthProblem.other);
+    } on AuthFailure {
+      rethrow;
+    } on FunctionException {
+      throw const AuthFailure(AuthProblem.other);
+    } catch (_) {
+      throw const AuthFailure(AuthProblem.network);
+    }
+    await _auth.signOut();
+  }
 
   static Future<T> _guard<T>(Future<T> Function() run) async {
     try {

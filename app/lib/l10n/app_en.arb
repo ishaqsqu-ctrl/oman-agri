@@ -1131,5 +1131,33 @@
   "authWrongCode": "The code is wrong or has expired. Ask for a new one.",
   "authTooMany": "Too many requests. Wait a minute and try again.",
   "authSmsUnavailable": "Text messages are not available right now. Use email instead.",
-  "authPhoneNote": "Your number is used to sign in only; no engineer or shop sees it."
+  "authPhoneNote": "Your number is used to sign in only; no engineer or shop sees it.",
+  "accountDelete": "Delete my account",
+  "accountDeleteTitle": "Delete your account for good?",
+  "accountDeleteBody": "We will delete from the server your account, saved farms, consultations and their photos, and your alerts. This cannot be undone. Diagnoses an engineer confirmed stay on the infestation map without your name. Data saved on this phone stays until you clear it or remove the app.",
+  "accountDeleteCancel": "Cancel",
+  "accountDeleteConfirm": "Delete for good",
+  "accountDeleted": "Your account and data were deleted from the server.",
+  "privacyTitle": "Privacy and terms of use",
+  "privacyEntry": "Privacy and terms of use",
+  "privacyUpdated": "Last updated: 16 December 2026",
+  "privacyCollectH": "What we collect",
+  "privacyCollect": "• Without an account: nothing about you is sent; your farms and schedules stay on your phone.\n• With an account: your email or phone number, your farms (name, location, crops), your consultations and their photos, and lab results if you save them.\n• Location: used only when you place your farm on the map; never tracked in the background.\n• Notifications: a device token to send irrigation reminders and engineer replies.",
+  "privacyUseH": "How we use it",
+  "privacyUse": "• To work out irrigation and fertilizer schedules for your farm, and crop suitability for your location.\n• To pass your consultation and photos to an agricultural engineer and send you the reply.\n• The infestation map shows only counts of confirmed cases per wilayat, without your name or farm location.\n• We do not sell your data and show no ads.",
+  "privacyShareH": "Who we share it with",
+  "privacyShare": "• The engineer who takes your consultation sees your question, photos, crop and wilayat.\n• Service providers that run the app: Supabase (database and storage), notification services (Firebase and Huawei), the SMS provider for sign-in codes, and Anthropic for the smart advisor's answers (your questions are sent without your name).\n• Official bodies when Omani law requires it, or to report a quarantine pest without your personal data.",
+  "privacyKeepH": "Keeping and deleting",
+  "privacyKeep": "Your data is kept while your account exists. You can delete your account and all its server data at any time from Account → Delete my account.",
+  "privacyTermsH": "Terms of use",
+  "privacyTerms": "• The app gives guidance; its figures are estimates from cited scientific sources, and the final decision is yours or an engineer's who sees your farm.\n• Pesticides: follow the product label and the pre-harvest interval, and never use a pesticide banned in Oman.\n• Do not send photos or text that are not yours or that harm others.",
+  "privacyContactH": "Contact",
+  "privacyContact": "Questions about your privacy: {email}",
+  "@privacyContact": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

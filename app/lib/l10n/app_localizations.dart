@@ -6451,6 +6451,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رقمك يُستعمل للدخول فقط، ولا يظهر لأي مهندس أو محل.'**
   String get authPhoneNote;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف حسابي'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب نهائياً؟'**
+  String get accountDeleteTitle;
+
+  /// No description provided for @accountDeleteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنحذف من الخادم حسابك ومزارعك المحفوظة واستشاراتك وصورها وتنبيهاتك. لا يمكن التراجع. التشخيصات التي أكدها مهندس تبقى في خريطة الإصابات دون اسمك. ما حُفظ على هذا الهاتف يبقى حتى تحذفه أو تحذف التطبيق.'**
+  String get accountDeleteBody;
+
+  /// No description provided for @accountDeleteCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get accountDeleteCancel;
+
+  /// No description provided for @accountDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف نهائياً'**
+  String get accountDeleteConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف حسابك وبياناتك من الخادم.'**
+  String get accountDeleted;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية وشروط الاستخدام'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية وشروط الاستخدام'**
+  String get privacyEntry;
+
+  /// No description provided for @privacyUpdated.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحديث: 16 ديسمبر 2026'**
+  String get privacyUpdated;
+
+  /// No description provided for @privacyCollectH.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما نجمعه'**
+  String get privacyCollectH;
+
+  /// No description provided for @privacyCollect.
+  ///
+  /// In ar, this message translates to:
+  /// **'• دون حساب: لا يُرسل شيء عنك؛ مزارعك وجداولك محفوظة على هاتفك فقط.\n• مع حساب: بريدك أو رقم هاتفك، ومزارعك (الاسم والموقع والمحاصيل)، واستشاراتك وصورها، ونتائج تحاليلك إن حفظتها.\n• الموقع: يُستخدم فقط حين تحدد مزرعتك على الخريطة، ولا يُتتبَّع في الخلفية.\n• الإشعارات: رمز الجهاز لإرسال تذكيرات الري وردود المهندس.'**
+  String get privacyCollect;
+
+  /// No description provided for @privacyUseH.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف نستخدمه'**
+  String get privacyUseH;
+
+  /// No description provided for @privacyUse.
+  ///
+  /// In ar, this message translates to:
+  /// **'• لحساب جداول الري والتسميد لمزرعتك، ولعرض ملاءمة المحاصيل لموقعك.\n• لإيصال استشارتك وصورها إلى مهندس زراعي، وإرسال رده إليك.\n• خريطة الإصابات تعرض عدد الحالات المؤكدة لكل ولاية فقط، دون اسمك أو موقع مزرعتك.\n• لا نبيع بياناتك ولا نعرض إعلانات.'**
+  String get privacyUse;
+
+  /// No description provided for @privacyShareH.
+  ///
+  /// In ar, this message translates to:
+  /// **'مع من نشاركه'**
+  String get privacyShareH;
+
+  /// No description provided for @privacyShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'• المهندس الذي يتولى استشارتك يرى سؤالك وصورك ومحصولك وولايتك.\n• مزودو الخدمة الذين يشغّلون التطبيق: Supabase (قاعدة البيانات والتخزين)، وخدمات الإشعارات (Firebase وHuawei)، ومزود الرسائل النصية لرمز الدخول، وAnthropic لإجابات المرشد الذكي (تُرسل أسئلتك إليه دون اسمك).\n• الجهات الرسمية إذا طلبها القانون العُماني، أو للإبلاغ عن آفة حجرية بلا بياناتك الشخصية.'**
+  String get privacyShare;
+
+  /// No description provided for @privacyKeepH.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ والحذف'**
+  String get privacyKeepH;
+
+  /// No description provided for @privacyKeep.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبقى بياناتك ما دام حسابك قائماً. تستطيع حذف حسابك وكل بياناتك من الخادم في أي وقت من «الحساب» ← «حذف حسابي».'**
+  String get privacyKeep;
+
+  /// No description provided for @privacyTermsH.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط الاستخدام'**
+  String get privacyTermsH;
+
+  /// No description provided for @privacyTerms.
+  ///
+  /// In ar, this message translates to:
+  /// **'• التطبيق إرشادي؛ الأرقام تقديرات من مصادر علمية مذكورة، والقرار النهائي لك أو لمهندس يعاين مزرعتك.\n• المبيدات: اتبع ملصق العبوة وفترة الأمان قبل الحصاد، ولا تستخدم مبيداً محظوراً في عُمان.\n• لا تُرسل صوراً أو نصوصاً لا تخصك أو تسيء لغيرك.'**
+  String get privacyTerms;
+
+  /// No description provided for @privacyContactH.
+  ///
+  /// In ar, this message translates to:
+  /// **'التواصل'**
+  String get privacyContactH;
+
+  /// No description provided for @privacyContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'للأسئلة عن خصوصيتك: {email}'**
+  String privacyContact(String email);
 }
 
 class _AppLocalizationsDelegate

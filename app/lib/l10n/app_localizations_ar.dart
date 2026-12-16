@@ -3623,4 +3623,75 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get authPhoneNote =>
       'رقمك يُستعمل للدخول فقط، ولا يظهر لأي مهندس أو محل.';
+
+  @override
+  String get accountDelete => 'حذف حسابي';
+
+  @override
+  String get accountDeleteTitle => 'حذف الحساب نهائياً؟';
+
+  @override
+  String get accountDeleteBody =>
+      'سنحذف من الخادم حسابك ومزارعك المحفوظة واستشاراتك وصورها وتنبيهاتك. لا يمكن التراجع. التشخيصات التي أكدها مهندس تبقى في خريطة الإصابات دون اسمك. ما حُفظ على هذا الهاتف يبقى حتى تحذفه أو تحذف التطبيق.';
+
+  @override
+  String get accountDeleteCancel => 'تراجع';
+
+  @override
+  String get accountDeleteConfirm => 'احذف نهائياً';
+
+  @override
+  String get accountDeleted => 'حُذف حسابك وبياناتك من الخادم.';
+
+  @override
+  String get privacyTitle => 'الخصوصية وشروط الاستخدام';
+
+  @override
+  String get privacyEntry => 'الخصوصية وشروط الاستخدام';
+
+  @override
+  String get privacyUpdated => 'آخر تحديث: 16 ديسمبر 2026';
+
+  @override
+  String get privacyCollectH => 'ما نجمعه';
+
+  @override
+  String get privacyCollect =>
+      '• دون حساب: لا يُرسل شيء عنك؛ مزارعك وجداولك محفوظة على هاتفك فقط.\n• مع حساب: بريدك أو رقم هاتفك، ومزارعك (الاسم والموقع والمحاصيل)، واستشاراتك وصورها، ونتائج تحاليلك إن حفظتها.\n• الموقع: يُستخدم فقط حين تحدد مزرعتك على الخريطة، ولا يُتتبَّع في الخلفية.\n• الإشعارات: رمز الجهاز لإرسال تذكيرات الري وردود المهندس.';
+
+  @override
+  String get privacyUseH => 'كيف نستخدمه';
+
+  @override
+  String get privacyUse =>
+      '• لحساب جداول الري والتسميد لمزرعتك، ولعرض ملاءمة المحاصيل لموقعك.\n• لإيصال استشارتك وصورها إلى مهندس زراعي، وإرسال رده إليك.\n• خريطة الإصابات تعرض عدد الحالات المؤكدة لكل ولاية فقط، دون اسمك أو موقع مزرعتك.\n• لا نبيع بياناتك ولا نعرض إعلانات.';
+
+  @override
+  String get privacyShareH => 'مع من نشاركه';
+
+  @override
+  String get privacyShare =>
+      '• المهندس الذي يتولى استشارتك يرى سؤالك وصورك ومحصولك وولايتك.\n• مزودو الخدمة الذين يشغّلون التطبيق: Supabase (قاعدة البيانات والتخزين)، وخدمات الإشعارات (Firebase وHuawei)، ومزود الرسائل النصية لرمز الدخول، وAnthropic لإجابات المرشد الذكي (تُرسل أسئلتك إليه دون اسمك).\n• الجهات الرسمية إذا طلبها القانون العُماني، أو للإبلاغ عن آفة حجرية بلا بياناتك الشخصية.';
+
+  @override
+  String get privacyKeepH => 'الحفظ والحذف';
+
+  @override
+  String get privacyKeep =>
+      'تبقى بياناتك ما دام حسابك قائماً. تستطيع حذف حسابك وكل بياناتك من الخادم في أي وقت من «الحساب» ← «حذف حسابي».';
+
+  @override
+  String get privacyTermsH => 'شروط الاستخدام';
+
+  @override
+  String get privacyTerms =>
+      '• التطبيق إرشادي؛ الأرقام تقديرات من مصادر علمية مذكورة، والقرار النهائي لك أو لمهندس يعاين مزرعتك.\n• المبيدات: اتبع ملصق العبوة وفترة الأمان قبل الحصاد، ولا تستخدم مبيداً محظوراً في عُمان.\n• لا تُرسل صوراً أو نصوصاً لا تخصك أو تسيء لغيرك.';
+
+  @override
+  String get privacyContactH => 'التواصل';
+
+  @override
+  String privacyContact(String email) {
+    return 'للأسئلة عن خصوصيتك: $email';
+  }
 }

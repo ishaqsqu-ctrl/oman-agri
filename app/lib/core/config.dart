@@ -18,3 +18,7 @@ final hasBackendProvider = Provider<bool>((ref) => hasBackend);
 /// (docs/requests/04_sms_provider.md); then build with PHONE_AUTH=true.
 const phoneAuth = bool.fromEnvironment('PHONE_AUTH');
 final phoneAuthProvider = Provider<bool>((ref) => phoneAuth);
+
+/// Public support address shown in the privacy policy (set at build time with
+/// --dart-define=SUPPORT_EMAIL=...). Empty hides the contact line.
+const supportEmail = String.fromEnvironment('SUPPORT_EMAIL');

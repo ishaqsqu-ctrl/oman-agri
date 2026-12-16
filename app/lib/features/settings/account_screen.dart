@@ -230,6 +230,39 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     ];
   }
 
+  Future<void> _deleteAccount() async {
+    final l = AppLocalizations.of(context);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.accountDeleteTitle),
+        content: Text(l.accountDeleteBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.accountDeleteCancel)),
+          FilledButton(
+            key: const ValueKey('account-delete-confirm'),
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(ctx).colorScheme.error),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.accountDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authRepositoryProvider).deleteAccount();
+      if (mounted) setState(() => _info = l.accountDeleted);
+    } on AuthFailure catch (e) {
+      if (mounted) setState(() => _error = _problemText(l, e.problem));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -277,6 +310,20 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                     icon: const Icon(Icons.logout_rounded),
                     label: Text(l.signOut),
                   ),
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    key: const ValueKey('account-delete'),
+                    onPressed: _busy ? null : _deleteAccount,
+                    style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
+                    icon: const Icon(Icons.delete_forever_outlined),
+                    label: Text(l.accountDelete),
+                  ),
+                  if (_error != null)
+                    Text(
+                      _error!,
+                      key: const ValueKey('account-delete-error'),
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
                 ],
               ),
             ),
