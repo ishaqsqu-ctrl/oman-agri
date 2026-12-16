@@ -6355,6 +6355,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كل الولايات'**
   String get pmAllWilayats;
+
+  /// No description provided for @authMethodEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get authMethodEmail;
+
+  /// No description provided for @authMethodPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get authMethodPhone;
+
+  /// No description provided for @authPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف العُماني'**
+  String get authPhone;
+
+  /// No description provided for @authPhoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثل 9123 4567'**
+  String get authPhoneHint;
+
+  /// No description provided for @authSendCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل رمز التحقق'**
+  String get authSendCode;
+
+  /// No description provided for @authCodeSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلنا رمزاً من 6 أرقام برسالة نصية إلى {phone}.'**
+  String authCodeSent(String phone);
+
+  /// No description provided for @authCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز التحقق'**
+  String get authCode;
+
+  /// No description provided for @authVerify.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الدخول'**
+  String get authVerify;
+
+  /// No description provided for @authResend.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد إرسال الرمز'**
+  String get authResend;
+
+  /// No description provided for @authChangeNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر الرقم'**
+  String get authChangeNumber;
+
+  /// No description provided for @authInvalidPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رقم هاتف عُماني صحيحاً: 8 أرقام تبدأ بـ 9 أو 7.'**
+  String get authInvalidPhone;
+
+  /// No description provided for @authBadCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز 6 أرقام.'**
+  String get authBadCode;
+
+  /// No description provided for @authWrongCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً.'**
+  String get authWrongCode;
+
+  /// No description provided for @authTooMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.'**
+  String get authTooMany;
+
+  /// No description provided for @authSmsUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الرسائل غير متاح الآن. استعمل البريد الإلكتروني.'**
+  String get authSmsUnavailable;
+
+  /// No description provided for @authPhoneNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقمك يُستعمل للدخول فقط، ولا يظهر لأي مهندس أو محل.'**
+  String get authPhoneNote;
 }
 
 class _AppLocalizationsDelegate

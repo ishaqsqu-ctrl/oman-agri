@@ -3625,4 +3625,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pmAllWilayats => 'All wilayats';
+
+  @override
+  String get authMethodEmail => 'Email';
+
+  @override
+  String get authMethodPhone => 'Phone number';
+
+  @override
+  String get authPhone => 'Omani phone number';
+
+  @override
+  String get authPhoneHint => 'e.g. 9123 4567';
+
+  @override
+  String get authSendCode => 'Send verification code';
+
+  @override
+  String authCodeSent(String phone) {
+    return 'We sent a 6-digit code by text message to $phone.';
+  }
+
+  @override
+  String get authCode => 'Verification code';
+
+  @override
+  String get authVerify => 'Confirm sign-in';
+
+  @override
+  String get authResend => 'Resend the code';
+
+  @override
+  String get authChangeNumber => 'Change number';
+
+  @override
+  String get authInvalidPhone =>
+      'Enter a valid Omani mobile number: 8 digits starting with 9 or 7.';
+
+  @override
+  String get authBadCode => 'The code is 6 digits.';
+
+  @override
+  String get authWrongCode =>
+      'The code is wrong or has expired. Ask for a new one.';
+
+  @override
+  String get authTooMany => 'Too many requests. Wait a minute and try again.';
+
+  @override
+  String get authSmsUnavailable =>
+      'Text messages are not available right now. Use email instead.';
+
+  @override
+  String get authPhoneNote =>
+      'Your number is used to sign in only; no engineer or shop sees it.';
 }

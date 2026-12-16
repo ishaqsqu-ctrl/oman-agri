@@ -49,33 +49,57 @@ class FakeAuth implements AuthRepository {
   @override
   Future<void> sendPasswordReset(String email) async => calls++;
 
+  final codesSent = <String>[];
+  static const goodCode = '123456';
+
+  @override
+  Future<void> sendPhoneCode(String e164) async {
+    calls++;
+    codesSent.add(e164);
+  }
+
+  @override
+  Future<void> verifyPhoneCode(String e164, String code) async {
+    calls++;
+    if (code != goodCode || !codesSent.contains(e164)) throw const AuthFailure(AuthProblem.wrongCode);
+    _set(Account(id: 'u-$e164', email: null, phone: e164));
+  }
+
   @override
   Future<void> signOut() async => _set(null);
 }
 
-Future<FakeAuth> _pump(WidgetTester tester, {bool online = true, bool confirmEmails = false}) async {
+Future<FakeAuth> _pump(
+  WidgetTester tester, {
+  bool online = true,
+  bool confirmEmails = false,
+  bool phone = false,
+}) async {
   final fake = FakeAuth(confirmEmails: confirmEmails);
   tester.view.physicalSize = const Size(390, 1400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(ProviderScope(
-    overrides: [
-      hasBackendProvider.overrideWithValue(online),
-      authRepositoryProvider.overrideWithValue(fake),
-    ],
-    child: MaterialApp(
-      theme: buildTheme(),
-      locale: const Locale('ar'),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        hasBackendProvider.overrideWithValue(online),
+        authRepositoryProvider.overrideWithValue(fake),
+        phoneAuthProvider.overrideWithValue(phone),
       ],
-      home: const AccountScreen(),
+      child: MaterialApp(
+        theme: buildTheme(),
+        locale: const Locale('ar'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: const AccountScreen(),
+      ),
     ),
-  ));
+  );
   await tester.pumpAndSettle();
   return fake;
 }
@@ -95,6 +119,61 @@ void main() {
     expect(AuthRules.validEmail('no at sign'), isFalse);
     expect(AuthRules.validPassword('1234567'), isFalse);
     expect(AuthRules.validPassword('12345678'), isTrue);
+  });
+
+  test('Omani mobile numbers: +968 and 8 digits starting with 9 or 7, in any digits', () {
+    expect(AuthRules.omaniMobile('91234567'), '+96891234567');
+    expect(AuthRules.omaniMobile('9123 4567'), '+96891234567');
+    expect(AuthRules.omaniMobile('+968 7123-4567'), '+96871234567');
+    expect(AuthRules.omaniMobile('0096891234567'), '+96891234567');
+    expect(AuthRules.omaniMobile('٩١٢٣٤٥٦٧'), '+96891234567');
+    expect(AuthRules.omaniMobile('24123456'), isNull); // landline
+    expect(AuthRules.omaniMobile('9123456'), isNull); // 7 digits
+    expect(AuthRules.omaniMobile('+971501234567'), isNull); // not Oman
+    expect(AuthRules.validCode('١٢٣٤٥٦'), isTrue);
+    expect(AuthRules.code(' ١٢٣٤٥٦ '), '123456');
+    expect(AuthRules.validCode('12345'), isFalse);
+  });
+
+  testWidgets('without an SMS provider the phone option stays hidden and says it comes later', (tester) async {
+    await _pump(tester);
+    expect(find.byKey(const ValueKey('account-method')), findsNothing);
+    expect(find.textContaining('رقم الهاتف العُماني'), findsOneWidget);
+  });
+
+  testWidgets('phone sign-in: bad number caught, code sent, wrong code explained, right code signs in', (tester) async {
+    final fake = await _pump(tester, phone: true);
+    expect(find.byKey(const ValueKey('account-method')), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('account-phone-field')), '2412 3456');
+    await tester.tap(find.byKey(const ValueKey('account-send-code')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('account-error')), findsOneWidget);
+    expect(fake.calls, 0);
+
+    await tester.enterText(find.byKey(const ValueKey('account-phone-field')), '9123 4567');
+    await tester.tap(find.byKey(const ValueKey('account-send-code')));
+    await tester.pumpAndSettle();
+    expect(fake.codesSent, ['+96891234567']);
+    expect(find.textContaining('+96891234567'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('account-code-field')), '111111');
+    await tester.tap(find.byKey(const ValueKey('account-verify')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('الرمز غير صحيح'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('account-code-field')), '١٢٣٤٥٦');
+    await tester.tap(find.byKey(const ValueKey('account-verify')));
+    await tester.pumpAndSettle();
+    expect(find.text('+96891234567'), findsOneWidget); // signed in, shown by number
+    expect(find.byKey(const ValueKey('account-sign-out')), findsOneWidget);
+  });
+
+  testWidgets('with phone on, email sign-in is still one tap away', (tester) async {
+    await _pump(tester, phone: true);
+    await tester.tap(find.text('البريد الإلكتروني'));
+    await tester.pumpAndSettle();
+    await _fill(tester, 'a@b.om', 'secret123');
+    expect(find.text('a@b.om'), findsOneWidget);
   });
 
   testWidgets('offline build explains that data stays on the device', (tester) async {

@@ -63,7 +63,9 @@ class SettingsScreen extends ConsumerWidget {
               leading: const Icon(Icons.account_circle_outlined),
               title: Text(l10n.accountEntry),
               subtitle: Text(
-                account?.email != null ? l10n.accountEntrySignedIn(account!.email!) : l10n.accountEntrySignedOut,
+                (account?.email ?? account?.phone) != null
+                    ? l10n.accountEntrySignedIn((account!.email ?? account.phone)!)
+                    : l10n.accountEntrySignedOut,
               ),
               trailing: Icon(Icons.chevron_right_rounded /* mirrors itself in RTL */),
               onTap: () => context.push('/account'),

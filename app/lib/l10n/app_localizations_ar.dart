@@ -3569,4 +3569,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pmAllWilayats => 'كل الولايات';
+
+  @override
+  String get authMethodEmail => 'البريد الإلكتروني';
+
+  @override
+  String get authMethodPhone => 'رقم الهاتف';
+
+  @override
+  String get authPhone => 'رقم الهاتف العُماني';
+
+  @override
+  String get authPhoneHint => 'مثل 9123 4567';
+
+  @override
+  String get authSendCode => 'أرسل رمز التحقق';
+
+  @override
+  String authCodeSent(String phone) {
+    return 'أرسلنا رمزاً من 6 أرقام برسالة نصية إلى $phone.';
+  }
+
+  @override
+  String get authCode => 'رمز التحقق';
+
+  @override
+  String get authVerify => 'تأكيد الدخول';
+
+  @override
+  String get authResend => 'أعد إرسال الرمز';
+
+  @override
+  String get authChangeNumber => 'غيّر الرقم';
+
+  @override
+  String get authInvalidPhone =>
+      'اكتب رقم هاتف عُماني صحيحاً: 8 أرقام تبدأ بـ 9 أو 7.';
+
+  @override
+  String get authBadCode => 'الرمز 6 أرقام.';
+
+  @override
+  String get authWrongCode =>
+      'الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً.';
+
+  @override
+  String get authTooMany => 'طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.';
+
+  @override
+  String get authSmsUnavailable =>
+      'إرسال الرسائل غير متاح الآن. استعمل البريد الإلكتروني.';
+
+  @override
+  String get authPhoneNote =>
+      'رقمك يُستعمل للدخول فقط، ولا يظهر لأي مهندس أو محل.';
 }

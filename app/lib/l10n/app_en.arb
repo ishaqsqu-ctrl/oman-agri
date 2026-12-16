@@ -1108,5 +1108,28 @@
   "pmLegend": "Bigger circles mean more confirmed cases",
   "pmOpenPest": "About the pest",
   "pmAsk": "Ask an engineer",
-  "pmAllWilayats": "All wilayats"
+  "pmAllWilayats": "All wilayats",
+  "authMethodEmail": "Email",
+  "authMethodPhone": "Phone number",
+  "authPhone": "Omani phone number",
+  "authPhoneHint": "e.g. 9123 4567",
+  "authSendCode": "Send verification code",
+  "authCodeSent": "We sent a 6-digit code by text message to {phone}.",
+  "@authCodeSent": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authCode": "Verification code",
+  "authVerify": "Confirm sign-in",
+  "authResend": "Resend the code",
+  "authChangeNumber": "Change number",
+  "authInvalidPhone": "Enter a valid Omani mobile number: 8 digits starting with 9 or 7.",
+  "authBadCode": "The code is 6 digits.",
+  "authWrongCode": "The code is wrong or has expired. Ask for a new one.",
+  "authTooMany": "Too many requests. Wait a minute and try again.",
+  "authSmsUnavailable": "Text messages are not available right now. Use email instead.",
+  "authPhoneNote": "Your number is used to sign in only; no engineer or shop sees it."
 }

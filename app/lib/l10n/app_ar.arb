@@ -2140,5 +2140,28 @@
   "pmLegend": "حجم الدائرة يزيد مع عدد الحالات المؤكدة",
   "pmOpenPest": "عن الآفة",
   "pmAsk": "اسأل مهندساً",
-  "pmAllWilayats": "كل الولايات"
+  "pmAllWilayats": "كل الولايات",
+  "authMethodEmail": "البريد الإلكتروني",
+  "authMethodPhone": "رقم الهاتف",
+  "authPhone": "رقم الهاتف العُماني",
+  "authPhoneHint": "مثل 9123 4567",
+  "authSendCode": "أرسل رمز التحقق",
+  "authCodeSent": "أرسلنا رمزاً من 6 أرقام برسالة نصية إلى {phone}.",
+  "@authCodeSent": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authCode": "رمز التحقق",
+  "authVerify": "تأكيد الدخول",
+  "authResend": "أعد إرسال الرمز",
+  "authChangeNumber": "غيّر الرقم",
+  "authInvalidPhone": "اكتب رقم هاتف عُماني صحيحاً: 8 أرقام تبدأ بـ 9 أو 7.",
+  "authBadCode": "الرمز 6 أرقام.",
+  "authWrongCode": "الرمز غير صحيح أو انتهت صلاحيته. اطلب رمزاً جديداً.",
+  "authTooMany": "طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.",
+  "authSmsUnavailable": "إرسال الرسائل غير متاح الآن. استعمل البريد الإلكتروني.",
+  "authPhoneNote": "رقمك يُستعمل للدخول فقط، ولا يظهر لأي مهندس أو محل."
 }
