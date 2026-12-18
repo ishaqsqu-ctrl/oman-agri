@@ -2235,5 +2235,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "statLitres": "لتر",
+  "statWaterToday": "ري اليوم",
+  "statToday": "اليوم",
+  "statDays": "يوم",
+  "statNextSpray": "الرش القادم"
 }

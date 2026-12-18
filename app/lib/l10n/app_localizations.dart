@@ -6655,6 +6655,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مزرعتك: يوم {day}'**
   String growthYouAreHere(int day);
+
+  /// No description provided for @statLitres.
+  ///
+  /// In ar, this message translates to:
+  /// **'لتر'**
+  String get statLitres;
+
+  /// No description provided for @statWaterToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'ري اليوم'**
+  String get statWaterToday;
+
+  /// No description provided for @statToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get statToday;
+
+  /// No description provided for @statDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم'**
+  String get statDays;
+
+  /// No description provided for @statNextSpray.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرش القادم'**
+  String get statNextSpray;
 }
 
 class _AppLocalizationsDelegate

@@ -3741,4 +3741,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String growthYouAreHere(int day) {
     return 'مزرعتك: يوم $day';
   }
+
+  @override
+  String get statLitres => 'لتر';
+
+  @override
+  String get statWaterToday => 'ري اليوم';
+
+  @override
+  String get statToday => 'اليوم';
+
+  @override
+  String get statDays => 'يوم';
+
+  @override
+  String get statNextSpray => 'الرش القادم';
 }

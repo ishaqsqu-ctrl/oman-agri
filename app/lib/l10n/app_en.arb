@@ -1172,5 +1172,10 @@
   "partTrunk": "Trunk",
   "partCanopy": "Canopy",
   "growthDay": "Day {day}",
-  "growthYouAreHere": "Your farm: day {day}"
+  "growthYouAreHere": "Your farm: day {day}",
+  "statLitres": "L",
+  "statWaterToday": "Water today",
+  "statToday": "Today",
+  "statDays": "days",
+  "statNextSpray": "Next spray"
 }

@@ -3798,4 +3798,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String growthYouAreHere(int day) {
     return 'Your farm: day $day';
   }
+
+  @override
+  String get statLitres => 'L';
+
+  @override
+  String get statWaterToday => 'Water today';
+
+  @override
+  String get statToday => 'Today';
+
+  @override
+  String get statDays => 'days';
+
+  @override
+  String get statNextSpray => 'Next spray';
 }
