@@ -1,0 +1,11 @@
+crop_ar,crop_en,kc_ini,kc_mid,kc_end,root_depth_m,p,stage_days,source,source_page,doi_or_url,climate_note,needs_review
+ثوم,Garlic,يُحسب (FAO-56 ص114-121),1.17 (إسبانيا EC)؛ 1.18 (كاليفورنيا ليسيمتر)؛ 0.88 (كوبا),0.66؛ 0.15؛ 0.80,0.30,0.30,,"Pereira, Paredes, López-Urrea et al. 2021, Agric. Water Manage. 243:106196",Tables 1-2,10.1016/j.agwat.2020.106196,متوسطي/شبه رطب؛ يُعدّل لمناخ عُمان,true
+قلقاس,Taro/cocoyam,,1.15,1.10,0.30,,,"Pereira et al. 2021, Agric. Water Manage. 243:106196 (after Mabhaudhi et al. 2013)",Tables 1-2,10.1016/j.agwat.2020.106196,شبه رطب، تنقيط,true
+كينوا,Quinoa,,1.10 (Kcb 1.05),0.50 (Kcb 0.45),,,,"Pereira, Paredes, Hunsaker et al. 2021, Agric. Water Manage. 243:106466",Pseudocereals table,10.1016/j.agwat.2020.106466,قيم قياسية,true
+رمان,Pomegranate,0.15-0.20,1.18,1.18→0.55,,,,"Meshram et al. 2010, Fruit Veg. Cereal Sci. Biotech. 4(SI2):106-112",~p.110,http://globalsciencebooks.info/Online/GSBOnline/images/2010/FVCSB_4(SI2)/FVCSB_4(SI2)106-112o.pdf,شبه جاف (الهند),true
+رمان,Pomegranate,حسب fc والارتفاع,حسب fc والارتفاع,حسب fc والارتفاع,,,,"Paredes et al. 2024, Irrig. Sci. 42(6):1059-1097",Table 3,10.1007/s00271-024-00925-7,انقلوا القيم من الجدول,true
+تين، عناب,"Fig, jujube",حسب fc,حسب fc,حسب fc,,,,"Paredes et al. 2024, Irrig. Sci. 42(6)",Table 3,10.1007/s00271-024-00925-7,العناب من الصين (حار جاف),true
+جوافة، ليتشي، مانجو، بابايا,"Guava, litchi, mango, papaya",حسب fc,حسب fc,حسب fc,,,,"Paredes et al. 2024, Irrig. Sci. 42(6)",Table 6,10.1007/s00271-024-00925-7,تشمل المانجو دراسة سعودية,true
+مانجو,Mango,,تزهير 0.43؛ عقد 0.67؛ نمو الثمار 0.63,,,,,"Durán Zuazo et al. 2019, Int. J. Fruit Sci. 19(2):136-150",,,جنوب شرق إسبانيا,true
+كاجو، مكاديميا,"Cashew, macadamia",مكاديميا 0.55,مكاديميا 0.68 (بستان غير مكتمل),مكاديميا 0.55,,,,"Paredes et al. 2024, Irrig. Sci. 42(6)",Tables 8-9,10.1007/s00271-024-00925-7,جنوب أفريقيا/البرازيل,true
+نارجيل، نخيل الزيت، نخيل التمر,"Coconut, oil palm, date palm",حسب fc,النارجيل 0.75-1.02 حسب fc,حسب fc,,,,"Paredes et al. 2024, Irrig. Sci. 42(6)",Tables 11-12,10.1007/s00271-024-00925-7,دراسات النخيل من السعودية والإمارات والكويت والأردن,true

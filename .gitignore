@@ -20,3 +20,6 @@ venv/
 !.env.example
 # OS
 .DS_Store
+
+# صور الأمراض الخارجية (تُنزَّل بـ tools/fetch_disease_images.py)
+data/images_external/

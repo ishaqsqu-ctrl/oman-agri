@@ -1,0 +1,14 @@
+trade_name,active_ingredient,formulation,category,crop,pest,dose,phi_days,oman_registration,finding,source,doi_or_url,needs_review
+Decis,deltamethrin,,insecticide,نخيل التمر,الدوباس Ommatissus lybicus,,,غير منشور,الأكثر استعمالاً؛ مقاومة طفيفة-منخفضة (3-10 أضعاف) في سلالات 2017-18,"Khan, Al-Khatri et al. 2019, Sci. Rep. 9:11690; Sci. Rep. 2020",PMC6691187; 10.1038/s41598-020-70150-7,true
+,fenitrothion,,insecticide,نخيل التمر,الدوباس,,,غير منشور,مقاومة متوسطة في سلالة WQ (الداخلية)؛ يُقترح خلطه مع PBO,Khan et al. 2019; Sci. Rep. 2020,PMC6691187,true
+SUMI-ALPHA,esfenvalerate,5 EC,insecticide (ground),نخيل التمر,الدوباس,,,غير منشور,,"Al-Kindi et al. 2017, PLOS ONE",10.1371/journal.pone.0171103,true
+KARATE 2 ULV / KARATE-ZEON,lambda-cyhalothrin,ULV/CS,insecticide (aerial),نخيل التمر,الدوباس,,,غير منشور,خفض 100% خلال 3-7 أيام (KARATE-ZEON),"Al-Kindi et al. 2017, PLOS ONE",10.1371/journal.pone.0171103,true
+TREBON 30 ULV,etofenprox,30 ULV,insecticide (aerial),نخيل التمر,الدوباس,,,غير منشور,,"Al-Kindi et al. 2017, PLOS ONE",10.1371/journal.pone.0171103,true
+SUMICOMBI 50 ULV,fenitrothion + esfenvalerate,50 ULV,insecticide (aerial),نخيل التمر,الدوباس,,,غير منشور,,"Al-Kindi et al. 2017, PLOS ONE",10.1371/journal.pone.0171103,true
+Talstar,bifenthrin,,insecticide,نخيل التمر,الدوباس,,,غير منشور,,"Al-Rawahi, Al-Antary & Sadder 2018, Fresenius Environ. Bull. 27(12):8594-8599",,true
+Actara / Radiant,thiamethoxam (trunk injection) / spinetoram,,insecticide,نخيل التمر,الدوباس,,,غير منشور,very effective,Sci. Rep. 2019,https://www.nature.com/articles/s41598-019-48244-8,true
+Coragen,chlorantraniliprole,18.5% SC,insecticide,طماطم,Tuta absoluta,0.3 مل/لتر,,غير منشور,دراسة من نيبال، ليست عُمانية,Bastola et al. 2020 (AGRIS),https://agris.fao.org/search/en/records/6759818ec7a957febdf994ef,true
+,emamectin benzoate,5%,insecticide,طماطم,Tuta absoluta,2 غ/لتر,,غير منشور,نيبال,Bastola et al. 2020,https://agris.fao.org/search/en/records/6759818ec7a957febdf994ef,true
+,spinosad,45% SC,insecticide,طماطم,Tuta absoluta,0.3 مل/لتر,,غير منشور,نيبال,Bastola et al. 2020,https://agris.fao.org/search/en/records/6759818ec7a957febdf994ef,true
+,abamectin,0.15% EC,insecticide/acaricide,طماطم,Tuta absoluta,0.3 مل/لتر,,غير منشور,نيبال,Bastola et al. 2020,https://agris.fao.org/search/en/records/6759818ec7a957febdf994ef,true
+,مبيد جهازي (غير محدد),,insecticide,الليمون العُماني,ناقل المكنسة Hishimonus phycitis,,,—,رش منتظم نوفمبر-مارس (ذروة الناقل),JAMS 12(1) art.2,https://jams.squ.edu.om/home/vol12/iss1/2/,true

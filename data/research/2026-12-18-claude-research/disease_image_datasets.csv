@@ -1,0 +1,10 @@
+name,url,license,commercial_use,crops_diseases,images,field_or_lab,severity_labels,notes
+PlantDoc,https://github.com/pratikkayal/PlantDoc-Dataset,CC BY 4.0,نعم مع ذكر المصدر,13 نوعاً، 27-30 فئة (طماطم، فلفل، بطاطس، ذرة، عنب، تفاح),2598,حقل/إنترنت,لا,فيها أخطاء وسوم؛ تحتاج تنظيفاً
+PlantVillage,Hughes & Salathé 2015,متضارب: CC BY-SA 3.0 / CC BY-NC-SA 4.0 / CC0 حسب النسخة,تحقق من المصدر الأصلي,14 محصولاً، 38 فئة,54305,مختبر (خلفية سادة),لا,دقة مضللة في الحقل
+"Diseases of date palm leaves (Namoun et al. 2024, doi:10.17632/g684ghfxvg.1)",https://data.mendeley.com/datasets/g684ghfxvg/1,CC BY 4.0 (مؤكد من صفحة المجموعة),نعم مع ذكر المصدر,نخيل: 8 اضطرابات + سليم,3089 (من 608 خام)؛ 1.1 GB,حقل (10 مزارع، المدينة المنورة),لا,
+"Infected date palm leaves by dubas (Mazin & Almayaly 2023, doi:10.17632/2nh364p2bc.2)",https://data.mendeley.com/datasets/2nh364p2bc/2,CC BY 4.0 (مؤكد من صفحة المجموعة),نعم مع ذكر المصدر,دوباس، ندوة عسلية، مختلط، سليم,3000 (800 لكل فئة بلا حشرة، 600 للحشرة),حقل بطائرة مسيّرة (كربلاء),يمكن اشتقاقها (مراحل الحورية 3-5),
+Date Palm data (Hamaidi 2019),Kaggle,تحقق,تحقق,تبقع بني 470، قشرية بيضاء 958، سليم 1203,2631,أقرب للمختبر,لا,
+Red palm weevil thermal images,https://pmc.ncbi.nlm.nih.gov/articles/PMC12753978,تحقق,تحقق,سوسة النخيل الحمراء,,حقل (حراري + RGB),على مستوى الشجرة,
+PlantWild v1/v2,Hugging Face uqtwei2/PlantWild,CC BY-NC-ND 4.0,لا,متعدد,,حقل,لا,غير صالح تجارياً — لا يُستخدم
+iNaturalist (research grade),https://www.inaturalist.org,لكل صورة ترخيصها,فقط CC0 وCC BY,واسع,,حقل,لا,
+Bugwood / IPM Images,https://www.ipmimages.org,معظمها غير تجاري,يحتاج إذناً,واسع وموثق بخبراء,,حقل,لا,
