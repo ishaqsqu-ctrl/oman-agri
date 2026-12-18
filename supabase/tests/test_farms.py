@@ -242,6 +242,39 @@ def test_field_trial_flags_follow_the_review_rule(db):
         assert db.execute("select note_ar from crop_field_trials").fetchone()[0] == 'شتاءً'
 
 
+def test_planting_windows_follow_the_review_rule(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('project_spec', 'Spec', 'Project', 'other')")
+    db.execute(
+        "insert into crops(id, name_ar, name_en, categories, source_id) values "
+        "('potato', 'بطاطس', 'Potato', '{vegetable}', 'project_spec')"
+    )
+    db.execute(
+        "insert into crop_planting_windows(crop_id, region, start_month, start_day, end_month, end_day, source_id) "
+        "values ('potato', 'oman', 11, 15, 12, 15, 'project_spec')"
+    )
+    with as_role(db, "anon"):
+        assert db.execute("select count(*) from crop_planting_windows").fetchone()[0] == 0  # draft
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute(
+                "insert into crop_planting_windows(crop_id, region, start_month, start_day, end_month, end_day, "
+                "source_id) values ('potato', 'muscat', 1, 1, 2, 1, 'project_spec')"
+            )
+    for bad in ("start_month = 13", "end_day = 0"):
+        db.execute("savepoint s")
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(f"update crop_planting_windows set {bad}")
+        db.execute("rollback to savepoint s")
+    db.execute("savepoint s")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        db.execute("update crop_planting_windows set status = 'published'")
+    db.execute("rollback to savepoint s")
+    db.execute("update crop_planting_windows set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
+    with as_role(db, "anon"):
+        assert db.execute("select start_month, end_month from crop_planting_windows").fetchone() == (11, 12)
+
+
 def test_app_sync_payload_is_accepted_as_the_rest_api_sends_it(db):
     """The app sends EWKT strings in JSON (farm_record.dart); PostgREST turns
     JSON into rows with json_populate_record, so the same path is used here."""

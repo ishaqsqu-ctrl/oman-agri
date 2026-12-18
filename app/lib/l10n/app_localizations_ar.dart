@@ -3694,4 +3694,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String privacyContact(String email) {
     return 'للأسئلة عن خصوصيتك: $email';
   }
+
+  @override
+  String get plantingWindowTitle => 'مواعيد الزراعة في التجارب العُمانية';
+
+  @override
+  String get plantingWindowAllOman => 'كل عُمان';
+
+  @override
+  String plantingWindowRange(String start, String end) {
+    return 'من $start إلى $end';
+  }
 }

@@ -6577,6 +6577,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'للأسئلة عن خصوصيتك: {email}'**
   String privacyContact(String email);
+
+  /// No description provided for @plantingWindowTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواعيد الزراعة في التجارب العُمانية'**
+  String get plantingWindowTitle;
+
+  /// No description provided for @plantingWindowAllOman.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل عُمان'**
+  String get plantingWindowAllOman;
+
+  /// No description provided for @plantingWindowRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {start} إلى {end}'**
+  String plantingWindowRange(String start, String end);
 }
 
 class _AppLocalizationsDelegate

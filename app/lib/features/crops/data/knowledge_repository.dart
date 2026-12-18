@@ -69,6 +69,7 @@ class SupabaseSnapshotSource implements SnapshotSource {
     'tree_nutrient_rates',
     'omani_crop_production',
     'crop_pests',
+    'crop_planting_windows',
     'pests',
     'banned_pesticides',
     'fertilizer_products',
@@ -94,6 +95,7 @@ class SupabaseSnapshotSource implements SnapshotSource {
       treeRates: r['tree_nutrient_rates']!,
       production: r['omani_crop_production']!,
       cropPests: r['crop_pests']!,
+      plantingWindows: r['crop_planting_windows']!,
       pests: r['pests']!,
       bannedPesticides: r['banned_pesticides']!,
       fertilizerProducts: r['fertilizer_products']!,
@@ -120,6 +122,7 @@ KnowledgeSnapshot assembleSnapshot({
   List<Map<String, dynamic>> treeRates = const [],
   List<Map<String, dynamic>> production = const [],
   List<Map<String, dynamic>> cropPests = const [],
+  List<Map<String, dynamic>> plantingWindows = const [],
   List<Map<String, dynamic>> pests = const [],
   List<Map<String, dynamic>> bannedPesticides = const [],
   List<Map<String, dynamic>> fertilizerProducts = const [],
@@ -152,6 +155,7 @@ KnowledgeSnapshot assembleSnapshot({
   final rates = many(treeRates, 'age_from_years');
   final prod = many(production, 'year');
   final links = many(cropPests, 'pest_id');
+  final windows = many(plantingWindows); // Crop.fromJson sorts them.
   return KnowledgeSnapshot.fromJson({
     'schema_version': 1,
     'generated_at': (now ?? DateTime.now()).toUtc().toIso8601String(),
@@ -171,6 +175,7 @@ KnowledgeSnapshot assembleSnapshot({
           'tree_rates': rates[c['id']] ?? const [],
           'omani_production': prod[c['id']] ?? const [],
           'pests': links[c['id']] ?? const [],
+          'planting_windows': windows[c['id']] ?? const [],
         },
     ],
     'banned_pesticides': bannedPesticides,
@@ -264,6 +269,10 @@ class KnowledgeRepository {
               pests: [
                 for (final l in c.pests)
                   if (ok(l.meta) && (s.pests[l.pestId]?.meta.isPublished ?? false)) l,
+              ],
+              plantingWindows: [
+                for (final w in c.plantingWindows)
+                  if (ok(w.meta)) w,
               ],
             ),
       ],

@@ -303,6 +303,43 @@ class FertilizerProductInfo {
       );
 }
 
+/// A planting window from an Omani trial or official source (research merge
+/// step 2; data/crop_planting_windows.csv). region is a governorate id or
+/// 'oman' for the whole country. A window may run over the new year.
+@immutable
+class CropPlantingWindow {
+  const CropPlantingWindow({
+    required this.region,
+    required this.startMonth,
+    required this.startDay,
+    required this.endMonth,
+    required this.endDay,
+    this.noteAr,
+    this.noteEn,
+    required this.meta,
+  });
+
+  final String region;
+  final int startMonth, startDay, endMonth, endDay;
+  final String? noteAr, noteEn;
+  final KnowledgeMeta meta;
+
+  bool get isNational => region == 'oman';
+
+  String? localizedNote(Locale l) => l.languageCode == 'ar' ? noteAr : noteEn;
+
+  factory CropPlantingWindow.fromJson(Map<String, dynamic> j) => CropPlantingWindow(
+        region: j['region'] as String? ?? 'oman',
+        startMonth: _i(j['start_month']) ?? 1,
+        startDay: _i(j['start_day']) ?? 1,
+        endMonth: _i(j['end_month']) ?? 1,
+        endDay: _i(j['end_day']) ?? 1,
+        noteAr: j['note_ar'] as String?,
+        noteEn: j['note_en'] as String?,
+        meta: KnowledgeMeta.fromJson(j),
+      );
+}
+
 @immutable
 class Crop {
   const Crop({
@@ -322,6 +359,7 @@ class Crop {
     this.treeRates = const [],
     this.omaniProduction = const [],
     this.pests = const [],
+    this.plantingWindows = const [],
     this.fieldTrialNoteAr,
     this.fieldTrialNoteEn,
     this.needsFieldTrial = false,
@@ -352,6 +390,9 @@ class Crop {
 
   /// Pests and diseases of this crop from the closed library (PLAN 3.1).
   final List<CropPestLink> pests;
+
+  /// Sorted by region, then start date (as data/export_snapshot.py does).
+  final List<CropPlantingWindow> plantingWindows;
 
   /// Unfamiliar in Oman: shown with «يحتاج تجربة ميدانية» until Omani field
   /// trials are published (SPEC §4; data/crop_field_trials.csv).
@@ -394,6 +435,14 @@ class Crop {
         for (final r in (j['omani_production'] as List? ?? const [])) OmaniProduction.fromJson(r as Map<String, dynamic>)
       ],
       pests: [for (final r in (j['pests'] as List? ?? const [])) CropPestLink.fromJson(r as Map<String, dynamic>)],
+      plantingWindows: [
+        for (final r in (j['planting_windows'] as List? ?? const []))
+          CropPlantingWindow.fromJson(r as Map<String, dynamic>)
+      ]..sort((a, b) {
+          final c = a.region.compareTo(b.region);
+          if (c != 0) return c;
+          return (a.startMonth * 100 + a.startDay).compareTo(b.startMonth * 100 + b.startDay);
+        }),
       needsFieldTrial: trial is Map,
       fieldTrialNoteAr: trial is Map ? trial['note_ar'] as String? : null,
       fieldTrialNoteEn: trial is Map ? trial['note_en'] as String? : null,
@@ -405,7 +454,8 @@ class Crop {
           {CropRequirements? Function()? requirements,
           List<CropStage>? stages,
           List<CropKcMonth>? kcMonthly,
-          List<CropPestLink>? pests}) =>
+          List<CropPestLink>? pests,
+          List<CropPlantingWindow>? plantingWindows}) =>
       Crop(
         id: id,
         nameAr: nameAr,
@@ -423,6 +473,7 @@ class Crop {
         treeRates: treeRates,
         omaniProduction: omaniProduction,
         pests: pests ?? this.pests,
+        plantingWindows: plantingWindows ?? this.plantingWindows,
         needsFieldTrial: needsFieldTrial,
         fieldTrialNoteAr: fieldTrialNoteAr,
         fieldTrialNoteEn: fieldTrialNoteEn,

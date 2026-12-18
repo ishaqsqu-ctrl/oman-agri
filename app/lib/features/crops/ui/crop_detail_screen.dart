@@ -84,6 +84,7 @@ class _Body extends ConsumerWidget {
             _Header(crop: crop, tint: tint),
             if (crop.requirements != null) _Glance(r: crop.requirements!) else const SizedBox(height: 8),
             if (crop.requirements?.tMin != null) _PlantingMonths(crop: crop),
+            if (crop.plantingWindows.isNotEmpty) _TrialWindows(crop: crop),
             if (notes != null && notes.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
@@ -884,6 +885,76 @@ class _PlantingMonths extends ConsumerWidget {
               const SizedBox(height: 4),
               Text(l10n.homePlantNowNote, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Planting dates that Omani trials or official sources give for this crop
+/// (data/crop_planting_windows.csv). Only published rows reach this screen.
+class _TrialWindows extends ConsumerWidget {
+  const _TrialWindows({required this.crop});
+  final Crop crop;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context);
+    final lang = locale.languageCode;
+    final govs = ref.watch(knowledgeProvider).value?.governorates ?? const <Region>[];
+    String region(String id) {
+      if (id == 'oman') return l10n.plantingWindowAllOman;
+      for (final g in govs) {
+        if (g.id == id) return lang == 'ar' ? g.nameAr : g.nameEn;
+      }
+      return id;
+    }
+
+    String day(int m, int d) => latinDigits(DateFormat.MMMMd(lang).format(DateTime(2026, m, d)));
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Container(
+        key: const ValueKey('crop-trial-windows'),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+        decoration: sectionDecoration(context),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.agriculture_outlined, color: theme.colorScheme.primary, size: 22),
+                const SizedBox(width: 8),
+                Expanded(child: Text(l10n.plantingWindowTitle, style: theme.textTheme.titleLarge)),
+              ],
+            ),
+            const SizedBox(height: 6),
+            for (final w in crop.plantingWindows)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(region(w.region), style: theme.textTheme.titleMedium),
+                          Text(
+                            l10n.plantingWindowRange(day(w.startMonth, w.startDay), day(w.endMonth, w.endDay)),
+                            style: theme.textTheme.bodyLarge,
+                          ),
+                          if ((w.localizedNote(locale) ?? '').isNotEmpty)
+                            Text(w.localizedNote(locale)!, style: theme.textTheme.bodyMedium),
+                        ],
+                      ),
+                    ),
+                    SourceButton(sourceId: w.meta.sourceId, page: w.meta.sourcePage),
+                  ],
+                ),
+              ),
           ],
         ),
       ),

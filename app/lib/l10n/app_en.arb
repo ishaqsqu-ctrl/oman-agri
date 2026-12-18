@@ -1159,5 +1159,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "plantingWindowTitle": "Planting dates from Omani trials",
+  "plantingWindowAllOman": "All of Oman",
+  "plantingWindowRange": "From {start} to {end}"
 }

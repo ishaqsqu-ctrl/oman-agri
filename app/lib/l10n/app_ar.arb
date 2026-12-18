@@ -2191,5 +2191,18 @@
         "type": "String"
       }
     }
+  },
+  "plantingWindowTitle": "مواعيد الزراعة في التجارب العُمانية",
+  "plantingWindowAllOman": "كل عُمان",
+  "plantingWindowRange": "من {start} إلى {end}",
+  "@plantingWindowRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1,4 +1,5 @@
 """Bilingual validator for the CSV knowledge files. Usage: python -m data.validate data/"""
+import calendar as _cal
 import re
 import sys
 from datetime import date, datetime
@@ -200,6 +201,26 @@ def validate_dir(path: Path) -> list[Issue]:
         k = (r["crop_id"], r["pest_id"])
         if k in seen:
             add("crop_pests.csv", n, "pest_id", f"الربط مكرر: {k[0]} / {k[1]}", f"Duplicate link: {k[0]} / {k[1]}")
+        seen.add(k)
+
+    # planting windows
+
+    f = "crop_planting_windows.csv"
+    seen = set()
+    for n, r in tables[f]:
+        if r["crop_id"] and r["crop_id"] not in crops and "crops.csv" not in unusable:
+            add(f, n, "crop_id", f"المحصول غير موجود: {r['crop_id']}", f"Unknown crop: {r['crop_id']}")
+        if r["region"] and r["region"] != "oman" and r["region"] not in gov and "governorates.csv" not in unusable:
+            add(f, n, "region", f"المنطقة يجب أن تكون محافظة أو oman: {r['region']}", f"region must be a governorate id or 'oman': {r['region']}")
+        for m_col, d_col in (("start_month", "start_day"), ("end_month", "end_day")):
+            m, d = val(f, n, m_col), val(f, n, d_col)
+            if m is not None and not 1 <= m <= 12:
+                add(f, n, m_col, f"الشهر يجب أن يكون بين 1 و12: {m}", f"month must be 1..12: {m}")
+            elif m is not None and d is not None and not 1 <= d <= _cal.monthrange(2024, int(m))[1]:
+                add(f, n, d_col, f"اليوم غير موجود في الشهر {m}: {d}", f"day {d} does not exist in month {m}")
+        k = (r["crop_id"], r["region"], r["start_month"], r["start_day"])
+        if k in seen:
+            add(f, n, "start_month", f"الموعد مكرر: {k}", f"Duplicate window: {k}")
         seen.add(k)
 
     # names

@@ -357,3 +357,25 @@ def test_pest_library_valid(tmp_path):
 ])
 def test_pest_library_errors(tmp_path, pest, link, file, column):
     one_issue(_with_pests(tmp_path, _pest(**pest), _link(**link)), file, 2, column)
+
+
+# --- planting windows (research merge step 2) ---
+@pytest.mark.parametrize("row,column,value", [
+    (2, "crop_id", "nope"),
+    (2, "region", "atlantis"),
+    (2, "start_month", "13"),
+    (2, "end_day", "31"),  # November has 30 days
+    (3, "start_day", "0"),
+])
+def test_planting_window_errors(tmp_path, row, column, value):
+    d = broken(tmp_path, "crop_planting_windows.csv", row, column, value)
+    one_issue(d, "crop_planting_windows.csv", row, column)
+
+
+def test_planting_window_duplicate(tmp_path):
+    d = broken(tmp_path, "crop_planting_windows.csv", 3, "region", "oman")
+    d2 = d / "crop_planting_windows.csv"
+    rows = d2.read_text(encoding="utf-8").splitlines()
+    rows[2] = rows[2].replace(",10,1,", ",9,15,")
+    d2.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    assert any("Duplicate" in i.message_en for i in validate_dir(d))

@@ -45,11 +45,14 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
     crop_pests: dict[str, list] = {}
     for r in sorted(d.get("crop_pests", []), key=lambda r: r["pest_id"]):
         crop_pests.setdefault(r["crop_id"], []).append(_row(r, "crop_id"))
+    windows: dict[str, list] = {}
+    for r in sorted(d.get("crop_planting_windows", []), key=lambda r: (r["region"], r["start_month"], r["start_day"])):
+        windows.setdefault(r["crop_id"], []).append(_row(r, "crop_id"))
     crops = [{**_row(c), "requirements": reqs.get(c["id"]), "stages": stages.get(c["id"], []),
               "kc_monthly": kc_monthly.get(c["id"], []), "water": water.get(c["id"]),
               "field_trial": trials.get(c["id"]), "nutrient_uptake": uptake.get(c["id"]),
               "tree_rates": tree_rates.get(c["id"], []), "omani_production": production.get(c["id"], []),
-              "pests": crop_pests.get(c["id"], [])}
+              "pests": crop_pests.get(c["id"], []), "planting_windows": windows.get(c["id"], [])}
              for c in d["crops"]]
     return {
         "schema_version": 1,

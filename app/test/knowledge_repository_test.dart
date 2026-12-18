@@ -286,6 +286,50 @@ void main() {
     });
   });
 
+  test('planting windows: sorted, and only published ones survive the filter', () async {
+    Map<String, dynamic> m(Map<String, dynamic> x) => {'status': 'published', 'source_id': 'src_a', ...x};
+    Map<String, dynamic> win(String region, int sm, int sd, String status) => m({
+      'crop_id': 'a',
+      'region': region,
+      'start_month': sm,
+      'start_day': sd,
+      'end_month': sm,
+      'end_day': 28,
+      'status': status,
+      if (status == 'published') 'reviewed_by': 'Owner',
+      if (status == 'published') 'reviewed_at': '2026-12-18T00:00:00Z',
+    });
+    final s = assembleSnapshot(
+      sources: [
+        {'id': 'src_a', 'title': 't', 'publisher': 'p', 'type': 'other'},
+      ],
+      governorates: [],
+      wilayats: [],
+      crops: [
+        m({
+          'id': 'a',
+          'name_ar': 'أ',
+          'name_en': 'A',
+          'categories': ['field'],
+          'reviewed_by': 'Owner',
+          'reviewed_at': '2026-12-18T00:00:00Z',
+        }),
+      ],
+      cropRequirements: [],
+      cropStages: [],
+      plantingWindows: [
+        win('oman', 11, 15, 'published'),
+        win('dhofar', 10, 25, 'published'),
+        win('oman', 3, 1, 'draft'),
+      ],
+    );
+    final all = s.crops.single.plantingWindows;
+    expect([for (final p in all) '${p.region}/${p.startMonth}'], ['dhofar/10', 'oman/3', 'oman/11']);
+    final repo = KnowledgeRepository(chain: [FakeSource(s)], includeDrafts: false);
+    final shown = (await repo.load()).crops.single.plantingWindows;
+    expect([for (final p in shown) '${p.region}/${p.startMonth}'], ['dhofar/10', 'oman/11']);
+  });
+
   test('server tables assemble into the same snapshot as the bundled file', () {
     final j = jsonDecode(File('assets/seed/knowledge.json').readAsStringSync()) as Map<String, dynamic>;
     final crops = [for (final c in j['crops'] as List) c as Map<String, dynamic>];
@@ -300,7 +344,7 @@ void main() {
     List<Map<String, dynamic>> top(String key) => [for (final r in j[key] as List) r as Map<String, dynamic>];
     const nested = {
       'requirements', 'stages', 'kc_monthly', 'water', 'field_trial', 'nutrient_uptake', 'tree_rates', //
-      'omani_production', 'pests',
+      'omani_production', 'pests', 'planting_windows',
     };
     // Rows come back from the server in any order.
     final s = assembleSnapshot(
@@ -323,6 +367,7 @@ void main() {
       treeRates: flatMany('tree_rates').reversed.toList(),
       production: flatMany('omani_production').reversed.toList(),
       cropPests: flatMany('pests').reversed.toList(),
+      plantingWindows: flatMany('planting_windows').reversed.toList(),
       pests: top('pests'),
       bannedPesticides: top('banned_pesticides'),
       fertilizerProducts: top('fertilizer_products'),
@@ -342,6 +387,8 @@ void main() {
       expect(x.water == null, c.water == null, reason: c.id);
       expect(x.nutrientUptake == null, c.nutrientUptake == null, reason: c.id);
       expect(x.treeRates.length, c.treeRates.length, reason: c.id);
+      String w(CropPlantingWindow p) => '${p.region}/${p.startMonth}/${p.startDay}';
+      expect([for (final p in x.plantingWindows) w(p)], [for (final p in c.plantingWindows) w(p)], reason: c.id);
     }
   });
 

@@ -1,0 +1,3 @@
+crop_id,region,start_month,start_day,end_month,end_day,note_ar,note_en,status,source_id,source_page,reviewed_by,reviewed_at
+tomato,oman,9,15,11,30,عروة شتوية,Winter season,draft,src_a,,,
+tomato,muscat,10,1,10,31,,,draft,src_a,,,

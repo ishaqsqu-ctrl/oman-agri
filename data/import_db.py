@@ -21,6 +21,7 @@ PKS = {
     "soil_test_classes": ["nutrient"], "nutrient_recovery": ["nutrient", "source_kind"],
     "omani_crop_production": ["crop_id", "year"],
     "pests": ["id"], "crop_pests": ["crop_id", "pest_id"],
+    "crop_planting_windows": ["crop_id", "region", "start_month", "start_day"],
 }
 ENUM_TYPES = {
     "enum:STATUSES": "knowledge_status", "enum:SOURCE_TYPES": "source_type",
