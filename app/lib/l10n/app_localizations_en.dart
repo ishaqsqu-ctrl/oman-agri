@@ -3762,4 +3762,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String plantingWindowRange(String start, String end) {
     return 'From $start to $end';
   }
+
+  @override
+  String growthDiagramSemantics(int days) {
+    return 'Drawing of the plant growing from planting to harvest over $days days';
+  }
+
+  @override
+  String get partRoot => 'Root';
+
+  @override
+  String get partStem => 'Stem';
+
+  @override
+  String get partLeaf => 'Leaf';
+
+  @override
+  String get partFlower => 'Flower';
+
+  @override
+  String get partFruit => 'Fruit';
+
+  @override
+  String get partTrunk => 'Trunk';
+
+  @override
+  String get partCanopy => 'Canopy';
+
+  @override
+  String growthDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String growthYouAreHere(int day) {
+    return 'Your farm: day $day';
+  }
 }

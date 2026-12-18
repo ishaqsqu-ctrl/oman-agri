@@ -1162,5 +1162,15 @@
   },
   "plantingWindowTitle": "Planting dates from Omani trials",
   "plantingWindowAllOman": "All of Oman",
-  "plantingWindowRange": "From {start} to {end}"
+  "plantingWindowRange": "From {start} to {end}",
+  "growthDiagramSemantics": "Drawing of the plant growing from planting to harvest over {days} days",
+  "partRoot": "Root",
+  "partStem": "Stem",
+  "partLeaf": "Leaf",
+  "partFlower": "Flower",
+  "partFruit": "Fruit",
+  "partTrunk": "Trunk",
+  "partCanopy": "Canopy",
+  "growthDay": "Day {day}",
+  "growthYouAreHere": "Your farm: day {day}"
 }

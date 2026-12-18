@@ -2204,5 +2204,36 @@
         "type": "String"
       }
     }
+  },
+  "growthDiagramSemantics": "مخطط مرسوم لنمو النبات من الزراعة إلى الحصاد خلال {days} يوماً",
+  "@growthDiagramSemantics": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "partRoot": "الجذر",
+  "partStem": "الساق",
+  "partLeaf": "الورقة",
+  "partFlower": "الزهرة",
+  "partFruit": "الثمرة",
+  "partTrunk": "الجذع",
+  "partCanopy": "التاج",
+  "growthDay": "يوم {day}",
+  "@growthDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "growthYouAreHere": "مزرعتك: يوم {day}",
+  "@growthYouAreHere": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/core/theme.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
+import 'package:oman_agri/features/crops/ui/growth_diagram.dart';
 import 'package:oman_agri/features/farm/farm_store.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 
@@ -113,6 +114,10 @@ class LifeCycleSection extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(l10n.lifeCyclePlantedAgo(age), style: theme.textTheme.titleSmall?.copyWith(color: accent)),
           ),
+        if (days != null) ...[
+          GrowthDiagram(days: days, woody: crop.lifecycle == 'tree', accent: accent, age: age),
+          const SizedBox(height: 20),
+        ],
         for (final s in LifeStage.values)
           _StageRow(
             crop: crop,

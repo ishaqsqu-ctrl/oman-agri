@@ -3705,4 +3705,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String plantingWindowRange(String start, String end) {
     return 'من $start إلى $end';
   }
+
+  @override
+  String growthDiagramSemantics(int days) {
+    return 'مخطط مرسوم لنمو النبات من الزراعة إلى الحصاد خلال $days يوماً';
+  }
+
+  @override
+  String get partRoot => 'الجذر';
+
+  @override
+  String get partStem => 'الساق';
+
+  @override
+  String get partLeaf => 'الورقة';
+
+  @override
+  String get partFlower => 'الزهرة';
+
+  @override
+  String get partFruit => 'الثمرة';
+
+  @override
+  String get partTrunk => 'الجذع';
+
+  @override
+  String get partCanopy => 'التاج';
+
+  @override
+  String growthDay(int day) {
+    return 'يوم $day';
+  }
+
+  @override
+  String growthYouAreHere(int day) {
+    return 'مزرعتك: يوم $day';
+  }
 }

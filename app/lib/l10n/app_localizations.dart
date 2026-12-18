@@ -6595,6 +6595,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'من {start} إلى {end}'**
   String plantingWindowRange(String start, String end);
+
+  /// No description provided for @growthDiagramSemantics.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخطط مرسوم لنمو النبات من الزراعة إلى الحصاد خلال {days} يوماً'**
+  String growthDiagramSemantics(int days);
+
+  /// No description provided for @partRoot.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجذر'**
+  String get partRoot;
+
+  /// No description provided for @partStem.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساق'**
+  String get partStem;
+
+  /// No description provided for @partLeaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الورقة'**
+  String get partLeaf;
+
+  /// No description provided for @partFlower.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزهرة'**
+  String get partFlower;
+
+  /// No description provided for @partFruit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثمرة'**
+  String get partFruit;
+
+  /// No description provided for @partTrunk.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجذع'**
+  String get partTrunk;
+
+  /// No description provided for @partCanopy.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاج'**
+  String get partCanopy;
+
+  /// No description provided for @growthDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم {day}'**
+  String growthDay(int day);
+
+  /// No description provided for @growthYouAreHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزرعتك: يوم {day}'**
+  String growthYouAreHere(int day);
 }
 
 class _AppLocalizationsDelegate
