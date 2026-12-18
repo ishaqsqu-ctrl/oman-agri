@@ -294,12 +294,12 @@ class OmaniProduction {
       );
 }
 
-/// A fertilizer grade (FAO B16 Tables 16-18).
+/// A fertilizer grade (FAO B16 Tables 16-18; Ca, S, Mg and Fe from pp. 104, 112).
 @immutable
 class FertilizerProductInfo {
-  const FertilizerProductInfo({required this.id, required this.nameAr, required this.nameEn, required this.n, required this.p2o5, required this.k2o, this.ca = 0, this.s = 0});
+  const FertilizerProductInfo({required this.id, required this.nameAr, required this.nameEn, required this.n, required this.p2o5, required this.k2o, this.ca = 0, this.s = 0, this.mg = 0, this.fe = 0});
   final String id, nameAr, nameEn;
-  final double n, p2o5, k2o, ca, s;
+  final double n, p2o5, k2o, ca, s, mg, fe;
 
   String localizedName(Locale l) => l.languageCode == 'ar' ? nameAr : nameEn;
 
@@ -312,6 +312,8 @@ class FertilizerProductInfo {
         k2o: _d(j['k2o_pct']) ?? 0,
         ca: _d(j['ca_pct']) ?? 0,
         s: _d(j['s_pct']) ?? 0,
+        mg: _d(j['mg_pct']) ?? 0,
+        fe: _d(j['fe_pct']) ?? 0,
       );
 }
 

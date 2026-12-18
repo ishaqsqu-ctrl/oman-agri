@@ -120,6 +120,10 @@ class AdvisorToolbox {
             'n_pct': f.n,
             'p2o5_pct': f.p2o5,
             'k2o_pct': f.k2o,
+            if (f.ca > 0) 'ca_pct': f.ca,
+            if (f.s > 0) 's_pct': f.s,
+            if (f.mg > 0) 'mg_pct': f.mg,
+            if (f.fe > 0) 'fe_pct': f.fe,
           },
         ));
       }

@@ -417,3 +417,25 @@ def test_crop_chill_duplicate(tmp_path):
     p = d / "crop_chill.csv"
     p.write_text(p.read_text(encoding="utf-8") + "tomato,200,,,draft,src_a,,,\n", encoding="utf-8")
     one_issue(d, "crop_chill.csv", 3, "crop_id")
+
+
+def _with_fertilizer(tmp_path, row):
+    d = tmp_path / "set"
+    shutil.copytree(FIX / "valid", d)
+    p = d / "fertilizer_products.csv"
+    p.write_text(p.read_text(encoding="utf-8") + row + "\n", encoding="utf-8")
+    return d
+
+
+def test_fertilizer_secondary_nutrients_are_valid(tmp_path):
+    d = _with_fertilizer(tmp_path, "gypsum,جبس,Gypsum,0,0,0,23,13,,,draft,src_a,,,")
+    assert validate_dir(d) == []
+
+
+@pytest.mark.parametrize("row,column", [
+    ("epsom,ملح,Epsom,0,0,0,,13,120,,draft,src_a,,,", "mg_pct"),
+    ("chelate,حديد,Chelate,0,0,0,,,,-1,draft,src_a,,,", "fe_pct"),
+    ("blank,فارغ,Blank,0,0,0,,,,,draft,src_a,,,", "n_pct"),
+])
+def test_fertilizer_errors(tmp_path, row, column):
+    one_issue(_with_fertilizer(tmp_path, row), "fertilizer_products.csv", 2, column)

@@ -237,6 +237,15 @@ def validate_dir(path: Path) -> list[Issue]:
             add(f, n, "chill_hours_min", f"ساعات البرودة يجب أن تكون بين 0 و3000: {h}",
                 f"chill hours must be within 0..3000: {h}")
 
+    f = "fertilizer_products.csv"
+    for n, r in tables[f]:
+        pcts = {c: val(f, n, c) for c in ("n_pct", "p2o5_pct", "k2o_pct", "ca_pct", "s_pct", "mg_pct", "fe_pct")}
+        for c, x in pcts.items():
+            if x is not None and not 0 <= x <= 100:
+                add(f, n, c, f"النسبة يجب أن تكون بين 0 و100: {x}", f"{c} must be within 0..100: {x}")
+        if r["id"] and not any(x for x in pcts.values()):
+            add(f, n, "n_pct", "السماد بلا أي عنصر غذائي", "Fertilizer has no nutrient at all")
+
     # names
     for f in ("governorates.csv", "wilayats.csv", "crops.csv", "pests.csv"):
         for n, r in tables[f]:

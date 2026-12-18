@@ -77,6 +77,7 @@ final _snap = KnowledgeSnapshot(
   bannedPesticides: [BannedPesticide(commonName: 'Endosulfan', useAr: 'مبيد حشري')],
   fertilizerProducts: const [
     FertilizerProductInfo(id: 'urea', nameAr: 'يوريا', nameEn: 'Urea', n: 46, p2o5: 0, k2o: 0),
+    FertilizerProductInfo(id: 'magnesium_sulphate', nameAr: 'سلفات المغنيسيوم', nameEn: 'Magnesium sulphate', n: 0, p2o5: 0, k2o: 0, s: 13, mg: 10),
   ],
 );
 
@@ -185,6 +186,14 @@ void main() {
       expect(hit['needs_review'], isTrue);
       expect((hit['source'] as Map)['title'], 'Date palm pests of Oman');
       expect((hit['source'] as Map)['page_or_table'], 'p. 12');
+    });
+
+    test('search shows secondary nutrients of a fertilizer', () async {
+      final r = await _tools().run('search_library', {'query': 'المغنيسيوم', 'crop_id': null});
+      final hit = (r['results'] as List).single as Map;
+      expect(hit['mg_pct'], 10);
+      expect(hit['s_pct'], 13);
+      expect(hit.containsKey('ca_pct'), isFalse);
     });
 
     test('search limited to a crop leaves out other crops\' pests', () async {

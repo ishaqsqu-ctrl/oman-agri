@@ -76,6 +76,7 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
     "fertilizer_products.csv": [
         ("id", "text", True), ("name_ar", "text", True), ("name_en", "text", True), ("n_pct", "num", True),
         ("p2o5_pct", "num", True), ("k2o_pct", "num", True), ("ca_pct", "num", False), ("s_pct", "num", False),
+        ("mg_pct", "num", False), ("fe_pct", "num", False),
     ],
     "soil_test_classes.csv": [
         ("nutrient", "text", True), ("unit", "text", True), ("very_low_below", "num", True), ("low_below", "num", True),
