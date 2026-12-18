@@ -18285,7 +18285,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-12-15T18:30:07+00:00",
+  "generated_at": "2026-12-18T19:49:01+00:00",
   "governorates": [
     {
       "id": "muscat",
@@ -19960,6 +19960,69 @@
       "type": "other",
       "url": "https://research.csiro.au/pacsoils/wp-content/uploads/sites/404/2021/12/2-Soil-sampling-manual.pdf",
       "year": 2021
+    },
+    {
+      "id": "pereira2021_veg",
+      "publisher": "Elsevier (Agricultural Water Management)",
+      "reliability": 2,
+      "title": "Pereira L.S., Paredes P., López-Urrea R., Hunsaker D.J., Mota M., Mohammadi Shad Z. (2021) Standard single and basal crop coefficients for vegetable crops, an update of FAO56 crop water requirements approach. Agricultural Water Management 243: 106196. doi:10.1016/j.agwat.2020.106196",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1016/j.agwat.2020.106196",
+      "year": 2021
+    },
+    {
+      "id": "pereira2021_field",
+      "publisher": "Elsevier (Agricultural Water Management)",
+      "reliability": 2,
+      "title": "Pereira L.S., Paredes P., Hunsaker D.J., López-Urrea R., Mohammadi Shad Z. (2021) Standard single and basal crop coefficients for field crops. Updates and advances to the FAO56 crop water requirements method. Agricultural Water Management 243: 106466. doi:10.1016/j.agwat.2020.106466",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1016/j.agwat.2020.106466",
+      "year": 2021
+    },
+    {
+      "id": "paredes2024_tropical",
+      "publisher": "Springer (Irrigation Science)",
+      "reliability": 2,
+      "title": "Paredes P., Petry M.T., Oliveira C.M., Montoya F., López-Urrea R., Pereira L.S. (2024) Single and basal crop coefficients for estimation of water requirements of subtropical and tropical orchards and plantations with consideration of fraction of ground cover, height, and training system. Irrigation Science 42(6): 1059–1097. doi:10.1007/s00271-024-00925-7",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1007/s00271-024-00925-7",
+      "year": 2024
+    },
+    {
+      "id": "luedeling2009_chill",
+      "publisher": "Springer (Climatic Change)",
+      "reliability": 2,
+      "title": "Luedeling E., Gebauer J., Buerkert A. (2009) Climate change effects on winter chill for tree crops with chilling requirements on the Arabian Peninsula. Climatic Change 96: 219–237. doi:10.1007/s10584-009-9581-7 — chilling hours (0–7.2 °C) in four Al Jabal Al Akhdar oases, Oman",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1007/s10584-009-9581-7",
+      "year": 2009
+    },
+    {
+      "id": "farooq2022_wheat",
+      "publisher": "Sultan Qaboos University (JAMS)",
+      "reliability": 2,
+      "title": "Farooq M. et al. Wheat Production in Oman: Experiences, Challenges and Opportunities. Journal of Agricultural and Marine Sciences (JAMS) 27(1): 1–15. doi:10.53541/jams.vol27iss1pp1-15 — reviews MAF trials at Wadi Quriyat and Salalah (planting date, seed rate, N and P)",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.53541/jams.vol27iss1pp1-15",
+      "year": 2022
+    },
+    {
+      "id": "khan2002_potato",
+      "publisher": "Sultan Qaboos University (JAMS)",
+      "reliability": 2,
+      "title": "Khan I.A., Deadman M.L., Al-Habsi K. et al. (2002) Screening Potato Varieties for Tuber Production in Arid Regions: Effect of Planting Date on Yield Potential. Journal of Agricultural and Marine Sciences (JAMS) 7(1) — planting may be delayed from mid November to mid December",
+      "type": "peer_reviewed",
+      "url": "https://jams.squ.edu.om/home/vol7/iss1/3/",
+      "year": 2002
+    },
+    {
+      "id": "icarda_seed_oman",
+      "publisher": "ICARDA / CGIAR",
+      "reliability": 3,
+      "title": "ICARDA. Focus on Seed Programs: The Seed Industry in Oman (winter crops Oct–Nov, summer crops Mar–Apr; national wheat recommendation). Not opened from the project environment — confirm the text before publishing any value from it",
+      "type": "other",
+      "url": "https://mel.cgiar.org/reporting/download/hash/497f85c2f04e20776090ddd5eede42e1",
+      "year": null
     }
   ],
   "wilayats": [
