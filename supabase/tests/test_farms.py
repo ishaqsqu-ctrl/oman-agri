@@ -275,6 +275,32 @@ def test_planting_windows_follow_the_review_rule(db):
         assert db.execute("select start_month, end_month from crop_planting_windows").fetchone() == (11, 12)
 
 
+def test_crop_chill_follows_the_review_rule(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('project_spec', 'Spec', 'Project', 'other')")
+    db.execute(
+        "insert into crops(id, name_ar, name_en, categories, source_id) values "
+        "('walnut', 'جوز', 'Walnut', '{fruit}', 'project_spec')"
+    )
+    db.execute("insert into crop_chill(crop_id, chill_hours_min, source_id) values ('walnut', 400, 'project_spec')")
+    with as_role(db, "anon"):
+        assert db.execute("select count(*) from crop_chill").fetchone()[0] == 0  # draft
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into crop_chill(crop_id, chill_hours_min, source_id) values ('walnut', 1, 'project_spec')")
+    db.execute("savepoint s")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        db.execute("update crop_chill set chill_hours_min = 9000")
+    db.execute("rollback to savepoint s")
+    db.execute("savepoint s")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        db.execute("update crop_chill set status = 'published'")
+    db.execute("rollback to savepoint s")
+    db.execute("update crop_chill set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
+    with as_role(db, "anon"):
+        assert db.execute("select chill_hours_min from crop_chill").fetchone()[0] == 400
+
+
 def test_app_sync_payload_is_accepted_as_the_rest_api_sends_it(db):
     """The app sends EWKT strings in JSON (farm_record.dart); PostgREST turns
     JSON into rows with json_populate_record, so the same path is used here."""

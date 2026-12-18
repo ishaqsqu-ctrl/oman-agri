@@ -3750,6 +3750,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "tomato",
       "kc_monthly": [],
@@ -4164,6 +4165,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cucumber",
       "kc_monthly": [],
@@ -4449,6 +4451,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "onion",
       "kc_monthly": [],
@@ -4616,6 +4619,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "potato",
       "kc_monthly": [],
@@ -4798,6 +4802,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "watermelon",
       "kc_monthly": [],
@@ -4964,6 +4969,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "garlic",
       "kc_monthly": [],
@@ -5060,6 +5066,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cowpea",
       "kc_monthly": [],
@@ -5182,6 +5189,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "wheat_omani",
       "kc_monthly": [],
@@ -5377,6 +5385,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "alfalfa",
       "kc_monthly": [],
@@ -5558,6 +5567,7 @@
       "categories": [
         "tree"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "date_palm",
       "kc_monthly": [
@@ -6023,6 +6033,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "lime_omani",
       "kc_monthly": [],
@@ -6190,6 +6201,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "banana",
       "kc_monthly": [],
@@ -6357,6 +6369,16 @@
       "categories": [
         "fruit"
       ],
+      "chill": {
+        "chill_hours_min": 100,
+        "note_ar": "متطلب متوسط. احتياج الأصناف العُمانية لم يُقَس.",
+        "note_en": "Intermediate requirement. Omani cultivars not measured.",
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "luedeling2009_chill",
+        "source_page": "Table 1 (minimum chilling requirement, hours 0-7.2 °C, after Noel 2007 and Baldocchi & Wong 2008; Omani cultivars not measured)",
+        "status": "draft"
+      },
       "field_trial": null,
       "id": "pomegranate",
       "kc_monthly": [
@@ -6484,6 +6506,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "turmeric",
       "kc_monthly": [],
@@ -6535,6 +6558,7 @@
         "ornamental",
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "damask_rose",
       "kc_monthly": [],
@@ -6582,6 +6606,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "okra",
       "kc_monthly": [],
@@ -6694,6 +6719,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "eggplant",
       "kc_monthly": [],
@@ -6901,6 +6927,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "pepper",
       "kc_monthly": [],
@@ -7171,6 +7198,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "carrot",
       "kc_monthly": [],
@@ -7324,6 +7352,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "muskmelon",
       "kc_monthly": [],
@@ -7492,6 +7521,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "faba_bean",
       "kc_monthly": [],
@@ -7600,6 +7630,7 @@
         "legume",
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "fenugreek",
       "kc_monthly": [],
@@ -7651,6 +7682,7 @@
         "cereal",
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "sorghum",
       "kc_monthly": [],
@@ -7872,6 +7904,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "rhodes_grass",
       "kc_monthly": [],
@@ -7986,6 +8019,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "mango",
       "kc_monthly": [
@@ -8206,6 +8240,7 @@
       "categories": [
         "tree"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "coconut",
       "kc_monthly": [
@@ -8439,6 +8474,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "papaya",
       "kc_monthly": [
@@ -8672,6 +8708,16 @@
       "categories": [
         "fruit"
       ],
+      "chill": {
+        "chill_hours_min": 100,
+        "note_ar": "متطلب متوسط. احتياج الأصناف العُمانية لم يُقَس.",
+        "note_en": "Intermediate requirement. Omani cultivars not measured.",
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "luedeling2009_chill",
+        "source_page": "Table 1 (minimum chilling requirement, hours 0-7.2 °C, after Noel 2007 and Baldocchi & Wong 2008; Omani cultivars not measured)",
+        "status": "draft"
+      },
       "field_trial": null,
       "id": "grape",
       "kc_monthly": [],
@@ -8805,6 +8851,16 @@
       "categories": [
         "tree"
       ],
+      "chill": {
+        "chill_hours_min": 400,
+        "note_ar": "متطلب مرتفع. احتياج الأصناف العُمانية لم يُقَس.",
+        "note_en": "High requirement. Omani cultivars not measured.",
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "luedeling2009_chill",
+        "source_page": "Table 1 (minimum chilling requirement, hours 0-7.2 °C, after Noel 2007 and Baldocchi & Wong 2008; Omani cultivars not measured)",
+        "status": "draft"
+      },
       "field_trial": null,
       "id": "walnut",
       "kc_monthly": [],
@@ -8913,6 +8969,7 @@
         "tree",
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "frankincense",
       "kc_monthly": [],
@@ -8961,6 +9018,7 @@
         "ornamental",
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "henna",
       "kc_monthly": [],
@@ -9012,6 +9070,7 @@
       "categories": [
         "ornamental"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "bougainvillea",
       "kc_monthly": [],
@@ -9062,6 +9121,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "ryegrass",
       "kc_monthly": [],
@@ -9135,6 +9195,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "egyptian_clover",
       "kc_monthly": [],
@@ -9198,6 +9259,7 @@
         "vegetable",
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "red_beet",
       "kc_monthly": [],
@@ -9317,6 +9379,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "vetch",
       "kc_monthly": [],
@@ -9368,6 +9431,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "buffel_grass",
       "kc_monthly": [],
@@ -9419,6 +9483,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "lemon_grass",
       "kc_monthly": [],
@@ -9470,6 +9535,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "napier_grass",
       "kc_monthly": [],
@@ -9533,6 +9599,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "guinea_grass",
       "kc_monthly": [],
@@ -9585,6 +9652,7 @@
         "legume",
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "soybean",
       "kc_monthly": [],
@@ -9704,6 +9772,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "sunflower_fodder",
       "kc_monthly": [],
@@ -9756,6 +9825,7 @@
         "cereal",
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "corn",
       "kc_monthly": [],
@@ -9860,6 +9930,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "sainfoin",
       "kc_monthly": [],
@@ -9911,6 +9982,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "sesbania",
       "kc_monthly": [],
@@ -9962,6 +10034,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "chayote",
       "kc_monthly": [],
@@ -10013,6 +10086,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "orchard_grass",
       "kc_monthly": [],
@@ -10076,6 +10150,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "pumpkin_fodder",
       "kc_monthly": [],
@@ -10127,6 +10202,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "sugarcane_fodder",
       "kc_monthly": [],
@@ -10174,6 +10250,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "old_man_saltbush",
       "kc_monthly": [],
@@ -10225,6 +10302,7 @@
         "vegetable",
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "rutabaga",
       "kc_monthly": [],
@@ -10288,6 +10366,7 @@
         "vegetable",
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "turnip",
       "kc_monthly": [],
@@ -10361,6 +10440,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "leucaena",
       "kc_monthly": [],
@@ -10412,6 +10492,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "lespedeza",
       "kc_monthly": [],
@@ -10462,6 +10543,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cabbage_fodder",
       "kc_monthly": [],
@@ -10513,6 +10595,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "trefoil",
       "kc_monthly": [],
@@ -10564,6 +10647,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "redtop",
       "kc_monthly": [],
@@ -10615,6 +10699,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "clover_fodder",
       "kc_monthly": [],
@@ -10666,6 +10751,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "timothy",
       "kc_monthly": [],
@@ -10730,6 +10816,7 @@
         "cereal",
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "oats",
       "kc_monthly": [],
@@ -10864,6 +10951,7 @@
       "categories": [
         "forage"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "ghaf",
       "kc_monthly": [],
@@ -10915,6 +11003,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "pigeon_pea",
       "kc_monthly": [],
@@ -10978,6 +11067,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "pea",
       "kc_monthly": [],
@@ -11112,6 +11202,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "lupine",
       "kc_monthly": [],
@@ -11163,6 +11254,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "chickpea",
       "kc_monthly": [],
@@ -11252,6 +11344,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "lentil",
       "kc_monthly": [],
@@ -11371,6 +11464,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "beans",
       "kc_monthly": [],
@@ -11478,6 +11572,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "oregano",
       "kc_monthly": [],
@@ -11528,6 +11623,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "rosemary",
       "kc_monthly": [],
@@ -11579,6 +11675,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "mace",
       "kc_monthly": [],
@@ -11629,6 +11726,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "allspice",
       "kc_monthly": [],
@@ -11680,6 +11778,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "black_cumin",
       "kc_monthly": [],
@@ -11731,6 +11830,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "basil",
       "kc_monthly": [],
@@ -11782,6 +11882,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": {
         "note_ar": "الزعتر في الجبل الأبيض",
         "note_en": "Thyme on Jebel Abyad",
@@ -11840,6 +11941,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "ginger",
       "kc_monthly": [],
@@ -11891,6 +11993,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "vanilla",
       "kc_monthly": [],
@@ -11941,6 +12044,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "black_pepper",
       "kc_monthly": [],
@@ -11992,6 +12096,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "coriander",
       "kc_monthly": [],
@@ -12043,6 +12148,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cumin",
       "kc_monthly": [],
@@ -12093,6 +12199,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "drumstick_tree",
       "kc_monthly": [],
@@ -12144,6 +12251,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "mint",
       "kc_monthly": [],
@@ -12206,6 +12314,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cardamom",
       "kc_monthly": [],
@@ -12257,6 +12366,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "anise",
       "kc_monthly": [],
@@ -12306,6 +12416,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cinnamon",
       "kc_monthly": [],
@@ -12356,6 +12467,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "clove",
       "kc_monthly": [],
@@ -12407,6 +12519,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "sweet_potato",
       "kc_monthly": [],
@@ -12522,6 +12635,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "edo",
       "kc_monthly": [],
@@ -12572,6 +12686,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cocoyam",
       "kc_monthly": [],
@@ -12622,6 +12737,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cassava",
       "kc_monthly": [],
@@ -12741,6 +12857,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "yam",
       "kc_monthly": [],
@@ -12791,6 +12908,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "arrowroot",
       "kc_monthly": [],
@@ -12842,6 +12960,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "arracha",
       "kc_monthly": [],
@@ -12892,6 +13011,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "rice",
       "kc_monthly": [],
@@ -12962,6 +13082,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "tef",
       "kc_monthly": [],
@@ -13013,6 +13134,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "buckwheat",
       "kc_monthly": [],
@@ -13063,6 +13185,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "finger_millet",
       "kc_monthly": [],
@@ -13126,6 +13249,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "bajra",
       "kc_monthly": [],
@@ -13244,6 +13368,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "foxtail_millet",
       "kc_monthly": [],
@@ -13295,6 +13420,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "proso_millet",
       "kc_monthly": [],
@@ -13346,6 +13472,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "japanese_millet",
       "kc_monthly": [],
@@ -13397,6 +13524,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "spelt_wheat",
       "kc_monthly": [],
@@ -13447,6 +13575,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "durum_wheat",
       "kc_monthly": [],
@@ -13509,6 +13638,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "barley",
       "kc_monthly": [],
@@ -13677,6 +13807,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "rye",
       "kc_monthly": [],
@@ -13755,6 +13886,7 @@
       "categories": [
         "cereal"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "quinoa",
       "kc_monthly": [],
@@ -13806,6 +13938,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "broccoli",
       "kc_monthly": [],
@@ -13913,6 +14046,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "parsley",
       "kc_monthly": [],
@@ -13964,6 +14098,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "rocket",
       "kc_monthly": [],
@@ -14014,6 +14149,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "parsnip",
       "kc_monthly": [],
@@ -14076,6 +14212,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "artichoke",
       "kc_monthly": [],
@@ -14183,6 +14320,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "lettuce",
       "kc_monthly": [],
@@ -14290,6 +14428,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "rhubarb",
       "kc_monthly": [],
@@ -14341,6 +14480,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cress",
       "kc_monthly": [],
@@ -14392,6 +14532,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "spinach",
       "kc_monthly": [],
@@ -14511,6 +14652,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "fennel",
       "kc_monthly": [],
@@ -14562,6 +14704,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "jerusalem_artichoke",
       "kc_monthly": [],
@@ -14613,6 +14756,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "radish",
       "kc_monthly": [],
@@ -14754,6 +14898,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "pumpkin",
       "kc_monthly": [],
@@ -14861,6 +15006,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "bitter_gourd",
       "kc_monthly": [],
@@ -14911,6 +15057,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cardoon",
       "kc_monthly": [],
@@ -14962,6 +15109,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "leek",
       "kc_monthly": [],
@@ -15013,6 +15161,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "celery",
       "kc_monthly": [],
@@ -15118,6 +15267,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "celeriac",
       "kc_monthly": [],
@@ -15169,6 +15319,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "kale",
       "kc_monthly": [],
@@ -15220,6 +15371,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "brussels_sprouts",
       "kc_monthly": [],
@@ -15281,6 +15433,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "squash",
       "kc_monthly": [],
@@ -15422,6 +15575,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cabbage",
       "kc_monthly": [],
@@ -15575,6 +15729,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "chinese_cabbage",
       "kc_monthly": [],
@@ -15626,6 +15781,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "asparagus",
       "kc_monthly": [],
@@ -15732,6 +15888,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "chicory",
       "kc_monthly": [],
@@ -15782,6 +15939,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "endive",
       "kc_monthly": [],
@@ -15833,6 +15991,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "gourd",
       "kc_monthly": [],
@@ -15884,6 +16043,7 @@
       "categories": [
         "vegetable"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "salsify",
       "kc_monthly": [],
@@ -15935,6 +16095,7 @@
       "categories": [
         "ornamental"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "flamboyant",
       "kc_monthly": [],
@@ -15986,6 +16147,7 @@
       "categories": [
         "ornamental"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "buttonwood",
       "kc_monthly": [],
@@ -16036,6 +16198,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "lavender",
       "kc_monthly": [],
@@ -16086,6 +16249,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "aloe_vera",
       "kc_monthly": [],
@@ -16137,6 +16301,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "liquorice",
       "kc_monthly": [],
@@ -16188,6 +16353,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "roselle",
       "kc_monthly": [],
@@ -16239,6 +16405,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "sage",
       "kc_monthly": [],
@@ -16289,6 +16456,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "chamomile",
       "kc_monthly": [],
@@ -16340,6 +16508,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "stevia",
       "kc_monthly": [],
@@ -16390,6 +16559,7 @@
       "categories": [
         "medicinal_aromatic"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "neem",
       "kc_monthly": [],
@@ -16441,6 +16611,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "pineapple",
       "kc_monthly": [],
@@ -16560,6 +16731,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "orange",
       "kc_monthly": [],
@@ -16679,6 +16851,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "pomelo",
       "kc_monthly": [],
@@ -16726,6 +16899,16 @@
       "categories": [
         "fruit"
       ],
+      "chill": {
+        "chill_hours_min": 400,
+        "note_ar": "متطلب مرتفع. احتياج الأصناف العُمانية لم يُقَس.",
+        "note_en": "High requirement. Omani cultivars not measured.",
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "luedeling2009_chill",
+        "source_page": "Table 1 (minimum chilling requirement, hours 0-7.2 °C, after Noel 2007 and Baldocchi & Wong 2008; Omani cultivars not measured)",
+        "status": "draft"
+      },
       "field_trial": null,
       "id": "apple",
       "kc_monthly": [],
@@ -16800,6 +16983,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "tamarind",
       "kc_monthly": [],
@@ -16851,6 +17035,16 @@
       "categories": [
         "fruit"
       ],
+      "chill": {
+        "chill_hours_min": 100,
+        "note_ar": "متطلب متوسط. احتياج الأصناف العُمانية لم يُقَس.",
+        "note_en": "Intermediate requirement. Omani cultivars not measured.",
+        "reviewed_at": null,
+        "reviewed_by": null,
+        "source_id": "luedeling2009_chill",
+        "source_page": "Table 1 (minimum chilling requirement, hours 0-7.2 °C, after Noel 2007 and Baldocchi & Wong 2008; Omani cultivars not measured)",
+        "status": "draft"
+      },
       "field_trial": null,
       "id": "fig",
       "kc_monthly": [],
@@ -16925,6 +17119,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "jackfruit",
       "kc_monthly": [],
@@ -16976,6 +17171,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "grapefruit",
       "kc_monthly": [],
@@ -17095,6 +17291,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "guava",
       "kc_monthly": [],
@@ -17158,6 +17355,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "brazil_nut",
       "kc_monthly": [],
@@ -17208,6 +17406,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "queensland_nut",
       "kc_monthly": [],
@@ -17259,6 +17458,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "carob",
       "kc_monthly": [],
@@ -17309,6 +17509,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "quince",
       "kc_monthly": [],
@@ -17360,6 +17561,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "breadfruit",
       "kc_monthly": [],
@@ -17411,6 +17613,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": {
         "note_ar": "الفراولة شتاءً",
         "note_en": "Strawberry in winter",
@@ -17481,6 +17684,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "cashew_nuts",
       "kc_monthly": [],
@@ -17544,6 +17748,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "clementine",
       "kc_monthly": [],
@@ -17595,6 +17800,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "litchi",
       "kc_monthly": [],
@@ -17646,6 +17852,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "lemon",
       "kc_monthly": [],
@@ -17765,6 +17972,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "macadamia",
       "kc_monthly": [],
@@ -17816,6 +18024,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "christs_thorn_jujube",
       "kc_monthly": [],
@@ -17875,6 +18084,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "jujube",
       "kc_monthly": [],
@@ -17934,6 +18144,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "mulberry",
       "kc_monthly": [],
@@ -17985,6 +18196,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "filbert",
       "kc_monthly": [],
@@ -18036,6 +18248,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "plantain",
       "kc_monthly": [],
@@ -18083,6 +18296,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "bergamot",
       "kc_monthly": [],
@@ -18134,6 +18348,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "bitter_orange",
       "kc_monthly": [],
@@ -18185,6 +18400,7 @@
       "categories": [
         "tree"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "argan",
       "kc_monthly": [],
@@ -18236,6 +18452,7 @@
       "categories": [
         "tree"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "jojoba",
       "kc_monthly": [],
@@ -18287,6 +18504,7 @@
       "categories": [
         "fruit"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "olive",
       "kc_monthly": [],
@@ -18390,6 +18608,7 @@
       "categories": [
         "legume"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "groundnut",
       "kc_monthly": [],
@@ -18509,6 +18728,7 @@
       "categories": [
         "tree"
       ],
+      "chill": null,
       "field_trial": null,
       "id": "oil_palm",
       "kc_monthly": [],
@@ -18769,7 +18989,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-12-18T20:10:55+00:00",
+  "generated_at": "2026-12-18T20:18:37+00:00",
   "governorates": [
     {
       "id": "muscat",

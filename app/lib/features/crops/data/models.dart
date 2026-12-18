@@ -315,6 +315,24 @@ class FertilizerProductInfo {
       );
 }
 
+/// Winter chill a fruit tree needs to break dormancy: hours between 0 and
+/// 7.2 °C (data/crop_chill.csv). Kept with its own source, apart from the
+/// other requirements.
+@immutable
+class CropChill {
+  const CropChill({required this.hoursMin, this.noteAr, this.noteEn, required this.meta});
+  final int hoursMin;
+  final String? noteAr, noteEn;
+  final KnowledgeMeta meta;
+
+  factory CropChill.fromJson(Map<String, dynamic> j) => CropChill(
+        hoursMin: _i(j['chill_hours_min']) ?? 0,
+        noteAr: j['note_ar'] as String?,
+        noteEn: j['note_en'] as String?,
+        meta: KnowledgeMeta.fromJson(j),
+      );
+}
+
 /// A planting window from an Omani trial or official source (research merge
 /// step 2; data/crop_planting_windows.csv). region is a governorate id or
 /// 'oman' for the whole country. A window may run over the new year.
@@ -372,6 +390,7 @@ class Crop {
     this.omaniProduction = const [],
     this.pests = const [],
     this.plantingWindows = const [],
+    this.chill,
     this.fieldTrialNoteAr,
     this.fieldTrialNoteEn,
     this.needsFieldTrial = false,
@@ -406,6 +425,13 @@ class Crop {
   /// Sorted by region, then start date (as data/export_snapshot.py does).
   final List<CropPlantingWindow> plantingWindows;
 
+  /// Winter chill need; null when none is recorded.
+  final CropChill? chill;
+
+  /// Chill hours the crop needs (0-7.2 °C), from [chill] or, failing that,
+  /// the requirements row; null when unknown.
+  int? get chillHoursMin => chill?.hoursMin ?? requirements?.chillHoursMin;
+
   /// Unfamiliar in Oman: shown with «يحتاج تجربة ميدانية» until Omani field
   /// trials are published (SPEC §4; data/crop_field_trials.csv).
   final bool needsFieldTrial;
@@ -419,6 +445,7 @@ class Crop {
     final trial = j['field_trial'];
     final water = j['water'];
     final uptake = j['nutrient_uptake'];
+    final chill = j['chill'];
     return Crop(
       id: j['id'] as String,
       nameAr: j['name_ar'] as String? ?? '',
@@ -455,6 +482,7 @@ class Crop {
           if (c != 0) return c;
           return (a.startMonth * 100 + a.startDay).compareTo(b.startMonth * 100 + b.startDay);
         }),
+      chill: chill is Map<String, dynamic> ? CropChill.fromJson(chill) : null,
       needsFieldTrial: trial is Map,
       fieldTrialNoteAr: trial is Map ? trial['note_ar'] as String? : null,
       fieldTrialNoteEn: trial is Map ? trial['note_en'] as String? : null,
@@ -467,7 +495,8 @@ class Crop {
           List<CropStage>? stages,
           List<CropKcMonth>? kcMonthly,
           List<CropPestLink>? pests,
-          List<CropPlantingWindow>? plantingWindows}) =>
+          List<CropPlantingWindow>? plantingWindows,
+          CropChill? Function()? chill}) =>
       Crop(
         id: id,
         nameAr: nameAr,
@@ -486,6 +515,7 @@ class Crop {
         omaniProduction: omaniProduction,
         pests: pests ?? this.pests,
         plantingWindows: plantingWindows ?? this.plantingWindows,
+        chill: chill != null ? chill() : this.chill,
         needsFieldTrial: needsFieldTrial,
         fieldTrialNoteAr: fieldTrialNoteAr,
         fieldTrialNoteEn: fieldTrialNoteEn,

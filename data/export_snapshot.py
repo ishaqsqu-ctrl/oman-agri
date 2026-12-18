@@ -34,6 +34,7 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
     for m in sorted(d["crop_kc_monthly"], key=lambda m: m["month"]):
         kc_monthly.setdefault(m["crop_id"], []).append(_row(m, "crop_id"))
     water = {r["crop_id"]: _row(r, "crop_id") for r in d.get("crop_water_params", [])}
+    chill = {r["crop_id"]: _row(r, "crop_id") for r in d.get("crop_chill", [])}
     trials = {r["crop_id"]: _row(r, "crop_id") for r in d.get("crop_field_trials", [])}
     uptake = {r["crop_id"]: _row(r, "crop_id") for r in d.get("crop_nutrient_uptake", [])}
     production: dict[str, list] = {}
@@ -52,7 +53,8 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
               "kc_monthly": kc_monthly.get(c["id"], []), "water": water.get(c["id"]),
               "field_trial": trials.get(c["id"]), "nutrient_uptake": uptake.get(c["id"]),
               "tree_rates": tree_rates.get(c["id"], []), "omani_production": production.get(c["id"], []),
-              "pests": crop_pests.get(c["id"], []), "planting_windows": windows.get(c["id"], [])}
+              "pests": crop_pests.get(c["id"], []), "planting_windows": windows.get(c["id"], []),
+              "chill": chill.get(c["id"])}
              for c in d["crops"]]
     return {
         "schema_version": 1,

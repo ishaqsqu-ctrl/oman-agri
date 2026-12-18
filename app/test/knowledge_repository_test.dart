@@ -344,7 +344,7 @@ void main() {
     List<Map<String, dynamic>> top(String key) => [for (final r in j[key] as List) r as Map<String, dynamic>];
     const nested = {
       'requirements', 'stages', 'kc_monthly', 'water', 'field_trial', 'nutrient_uptake', 'tree_rates', //
-      'omani_production', 'pests', 'planting_windows',
+      'omani_production', 'pests', 'planting_windows', 'chill',
     };
     // Rows come back from the server in any order.
     final s = assembleSnapshot(
@@ -368,6 +368,7 @@ void main() {
       production: flatMany('omani_production').reversed.toList(),
       cropPests: flatMany('pests').reversed.toList(),
       plantingWindows: flatMany('planting_windows').reversed.toList(),
+      cropChill: flatOne('chill'),
       pests: top('pests'),
       bannedPesticides: top('banned_pesticides'),
       fertilizerProducts: top('fertilizer_products'),
@@ -387,6 +388,7 @@ void main() {
       expect(x.water == null, c.water == null, reason: c.id);
       expect(x.nutrientUptake == null, c.nutrientUptake == null, reason: c.id);
       expect(x.treeRates.length, c.treeRates.length, reason: c.id);
+      expect(x.chill?.hoursMin, c.chill?.hoursMin, reason: c.id);
       String w(CropPlantingWindow p) => '${p.region}/${p.startMonth}/${p.startDay}';
       expect([for (final p in x.plantingWindows) w(p)], [for (final p in c.plantingWindows) w(p)], reason: c.id);
     }

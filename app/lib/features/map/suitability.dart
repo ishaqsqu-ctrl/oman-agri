@@ -32,7 +32,7 @@ class EnvCell {
 }
 
 /// The crop's requirements as the calc engine reads them.
-CropProfile profileOf(CropRequirements? r, {bool needsFieldTrial = false}) => CropProfile(
+CropProfile profileOf(CropRequirements? r, {bool needsFieldTrial = false, int? chillHoursMin}) => CropProfile(
       tMin: r?.tMin,
       tOptLow: r?.tOptLow,
       tOptHigh: r?.tOptHigh,
@@ -44,7 +44,7 @@ CropProfile profileOf(CropRequirements? r, {bool needsFieldTrial = false}) => Cr
       phMax: r?.phMax,
       textures: {...?r?.textures},
       altMax: r?.altMax?.toDouble(),
-      chillHoursMin: r?.chillHoursMin,
+      chillHoursMin: chillHoursMin ?? r?.chillHoursMin,
       needsFieldTrial: needsFieldTrial,
     );
 

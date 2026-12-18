@@ -103,6 +103,12 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
         ("crop_id", "text", True), ("pest_id", "text", True), ("parts_ar", "text", False), ("parts_en", "text", False),
         ("active_months", "months", False), ("months_note_ar", "text", False), ("months_note_en", "text", False),
     ],
+    # Winter chill a fruit tree needs, in hours between 0 and 7.2 °C (research merge step 4;
+    # migration 20261218000024_crop_chill.sql). Its own table so each value keeps its own source.
+    "crop_chill.csv": [
+        ("crop_id", "text", True), ("chill_hours_min", "int", True),
+        ("note_ar", "text", False), ("note_en", "text", False),
+    ],
     # Published planting windows in Oman (research merge step 2; migration 20261218000022_planting_windows.sql).
     # region: a governorate id, or "oman" for the whole country. A window may run over the new year.
     "crop_planting_windows.csv": [
@@ -117,7 +123,7 @@ FILES = ["sources.csv", "governorates.csv", "wilayats.csv", "crops.csv", "crop_r
          "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv",
          "banned_pesticides.csv", "crop_nutrient_uptake.csv", "tree_nutrient_rates.csv", "fertilizer_products.csv",
          "soil_test_classes.csv", "nutrient_recovery.csv", "omani_crop_production.csv",
-         "pests.csv", "crop_pests.csv", "crop_planting_windows.csv"]
+         "pests.csv", "crop_pests.csv", "crop_planting_windows.csv", "crop_chill.csv"]
 
 META_SPEC = [
     ("status", "enum:STATUSES", True), ("source_id", "text", True), ("source_page", "text", False),

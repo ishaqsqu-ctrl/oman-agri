@@ -9,7 +9,7 @@ import 'package:oman_agri/l10n/app_localizations.dart';
 /// FAO land-suitability class of [crop] at [cell] over all planting months;
 /// null when the crop's temperature needs are not known.
 SuitabilityResult? assessCrop(Crop crop, EnvCell cell, {double? waterEc}) =>
-    assessSuitability(profileOf(crop.requirements, needsFieldTrial: crop.needsFieldTrial), siteData(cell, waterEc: waterEc));
+    assessSuitability(profileOf(crop.requirements, needsFieldTrial: crop.needsFieldTrial, chillHoursMin: crop.chillHoursMin), siteData(cell, waterEc: waterEc));
 
 String classLabel(AppLocalizations l, SuitClass k) => switch (k) {
       SuitClass.s1 => l.landS1Label,

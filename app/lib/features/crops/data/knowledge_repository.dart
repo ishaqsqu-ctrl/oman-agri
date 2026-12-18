@@ -70,6 +70,7 @@ class SupabaseSnapshotSource implements SnapshotSource {
     'omani_crop_production',
     'crop_pests',
     'crop_planting_windows',
+    'crop_chill',
     'pests',
     'banned_pesticides',
     'fertilizer_products',
@@ -96,6 +97,7 @@ class SupabaseSnapshotSource implements SnapshotSource {
       production: r['omani_crop_production']!,
       cropPests: r['crop_pests']!,
       plantingWindows: r['crop_planting_windows']!,
+      cropChill: r['crop_chill']!,
       pests: r['pests']!,
       bannedPesticides: r['banned_pesticides']!,
       fertilizerProducts: r['fertilizer_products']!,
@@ -123,6 +125,7 @@ KnowledgeSnapshot assembleSnapshot({
   List<Map<String, dynamic>> production = const [],
   List<Map<String, dynamic>> cropPests = const [],
   List<Map<String, dynamic>> plantingWindows = const [],
+  List<Map<String, dynamic>> cropChill = const [],
   List<Map<String, dynamic>> pests = const [],
   List<Map<String, dynamic>> bannedPesticides = const [],
   List<Map<String, dynamic>> fertilizerProducts = const [],
@@ -150,6 +153,7 @@ KnowledgeSnapshot assembleSnapshot({
   final water = one(cropWater);
   final trials = one(cropTrials);
   final uptake = one(cropUptake);
+  final chill = one(cropChill);
   final stages = many(cropStages, 'seq');
   final months = many(cropKcMonthly, 'month');
   final rates = many(treeRates, 'age_from_years');
@@ -176,6 +180,7 @@ KnowledgeSnapshot assembleSnapshot({
           'omani_production': prod[c['id']] ?? const [],
           'pests': links[c['id']] ?? const [],
           'planting_windows': windows[c['id']] ?? const [],
+          'chill': chill[c['id']],
         },
     ],
     'banned_pesticides': bannedPesticides,
@@ -274,6 +279,7 @@ class KnowledgeRepository {
                 for (final w in c.plantingWindows)
                   if (ok(w.meta)) w,
               ],
+              chill: () => c.chill != null && ok(c.chill!.meta) ? c.chill : null,
             ),
       ],
       pests: {

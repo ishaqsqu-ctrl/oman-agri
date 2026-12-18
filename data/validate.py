@@ -223,6 +223,20 @@ def validate_dir(path: Path) -> list[Issue]:
             add(f, n, "start_month", f"الموعد مكرر: {k}", f"Duplicate window: {k}")
         seen.add(k)
 
+    # winter chill
+    f = "crop_chill.csv"
+    seen = set()
+    for n, r in tables[f]:
+        if r["crop_id"] in seen:
+            add(f, n, "crop_id", f"المحصول مكرر: {r['crop_id']}", f"Duplicate crop: {r['crop_id']}")
+        seen.add(r["crop_id"])
+        if r["crop_id"] and r["crop_id"] not in crops and "crops.csv" not in unusable:
+            add(f, n, "crop_id", f"المحصول غير موجود: {r['crop_id']}", f"Unknown crop: {r['crop_id']}")
+        h = val(f, n, "chill_hours_min")
+        if h is not None and not 0 <= h <= 3000:
+            add(f, n, "chill_hours_min", f"ساعات البرودة يجب أن تكون بين 0 و3000: {h}",
+                f"chill hours must be within 0..3000: {h}")
+
     # names
     for f in ("governorates.csv", "wilayats.csv", "crops.csv", "pests.csv"):
         for n, r in tables[f]:

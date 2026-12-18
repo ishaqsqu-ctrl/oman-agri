@@ -402,3 +402,18 @@ def test_crop_height_ok(tmp_path):
     p = d / "crop_water_params.csv"
     p.write_text(p.read_text(encoding="utf-8") + "tomato,0.7,1.5,0.4,3,5,draft,src_a,,,\n", encoding="utf-8")
     assert validate_dir(d) == []
+
+
+# --- winter chill (research merge step 4) ---
+@pytest.mark.parametrize("column,value", [("crop_id", "nope"), ("chill_hours_min", "5000"), ("chill_hours_min", "-1")])
+def test_crop_chill_errors(tmp_path, column, value):
+    d = broken(tmp_path, "crop_chill.csv", 2, column, value)
+    one_issue(d, "crop_chill.csv", 2, column)
+
+
+def test_crop_chill_duplicate(tmp_path):
+    d = tmp_path / "set"
+    shutil.copytree(FIX / "valid", d)
+    p = d / "crop_chill.csv"
+    p.write_text(p.read_text(encoding="utf-8") + "tomato,200,,,draft,src_a,,,\n", encoding="utf-8")
+    one_issue(d, "crop_chill.csv", 3, "crop_id")

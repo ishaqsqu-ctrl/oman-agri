@@ -132,7 +132,7 @@ class _Body extends ConsumerWidget {
               icon: Icons.checklist_rounded,
               accent: tint.deep,
               plain: true,
-              child: _Requirements(r: crop.requirements, isAr: isAr),
+              child: _Requirements(r: crop.requirements, chill: crop.chill, isAr: isAr),
             ),
             CropPhotoCredits(crop: crop),
             const SizedBox(height: 24),
@@ -648,8 +648,11 @@ class _MonthlyBlock extends StatelessWidget {
 
 /// Requirements grouped the way a farmer thinks about them.
 class _Requirements extends StatelessWidget {
-  const _Requirements({required this.r, required this.isAr});
+  const _Requirements({required this.r, this.chill, required this.isAr});
   final CropRequirements? r;
+
+  /// Chill need with its own source; replaces the requirements row's value.
+  final CropChill? chill;
   final bool isAr;
 
   @override
@@ -671,7 +674,16 @@ class _Requirements extends StatelessWidget {
             row(l10n.tOptLow, v(r.tOptLow)),
             row(l10n.tOptHigh, v(r.tOptHigh)),
             row(l10n.tMax, v(r.tMax)),
-            row(l10n.chillHours, v(r.chillHoursMin)),
+            if (chill case final c?)
+              _FactRow(
+                key: const ValueKey('crop-chill'),
+                label: l10n.chillHours,
+                value: v(c.hoursMin),
+                meta: c.meta,
+                noData: l10n.noData,
+              )
+            else
+              row(l10n.chillHours, v(r.chillHoursMin)),
           ],
         ),
         _Group(
@@ -746,7 +758,7 @@ class _NoData extends StatelessWidget {
 }
 
 class _FactRow extends StatelessWidget {
-  const _FactRow({required this.label, required this.value, required this.meta, required this.noData});
+  const _FactRow({super.key, required this.label, required this.value, required this.meta, required this.noData});
 
   final String label;
   final String? value;
