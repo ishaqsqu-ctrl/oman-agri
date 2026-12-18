@@ -121,8 +121,8 @@ final _fertPlan = FertilizerPlan(
   byTrees: true,
 );
 
-AdvisorToolbox _tools({FarmSchedule? schedule}) => AdvisorToolbox(
-  snapshot: _snap,
+AdvisorToolbox _tools({FarmSchedule? schedule, KnowledgeSnapshot? snap}) => AdvisorToolbox(
+  snapshot: snap ?? _snap,
   farms: [_farm],
   irrigation: (id) async => schedule ?? Planned([_irr(15, 1234.6, 41.4), _irr(16, 1200, null)]),
   fertilizer: (id) async => (plan: _fertPlan, reason: null),
@@ -194,6 +194,50 @@ void main() {
       expect(hit['mg_pct'], 10);
       expect(hit['s_pct'], 13);
       expect(hit.containsKey('ca_pct'), isFalse);
+    });
+
+    test('research papers come after library entries, as further reading', () async {
+      ResearchPaper paper(String id, String title, List<String> crops, {String? note, String? doi}) =>
+          ResearchPaper(id: id, title: title, cropIds: crops, noteAr: note, doi: doi, year: 2019,
+              meta: _meta(KnowledgeStatus.draft, 'row 2'));
+      final snap = _snap.withContent(
+        crops: _snap.crops,
+        governorates: const [],
+        wilayats: const [],
+        researchLibrary: [
+          paper('khan_2019', 'Susceptibility of O. lybicus to deltamethrin', ['date_palm'],
+              note: 'مقاومة الدوباس', doi: '10.1038/x'),
+          paper('tomato_2020', 'Tomato farms in Al-Batinah', ['tomato'], note: 'كفاءة مزارع الطماطم والدوباس'),
+          for (var i = 0; i < 5; i++) paper('g$i', 'General $i', const [], note: 'الدوباس عام'),
+        ],
+      );
+      final r = await _tools(snap: snap).run('search_library', {'query': 'الدوباس', 'crop_id': null});
+      final items = (r['results'] as List).cast<Map>();
+      expect(items.first['id'], 'dubas_bug'); // the pest card first
+      final papers = items.where((h) => h['type'] == 'research_paper').toList();
+      expect(papers, hasLength(AdvisorToolbox.maxPapers));
+      final khan = papers.firstWhere((h) => h['id'] == 'khan_2019');
+      expect(khan['link'], 'https://doi.org/10.1038/x');
+      expect(khan['use'], 'further_reading_not_a_recommendation');
+      expect(khan['needs_review'], isTrue);
+      // A crop filter keeps that crop's papers and general ones, not other crops'.
+      final palm = await _tools(snap: snap).run('search_library', {'query': 'الدوباس', 'crop_id': 'date_palm'});
+      final ids = [for (final h in (palm['results'] as List).cast<Map>()) h['id']];
+      expect(ids, isNot(contains('tomato_2020')));
+    });
+
+    test('a paper matches by the Arabic name of its crop', () async {
+      final snap = _snap.withContent(
+        crops: _snap.crops,
+        governorates: const [],
+        wilayats: const [],
+        researchLibrary: [
+          ResearchPaper(id: 'p', title: 'Climate change and O. lybicus', cropIds: const ['date_palm'],
+              meta: _meta(KnowledgeStatus.draft)),
+        ],
+      );
+      final r = await _tools(snap: snap).run('search_library', {'query': 'النخيل', 'crop_id': null});
+      expect([for (final h in (r['results'] as List).cast<Map>()) h['id']], contains('p'));
     });
 
     test('search limited to a crop leaves out other crops\' pests', () async {

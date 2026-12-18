@@ -76,6 +76,7 @@ class SupabaseSnapshotSource implements SnapshotSource {
     'fertilizer_products',
     'soil_test_classes',
     'nutrient_recovery',
+    'research_library',
   ];
 
   @override
@@ -103,6 +104,7 @@ class SupabaseSnapshotSource implements SnapshotSource {
       fertilizerProducts: r['fertilizer_products']!,
       soilTestClasses: r['soil_test_classes']!,
       nutrientRecovery: r['nutrient_recovery']!,
+      researchLibrary: r['research_library']!,
     );
   }
 }
@@ -131,6 +133,7 @@ KnowledgeSnapshot assembleSnapshot({
   List<Map<String, dynamic>> fertilizerProducts = const [],
   List<Map<String, dynamic>> soilTestClasses = const [],
   List<Map<String, dynamic>> nutrientRecovery = const [],
+  List<Map<String, dynamic>> researchLibrary = const [],
   DateTime? now,
 }) {
   Map<String, Map<String, dynamic>> one(List<Map<String, dynamic>> rows) => {
@@ -188,6 +191,7 @@ KnowledgeSnapshot assembleSnapshot({
     'soil_test_classes': soilTestClasses,
     'nutrient_recovery': nutrientRecovery,
     'pests': pests,
+    'research_library': researchLibrary,
   });
 }
 
@@ -288,6 +292,7 @@ class KnowledgeRepository {
       },
       governorates: s.governorates.where((r) => ok(r.meta)).toList(),
       wilayats: s.wilayats.where((r) => ok(r.meta)).toList(),
+      researchLibrary: s.researchLibrary.where((r) => ok(r.meta)).toList(),
     );
   }
 }

@@ -118,13 +118,23 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
         ("end_month", "smallint", True), ("end_day", "smallint", True),
         ("note_ar", "text", False), ("note_en", "text", False),
     ],
+    # Further reading for the advisor's search_library tool (research merge step 6;
+    # migration 20261218000026_research_library.sql). A reference, never a recommendation.
+    # crop_ids: crop ids separated by ";" (empty = general). open_access: yes, no or partial.
+    "research_library.csv": [
+        ("id", "text", True), ("title", "text", True), ("authors", "text", False), ("year", "int", False),
+        ("journal", "text", False), ("doi", "text", False), ("url", "text", False), ("topic_ar", "text", False),
+        ("crop_ids", "text", False), ("country_ar", "text", False), ("open_access", "text", False),
+        ("note_ar", "text", False),
+    ],
 }
 
 FILES = ["sources.csv", "governorates.csv", "wilayats.csv", "crops.csv", "crop_requirements.csv", "crop_stages.csv",
          "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv",
          "banned_pesticides.csv", "crop_nutrient_uptake.csv", "tree_nutrient_rates.csv", "fertilizer_products.csv",
          "soil_test_classes.csv", "nutrient_recovery.csv", "omani_crop_production.csv",
-         "pests.csv", "crop_pests.csv", "crop_planting_windows.csv", "crop_chill.csv"]
+         "pests.csv", "crop_pests.csv", "crop_planting_windows.csv", "crop_chill.csv",
+         "research_library.csv"]
 
 META_SPEC = [
     ("status", "enum:STATUSES", True), ("source_id", "text", True), ("source_page", "text", False),

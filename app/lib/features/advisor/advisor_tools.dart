@@ -23,6 +23,7 @@ class AdvisorToolbox {
   static const maxIrrigations = 7;
   static const maxDoses = 6;
   static const maxHits = 8;
+  static const maxPapers = 3;
 
   /// Runs [name] with [input]. Unknown tools and bad input come back as an
   /// `error` field, never as an exception, so the model can recover.
@@ -128,9 +129,41 @@ class AdvisorToolbox {
         ));
       }
     }
+    // Research papers come last: further reading for the farmer, not an
+    // answer (research merge step 6). At most [maxPapers].
+    final papers = <({int score, Map<String, Object?> item})>[];
+    for (final r in snapshot.researchLibrary) {
+      if (crop != null && r.cropIds.isNotEmpty && !r.cropIds.contains(crop.id)) continue;
+      final cropNames = [
+        for (final c in r.cropIds.map(_cropById).nonNulls) ...[c.nameAr, c.nameEn],
+      ];
+      final sc = score([r.title, r.authors, r.journal, r.topicAr, r.noteAr, r.countryAr, ...cropNames]);
+      if (sc > 0) {
+        papers.add((
+          score: sc,
+          item: {
+            'type': 'research_paper',
+            'use': 'further_reading_not_a_recommendation',
+            'id': r.id,
+            'title': r.title,
+            'authors': ?r.authors,
+            'year': ?r.year,
+            'journal': ?r.journal,
+            'link': ?r.link,
+            'open_access': ?r.openAccess,
+            'note_ar': ?r.noteAr,
+            'needs_review': _draft(r.meta),
+          },
+        ));
+      }
+    }
     hits.sort((a, b) => b.score.compareTo(a.score));
+    papers.sort((a, b) => b.score.compareTo(a.score));
     return {
-      'results': [for (final h in hits.take(maxHits)) h.item],
+      'results': [
+        for (final h in hits.take(maxHits)) h.item,
+        for (final h in papers.take(maxPapers)) h.item,
+      ],
     };
   }
 

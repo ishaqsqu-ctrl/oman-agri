@@ -402,3 +402,21 @@ def test_pest_library_follows_the_review_rule(db):
     db.execute("update crop_pests set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
     with as_role(db, "anon"):
         assert db.execute("select active_months from crop_pests").fetchone()[0] == [1, 2, 12]
+
+def test_research_library_follows_the_review_rule(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('project_spec', 'Spec', 'Project', 'other')")
+    db.execute("insert into research_library(id, title, doi, source_id) values ('p1', 'Dubas', '10.1/x', 'project_spec')")
+    with as_role(db, "anon"):
+        assert db.execute("select count(*) from research_library").fetchone()[0] == 0  # draft
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into research_library(id, title, source_id) values ('p2', 'X', 'project_spec')")
+    for bad in ("doi = 'x'", "url = 'http://x'", "open_access = 'maybe'", "status = 'published'"):
+        db.execute("savepoint s")
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(f"update research_library set {bad}")
+        db.execute("rollback to savepoint s")
+    db.execute("update research_library set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
+    with as_role(db, "anon"):
+        assert db.execute("select title from research_library").fetchone()[0] == "Dubas"

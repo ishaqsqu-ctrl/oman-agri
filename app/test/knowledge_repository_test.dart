@@ -286,6 +286,34 @@ void main() {
     });
   });
 
+  test('research library: only reviewed papers reach a farmer build', () async {
+    Map<String, dynamic> paper(String id, String status) => {
+      'id': id,
+      'title': 'T $id',
+      'doi': '10.1/$id',
+      'crop_ids': 'a;b',
+      'status': status,
+      'source_id': 'src_a',
+      if (status == 'published') 'reviewed_by': 'Owner',
+      if (status == 'published') 'reviewed_at': '2026-12-18T00:00:00Z',
+    };
+    final s = assembleSnapshot(
+      sources: [
+        {'id': 'src_a', 'title': 't', 'publisher': 'p', 'type': 'other'},
+      ],
+      governorates: [],
+      wilayats: [],
+      crops: [],
+      cropRequirements: [],
+      cropStages: [],
+      researchLibrary: [paper('p1', 'published'), paper('p2', 'draft')],
+    );
+    expect(s.researchLibrary.first.cropIds, ['a', 'b']);
+    expect(s.researchLibrary.first.link, 'https://doi.org/10.1/p1');
+    final repo = KnowledgeRepository(chain: [FakeSource(s)], includeDrafts: false);
+    expect([for (final r in (await repo.load()).researchLibrary) r.id], ['p1']);
+  });
+
   test('planting windows: sorted, and only published ones survive the filter', () async {
     Map<String, dynamic> m(Map<String, dynamic> x) => {'status': 'published', 'source_id': 'src_a', ...x};
     Map<String, dynamic> win(String region, int sm, int sd, String status) => m({
@@ -374,12 +402,15 @@ void main() {
       fertilizerProducts: top('fertilizer_products'),
       soilTestClasses: top('soil_test_classes'),
       nutrientRecovery: top('nutrient_recovery'),
+      researchLibrary: top('research_library').reversed.toList(),
     );
     final bundled = KnowledgeSnapshot.fromJson(j);
     expect(s.crops.length, bundled.crops.length);
     expect(s.pests.keys.toSet(), bundled.pests.keys.toSet());
     expect(s.fertilizerProducts.length, bundled.fertilizerProducts.length);
     expect(s.bannedPesticides.length, bundled.bannedPesticides.length);
+    expect({for (final r in s.researchLibrary) r.id: r.link}, {for (final r in bundled.researchLibrary) r.id: r.link});
+    expect(bundled.researchLibrary, hasLength(37));
     for (final c in bundled.crops) {
       final x = s.crops.firstWhere((y) => y.id == c.id);
       expect([for (final p in x.pests) p.pestId], [for (final p in c.pests) p.pestId], reason: c.id);

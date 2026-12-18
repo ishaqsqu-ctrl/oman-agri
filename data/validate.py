@@ -246,6 +246,22 @@ def validate_dir(path: Path) -> list[Issue]:
         if r["id"] and not any(x for x in pcts.values()):
             add(f, n, "n_pct", "السماد بلا أي عنصر غذائي", "Fertilizer has no nutrient at all")
 
+    f = "research_library.csv"
+    for n, r in tables[f]:
+        for c in [x for x in r["crop_ids"].split(";") if x]:
+            if c not in crops and "crops.csv" not in unusable:
+                add(f, n, "crop_ids", f"المحصول غير موجود: {c}", f"Unknown crop: {c}")
+        if r["open_access"] not in ("", "yes", "no", "partial"):
+            add(f, n, "open_access", f"الوصول المفتوح: yes أو no أو partial: {r['open_access']}",
+                f"open_access must be yes, no or partial: {r['open_access']}")
+        if r["doi"] and not r["doi"].startswith("10."):
+            add(f, n, "doi", f"معرّف DOI يبدأ بـ 10.: {r['doi']}", f"DOI must start with 10.: {r['doi']}")
+        if r["url"] and not r["url"].startswith("https://"):
+            add(f, n, "url", f"الرابط يجب أن يبدأ بـ https://: {r['url']}", f"url must start with https://: {r['url']}")
+        y = val(f, n, "year")
+        if y is not None and not 1900 <= y <= 2100:
+            add(f, n, "year", f"سنة غير معقولة: {y}", f"Implausible year: {y}")
+
     # names
     for f in ("governorates.csv", "wilayats.csv", "crops.csv", "pests.csv"):
         for n, r in tables[f]:

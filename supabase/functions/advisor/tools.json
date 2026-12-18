@@ -1,7 +1,7 @@
 [
   {
     "name": "search_library",
-    "description": "Search the app's agricultural library (crops, pests and diseases, fertilizer products) for Oman. Returns the best matching entries with their source citation and needs_review flag. Use it before any agricultural recommendation.",
+    "description": "Search the app's agricultural library (crops, pests and diseases, fertilizer products) for Oman. Returns the best matching entries with their source citation and needs_review flag. Use it before any agricultural recommendation. Results of type research_paper are further reading only: you may give the farmer the title, year and link, but never base a recommendation or a number on them.",
     "strict": true,
     "input_schema": {
       "type": "object",

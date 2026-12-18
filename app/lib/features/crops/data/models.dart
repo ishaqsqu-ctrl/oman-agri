@@ -536,6 +536,7 @@ class KnowledgeSnapshot {
     this.bannedPesticides = const [],
     this.fertilizerProducts = const [],
     this.pests = const {},
+    this.researchLibrary = const [],
     this.raw,
   });
 
@@ -555,6 +556,10 @@ class KnowledgeSnapshot {
   /// The closed pest and disease library, by id (PLAN 3.1). Diagnosis may only
   /// name a pest from here.
   final Map<String, Pest> pests;
+
+  /// Further reading the advisor may point to (research merge step 6). A
+  /// reference, never a recommendation.
+  final List<ResearchPaper> researchLibrary;
 
   /// The banned entry matching an active ingredient's name or CAS number.
   BannedPesticide? bannedMatch(String activeIngredient) {
@@ -580,6 +585,7 @@ class KnowledgeSnapshot {
       bannedPesticides: list('banned_pesticides', BannedPesticide.fromJson),
       fertilizerProducts: list('fertilizer_products', FertilizerProductInfo.fromJson),
       pests: {for (final p in list('pests', Pest.fromJson)) p.id: p},
+      researchLibrary: list('research_library', ResearchPaper.fromJson),
       raw: j,
     );
   }
@@ -589,6 +595,7 @@ class KnowledgeSnapshot {
     required List<Region> governorates,
     required List<Region> wilayats,
     Map<String, Pest>? pests,
+    List<ResearchPaper>? researchLibrary,
   }) =>
       KnowledgeSnapshot(
         generatedAt: generatedAt,
@@ -599,7 +606,62 @@ class KnowledgeSnapshot {
         bannedPesticides: bannedPesticides,
         fertilizerProducts: fertilizerProducts,
         pests: pests ?? this.pests,
+        researchLibrary: researchLibrary ?? this.researchLibrary,
       );
+}
+
+/// A paper or dataset in the research library (data/research_library.csv).
+@immutable
+class ResearchPaper {
+  const ResearchPaper({
+    required this.id,
+    required this.title,
+    required this.meta,
+    this.authors,
+    this.year,
+    this.journal,
+    this.doi,
+    this.url,
+    this.topicAr,
+    this.cropIds = const [],
+    this.countryAr,
+    this.openAccess,
+    this.noteAr,
+  });
+
+  final String id, title;
+  final String? authors, journal, doi, url, topicAr, countryAr, openAccess, noteAr;
+  final int? year;
+
+  /// Crops the paper is about; empty when it is general.
+  final List<String> cropIds;
+  final KnowledgeMeta meta;
+
+  /// Where to read it: the DOI resolver when there is a DOI, else the URL.
+  String? get link => doi != null ? 'https://doi.org/$doi' : url;
+
+  factory ResearchPaper.fromJson(Map<String, dynamic> j) {
+    String? t(String k) {
+      final v = j[k]?.toString().trim();
+      return v == null || v.isEmpty ? null : v;
+    }
+
+    return ResearchPaper(
+      id: j['id'] as String,
+      title: j['title'] as String? ?? '',
+      authors: t('authors'),
+      year: (j['year'] as num?)?.toInt(),
+      journal: t('journal'),
+      doi: t('doi'),
+      url: t('url'),
+      topicAr: t('topic_ar'),
+      cropIds: [for (final c in (t('crop_ids') ?? '').split(';')) if (c.trim().isNotEmpty) c.trim()],
+      countryAr: t('country_ar'),
+      openAccess: t('open_access'),
+      noteAr: t('note_ar'),
+      meta: KnowledgeMeta.fromJson(j),
+    );
+  }
 }
 
 class BannedPesticide {

@@ -439,3 +439,27 @@ def test_fertilizer_secondary_nutrients_are_valid(tmp_path):
 ])
 def test_fertilizer_errors(tmp_path, row, column):
     one_issue(_with_fertilizer(tmp_path, row), "fertilizer_products.csv", 2, column)
+
+
+def _with_paper(tmp_path, row):
+    d = tmp_path / "set"
+    shutil.copytree(FIX / "valid", d)
+    p = d / "research_library.csv"
+    p.write_text(p.read_text(encoding="utf-8") + row + "\n", encoding="utf-8")
+    return d
+
+
+def test_research_library_row_is_valid(tmp_path):
+    d = _with_paper(tmp_path, "p1,Title,A,2020,J,10.1/x,,آفات,tomato,عُمان,yes,ملاحظة,draft,src_a,,,")
+    assert validate_dir(d) == []
+
+
+@pytest.mark.parametrize("row,column", [
+    ("p1,Title,,,,,,,nope,,,,draft,src_a,,,", "crop_ids"),
+    ("p1,Title,,,,,,,,,maybe,,draft,src_a,,,", "open_access"),
+    ("p1,Title,,,,doi:1,,,,,,,draft,src_a,,,", "doi"),
+    ("p1,Title,,,,,http://x,,,,,,draft,src_a,,,", "url"),
+    ("p1,Title,,1700,,,,,,,,,draft,src_a,,,", "year"),
+])
+def test_research_library_errors(tmp_path, row, column):
+    one_issue(_with_paper(tmp_path, row), "research_library.csv", 2, column)
