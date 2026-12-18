@@ -1,0 +1,151 @@
+image,dataset,label,crop_id,expected
+plantdoc/train/Tomato Early blight leaf/126689-004-D622CD2F.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/5086-early.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/web1_copy_early-blight-6-_0.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/confused-bacterial-canker-early-blight-zoom.JPG.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/1058_0.jpeg?itok=OQkdtxgv.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/earlyblighttomato.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/early_blight_tomato.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/tomato_q1hq-early-blight-5052_zoom.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/Original_e-blight.JPG.rend.hgtvcom.966.725.jpeg.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/train/Tomato Early blight leaf/30053_original.jpg,plantdoc,Tomato Early blight leaf,tomato,early_blight
+plantdoc/test/Tomato leaf late blight/E%29Tomato-late-blight-foliar.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/late_blight_tomato_leaf5x12001.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/late_blight_tomato_leaf_sporex1200.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/Late-Blight-on-Tomato-4JDill.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/LateBlightLeaf.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/tomato-late-blight-sporulation-on-a-tomato-leaflet-picture-id81781370?s=612x612.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/August-17-2012-Supplemental-6.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/late_blight_tomato_transplant2x1200.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/late_blight_2013_longisland2x1200.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf late blight/tomato_late-blight_04_zoom.jpg,plantdoc,Tomato leaf late blight,tomato,late_blight
+plantdoc/train/Tomato leaf bacterial spot/266914753eb19d87b80567baed1a0f66.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf bacterial spot/Leaf%2Bspot%2B1000.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf bacterial spot/Figure-1-6.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf bacterial spot/bact-spot-leaf-big.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf bacterial spot/Bacterial_spots2276.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf bacterial spot/droppedImage_3.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf bacterial spot/Bacterial-speck-tomato-leaves.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf bacterial spot/bc34aec4ea7f60a64e380fda44c2f380.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf bacterial spot/bacterial-spot-of-tomato-6-638.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/test/Tomato leaf bacterial spot/Tom_Bact7.jpg,plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot
+plantdoc/train/Tomato leaf mosaic virus/image022.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf mosaic virus/Tomato+mosaic+virus.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf mosaic virus/TNRV2.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf mosaic virus/tomato-mosaic-virus-leaf.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf mosaic virus/image018.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf mosaic virus/3-tomato-mosaic-virus_web.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf mosaic virus/wd0phb4.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/test/Tomato leaf mosaic virus/Tomato-Mosaic-1wdr2jx-300x225.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf mosaic virus/tomato-mosaic-virus.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf mosaic virus/tomato-mosaic-virus-disease-on-260nw-625499771.jpg,plantdoc,Tomato leaf mosaic virus,tomato,tmv
+plantdoc/train/Tomato leaf yellow virus/tomato-yellow-leaf-curl-virus-tomato-1.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/train/Tomato leaf yellow virus/tylcv.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/train/Tomato leaf yellow virus/TYLCV-tomate-DB-445-171.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/train/Tomato leaf yellow virus/TYLCV-tomate-DB-441-170.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/test/Tomato leaf yellow virus/tylcv-seminar-1-638.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/train/Tomato leaf yellow virus/tj5itxzunn3k.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/test/Tomato leaf yellow virus/glyphosate.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/train/Tomato leaf yellow virus/illustration-thematique-urbino-fig5.plante%20tylcv.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/train/Tomato leaf yellow virus/tomato_leaf_roll.JPG.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/train/Tomato leaf yellow virus/leaves-on-tomato-plant-turning-yellow-what-does-it-mean-when-your-plant-leaves-turn-yellow-tomato-leaf-problems-a-guide-to-leaves-tomato-plant-turning-yellow.jpg,plantdoc,Tomato leaf yellow virus,tomato,tylcv
+plantdoc/train/Tomato leaf/tomato-leaf-6424287.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/fpls-08-01602-g001.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/tomato-vine-ripe-leaves-isolated-against-white-34863029.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/stock-photo-tomato-leaves-close-up-macro-shot-isolated-on-white-background-78796204.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/tomato-leaf.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/depositphotos_7182856-stock-photo-tomato-leaf.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/9bfac1dea7f401e3b379dab33f535bb4.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/2013-08-20-04.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/curling-issues.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato leaf/tomato-leaf-20728368.jpg,plantdoc,Tomato leaf,tomato,healthy
+plantdoc/train/Tomato Septoria leaf spot/leafspot-5aba8283642dca003687f6fa.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato Septoria leaf spot/Septoria-leaf-spot-on-tomato-FOR-WEB.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato Septoria leaf spot/Tomato%20bacterial%20spot%20closeup-050S.JPG.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato Septoria leaf spot/Tomato+leaf+spot2.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato Septoria leaf spot/tomato-disease-septoria-leaf-spot-d7e1x9.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/test/Tomato Septoria leaf spot/6447731_orig.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato Septoria leaf spot/Septoria%2Bleaf%2Bspot.tomato.JPG.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato Septoria leaf spot/128110613-56a6d3633df78cf7729070ad.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato Septoria leaf spot/tomato-septoria-5-500x384.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato Septoria leaf spot/Septoria+Leaf+Spot.jpg,plantdoc,Tomato Septoria leaf spot,tomato,unknown
+plantdoc/train/Tomato mold leaf/119B_Tom_Mold.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/4118c92ffde66d327ee14e4023320bf7.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/607-155-0.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/Problem-2a.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/tomato_plants_1_original.JPG?1407178095.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/5830204360_757cd7fdfc_z.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/Leaf-mold-caused-by-the-fungal-pathogen-Passalore-fulva-in-tomatoes.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/Ormvn.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/Fig.%2016_opt.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Tomato mold leaf/P1020365.jpg,plantdoc,Tomato mold leaf,tomato,unknown
+plantdoc/train/Bell_pepper leaf spot/bacterial-leaf-spot-on-peppers.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/train/Bell_pepper leaf spot/pepper_phytophtera10x1200.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/test/Bell_pepper leaf spot/Bacterial-spot-pepper2.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/train/Bell_pepper leaf spot/04.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/train/Bell_pepper leaf spot/pepper-plant-leaves-turning-yellow-plants-turning-yellow-pepper-plant-leaves-turning-yellow-with-brown-spots.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/test/Bell_pepper leaf spot/pepper-spot.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/train/Bell_pepper leaf spot/image_1500x1500%253E.jpeg?1467983528.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/train/Bell_pepper leaf spot/pepperplantwithbacterialspotimg3206.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/train/Bell_pepper leaf spot/05.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/train/Bell_pepper leaf spot/file.php?id=5336&t=1.jpg,plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot
+plantdoc/test/Bell_pepper leaf/GREEN%20BELL%20PLANT%20YELLOW%20LEAF.JPG.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/Bell_pepper leaf/14ec45.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/test/Bell_pepper leaf/e33155.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/Bell_pepper leaf/ee4ab32985e0f26d556ab9d6ac7d0a35.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/Bell_pepper leaf/v9hX3.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/Bell_pepper leaf/green-pepper-leaves-11364990.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/Bell_pepper leaf/green-pepper-leaf-parks-3302644.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/Bell_pepper leaf/IMG_2855-1.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/Bell_pepper leaf/951d30.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/Bell_pepper leaf/0f3sA.jpg,plantdoc,Bell_pepper leaf,pepper,healthy
+plantdoc/train/grape leaf/grape-leaf-detail-1457175.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/grape-leaves-21658567.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/grape+leaves.JPG.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/grape-leaves-1.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/grape-leaf-19616502.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/grape_leaf_1_bg_20090621.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/grape-vine-leaf-1327453.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/WildGrapeLeaf_cutout.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/iisland-grape-leaves.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf/dsc00849.jpg,plantdoc,grape leaf,grape,healthy
+plantdoc/train/grape leaf black rot/150px-Plasmopara_viticola_000.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/grape leaf black rot/DCDl_p8UQAAf2hP.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/grape leaf black rot/fungus_rust.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/grape leaf black rot/Black_Rot_of_Grapes1154.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/grape leaf black rot/Black_rot_on_grape_leaves5.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/grape leaf black rot/muscals2.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/grape leaf black rot/Guignardia_bidwellii_%28black_rot%29_on_grape_4.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/grape leaf black rot/black_rot-grape_leaf.jpeg.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/test/grape leaf black rot/35589125035_662dd5b258_b.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/grape leaf black rot/Guignardia-vigne44.jpg,plantdoc,grape leaf black rot,grape,unknown
+plantdoc/train/Potato leaf early blight/potato-early-blight-alternaria-alternata-target-spot-lesions-on-a-by64yw.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/train/Potato leaf early blight/14321627273_58d893c3e2_potato-plant.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/test/Potato leaf early blight/potatobd001.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/test/Potato leaf early blight/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-AXK6AY.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/train/Potato leaf early blight/Potato_Blight_Leaf.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/train/Potato leaf early blight/alternaria%20%2824%29.JPG.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/train/Potato leaf early blight/potato-blight-phytophora-infestans-close-up-of-infected-leaf-top-surface-a60hxg.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/train/Potato leaf early blight/maxresdefault.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/train/Potato leaf early blight/80109626.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/train/Potato leaf early blight/Blight-leaf-.jpg,plantdoc,Potato leaf early blight,potato,unknown
+plantdoc/train/Potato leaf late blight/phytophthora-infestans-late-blight-or-potato-blight-on-the-haulm-of-E29H6G.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/potato-late-blight-phytophthora-infestans-necrotic-disease-lesions-B7G2EC.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/Late-blight-on-leaf-email.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/LateBlightFig3new.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/dsc_8151s.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/IMG_5813-1024x768.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/late-blight-leaf.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/LateBlight02.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/potato_late-blight_08_zoom.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Potato leaf late blight/late-blight-midwest_twitter.jpg,plantdoc,Potato leaf late blight,potato,unknown
+plantdoc/train/Squash Powdery mildew leaf/severe%20PM%20at%20MHRI%202013%20%2821%29.JPG.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/IMG_3829-1024x684.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/Get-Rid-of-Mold-or-Powdery-Mildew-on-Squash-and-Cucumbers1-1.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/IMG_5457.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/Squash_powdery-mildew.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/16775706591_0c1263e4b6_z.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/powdery-mildew-erysiphe-plantani-on-young-sycamore-leaves-b0ah25.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/powderymildew-on-squash.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/cucurbit-powdery-mildew-fig-1.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown
+plantdoc/train/Squash Powdery mildew leaf/powdery_mildew.jpg,plantdoc,Squash Powdery mildew leaf,squash,unknown

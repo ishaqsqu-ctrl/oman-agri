@@ -1,0 +1,16 @@
+dataset,label,crop_id,expected,note
+plantdoc,Tomato Early blight leaf,tomato,early_blight,
+plantdoc,Tomato leaf late blight,tomato,late_blight,
+plantdoc,Tomato leaf bacterial spot,tomato,bacterial_spot,
+plantdoc,Tomato leaf mosaic virus,tomato,tmv,"PlantDoc says only ""mosaic virus"" (TMV or ToMV); library entry tmv"
+plantdoc,Tomato leaf yellow virus,tomato,tylcv,
+plantdoc,Tomato leaf,tomato,healthy,
+plantdoc,Tomato Septoria leaf spot,tomato,unknown,Septoria is not in the tomato library: the right answer is unknown
+plantdoc,Tomato mold leaf,tomato,unknown,Leaf mould is not in the tomato library
+plantdoc,Bell_pepper leaf spot,pepper,bacterial_spot,
+plantdoc,Bell_pepper leaf,pepper,healthy,
+plantdoc,grape leaf,grape,healthy,
+plantdoc,grape leaf black rot,grape,unknown,Black rot is not in the grape library
+plantdoc,Potato leaf early blight,potato,unknown,The potato library has only the tuber moth (library gap)
+plantdoc,Potato leaf late blight,potato,unknown,The potato library has only the tuber moth (library gap)
+plantdoc,Squash Powdery mildew leaf,squash,unknown,The squash library is empty (library gap)
