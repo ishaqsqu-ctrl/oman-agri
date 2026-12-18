@@ -4148,13 +4148,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.6,
+        "crop_height_min_m": 0.6,
         "depletion_p": 0.4,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 0.7,
         "source_id": "fao56",
-        "source_page": "Table 22: Tomato (Zr 0.7-1.5 m, p 0.40)",
+        "source_page": "Table 22: Tomato (Zr 0.7-1.5 m, p 0.40); Table 12: Tomato (max crop height h 0.6 m)",
         "status": "draft"
       }
     },
@@ -4431,13 +4433,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.3,
+        "crop_height_min_m": 0.3,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.2,
         "root_depth_min_m": 0.7,
         "source_id": "fao56",
-        "source_page": "Table 22: Cucumber - Fresh Market (Zr 0.7-1.2 m, p 0.50)",
+        "source_page": "Table 22: Cucumber - Fresh Market (Zr 0.7-1.2 m, p 0.50); Table 12: Cucumber - Fresh Market (max crop height h 0.3 m)",
         "status": "draft"
       }
     },
@@ -4596,13 +4600,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.3,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.6,
         "root_depth_min_m": 0.3,
         "source_id": "fao56",
-        "source_page": "Table 22: Onions - dry (Zr 0.3-0.6 m, p 0.30)",
+        "source_page": "Table 22: Onions - dry (Zr 0.3-0.6 m, p 0.30); Table 12: Onions - dry (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -4776,13 +4782,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.6,
+        "crop_height_min_m": 0.6,
         "depletion_p": 0.35,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.6,
         "root_depth_min_m": 0.4,
         "source_id": "fao56",
-        "source_page": "Table 22: Potato (Zr 0.4-0.6 m, p 0.35)",
+        "source_page": "Table 22: Potato (Zr 0.4-0.6 m, p 0.35); Table 12: Potato (max crop height h 0.6 m)",
         "status": "draft"
       }
     },
@@ -4940,13 +4948,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.4,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 0.8,
         "source_id": "fao56",
-        "source_page": "Table 22: Watermelon (Zr 0.8-1.5 m, p 0.40)",
+        "source_page": "Table 22: Watermelon (Zr 0.8-1.5 m, p 0.40); Table 12: Watermelon (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -5034,6 +5044,8 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.3,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -5154,13 +5166,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1,
         "root_depth_min_m": 0.6,
         "source_id": "fao56",
-        "source_page": "Table 22: Green Gram and Cowpeas (Zr 0.6-1.0 m, p 0.45)",
+        "source_page": "Table 22: Green Gram and Cowpeas (Zr 0.6-1.0 m, p 0.45); Table 12: Green Gram and Cowpeas (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -5347,13 +5361,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 1,
+        "crop_height_min_m": 1,
         "depletion_p": 0.55,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Spring Wheat (Zr 1.0-1.5 m, p 0.55)",
+        "source_page": "Table 22: Spring Wheat (Zr 1.0-1.5 m, p 0.55); Table 12: Spring Wheat (max crop height h 1 m)",
         "status": "draft"
       }
     },
@@ -5526,13 +5542,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.7,
+        "crop_height_min_m": 0.7,
         "depletion_p": 0.55,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 2,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Alfalfa - for hay (Zr 1.0-2.0 m, p 0.55)",
+        "source_page": "Table 22: Alfalfa - for hay (Zr 1.0-2.0 m, p 0.55); Table 12: Alfalfa Hay - individual cutting periods (max crop height h 0.7 m)",
         "status": "draft"
       }
     },
@@ -5989,6 +6007,8 @@
         }
       ],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -6154,13 +6174,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 4,
+        "crop_height_min_m": 4,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1.2,
         "source_id": "fao56",
-        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50)",
+        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50); Table 12: Citrus, no ground cover - 70% canopy (max crop height h 4 m)",
         "status": "draft"
       }
     },
@@ -6319,13 +6341,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 3,
+        "crop_height_min_m": 3,
         "depletion_p": 0.35,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.9,
         "root_depth_min_m": 0.5,
         "source_id": "fao56",
-        "source_page": "Table 22: Banana - 1st year (Zr 0.5-0.9 m, p 0.35)",
+        "source_page": "Table 22: Banana - 1st year (Zr 0.5-0.9 m, p 0.35); Table 12: Banana - 1st year (max crop height h 3 m)",
         "status": "draft"
       }
     },
@@ -6861,13 +6885,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.8,
+        "crop_height_min_m": 0.8,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.2,
         "root_depth_min_m": 0.7,
         "source_id": "fao56",
-        "source_page": "Table 22: Egg Plant (Zr 0.7-1.2 m, p 0.45)",
+        "source_page": "Table 22: Egg Plant (Zr 0.7-1.2 m, p 0.45); Table 12: Egg Plant (max crop height h 0.8 m)",
         "status": "draft"
       }
     },
@@ -7129,13 +7155,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.7,
+        "crop_height_min_m": 0.7,
         "depletion_p": 0.3,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1,
         "root_depth_min_m": 0.5,
         "source_id": "fao56",
-        "source_page": "Table 22: Sweet Peppers (bell) (Zr 0.5-1.0 m, p 0.30)",
+        "source_page": "Table 22: Sweet Peppers (bell) (Zr 0.5-1.0 m, p 0.30); Table 12: Sweet Peppers (bell) (max crop height h 0.7 m)",
         "status": "draft"
       }
     },
@@ -7280,13 +7308,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.3,
+        "crop_height_min_m": 0.3,
         "depletion_p": 0.35,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1,
         "root_depth_min_m": 0.5,
         "source_id": "fao56",
-        "source_page": "Table 22: Carrots (Zr 0.5-1.0 m, p 0.35)",
+        "source_page": "Table 22: Carrots (Zr 0.5-1.0 m, p 0.35); Table 12: Carrots (max crop height h 0.3 m)",
         "status": "draft"
       }
     },
@@ -7446,13 +7476,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.4,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 0.8,
         "source_id": "fao56",
-        "source_page": "Table 22: Sweet Melons (Zr 0.8-1.5 m, p 0.40)",
+        "source_page": "Table 22: Sweet Melons (Zr 0.8-1.5 m, p 0.40); Table 12: Sweet Melons (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -7551,13 +7583,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.8,
+        "crop_height_min_m": 0.8,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.7,
         "root_depth_min_m": 0.5,
         "source_id": "fao56",
-        "source_page": "Table 22: Fababean (broad bean) - Fresh (Zr 0.5-0.7 m, p 0.45)",
+        "source_page": "Table 22: Fababean (broad bean) - Fresh (Zr 0.5-0.7 m, p 0.45); Table 12: Fababean (broad bean) - Fresh (max crop height h 0.8 m)",
         "status": "draft"
       }
     },
@@ -7822,13 +7856,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 2,
+        "crop_height_min_m": 1,
         "depletion_p": 0.55,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 2,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Sorghum - grain (Zr 1.0-2.0 m, p 0.55)",
+        "source_page": "Table 22: Sorghum - grain (Zr 1.0-2.0 m, p 0.55); Table 12: Sorghum - grain (max crop height h 1-2 m)",
         "status": "draft"
       }
     },
@@ -8753,13 +8789,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 2,
+        "crop_height_min_m": 2,
         "depletion_p": 0.35,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 2,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Grapes - Table or Raisin (Zr 1.0-2.0 m, p 0.35)",
+        "source_page": "Table 22: Grapes - Table or Raisin (Zr 1.0-2.0 m, p 0.35); Table 12: Grapes - Table or Raisin (max crop height h 2 m)",
         "status": "draft"
       }
     },
@@ -8858,13 +8896,15 @@
       "status": "published",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 5,
+        "crop_height_min_m": 4,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 2.4,
         "root_depth_min_m": 1.7,
         "source_id": "fao56",
-        "source_page": "Table 22: Walnut Orchard (Zr 1.7-2.4 m, p 0.50)",
+        "source_page": "Table 22: Walnut Orchard (Zr 1.7-2.4 m, p 0.50); Table 12: Walnut Orchard (max crop height h 4-5 m)",
         "status": "draft"
       }
     },
@@ -9079,6 +9119,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.6,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -9139,6 +9181,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -9257,13 +9301,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1,
         "root_depth_min_m": 0.6,
         "source_id": "fao56",
-        "source_page": "Table 22: Beets, table (Zr 0.6-1.0 m, p 0.50)",
+        "source_page": "Table 22: Beets, table (Zr 0.6-1.0 m, p 0.50); Table 12: Beets, table (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -9642,13 +9688,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 1,
+        "crop_height_min_m": 0.5,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.3,
         "root_depth_min_m": 0.6,
         "source_id": "fao56",
-        "source_page": "Table 22: Soybeans (Zr 0.6-1.3 m, p 0.50)",
+        "source_page": "Table 22: Soybeans (Zr 0.6-1.3 m, p 0.50); Table 12: Soybeans (max crop height h 0.5-1.0 m)",
         "status": "draft"
       }
     },
@@ -9796,6 +9844,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.55,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -10221,6 +10271,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -10293,6 +10345,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -10794,13 +10848,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 1,
+        "crop_height_min_m": 1,
         "depletion_p": 0.55,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Oats (Zr 1.0-1.5 m, p 0.55)",
+        "source_page": "Table 22: Oats (Zr 1.0-1.5 m, p 0.55); Table 12: Oats (max crop height h 1 m)",
         "status": "draft"
       }
     },
@@ -11040,13 +11096,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.5,
+        "crop_height_min_m": 0.5,
         "depletion_p": 0.4,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1,
         "root_depth_min_m": 0.6,
         "source_id": "fao56",
-        "source_page": "Table 22: Peas - Dry/Seed (Zr 0.6-1.0 m, p 0.40)",
+        "source_page": "Table 22: Peas - Dry/Seed (Zr 0.6-1.0 m, p 0.40); Table 12: Peas - Dry/Seed (max crop height h 0.5 m)",
         "status": "draft"
       }
     },
@@ -11178,6 +11236,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -11295,13 +11355,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.5,
+        "crop_height_min_m": 0.5,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.8,
         "root_depth_min_m": 0.6,
         "source_id": "fao56",
-        "source_page": "Table 22: Lentil (Zr 0.6-0.8 m, p 0.50)",
+        "source_page": "Table 22: Lentil (Zr 0.6-0.8 m, p 0.50); Table 12: Lentil (max crop height h 0.5 m)",
         "status": "draft"
       }
     },
@@ -11400,13 +11462,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.9,
         "root_depth_min_m": 0.6,
         "source_id": "fao56",
-        "source_page": "Table 22: Beans, dry and Pulses (Zr 0.6-0.9 m, p 0.45)",
+        "source_page": "Table 22: Beans, dry and Pulses (Zr 0.6-0.9 m, p 0.45); Table 12: Beans, dry and Pulses (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -12126,6 +12190,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.4,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -12440,13 +12506,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.65,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Sweet Potato (Zr 1.0-1.5 m, p 0.65)",
+        "source_page": "Table 22: Sweet Potato (Zr 1.0-1.5 m, p 0.65); Table 12: Sweet Potato (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -12657,13 +12725,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 1,
+        "crop_height_min_m": 1,
         "depletion_p": 0.35,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.8,
         "root_depth_min_m": 0.5,
         "source_id": "fao56",
-        "source_page": "Table 22: Cassava - year 1 (Zr 0.5-0.8 m, p 0.35)",
+        "source_page": "Table 22: Cassava - year 1 (Zr 0.5-0.8 m, p 0.35); Table 12: Cassava - year 1 (max crop height h 1.0 m)",
         "status": "draft"
       }
     },
@@ -12876,6 +12946,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.2,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -13156,13 +13228,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 1.5,
+        "crop_height_min_m": 1.5,
         "depletion_p": 0.55,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 2,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Millet (Zr 1.0-2.0 m, p 0.55)",
+        "source_page": "Table 22: Millet (Zr 1.0-2.0 m, p 0.55); Table 12: Millet (max crop height h 1.5 m)",
         "status": "draft"
       }
     },
@@ -13587,13 +13661,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 1,
+        "crop_height_min_m": 1,
         "depletion_p": 0.55,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Barley (Zr 1.0-1.5 m, p 0.55)",
+        "source_page": "Table 22: Barley (Zr 1.0-1.5 m, p 0.55); Table 12: Barley (max crop height h 1 m)",
         "status": "draft"
       }
     },
@@ -13821,13 +13897,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.3,
+        "crop_height_min_m": 0.3,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.6,
         "root_depth_min_m": 0.4,
         "source_id": "fao56",
-        "source_page": "Table 22: Broccoli (Zr 0.4-0.6 m, p 0.45)",
+        "source_page": "Table 22: Broccoli (Zr 0.4-0.6 m, p 0.45); Table 12: Broccoli (max crop height h 0.3 m)",
         "status": "draft"
       }
     },
@@ -13982,6 +14060,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.4,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -14087,13 +14167,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.7,
+        "crop_height_min_m": 0.7,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.9,
         "root_depth_min_m": 0.6,
         "source_id": "fao56",
-        "source_page": "Table 22: Artichokes (Zr 0.6-0.9 m, p 0.45)",
+        "source_page": "Table 22: Artichokes (Zr 0.6-0.9 m, p 0.45); Table 12: Artichokes (max crop height h 0.7 m)",
         "status": "draft"
       }
     },
@@ -14192,13 +14274,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.3,
+        "crop_height_min_m": 0.3,
         "depletion_p": 0.3,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.5,
         "root_depth_min_m": 0.3,
         "source_id": "fao56",
-        "source_page": "Table 22: Lettuce (Zr 0.3-0.5 m, p 0.30)",
+        "source_page": "Table 22: Lettuce (Zr 0.3-0.5 m, p 0.30); Table 12: Lettuce (max crop height h 0.3 m)",
         "status": "draft"
       }
     },
@@ -14411,13 +14495,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.3,
+        "crop_height_min_m": 0.3,
         "depletion_p": 0.2,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.5,
         "root_depth_min_m": 0.3,
         "source_id": "fao56",
-        "source_page": "Table 22: Spinach (Zr 0.3-0.5 m, p 0.20)",
+        "source_page": "Table 22: Spinach (Zr 0.3-0.5 m, p 0.20); Table 12: Spinach (max crop height h 0.3 m)",
         "status": "draft"
       }
     },
@@ -14652,13 +14738,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.3,
+        "crop_height_min_m": 0.3,
         "depletion_p": 0.3,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.5,
         "root_depth_min_m": 0.3,
         "source_id": "fao56",
-        "source_page": "Table 22: Radishes (Zr 0.3-0.5 m, p 0.30)",
+        "source_page": "Table 22: Radishes (Zr 0.3-0.5 m, p 0.30); Table 12: Radish (max crop height h 0.3 m)",
         "status": "draft"
       }
     },
@@ -14757,13 +14845,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.35,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1,
         "source_id": "fao56",
-        "source_page": "Table 22: Pumpkin, Winter Squash (Zr 1.0-1.5 m, p 0.35)",
+        "source_page": "Table 22: Pumpkin, Winter Squash (Zr 1.0-1.5 m, p 0.35); Table 12: Pumpkin, Winter Squash (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -15012,13 +15102,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.6,
+        "crop_height_min_m": 0.6,
         "depletion_p": 0.2,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.5,
         "root_depth_min_m": 0.3,
         "source_id": "fao56",
-        "source_page": "Table 22: Celery (Zr 0.3-0.5 m, p 0.20)",
+        "source_page": "Table 22: Celery (Zr 0.3-0.5 m, p 0.20); Table 12: Celery (max crop height h 0.6 m)",
         "status": "draft"
       }
     },
@@ -15173,6 +15265,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -15312,13 +15406,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.3,
+        "crop_height_min_m": 0.3,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1,
         "root_depth_min_m": 0.6,
         "source_id": "fao56",
-        "source_page": "Table 22: Squash, Zucchini (Zr 0.6-1.0 m, p 0.50)",
+        "source_page": "Table 22: Squash, Zucchini (Zr 0.6-1.0 m, p 0.50); Table 12: Squash, Zucchini (max crop height h 0.3 m)",
         "status": "draft"
       }
     },
@@ -15463,13 +15559,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.8,
         "root_depth_min_m": 0.5,
         "source_id": "fao56",
-        "source_page": "Table 22: Cabbage (Zr 0.5-0.8 m, p 0.45)",
+        "source_page": "Table 22: Cabbage (Zr 0.5-0.8 m, p 0.45); Table 12: Cabbage (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -15618,13 +15716,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.8,
+        "crop_height_min_m": 0.2,
         "depletion_p": 0.45,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.8,
         "root_depth_min_m": 1.2,
         "source_id": "fao56",
-        "source_page": "Table 22: Asparagus (Zr 1.2-1.8 m, p 0.45)",
+        "source_page": "Table 22: Asparagus (Zr 1.2-1.8 m, p 0.45); Table 12: Asparagus (max crop height h 0.2-0.8 m)",
         "status": "draft"
       }
     },
@@ -16444,13 +16544,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 1.2,
+        "crop_height_min_m": 0.6,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 0.6,
         "root_depth_min_m": 0.3,
         "source_id": "fao56",
-        "source_page": "Table 22: Pineapple (Zr 0.3-0.6 m, p 0.50)",
+        "source_page": "Table 22: Pineapple (Zr 0.3-0.6 m, p 0.50); Table 12: Pineapple - bare soil (max crop height h 0.6-1.2 m)",
         "status": "draft"
       }
     },
@@ -16561,13 +16663,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 4,
+        "crop_height_min_m": 4,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1.2,
         "source_id": "fao56",
-        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50)",
+        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50); Table 12: Citrus, no ground cover - 70% canopy (max crop height h 4 m)",
         "status": "draft"
       }
     },
@@ -16680,6 +16784,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -16973,13 +17079,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 4,
+        "crop_height_min_m": 4,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1.2,
         "source_id": "fao56",
-        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50)",
+        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50); Table 12: Citrus, no ground cover - 70% canopy (max crop height h 4 m)",
         "status": "draft"
       }
     },
@@ -17357,6 +17465,8 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": null,
+        "crop_height_min_m": null,
         "depletion_p": 0.2,
         "reviewed_at": null,
         "reviewed_by": null,
@@ -17639,13 +17749,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 4,
+        "crop_height_min_m": 4,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.5,
         "root_depth_min_m": 1.2,
         "source_id": "fao56",
-        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50)",
+        "source_page": "Table 22: Citrus - 70% canopy (Zr 1.2-1.5 m, p 0.50); Table 12: Citrus, no ground cover - 70% canopy (max crop height h 4 m)",
         "status": "draft"
       }
     },
@@ -18262,13 +18374,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 5,
+        "crop_height_min_m": 3,
         "depletion_p": 0.65,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1.7,
         "root_depth_min_m": 1.2,
         "source_id": "fao56",
-        "source_page": "Table 22: Olives (40 to 60% ground coverage by canopy) (Zr 1.2-1.7 m, p 0.65)",
+        "source_page": "Table 22: Olives (40 to 60% ground coverage by canopy) (Zr 1.2-1.7 m, p 0.65); Table 12: Olives (40 to 60% ground coverage by canopy) (max crop height h 3-5 m)",
         "status": "draft"
       }
     },
@@ -18379,13 +18493,15 @@
       "status": "draft",
       "tree_rates": [],
       "water": {
+        "crop_height_max_m": 0.4,
+        "crop_height_min_m": 0.4,
         "depletion_p": 0.5,
         "reviewed_at": null,
         "reviewed_by": null,
         "root_depth_max_m": 1,
         "root_depth_min_m": 0.5,
         "source_id": "fao56",
-        "source_page": "Table 22: Groundnut (Peanut) (Zr 0.5-1.0 m, p 0.50)",
+        "source_page": "Table 22: Groundnut (Peanut) (Zr 0.5-1.0 m, p 0.50); Table 12: Groundnut (Peanut) (max crop height h 0.4 m)",
         "status": "draft"
       }
     },
@@ -18653,7 +18769,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-12-18T19:57:45+00:00",
+  "generated_at": "2026-12-18T20:10:55+00:00",
   "governorates": [
     {
       "id": "muscat",

@@ -52,6 +52,9 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
     "crop_water_params.csv": [
         ("crop_id", "text", True), ("root_depth_min_m", "num", False), ("root_depth_max_m", "num", False),
         ("depletion_p", "num", False),
+        # Mean maximum crop height h (FAO-56 Table 12), for the Kc climate correction (eq. 62/65);
+        # migration 20261218000023_crop_height.sql.
+        ("crop_height_min_m", "num", False), ("crop_height_max_m", "num", False),
     ],
     # Unfamiliar crops needing Omani field trials (SPEC §4), migration 20261130000007_crop_field_trials.sql.
     "crop_field_trials.csv": [("crop_id", "text", True), ("note_ar", "text", False), ("note_en", "text", False)],

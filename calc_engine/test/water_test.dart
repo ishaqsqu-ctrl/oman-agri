@@ -5,6 +5,68 @@ Traced fixedEt0(double v, [Confidence c = Confidence.medium]) =>
     Traced(v, [CalcStep(id: 'et0', formula: 'given', value: v, unit: 'mm/day', source: 'test')], c);
 
 void main() {
+  group('Kc climate correction (FAO-56 eq. 62 and 65)', () {
+    // FAO-56 Box 14: wheat, Kc mid 1.15, h = 1 m, sub-humid (RHmin 45 %).
+    test('Box 14, sub-humid wheat', () {
+      double kc(double u2) => kcForClimate(kcTable: 1.15, u2: u2, rhMin: 45, heightM: 1).value;
+      expect(kc(2), closeTo(1.15, 1e-9));
+      expect(kc(4), closeTo(1.20, 0.01));
+      expect(kc(1), closeTo(1.12, 0.01));
+    });
+
+    test('dry, windy Omani day raises Kc mid by the exact formula', () {
+      // 1.15 + [0.04 (3 − 2) − 0.004 (25 − 45)] (0.6/3)^0.3
+      final t = kcForClimate(kcTable: 1.15, u2: 3, rhMin: 25, heightM: 0.6);
+      expect(t.value, closeTo(1.15 + 0.12 * 0.61703, 1e-4));
+      expect(t.steps.single.id, 'kc_mid_climate');
+      expect(t.steps.single.source, 'FAO-56 eq. 62');
+    });
+
+    test('inputs are held to the FAO-56 ranges', () {
+      final calm = kcForClimate(kcTable: 1.0, u2: 0.2, rhMin: 5, heightM: 3);
+      final atLimits = kcForClimate(kcTable: 1.0, u2: 1, rhMin: 20, heightM: 3);
+      expect(calm.value, closeTo(atLimits.value, 1e-12));
+      final tall = kcForClimate(kcTable: 1.0, u2: 2, rhMin: 25, heightM: 20);
+      expect(tall.value, closeTo(1.0 + 0.08 * 1.43507, 1e-4)); // h held at 10 m: (10/3)^0.3
+    });
+
+    test('Kc end at or below 0.45 is not corrected; above it is', () {
+      expect(kcForClimate(kcTable: 0.25, u2: 4, rhMin: 20, heightM: 1, isKcEnd: true).value, 0.25);
+      final t = kcForClimate(kcTable: 0.75, u2: 2, rhMin: 20, heightM: 0.6, isKcEnd: true);
+      expect(t.value, greaterThan(0.75));
+      expect(t.steps.single.source, 'FAO-56 eq. 65');
+    });
+
+    test('a height range uses its middle (olives 3-5 m = 4 m)', () {
+      final range = kcForClimate(kcTable: 0.70, u2: 3, rhMin: 25, heightM: 3, heightMaxM: 5);
+      final four = kcForClimate(kcTable: 0.70, u2: 3, rhMin: 25, heightM: 4);
+      expect(range.value, closeTo(four.value, 1e-12));
+      expect(() => kcForClimate(kcTable: 0.7, u2: 3, rhMin: 25, heightM: 5, heightMaxM: 3), throwsA(isA<CalcInputError>()));
+    });
+
+    test('humid, calm weather lowers Kc mid', () {
+      expect(kcForClimate(kcTable: 1.05, u2: 1, rhMin: 70, heightM: 0.4).value, lessThan(1.05));
+    });
+
+    test('rejects impossible inputs', () {
+      expect(() => kcForClimate(kcTable: 1, u2: -1, rhMin: 30, heightM: 1), throwsA(isA<CalcInputError>()));
+      expect(() => kcForClimate(kcTable: 1, u2: 2, rhMin: 130, heightM: 1), throwsA(isA<CalcInputError>()));
+      expect(() => kcForClimate(kcTable: 1, u2: 2, rhMin: 30, heightM: 0), throwsA(isA<CalcInputError>()));
+    });
+
+    test('the correction steps appear in the irrigation trace before Kc', () {
+      final k = kcForClimate(kcTable: 1.15, u2: 3, rhMin: 25, heightM: 0.6);
+      final r = irrigate(IrrigationRequest(
+        et0: const Traced(6, [], Confidence.medium),
+        kc: k.value,
+        kcSteps: k.steps,
+        method: IrrigationMethod.drip,
+      ));
+      final ids = [for (final s in r.steps) s.id];
+      expect(ids.indexOf('kc_mid_climate'), lessThan(ids.indexOf('kc')));
+    });
+  });
+
   group('Kc curve (FAO-56 eq. 66) with the app\'s tomato stages', () {
     // data/crop_stages.csv, tomato: 30/40/40/25 days, Kc 0.60 / 1.15 / 0.80.
     final tomato = KcCurve(

@@ -379,3 +379,26 @@ def test_planting_window_duplicate(tmp_path):
     rows[2] = rows[2].replace(",10,1,", ",9,15,")
     d2.write_text("\n".join(rows) + "\n", encoding="utf-8")
     assert any("Duplicate" in i.message_en for i in validate_dir(d))
+
+
+# --- crop height for the Kc climate correction (research merge step 3) ---
+@pytest.mark.parametrize("lo,hi,column", [
+    ("0", "0.6", "crop_height_min_m"),
+    ("0.6", "50", "crop_height_max_m"),
+    ("0.6", "", "crop_height_max_m"),
+    ("2", "1", "crop_height_max_m"),
+])
+def test_crop_height_errors(tmp_path, lo, hi, column):
+    d = tmp_path / "set"
+    shutil.copytree(FIX / "valid", d)
+    p = d / "crop_water_params.csv"
+    p.write_text(p.read_text(encoding="utf-8") + f"tomato,0.7,1.5,0.4,{lo},{hi},draft,src_a,,,\n", encoding="utf-8")
+    one_issue(d, "crop_water_params.csv", 2, column)
+
+
+def test_crop_height_ok(tmp_path):
+    d = tmp_path / "set"
+    shutil.copytree(FIX / "valid", d)
+    p = d / "crop_water_params.csv"
+    p.write_text(p.read_text(encoding="utf-8") + "tomato,0.7,1.5,0.4,3,5,draft,src_a,,,\n", encoding="utf-8")
+    assert validate_dir(d) == []

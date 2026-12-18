@@ -299,6 +299,19 @@ def validate_dir(path: Path) -> list[Issue]:
         k = val(f, n, "kc")
         if k is not None and not 0 <= k <= Decimal("1.5"):
             add(f, n, "kc", f"قيمة kc يجب أن تكون بين 0 و1.5: {k:g}", f"kc must be within 0..1.5: {k:g}")
+    # crop height (FAO-56 Table 12), used by the Kc climate correction
+    f = "crop_water_params.csv"
+    for n, r in tables[f]:
+        lo, hi = val(f, n, "crop_height_min_m"), val(f, n, "crop_height_max_m")
+        for col, h in (("crop_height_min_m", lo), ("crop_height_max_m", hi)):
+            if h is not None and not 0 < h <= 40:
+                add(f, n, col, f"ارتفاع المحصول يجب أن يكون بين 0 و40 م: {h:g}", f"crop height must be within 0..40 m: {h:g}")
+        if (lo is None) != (hi is None):
+            add(f, n, "crop_height_max_m", "اكتب أقل ارتفاع وأعلاه معاً (أو اتركهما فارغين)",
+                "Give both crop heights (or neither)")
+        elif lo is not None and hi is not None and lo > hi:
+            add(f, n, "crop_height_max_m", f"أعلى ارتفاع أقل من أدناه: {hi:g} < {lo:g}",
+                f"Maximum crop height is below the minimum: {hi:g} < {lo:g}")
     return issues
 
 

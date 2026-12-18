@@ -1,0 +1,112 @@
+crop_id,cover_class,fc,h_m,stage,kc,kcb,source_id,source_page,needs_review
+fig,Young (<5 years),<0.20,<1.5,ini,0.35,0.15,paredes2024_tropical,Table 3 (proposed standard values),true
+fig,Young (<5 years),<0.20,<1.5,mid,0.45,0.25,paredes2024_tropical,Table 3 (proposed standard values),true
+fig,Young (<5 years),<0.20,<1.5,end,0.35,0.15,paredes2024_tropical,Table 3 (proposed standard values),true
+fig,Low (<400 plants/ha),0.20–0.30,1.5–2.0,ini,0.35,0.20,paredes2024_tropical,Table 3 (proposed standard values),true
+fig,Low (<400 plants/ha),0.20–0.30,1.5–2.0,mid,0.60,0.50,paredes2024_tropical,Table 3 (proposed standard values),true
+fig,Low (<400 plants/ha),0.20–0.30,1.5–2.0,end,0.35,0.20,paredes2024_tropical,Table 3 (proposed standard values),true
+fig,Medium to high (800–1000 plants/ha),0.30–0.50,2.0–2.5,ini,0.40,0.25,paredes2024_tropical,Table 3 (proposed standard values),true
+fig,Medium to high (800–1000 plants/ha),0.30–0.50,2.0–2.5,mid,0.80,0.75,paredes2024_tropical,Table 3 (proposed standard values),true
+fig,Medium to high (800–1000 plants/ha),0.30–0.50,2.0–2.5,end,0.40,0.30,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,Young (<3 years),<0.25,<2.0,ini,0.30,0.15,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,Young (<3 years),<0.25,<2.0,mid,0.45,0.30,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,Young (<3 years),<0.25,<2.0,end,0.35,0.20,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,Low-Medium (<1100 plants/ha),0.25–0.40,2.0–3.0,ini,0.35,0.20,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,Low-Medium (<1100 plants/ha),0.25–0.40,2.0–3.0,mid,0.55,0.45,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,Low-Medium (<1100 plants/ha),0.25–0.40,2.0–3.0,end,0.40,0.30,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,High (>1100 plants/ha),>0.40,>3.0,ini,0.40,0.25,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,High (>1100 plants/ha),>0.40,>3.0,mid,0.80,0.70,paredes2024_tropical,Table 3 (proposed standard values),true
+jujube,High (>1100 plants/ha),>0.40,>3.0,end,0.55,0.45,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,Young (<5 years),<0.25,<2.0,ini,0.30,0.15,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,Young (<5 years),<0.25,<2.0,mid,0.40,0.30,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,Young (<5 years),<0.25,<2.0,end,0.30,0.20,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"Low, vase (500–800 plants/ha)",0.25–0.40,2.0–2.5,ini,0.35,0.20,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"Low, vase (500–800 plants/ha)",0.25–0.40,2.0–2.5,mid,0.55,0.45,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"Low, vase (500–800 plants/ha)",0.25–0.40,2.0–2.5,end,0.35,0.25,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"Medium, vase (500–800 plants/ha)",0.40–0.60,2.5–3.0,ini,0.45,0.30,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"Medium, vase (500–800 plants/ha)",0.40–0.60,2.5–3.0,mid,0.70,0.65,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"Medium, vase (500–800 plants/ha)",0.40–0.60,2.5–3.0,end,0.45,0.35,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"High, vase (>800 plants/ha)",>0.60,>3.0,ini,0.45,0.35,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"High, vase (>800 plants/ha)",>0.60,>3.0,mid,0.90,0.85,paredes2024_tropical,Table 3 (proposed standard values),true
+pomegranate,"High, vase (>800 plants/ha)",>0.60,>3.0,end,0.60,0.50,paredes2024_tropical,Table 3 (proposed standard values),true
+guava,Young (<8 years),<0.20,<1.5,ini,0.40,0.15,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,Young (<8 years),<0.20,<1.5,mid,0.45,0.30,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,Young (<8 years),<0.20,<1.5,end,0.50,0.25,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,Low-Medium (<300 plants/ha),0.20–0.40,1.5–2.0,ini,0.60,0.40,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,Low-Medium (<300 plants/ha),0.20–0.40,1.5–2.0,mid,0.75,0.60,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,Low-Medium (<300 plants/ha),0.20–0.40,1.5–2.0,end,0.70,0.55,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,High (<350 plants/ha),0.40–0.60,2.0–2.5,ini,0.75,0.65,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,High (<350 plants/ha),0.40–0.60,2.0–2.5,mid,0.90,0.85,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,High (<350 plants/ha),0.40–0.60,2.0–2.5,end,0.85,0.80,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,Very High (> 300 plants/ha),>0.60,>2.5,ini,0.90,0.80,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,Very High (> 300 plants/ha),>0.60,>2.5,mid,1.05,0.90,paredes2024_tropical,Table 6 (proposed standard values),true
+guava,Very High (> 300 plants/ha),>0.60,>2.5,end,1.00,0.85,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"Young (<5 years), vase",<0.20,<2.5,ini,0.55,0.35,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"Young (<5 years), vase",<0.20,<2.5,mid,0.60,0.40,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"Young (<5 years), vase",<0.20,<2.5,end,0.60,0.40,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"Low-Medium, vase (100–200 plants/ha)",0.20–0.30,2.5–4.0,ini,0.65,0.45,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"Low-Medium, vase (100–200 plants/ha)",0.20–0.30,2.5–4.0,mid,0.75,0.60,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"Low-Medium, vase (100–200 plants/ha)",0.20–0.30,2.5–4.0,end,0.70,0.55,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"High, vase (200–400 plants/ha)",>0.30,>4.0,ini,0.80,0.70,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"High, vase (200–400 plants/ha)",>0.30,>4.0,mid,1.00,0.90,paredes2024_tropical,Table 6 (proposed standard values),true
+litchi,"High, vase (200–400 plants/ha)",>0.30,>4.0,end,0.95,0.80,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,Young (<4 years),<0.25,<2.0,ini,0.45,0.25,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,Young (<4 years),<0.25,<2.0,mid,0.60,0.40,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,Young (<4 years),<0.25,<2.0,end,0.65,0.35,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,Low-Medium (100–250 plants/ha),0.25–0.40,2.0–3.0,ini,0.60,0.45,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,Low-Medium (100–250 plants/ha),0.25–0.40,2.0–3.0,mid,0.85,0.70,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,Low-Medium (100–250 plants/ha),0.25–0.40,2.0–3.0,end,0.75,0.60,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,High (400–600 plants/ha),0.40–0.50,2.5–4.0,ini,0.75,0.65,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,High (400–600 plants/ha),0.40–0.50,2.5–4.0,mid,0.95,0.85,paredes2024_tropical,Table 6 (proposed standard values),true
+mango,High (400–600 plants/ha),0.40–0.50,2.5–4.0,end,0.85,0.75,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,Young (<1 year),<0.40,<1.5,ini,0.50,0.35,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,Young (<1 year),<0.40,<1.5,mid,0.75,0.60,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,Young (<1 year),<0.40,<1.5,end,0.55,0.55,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,Medium (single row) (1330–4500 plants/ha),0.40–0.70,1.5–3.0,ini,0.65,0.55,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,Medium (single row) (1330–4500 plants/ha),0.40–0.70,1.5–3.0,mid,0.95,0.85,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,Medium (single row) (1330–4500 plants/ha),0.40–0.70,1.5–3.0,end,0.70,0.60,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,High (single or double row) (<7000 plants/ha),0.70–0.85,>2.5,ini,0.80,0.75,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,High (single or double row) (<7000 plants/ha),0.70–0.85,>2.5,mid,1.05,1.00,paredes2024_tropical,Table 6 (proposed standard values),true
+papaya,High (single or double row) (<7000 plants/ha),0.70–0.85,>2.5,end,0.85,0.80,paredes2024_tropical,Table 6 (proposed standard values),true
+cashew_nuts,Young (<2 years),<0.50,<3.0,ini,0.50,0.30,paredes2024_tropical,Table 9 (proposed standard values),true
+cashew_nuts,Young (<2 years),<0.50,<3.0,mid,0.60,0.50,paredes2024_tropical,Table 9 (proposed standard values),true
+cashew_nuts,Young (<2 years),<0.50,<3.0,end,0.55,0.40,paredes2024_tropical,Table 9 (proposed standard values),true
+cashew_nuts,Common density (178–313 plants/ha),0.50–0.65,3.0–5.0,ini,0.65,0.55,paredes2024_tropical,Table 9 (proposed standard values),true
+cashew_nuts,Common density (178–313 plants/ha),0.50–0.65,3.0–5.0,mid,0.65,0.60,paredes2024_tropical,Table 9 (proposed standard values),true
+cashew_nuts,Common density (178–313 plants/ha),0.50–0.65,3.0–5.0,end,0.65,0.55,paredes2024_tropical,Table 9 (proposed standard values),true
+macadamia,Young (<10 years),<0.50,<2.0,ini,0.55,0.35,paredes2024_tropical,Table 9 (proposed standard values),true
+macadamia,Young (<10 years),<0.50,<2.0,mid,0.55,0.50,paredes2024_tropical,Table 9 (proposed standard values),true
+macadamia,Young (<10 years),<0.50,<2.0,end,0.50,0.40,paredes2024_tropical,Table 9 (proposed standard values),true
+macadamia,Medium–High (plants/ha),>0.50,2.0–4.5,ini,0.75,0.55,paredes2024_tropical,Table 9 (proposed standard values),true
+macadamia,Medium–High (plants/ha),>0.50,2.0–4.5,mid,0.75,0.60,paredes2024_tropical,Table 9 (proposed standard values),true
+macadamia,Medium–High (plants/ha),>0.50,2.0–4.5,end,0.70,0.55,paredes2024_tropical,Table 9 (proposed standard values),true
+coconut,"Young coconut: traditional < 15 years, dwarf < 3 years; Young açaí palm < 3 years",<0.30,<2.5,ini,0.45,0.30,paredes2024_tropical,Table 12 (proposed standard values),true
+coconut,"Young coconut: traditional < 15 years, dwarf < 3 years; Young açaí palm < 3 years",<0.30,<2.5,mid,0.55,0.35,paredes2024_tropical,Table 12 (proposed standard values),true
+coconut,"Young coconut: traditional < 15 years, dwarf < 3 years; Young açaí palm < 3 years",<0.30,<2.5,end,0.55,0.35,paredes2024_tropical,Table 12 (proposed standard values),true
+coconut,Medium (100–150 plants/ha),0.30–0.50,2.5–5.0,ini,0.75,0.60,paredes2024_tropical,Table 12 (proposed standard values),true
+coconut,Medium (100–150 plants/ha),0.30–0.50,2.5–5.0,mid,0.85,0.65,paredes2024_tropical,Table 12 (proposed standard values),true
+coconut,Medium (100–150 plants/ha),0.30–0.50,2.5–5.0,end,0.85,0.65,paredes2024_tropical,Table 12 (proposed standard values),true
+coconut,High (>150 plants/ha),>0.50,>5.0,ini,0.95,0.90,paredes2024_tropical,Table 12 (proposed standard values),true
+coconut,High (>150 plants/ha),>0.50,>5.0,mid,1.00,0.90,paredes2024_tropical,Table 12 (proposed standard values),true
+coconut,High (>150 plants/ha),>0.50,>5.0,end,1.00,0.90,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Young (<10 years),<0.20,<4.0,ini,0.45,0.25,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Young (<10 years),<0.20,<4.0,mid,0.45,0.35,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Young (<10 years),<0.20,<4.0,end,0.45,0.35,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Low to medium (100–130 plants/ha),0.20–0.50,4.0–10.0,ini,0.70,0.50,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Low to medium (100–130 plants/ha),0.20–0.50,4.0–10.0,mid,0.70,0.60,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Low to medium (100–130 plants/ha),0.20–0.50,4.0–10.0,end,0.70,0.60,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,High (130–200 plants/ha),0.50–0.70,5.0–12.0,ini,0.85,0.80,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,High (130–200 plants/ha),0.50–0.70,5.0–12.0,mid,0.85,0.85,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,High (130–200 plants/ha),0.50–0.70,5.0–12.0,end,0.85,0.85,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Very high (>200 plants/ha),>0.70,>10.0,ini,0.95,0.85,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Very high (>200 plants/ha),>0.70,>10.0,mid,0.95,0.95,paredes2024_tropical,Table 12 (proposed standard values),true
+date_palm,Very high (>200 plants/ha),>0.70,>10.0,end,0.95,0.95,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,Young (<3 years),<0.30,<2.5,ini,0.45,0.30,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,Young (<3 years),<0.30,<2.5,mid,0.55,0.35,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,Young (<3 years),<0.30,<2.5,end,0.55,0.35,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,Medium (100–150 plants/ha),0.30–0.50,2.5–5.0,ini,0.75,0.60,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,Medium (100–150 plants/ha),0.30–0.50,2.5–5.0,mid,0.85,0.70,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,Medium (100–150 plants/ha),0.30–0.50,2.5–5.0,end,0.85,0.70,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,High (>150 plants/ha),>0.50,>5.0,ini,0.95,0.85,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,High (>150 plants/ha),>0.50,>5.0,mid,1.00,0.90,paredes2024_tropical,Table 12 (proposed standard values),true
+oil_palm,High (>150 plants/ha),>0.50,>5.0,end,1.00,0.90,paredes2024_tropical,Table 12 (proposed standard values),true

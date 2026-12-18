@@ -1,1 +1,1 @@
-crop_id,root_depth_min_m,root_depth_max_m,depletion_p,status,source_id,source_page,reviewed_by,reviewed_at
+crop_id,root_depth_min_m,root_depth_max_m,depletion_p,crop_height_min_m,crop_height_max_m,status,source_id,source_page,reviewed_by,reviewed_at

@@ -17,17 +17,69 @@ class FirstIrrigation {
   final double litresPerDay, litresPerIrrigation;
 }
 
-/// Crop coefficient on [day]: the FAO-56 stage curve for seasonal crops, the
-/// monthly value for trees; null when the crop has neither or its season is over.
-double? kcToday(Crop crop, DateTime? plantedOn, DateTime day) {
+/// Crop coefficient on [day], with the steps that produced it: the FAO-56
+/// stage curve for seasonal crops, the monthly value for trees; null when the
+/// crop has neither or its season is over.
+///
+/// The stage values come from FAO-56 Table 12, which is for a sub-humid
+/// climate. When the day's forecast gives wind and minimum humidity and the
+/// crop's height is known, Kc mid and Kc end are corrected for the local
+/// climate by the calc engine (FAO-56 eq. 62 and 65). Monthly values are
+/// measured locally and are used as they are.
+({double kc, List<CalcStep> steps})? kcOn(Crop crop, DateTime? plantedOn, DateTime day, {DayWeather? weather}) {
   if (crop.stages.isNotEmpty) {
     final d = plantedOn == null ? 1 : dayOfSeason(plantedOn, day).clamp(1, 100000);
-    final pos = SeasonPosition.of(crop.stages, day: d);
-    if (pos.status == SeasonStatus.growing && pos.kc != null) return pos.kc;
+    final adjusted = <int, Traced>{};
+    var stages = crop.stages;
+    final w = crop.water;
+    final wind = weather?.wind, rhMin = weather?.rhMin;
+    if (w?.cropHeightMinM != null && wind != null && rhMin != null) {
+      final u2 = windAt2m(wind, weather!.windHeightM);
+      CropStage corrected(int i, CropStage s) {
+        final t = kcForClimate(
+          kcTable: s.kc,
+          u2: u2,
+          rhMin: rhMin,
+          heightM: w!.cropHeightMinM!,
+          heightMaxM: w.cropHeightMaxM,
+          isKcEnd: s.stage == 'late',
+        );
+        adjusted[i] = w.meta.isPublished ? t : _needsReview(t, 'crop height needs review');
+        return CropStage(seq: s.seq, stage: s.stage, durationDays: s.durationDays, kc: t.value, meta: s.meta);
+      }
+
+      stages = [
+        for (final (i, s) in crop.stages.indexed)
+          s.meta.sourceId == 'fao56' && _climateStages.contains(s.stage) ? corrected(i, s) : s,
+      ];
+    }
+    final pos = SeasonPosition.of(stages, day: d);
+    if (pos.status == SeasonStatus.growing && pos.kc != null) {
+      final i = pos.stageIndex!;
+      // Development runs up to Kc mid and mid-season holds it: list it once.
+      final steps = <String, CalcStep>{
+        for (final st in [...?adjusted[i - 1]?.steps, ...?adjusted[i]?.steps]) st.formula: st,
+      };
+      return (kc: pos.kc!, steps: steps.values.toList());
+    }
     if (crop.kcMonthly.isEmpty) return null;
   }
-  return crop.kcMonthly.where((m) => m.month == day.month).firstOrNull?.kc;
+  final m = crop.kcMonthly.where((m) => m.month == day.month).firstOrNull;
+  return m == null ? null : (kc: m.kc, steps: const <CalcStep>[]);
 }
+
+/// FAO-56 Table 12 stage values that take the climate correction (the
+/// development stage ends at Kc mid).
+const _climateStages = {'development', 'mid', 'late'};
+
+Traced _needsReview(Traced t, String why) => Traced(t.value, [
+  for (final st in t.steps)
+    CalcStep(id: st.id, formula: st.formula, value: st.value, unit: st.unit, source: '${st.source}; $why'),
+], t.confidence);
+
+/// Today's crop coefficient (see [kcOn]).
+double? kcToday(Crop crop, DateTime? plantedOn, DateTime day, {DayWeather? weather}) =>
+    kcOn(crop, plantedOn, day, weather: weather)?.kc;
 
 SoilTexture? engineTexture(SoilInfo s) => s.waterTexture;
 
@@ -42,9 +94,9 @@ IrrigationResult? needOn({
   required DateTime day,
   WeatherReport? weather,
 }) {
-  final kc = kcToday(crop, farm.plantedOn, day);
-  if (kc == null) return null;
   final forecast = weather?.on(day);
+  final kc = kcOn(crop, farm.plantedOn, day, weather: forecast);
+  if (kc == null) return null;
   final Traced et0;
   if (forecast != null) {
     et0 = et0PenmanMonteith(forecast.toEngine(latitudeDeg: farm.location.lat, elevationM: weather!.elevationM));
@@ -56,7 +108,8 @@ IrrigationResult? needOn({
   return irrigate(
     IrrigationRequest(
       et0: et0,
-      kc: kc,
+      kc: kc.kc,
+      kcSteps: kc.steps,
       method: farm.irrigation,
       rainMm: forecast?.rainMm ?? 0,
       ecWater: farm.waterEc,

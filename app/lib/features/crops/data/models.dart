@@ -211,14 +211,26 @@ class CropKcMonth {
 /// Root depth and depletion fraction p (FAO-56 Table 22; data/crop_water_params.csv).
 @immutable
 class CropWater {
-  const CropWater({this.rootDepthMinM, this.rootDepthMaxM, this.depletionP, required this.meta});
+  const CropWater({
+    this.rootDepthMinM,
+    this.rootDepthMaxM,
+    this.depletionP,
+    this.cropHeightMinM,
+    this.cropHeightMaxM,
+    required this.meta,
+  });
   final double? rootDepthMinM, rootDepthMaxM, depletionP;
+
+  /// Mean maximum crop height h (FAO-56 Table 12), for the Kc climate correction.
+  final double? cropHeightMinM, cropHeightMaxM;
   final KnowledgeMeta meta;
 
   factory CropWater.fromJson(Map<String, dynamic> j) => CropWater(
         rootDepthMinM: _d(j['root_depth_min_m']),
         rootDepthMaxM: _d(j['root_depth_max_m']),
         depletionP: _d(j['depletion_p']),
+        cropHeightMinM: _d(j['crop_height_min_m']),
+        cropHeightMaxM: _d(j['crop_height_max_m']),
         meta: KnowledgeMeta.fromJson(j),
       );
 }

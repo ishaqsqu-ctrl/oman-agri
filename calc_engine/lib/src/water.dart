@@ -66,6 +66,61 @@ class KcCurve {
   }
 }
 
+/// Kc mid and Kc end of FAO-56 Table 12 are for a sub-humid climate (RHmin
+/// about 45 %, wind u2 about 2 m/s). Oman is drier and often windier, so the
+/// table values are corrected for the local climate (FAO-56 eq. 62 for Kc mid,
+/// eq. 65 for Kc end):
+///
+///   Kc = Kc(Tab) + [0.04 (u2 − 2) − 0.004 (RHmin − 45)] (h / 3)^0.3
+///
+/// u2 (m/s), RHmin (%) and h (m) are held to the ranges FAO-56 gives for the
+/// equation (1-6 m/s, 20-80 %, 0.1-10 m). Kc end is corrected only when the
+/// table value is above 0.45 (FAO-56, text after Fig. 34). Kc ini is never
+/// corrected here (it depends on wetting, FAO-56 eq. 58-61).
+/// Only Table 12 values take this correction: Kc measured locally already
+/// includes the local climate. Where Table 12 gives a height range (e.g.
+/// olives 3-5 m), pass both ends: the middle of the range is used.
+Traced kcForClimate({
+  required double kcTable,
+  required double u2,
+  required double rhMin,
+  required double heightM,
+  double? heightMaxM,
+  bool isKcEnd = false,
+}) {
+  if (kcTable.isNaN || kcTable <= 0 || kcTable > 2) {
+    throw CalcInputError('kcTable', 'crop coefficient $kcTable is outside 0-2');
+  }
+  if (u2.isNaN || u2 < 0 || u2 > 60) throw CalcInputError('u2', 'wind speed $u2 m/s is not plausible');
+  if (rhMin.isNaN || rhMin < 0 || rhMin > 100) throw CalcInputError('rhMin', 'humidity $rhMin % is outside 0-100');
+  for (final (n, v) in [('heightM', heightM), ('heightMaxM', heightMaxM ?? heightM)]) {
+    if (v.isNaN || v <= 0 || v > 40) throw CalcInputError(n, 'crop height $v m is not plausible');
+  }
+  if (heightMaxM != null && heightMaxM < heightM) {
+    throw CalcInputError('heightMaxM', 'crop height range $heightM-$heightMaxM m is reversed');
+  }
+  final eq = isKcEnd ? 'FAO-56 eq. 65' : 'FAO-56 eq. 62';
+  final id = isKcEnd ? 'kc_end_climate' : 'kc_mid_climate';
+  if (isKcEnd && kcTable <= 0.45) {
+    return Traced(kcTable, [
+      CalcStep(id: id, formula: 'Kc end ≤ 0.45: no climate correction', value: kcTable, unit: '', source: eq),
+    ], Confidence.precise);
+  }
+  final mean = heightMaxM == null ? heightM : (heightM + heightMaxM) / 2;
+  final u = u2.clamp(1.0, 6.0), rh = rhMin.clamp(20.0, 80.0), h = mean.clamp(0.1, 10.0);
+  final kc = kcTable + (0.04 * (u - 2) - 0.004 * (rh - 45)) * math.pow(h / 3, 0.3);
+  return Traced(kc, [
+    CalcStep(
+      id: id,
+      formula: 'Kc = ${kcTable.toStringAsFixed(2)} + [0.04 (${u.toStringAsFixed(1)} − 2) − '
+          '0.004 (${rh.toStringAsFixed(0)} − 45)] (${h.toStringAsFixed(2)} / 3)^0.3',
+      value: kc,
+      unit: '',
+      source: eq,
+    ),
+  ], Confidence.precise);
+}
+
 // ---------------------------------------------------------------------------
 // Step 3: less water where a young tree or a drip line wets only part of the
 // ground. Keller & Karmeli (1974), "Trickle irrigation design parameters",
@@ -202,6 +257,7 @@ class IrrigationRequest {
     required this.et0,
     required this.kc,
     required this.method,
+    this.kcSteps = const [],
     this.kr,
     this.groundCover,
     this.rainMm = 0,
@@ -224,6 +280,9 @@ class IrrigationRequest {
   /// Reference evapotranspiration for the day, with how it was computed.
   final Traced et0;
   final double kc;
+
+  /// How [kc] was reached (e.g. the climate correction), shown before it.
+  final List<CalcStep> kcSteps;
   final IrrigationMethod method;
 
   /// Ground cover reduction given directly, or computed from [groundCover].
@@ -315,6 +374,7 @@ IrrigationResult irrigate(IrrigationRequest r) {
 
   // Step 2: crop water use.
   final etc = r.kc * kr * r.et0.value;
+  steps.addAll(r.kcSteps);
   step('kc', 'Kc for this day', r.kc, '', 'FAO-56 eq. 66');
   step('etc', 'ETc = Kc × Kr × ET0', etc, 'mm/day', 'FAO-56 eq. 56; SPEC §6');
 
