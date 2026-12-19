@@ -463,3 +463,26 @@ def test_research_library_row_is_valid(tmp_path):
 ])
 def test_research_library_errors(tmp_path, row, column):
     one_issue(_with_paper(tmp_path, row), "research_library.csv", 2, column)
+
+
+# --- innovative practices (item 6 of the 18 Dec review) ---
+def _with_practice(tmp_path, row):
+    d = tmp_path / "set"
+    shutil.copytree(FIX / "valid", d)
+    p = d / "innovative_practices.csv"
+    p.write_text(p.read_text(encoding="utf-8") + row + "\n", encoding="utf-8")
+    return d
+
+
+def test_innovative_practice_row_is_valid(tmp_path):
+    d = _with_practice(tmp_path, "x1,rotation,عنوان,Title,ملخص,Summary,,,,,tomato,draft,src_a,,,")
+    assert validate_dir(d) == []
+
+
+@pytest.mark.parametrize("row,column", [
+    ("x1,magic,عنوان,Title,ملخص,Summary,,,,,,draft,src_a,,,", "kind"),
+    ("x1,rotation,عنوان,Title,ملخص,Summary,,,,,nope,draft,src_a,,,", "crop_ids"),
+    ("x1,rotation,,Title,ملخص,Summary,,,,,,draft,src_a,,,", "title_ar"),
+])
+def test_innovative_practice_errors(tmp_path, row, column):
+    one_issue(_with_practice(tmp_path, row), "innovative_practices.csv", 2, column)

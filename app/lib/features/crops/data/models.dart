@@ -537,6 +537,7 @@ class KnowledgeSnapshot {
     this.fertilizerProducts = const [],
     this.pests = const {},
     this.researchLibrary = const [],
+    this.practices = const [],
     this.raw,
   });
 
@@ -560,6 +561,10 @@ class KnowledgeSnapshot {
   /// Further reading the advisor may point to (research merge step 6). A
   /// reference, never a recommendation.
   final List<ResearchPaper> researchLibrary;
+
+  /// Innovative practices (intercropping, rotation, soilless culture...):
+  /// qualitative guidance with its source, no quantities.
+  final List<InnovativePractice> practices;
 
   /// The banned entry matching an active ingredient's name or CAS number.
   BannedPesticide? bannedMatch(String activeIngredient) {
@@ -586,6 +591,7 @@ class KnowledgeSnapshot {
       fertilizerProducts: list('fertilizer_products', FertilizerProductInfo.fromJson),
       pests: {for (final p in list('pests', Pest.fromJson)) p.id: p},
       researchLibrary: list('research_library', ResearchPaper.fromJson),
+      practices: list('innovative_practices', InnovativePractice.fromJson),
       raw: j,
     );
   }
@@ -596,6 +602,7 @@ class KnowledgeSnapshot {
     required List<Region> wilayats,
     Map<String, Pest>? pests,
     List<ResearchPaper>? researchLibrary,
+    List<InnovativePractice>? practices,
   }) =>
       KnowledgeSnapshot(
         generatedAt: generatedAt,
@@ -607,7 +614,62 @@ class KnowledgeSnapshot {
         fertilizerProducts: fertilizerProducts,
         pests: pests ?? this.pests,
         researchLibrary: researchLibrary ?? this.researchLibrary,
+        practices: practices ?? this.practices,
       );
+}
+
+/// A farming practice from data/innovative_practices.csv: what it is, why it
+/// helps and what to watch for, in the farmer's language.
+@immutable
+class InnovativePractice {
+  const InnovativePractice({
+    required this.id,
+    required this.kind,
+    required this.titleAr,
+    required this.titleEn,
+    required this.summaryAr,
+    required this.summaryEn,
+    required this.meta,
+    this.benefitsAr,
+    this.benefitsEn,
+    this.cautionsAr,
+    this.cautionsEn,
+    this.cropIds = const [],
+  });
+
+  final String id, kind, titleAr, titleEn, summaryAr, summaryEn;
+  final String? benefitsAr, benefitsEn, cautionsAr, cautionsEn;
+
+  /// Crops it mentions; empty when it is general.
+  final List<String> cropIds;
+  final KnowledgeMeta meta;
+
+  String title(String lang) => lang == 'ar' ? titleAr : titleEn;
+  String summary(String lang) => lang == 'ar' ? summaryAr : summaryEn;
+  String? benefits(String lang) => lang == 'ar' ? benefitsAr : benefitsEn;
+  String? cautions(String lang) => lang == 'ar' ? cautionsAr : cautionsEn;
+
+  factory InnovativePractice.fromJson(Map<String, dynamic> j) {
+    String? t(String k) {
+      final v = j[k]?.toString().trim();
+      return v == null || v.isEmpty ? null : v;
+    }
+
+    return InnovativePractice(
+      id: j['id'] as String,
+      kind: t('kind') ?? '',
+      titleAr: t('title_ar') ?? '',
+      titleEn: t('title_en') ?? '',
+      summaryAr: t('summary_ar') ?? '',
+      summaryEn: t('summary_en') ?? '',
+      benefitsAr: t('benefits_ar'),
+      benefitsEn: t('benefits_en'),
+      cautionsAr: t('cautions_ar'),
+      cautionsEn: t('cautions_en'),
+      cropIds: [for (final c in (t('crop_ids') ?? '').split(';')) if (c.trim().isNotEmpty) c.trim()],
+      meta: KnowledgeMeta.fromJson(j),
+    );
+  }
 }
 
 /// A paper or dataset in the research library (data/research_library.csv).

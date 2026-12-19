@@ -6733,6 +6733,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'السلام عليكم، أرغب في طلب:\n{items}\nمن تطبيق مزارع عُمان.'**
   String spOrderMessage(String items);
+
+  /// No description provided for @ipTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلول مبتكرة'**
+  String get ipTitle;
+
+  /// No description provided for @ipEntrySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزراعة البينية، الزراعة تحت النخيل، الدورة الزراعية، الزراعة بدون تربة'**
+  String get ipEntrySub;
+
+  /// No description provided for @ipIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'طرق زراعة تحسّن استعمال الأرض والماء وتقلل الآفات. لكل طريقة فوائدها وما يجب الانتباه له، ومصدرها العلمي.'**
+  String get ipIntro;
+
+  /// No description provided for @ipEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حلول منشورة بعد. يراجعها المهندس الزراعي قبل نشرها.'**
+  String get ipEmpty;
+
+  /// No description provided for @ipBenefits.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفائدة'**
+  String get ipBenefits;
+
+  /// No description provided for @ipCautions.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتبه'**
+  String get ipCautions;
 }
 
 class _AppLocalizationsDelegate

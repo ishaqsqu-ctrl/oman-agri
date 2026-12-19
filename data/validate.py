@@ -9,7 +9,7 @@ from typing import NamedTuple
 
 from .csvio import read_table
 from .values import parse_int, parse_num
-from .schema import COLUMNS, ENUMS, FILES
+from .schema import COLUMNS, ENUMS, FILES, PRACTICE_KINDS
 
 ARABIC_LETTER = re.compile(r"[ؠ-يٮ-ۓ]")
 INT_RANGES = {"int": (-2147483648, 2147483647), "smallint": (-32768, 32767)}
@@ -261,6 +261,14 @@ def validate_dir(path: Path) -> list[Issue]:
         y = val(f, n, "year")
         if y is not None and not 1900 <= y <= 2100:
             add(f, n, "year", f"سنة غير معقولة: {y}", f"Implausible year: {y}")
+
+    f = "innovative_practices.csv"
+    for n, r in tables[f]:
+        if r["kind"] and r["kind"] not in PRACTICE_KINDS:
+            add(f, n, "kind", f"نوع الممارسة غير معروف: {r['kind']}", f"Unknown practice kind: {r['kind']}")
+        for c in [x for x in r["crop_ids"].split(";") if x]:
+            if c not in crops and "crops.csv" not in unusable:
+                add(f, n, "crop_ids", f"المحصول غير موجود: {c}", f"Unknown crop: {c}")
 
     # names
     for f in ("governorates.csv", "wilayats.csv", "crops.csv", "pests.csv"):

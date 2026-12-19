@@ -127,14 +127,25 @@ COLUMNS: dict[str, list[tuple[str, str, bool]]] = {
         ("crop_ids", "text", False), ("country_ar", "text", False), ("open_access", "text", False),
         ("note_ar", "text", False),
     ],
+    # Innovative practices (item 6 of docs/reviews/2026-12-18_videos_and_description.md;
+    # migration 20261219000028_innovative_practices.sql). Qualitative guidance only: no
+    # quantities. kind: one of PRACTICE_KINDS. crop_ids: crop ids separated by ";".
+    "innovative_practices.csv": [
+        ("id", "text", True), ("kind", "text", True), ("title_ar", "text", True), ("title_en", "text", True),
+        ("summary_ar", "text", True), ("summary_en", "text", True),
+        ("benefits_ar", "text", False), ("benefits_en", "text", False),
+        ("cautions_ar", "text", False), ("cautions_en", "text", False), ("crop_ids", "text", False),
+    ],
 }
+
+PRACTICE_KINDS = ["intercropping", "oasis_layers", "rotation", "companion", "hydroponics"]
 
 FILES = ["sources.csv", "governorates.csv", "wilayats.csv", "crops.csv", "crop_requirements.csv", "crop_stages.csv",
          "crop_kc_monthly.csv", "crop_water_params.csv", "crop_field_trials.csv",
          "banned_pesticides.csv", "crop_nutrient_uptake.csv", "tree_nutrient_rates.csv", "fertilizer_products.csv",
          "soil_test_classes.csv", "nutrient_recovery.csv", "omani_crop_production.csv",
          "pests.csv", "crop_pests.csv", "crop_planting_windows.csv", "crop_chill.csv",
-         "research_library.csv"]
+         "research_library.csv", "innovative_practices.csv"]
 
 META_SPEC = [
     ("status", "enum:STATUSES", True), ("source_id", "text", True), ("source_page", "text", False),

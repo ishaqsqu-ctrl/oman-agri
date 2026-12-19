@@ -3847,4 +3847,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String spOrderMessage(String items) {
     return 'Hello, I would like to order:\n$items\nfrom the Oman Farmer app.';
   }
+
+  @override
+  String get ipTitle => 'Innovative solutions';
+
+  @override
+  String get ipEntrySub =>
+      'Intercropping, crops under palms, crop rotation, soilless culture';
+
+  @override
+  String get ipIntro =>
+      'Ways of farming that make better use of land and water and reduce pests. Each comes with its benefits, what to watch for, and its scientific source.';
+
+  @override
+  String get ipEmpty =>
+      'No solutions published yet. The agronomist reviews them before they are published.';
+
+  @override
+  String get ipBenefits => 'Why it helps';
+
+  @override
+  String get ipCautions => 'Watch for';
 }

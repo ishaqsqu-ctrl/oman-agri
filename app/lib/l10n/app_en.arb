@@ -1184,5 +1184,11 @@
   "spBuyNone": "No shop in the store sells a product with this active ingredient yet.",
   "spBuyLine": "{shop}: {packs} × {pack} {unit} pack = {cost} OMR",
   "spBuyNote": "The amount is from this product's own label; read the label before spraying.",
-  "spOrderMessage": "Hello, I would like to order:\n{items}\nfrom the Oman Farmer app."
+  "spOrderMessage": "Hello, I would like to order:\n{items}\nfrom the Oman Farmer app.",
+  "ipTitle": "Innovative solutions",
+  "ipEntrySub": "Intercropping, crops under palms, crop rotation, soilless culture",
+  "ipIntro": "Ways of farming that make better use of land and water and reduce pests. Each comes with its benefits, what to watch for, and its scientific source.",
+  "ipEmpty": "No solutions published yet. The agronomist reviews them before they are published.",
+  "ipBenefits": "Why it helps",
+  "ipCautions": "Watch for"
 }

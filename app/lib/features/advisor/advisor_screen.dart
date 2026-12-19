@@ -80,6 +80,13 @@ class AdvisorScreen extends ConsumerWidget {
           subtitle: l10n.labEntrySub,
           to: '/labs',
         ),
+        entry(
+          key: const ValueKey('adv-practices'),
+          icon: Icons.lightbulb_outline,
+          title: l10n.ipTitle,
+          subtitle: l10n.ipEntrySub,
+          to: '/practices',
+        ),
         if (!ref.watch(advisorEnabledProvider)) ...[
           const SizedBox(height: 12),
           ComingSoonCard(

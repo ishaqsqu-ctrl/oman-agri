@@ -3790,4 +3790,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String spOrderMessage(String items) {
     return 'السلام عليكم، أرغب في طلب:\n$items\nمن تطبيق مزارع عُمان.';
   }
+
+  @override
+  String get ipTitle => 'حلول مبتكرة';
+
+  @override
+  String get ipEntrySub =>
+      'الزراعة البينية، الزراعة تحت النخيل، الدورة الزراعية، الزراعة بدون تربة';
+
+  @override
+  String get ipIntro =>
+      'طرق زراعة تحسّن استعمال الأرض والماء وتقلل الآفات. لكل طريقة فوائدها وما يجب الانتباه له، ومصدرها العلمي.';
+
+  @override
+  String get ipEmpty =>
+      'لا توجد حلول منشورة بعد. يراجعها المهندس الزراعي قبل نشرها.';
+
+  @override
+  String get ipBenefits => 'الفائدة';
+
+  @override
+  String get ipCautions => 'انتبه';
 }

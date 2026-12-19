@@ -19373,7 +19373,7 @@
       "status": "draft"
     }
   ],
-  "generated_at": "2026-12-19T05:33:09+00:00",
+  "generated_at": "2026-12-19T05:38:49+00:00",
   "governorates": [
     {
       "id": "muscat",
@@ -19484,6 +19484,98 @@
       "source_id": "ncsi_admin",
       "source_page": "Statistical Year Book 2026 (Issue 54), Governorate And Wilayat table, pp. 37-38",
       "status": "published"
+    }
+  ],
+  "innovative_practices": [
+    {
+      "benefits_ar": "جذور النخلة قليلة في الطبقة السطحية من التربة، فيبقى للمحصول المزروع تحتها مكان، بينما تأخذ النخلة رطوبتها من الأعماق.",
+      "benefits_en": "Palm roots are scarce in the topsoil, leaving room for the crop below, while the palm draws its moisture from deep down.",
+      "cautions_ar": "زيادة الزراعة تحت النخيل ترفع الرطوبة داخل البستان، وهذا يضر الثمار في مراحل نضجها؛ لذلك لا تُزرع معظم بساتين النخيل التجارية الحديثة بمحاصيل أخرى.",
+      "cautions_en": "Crops under the palms raise humidity in the plantation, which harms ripening fruit; most modern commercial plantations are therefore not intercropped.",
+      "crop_ids": "date_palm;alfalfa;wheat_omani",
+      "id": "palm_understorey",
+      "kind": "oasis_layers",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_datepalm_ch1",
+      "source_page": "Chapter I §3.1.1 Root (inter-cropping with wheat, lucerne and vegetables); caution from Chapter IV §3 Air relative humidity (source fao_datepalm_ch4)",
+      "status": "draft",
+      "summary_ar": "زراعة القمح أو البرسيم أو الخضروات بين النخيل في الأرض نفسها، كما في الواحات.",
+      "summary_en": "Growing wheat, alfalfa or vegetables between the palms on the same land, as in the oases.",
+      "title_ar": "الزراعة تحت النخيل",
+      "title_en": "Crops under date palms"
+    },
+    {
+      "benefits_ar": "تزيد الحشرات النافعة (المفترسات والطفيليات والملقحات) وتقلل الآفات مقارنة بالمحصول الواحد. خلط حبوب مع بقوليات كان الأفضل، والزراعة في صفوف أو شرائط أفضل من الخلط العشوائي.",
+      "benefits_en": "It raises beneficial insects (predators, parasitoids, pollinators) and lowers pests compared with a single crop. Cereal with legume worked best, and rows or strips beat random mixing.",
+      "cautions_ar": "النتائج من تجارب في بلدان كثيرة وليست من عُمان؛ جرّبها في جزء صغير من المزرعة أولاً.",
+      "cautions_en": "The results come from trials in many countries, not Oman; try it on a small part of the farm first.",
+      "crop_ids": null,
+      "id": "intercropping",
+      "kind": "intercropping",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "rakotomalala2023",
+      "source_page": "Abstract (meta-analysis of 63 articles from 18 countries)",
+      "status": "draft",
+      "summary_ar": "زراعة محصولين أو أكثر في الحقل نفسه وفي الوقت نفسه، في صفوف أو شرائط متبادلة.",
+      "summary_en": "Growing two or more crops in the same field at the same time, in alternating rows or strips.",
+      "title_ar": "الزراعة البينية",
+      "title_en": "Intercropping"
+    },
+    {
+      "benefits_ar": "تساعد على كبح أمراض التربة ودعم صحة الجذور، وهي من وسائل مكافحة الحشائش، والدورة مع البقوليات تحسّن بنية التربة وخصوبتها واحتفاظها بالماء.",
+      "benefits_en": "It helps suppress soil-borne diseases and support root health, is one of the ways to manage weeds, and rotation with legumes improves soil structure, fertility and moisture retention.",
+      "cautions_ar": "في البيوت المحمية يصعب تطبيقها لأن المزارع يتخصص في محصول واحد؛ هناك يُلجأ لوسائل أخرى كالزراعة بدون تربة.",
+      "cautions_en": "It is hard to apply in greenhouses, where growers specialise in one crop; other means such as soilless culture are used there.",
+      "crop_ids": null,
+      "id": "crop_rotation",
+      "kind": "rotation",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_saveandgrow",
+      "source_page": "Ch. 6 Plant protection (pdf p.11 and p.85: rotations suppress pathogens, weed management); Ch. 2 Farming systems p.19 and pdf p.37 (rotation with legumes); greenhouse caution: FAO PPP 217 p.430",
+      "status": "draft",
+      "summary_ar": "تغيير المحصول في الحقل نفسه من موسم لآخر بدل زراعة المحصول نفسه كل سنة، ويُفضَّل أن تدخل فيها البقوليات.",
+      "summary_en": "Changing the crop on the same field from season to season instead of repeating it, preferably including legumes.",
+      "title_ar": "الدورة الزراعية",
+      "title_en": "Crop rotation"
+    },
+    {
+      "benefits_ar": "تحليل لمئات التجارب وجد أنها تقلل الآفات وتزيد أعداءها الطبيعية وتقلل الضرر على المحصول.",
+      "benefits_en": "An analysis of hundreds of experiments found they reduce pests, increase their natural enemies and reduce crop damage.",
+      "cautions_ar": "قد تُنقص محصولك قليلاً لأنها تأخذ مكاناً منه. وتحليل أحدث وجد أن النباتات المرافقة التي لا تُحصد لم تقلل الآفات بشكل واضح، بخلاف الزراعة البينية بمحصولين يُحصدان.",
+      "cautions_en": "They may lower your yield slightly by taking space from the crop. A newer analysis found that companion plants which are not harvested did not clearly reduce pests, unlike intercropping two harvested crops.",
+      "crop_ids": null,
+      "id": "companion_plants",
+      "kind": "companion",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "letourneau2011",
+      "source_page": "Abstract (552 experiments in 45 articles; small negative yield effect); caution from seimandi2026 results on companion plants",
+      "status": "draft",
+      "summary_ar": "زراعة نباتات مزهرة، أو نباتات تطرد الآفات، أو نباتات تجذب الآفات بعيداً عن المحصول، بجانب المحصول الرئيسي.",
+      "summary_en": "Growing flowering plants, plants that repel pests, or plants that draw pests away from the crop, next to the main crop.",
+      "title_ar": "النباتات المرافقة والطاردة",
+      "title_en": "Companion and repellent plants"
+    },
+    {
+      "benefits_ar": "لا أمراض تربة، ويمكن الزراعة حتى في التربة المالحة أو غير الصالحة، والتحكم الدقيق في التغذية، والأنظمة المغلقة تعيد استعمال المحلول فتوفر الماء والسماد.",
+      "benefits_en": "No soil-borne diseases, growing is possible even on saline or unsuitable soil, nutrition is precisely controlled, and closed systems reuse the solution, saving water and fertiliser.",
+      "cautions_ar": "تكلفة الإنشاء عالية وتحتاج مهارة فنية. في الأنظمة المغلقة تتراكم الأملاح في المحلول المعاد خاصة مع الماء المالح، وقد ينتقل المرض عبر المحلول فيلزم تعقيمه.",
+      "cautions_en": "Set-up costs are high and it needs technical skill. In closed systems salts build up in the reused solution, especially with saline water, and disease can spread through it, so it must be disinfected.",
+      "crop_ids": "tomato;cucumber",
+      "id": "hydroponics",
+      "kind": "hydroponics",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "source_id": "fao_ppp217_ch12",
+      "source_page": "Chapter 12, pp.303–304 (definition, advantages, disadvantages, closed systems)",
+      "status": "draft",
+      "summary_ar": "زراعة النباتات دون تربة، في وسط خامل أو في المحلول المغذي مباشرة، مع إعطاء العناصر الغذائية ذائبة في ماء الري، وغالباً داخل بيت محمي.",
+      "summary_en": "Growing plants without soil, in an inert medium or directly in nutrient solution, with nutrients dissolved in the irrigation water, usually in a greenhouse.",
+      "title_ar": "الزراعة بدون تربة (المائية)",
+      "title_en": "Soilless culture (hydroponics)"
     }
   ],
   "nutrient_recovery": [
@@ -21824,6 +21916,69 @@
       "title": "Research package of 18 Dec 2026 (data/research/2026-12-18-claude-research): bibliographic list compiled for the advisor; titles, links and one-line notes not yet checked against each paper",
       "type": "other",
       "url": null,
+      "year": 2026
+    },
+    {
+      "id": "fao_saveandgrow",
+      "publisher": "FAO",
+      "reliability": 3,
+      "title": "Save and Grow: A policymaker's guide to the sustainable intensification of smallholder crop production",
+      "type": "fao",
+      "url": "https://www.fao.org/4/i2215e/i2215e.pdf",
+      "year": 2011
+    },
+    {
+      "id": "fao_datepalm_ch1",
+      "publisher": "FAO",
+      "reliability": 3,
+      "title": "Date palm cultivation (Zaid & Arias-Jiménez, eds.), FAO Plant Production and Protection Paper 156 Rev.1 — Chapter I: Botanical and systematic description of the date palm",
+      "type": "fao",
+      "url": "https://www.fao.org/4/y4360e/y4360e05.htm",
+      "year": 2002
+    },
+    {
+      "id": "fao_datepalm_ch4",
+      "publisher": "FAO",
+      "reliability": 3,
+      "title": "Date palm cultivation (Zaid & Arias-Jiménez, eds.), FAO Plant Production and Protection Paper 156 Rev.1 — Chapter IV: Climatic requirements of date palm",
+      "type": "fao",
+      "url": "https://www.fao.org/4/y4360e/y4360e08.htm",
+      "year": 2002
+    },
+    {
+      "id": "fao_ppp217_ch12",
+      "publisher": "FAO",
+      "reliability": 3,
+      "title": "Good Agricultural Practices for greenhouse vegetable crops: principles for Mediterranean climate areas, FAO Plant Production and Protection Paper 217 — Chapter 12: Soilless culture (Savvas, Gianquinto, Tuzel & Gruda)",
+      "type": "fao",
+      "url": "https://www.fao.org/3/i3284e/i3284e.pdf",
+      "year": 2013
+    },
+    {
+      "id": "rakotomalala2023",
+      "publisher": "Elsevier (Agriculture, Ecosystems & Environment)",
+      "reliability": 3,
+      "title": "Rakotomalala A.A.N.A. et al. (2023) Intercropping enhances beneficial arthropods and controls pests: a systematic review and meta-analysis. Agriculture, Ecosystems & Environment",
+      "type": "peer_reviewed",
+      "url": "https://consensus.app/papers/details/w:7cce51c0-3c9f-48ae-a62a-76d4c6e0e0cc/",
+      "year": 2023
+    },
+    {
+      "id": "letourneau2011",
+      "publisher": "Ecological Society of America (Ecological Applications)",
+      "reliability": 3,
+      "title": "Letourneau D.K. et al. (2011) Does plant diversity benefit agroecosystems? A synthetic review. Ecological Applications 21(1)",
+      "type": "peer_reviewed",
+      "url": "https://consensus.app/papers/details/w:2d6f3cf1-45ac-47ac-8d7f-3332b873772f/",
+      "year": 2011
+    },
+    {
+      "id": "seimandi2026",
+      "publisher": "Springer (Agronomy for Sustainable Development)",
+      "reliability": 3,
+      "title": "Seimandi-Corda G. et al. (2026) Implementation of practices shapes the effectiveness of agricultural diversification for arthropod related ecosystem services: a meta-analysis. Agronomy for Sustainable Development",
+      "type": "peer_reviewed",
+      "url": "https://doi.org/10.1007/s13593-025-01082-7",
       "year": 2026
     }
   ],

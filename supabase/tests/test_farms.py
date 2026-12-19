@@ -420,3 +420,24 @@ def test_research_library_follows_the_review_rule(db):
     db.execute("update research_library set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
     with as_role(db, "anon"):
         assert db.execute("select title from research_library").fetchone()[0] == "Dubas"
+
+
+def test_innovative_practices_follow_the_review_rule(db):
+    _users(db)
+    db.execute("insert into sources(id, title, publisher, type) values ('project_spec', 'Spec', 'Project', 'other')")
+    db.execute("insert into innovative_practices(id, kind, title_ar, title_en, summary_ar, summary_en, source_id)"
+               " values ('x1', 'rotation', 'دورة', 'Rotation', 'ملخص', 'Summary', 'project_spec')")
+    with as_role(db, "anon"):
+        assert db.execute("select count(*) from innovative_practices").fetchone()[0] == 0  # draft
+    with as_role(db, "authenticated", A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("insert into innovative_practices(id, kind, title_ar, title_en, summary_ar, summary_en,"
+                       " source_id) values ('x2', 'rotation', 'a', 'a', 'a', 'a', 'project_spec')")
+    for bad in ("kind = 'magic'", "status = 'published'"):
+        db.execute("savepoint s")
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(f"update innovative_practices set {bad}")
+        db.execute("rollback to savepoint s")
+    db.execute("update innovative_practices set status = 'published', reviewed_by = 'Owner', reviewed_at = now()")
+    with as_role(db, "anon"):
+        assert db.execute("select title_en from innovative_practices").fetchone()[0] == "Rotation"

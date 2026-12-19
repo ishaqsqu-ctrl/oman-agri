@@ -69,6 +69,7 @@ def build_snapshot(path: Path, now: str | None = None) -> dict:
         "nutrient_recovery": [_row(r) for r in d.get("nutrient_recovery", [])],
         "pests": [_row(r) for r in d.get("pests", [])],
         "research_library": [_row(r) for r in d.get("research_library", [])],
+        "innovative_practices": [_row(r) for r in d.get("innovative_practices", [])],
     }
 
 

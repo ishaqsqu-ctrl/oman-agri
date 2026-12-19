@@ -403,6 +403,7 @@ void main() {
       soilTestClasses: top('soil_test_classes'),
       nutrientRecovery: top('nutrient_recovery'),
       researchLibrary: top('research_library').reversed.toList(),
+      practices: top('innovative_practices'),
     );
     final bundled = KnowledgeSnapshot.fromJson(j);
     expect(s.crops.length, bundled.crops.length);
@@ -411,6 +412,8 @@ void main() {
     expect(s.bannedPesticides.length, bundled.bannedPesticides.length);
     expect({for (final r in s.researchLibrary) r.id: r.link}, {for (final r in bundled.researchLibrary) r.id: r.link});
     expect(bundled.researchLibrary, hasLength(37));
+    expect({for (final p in s.practices) p.id: p.kind}, {for (final p in bundled.practices) p.id: p.kind});
+    expect(bundled.practices, hasLength(5));
     for (final c in bundled.crops) {
       final x = s.crops.firstWhere((y) => y.id == c.id);
       expect([for (final p in x.pests) p.pestId], [for (final p in c.pests) p.pestId], reason: c.id);

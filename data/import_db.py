@@ -24,6 +24,7 @@ PKS = {
     "crop_planting_windows": ["crop_id", "region", "start_month", "start_day"],
     "crop_chill": ["crop_id"],
     "research_library": ["id"],
+    "innovative_practices": ["id"],
 }
 ENUM_TYPES = {
     "enum:STATUSES": "knowledge_status", "enum:SOURCE_TYPES": "source_type",
