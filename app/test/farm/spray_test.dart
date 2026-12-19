@@ -15,7 +15,9 @@ import 'package:oman_agri/features/farm/journey/farm_record.dart';
 import 'package:oman_agri/features/farm/spray/spray_record.dart';
 import 'package:oman_agri/features/farm/spray/spray_screen.dart';
 import 'package:oman_agri/features/notifications/reminders.dart';
-import 'package:oman_agri/features/store/store_repository.dart' show LabelInfo;
+import 'package:oman_agri/core/config.dart';
+import 'package:oman_agri/features/map/map_labels.dart' show placeNamesProvider;
+import 'package:oman_agri/features/store/store_repository.dart';
 import 'package:oman_agri/features/weather/weather.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -138,5 +140,55 @@ void main() {
     await t.tap(find.byKey(ValueKey('sp-done-${saved.id}')));
     await t.pumpAndSettle();
     expect(c.read(spraysProvider).single.doneAt, isNotNull);
+  });
+
+  testWidgets('a planned spray shows the cheapest shop for its active ingredient, packs and cost', (t) async {
+    t.view.physicalSize = const Size(420, 1400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({
+      localePrefKey: 'ar',
+      farmRecordsPrefKey: jsonEncode([_palms.toJson()]),
+      spraysPrefKey: jsonEncode([_rec().toJson()]),
+    });
+    final sp = await SharedPreferences.getInstance();
+    const shop = Shop(id: 'sh', ownerId: 'o', name: 'محل الخير', wilayatId: 'w', phone: '9', whatsapp: '91234567',
+        status: ShopStatus.approved);
+    final offer = FertOffer(
+        shop,
+        const ShopProduct(id: 'p', shopId: 'sh', name: 'Brand X', category: ProductCategory.pesticide, priceOmr: 3,
+            label: LabelInfo(activeIngredient: 'Imidacloprid', dose: 0.5, perHectare: false, phiDays: 21, packSize: 100,
+                packUnit: 'ml')));
+    final c = ProviderContainer(overrides: [
+      sharedPreferencesProvider.overrideWithValue(sp),
+      todayProvider.overrideWithValue(DateTime(2026, 12, 19)),
+      knowledgeProvider.overrideWith((ref) async => _snap),
+      weatherSourcesProvider.overrideWithValue([_NoWeather()]),
+      hasBackendProvider.overrideWithValue(true),
+      pesticideOffersProvider.overrideWith((ref) async => [offer]),
+      placeNamesProvider.overrideWith((ref) async => const []),
+    ]);
+    addTearDown(c.dispose);
+    await t.pumpWidget(UncontrolledProviderScope(
+      container: c,
+      child: MaterialApp(
+        theme: buildTheme(),
+        locale: const Locale('ar'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: const SprayScreen(farmId: 'f1'),
+      ),
+    ));
+    await t.pumpAndSettle();
+    // 50 palms × 10 L = 500 L × 0.5 ml/L = 250 ml → 3 × 100 ml × 3 OMR = 9.
+    final buy = find.byKey(const ValueKey('sp-buy-s1'));
+    expect(buy, findsOneWidget);
+    expect(find.descendant(of: buy, matching: find.text('محل الخير: 3 × عبوة 100 ml = 9.000 ر.ع')), findsOneWidget);
+    expect(find.byKey(const ValueKey('sp-order-s1')), findsOneWidget);
   });
 }

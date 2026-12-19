@@ -3820,4 +3820,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get storeSponsoredNote =>
       '«Sponsored» means the shop paid to appear first in this list only. The app\'s recommendations (product, dose, cheapest shop) are never affected by payment.';
+
+  @override
+  String get spBuyTitle => 'Where to buy this pesticide';
+
+  @override
+  String get spBuyNone =>
+      'No shop in the store sells a product with this active ingredient yet.';
+
+  @override
+  String spBuyLine(
+    String shop,
+    String packs,
+    String pack,
+    String unit,
+    String cost,
+  ) {
+    return '$shop: $packs × $pack $unit pack = $cost OMR';
+  }
+
+  @override
+  String get spBuyNote =>
+      'The amount is from this product\'s own label; read the label before spraying.';
+
+  @override
+  String spOrderMessage(String items) {
+    return 'Hello, I would like to order:\n$items\nfrom the Oman Farmer app.';
+  }
 }

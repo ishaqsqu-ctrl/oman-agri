@@ -3763,4 +3763,31 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get storeSponsoredNote =>
       '«ممول» يعني أن المحل دفع ليظهر أولاً في قائمة المحلات فقط. توصيات التطبيق (المنتج والجرعة وأرخص محل) لا تتأثر بالدفع.';
+
+  @override
+  String get spBuyTitle => 'أين تشتري هذا المبيد';
+
+  @override
+  String get spBuyNone =>
+      'لا يبيع أي محل في المتجر منتجاً بهذه المادة الفعالة بعد.';
+
+  @override
+  String spBuyLine(
+    String shop,
+    String packs,
+    String pack,
+    String unit,
+    String cost,
+  ) {
+    return '$shop: $packs × عبوة $pack $unit = $cost ر.ع';
+  }
+
+  @override
+  String get spBuyNote =>
+      'الكمية حُسبت من ملصق هذا المنتج نفسه؛ اقرأ الملصق قبل الرش.';
+
+  @override
+  String spOrderMessage(String items) {
+    return 'السلام عليكم، أرغب في طلب:\n$items\nمن تطبيق مزارع عُمان.';
+  }
 }

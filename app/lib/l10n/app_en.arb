@@ -1179,5 +1179,10 @@
   "statDays": "days",
   "statNextSpray": "Next spray",
   "storeSponsored": "Sponsored",
-  "storeSponsoredNote": "«Sponsored» means the shop paid to appear first in this list only. The app's recommendations (product, dose, cheapest shop) are never affected by payment."
+  "storeSponsoredNote": "«Sponsored» means the shop paid to appear first in this list only. The app's recommendations (product, dose, cheapest shop) are never affected by payment.",
+  "spBuyTitle": "Where to buy this pesticide",
+  "spBuyNone": "No shop in the store sells a product with this active ingredient yet.",
+  "spBuyLine": "{shop}: {packs} × {pack} {unit} pack = {cost} OMR",
+  "spBuyNote": "The amount is from this product's own label; read the label before spraying.",
+  "spOrderMessage": "Hello, I would like to order:\n{items}\nfrom the Oman Farmer app."
 }

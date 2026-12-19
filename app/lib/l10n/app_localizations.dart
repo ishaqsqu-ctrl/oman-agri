@@ -6697,6 +6697,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'«ممول» يعني أن المحل دفع ليظهر أولاً في قائمة المحلات فقط. توصيات التطبيق (المنتج والجرعة وأرخص محل) لا تتأثر بالدفع.'**
   String get storeSponsoredNote;
+
+  /// No description provided for @spBuyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين تشتري هذا المبيد'**
+  String get spBuyTitle;
+
+  /// No description provided for @spBuyNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يبيع أي محل في المتجر منتجاً بهذه المادة الفعالة بعد.'**
+  String get spBuyNone;
+
+  /// No description provided for @spBuyLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'{shop}: {packs} × عبوة {pack} {unit} = {cost} ر.ع'**
+  String spBuyLine(
+    String shop,
+    String packs,
+    String pack,
+    String unit,
+    String cost,
+  );
+
+  /// No description provided for @spBuyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية حُسبت من ملصق هذا المنتج نفسه؛ اقرأ الملصق قبل الرش.'**
+  String get spBuyNote;
+
+  /// No description provided for @spOrderMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلام عليكم، أرغب في طلب:\n{items}\nمن تطبيق مزارع عُمان.'**
+  String spOrderMessage(String items);
 }
 
 class _AppLocalizationsDelegate

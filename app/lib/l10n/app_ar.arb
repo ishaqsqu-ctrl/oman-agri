@@ -2242,5 +2242,36 @@
   "statDays": "يوم",
   "statNextSpray": "الرش القادم",
   "storeSponsored": "ممول",
-  "storeSponsoredNote": "«ممول» يعني أن المحل دفع ليظهر أولاً في قائمة المحلات فقط. توصيات التطبيق (المنتج والجرعة وأرخص محل) لا تتأثر بالدفع."
+  "storeSponsoredNote": "«ممول» يعني أن المحل دفع ليظهر أولاً في قائمة المحلات فقط. توصيات التطبيق (المنتج والجرعة وأرخص محل) لا تتأثر بالدفع.",
+  "spBuyTitle": "أين تشتري هذا المبيد",
+  "spBuyNone": "لا يبيع أي محل في المتجر منتجاً بهذه المادة الفعالة بعد.",
+  "spBuyLine": "{shop}: {packs} × عبوة {pack} {unit} = {cost} ر.ع",
+  "@spBuyLine": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "packs": {
+        "type": "String"
+      },
+      "pack": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "spBuyNote": "الكمية حُسبت من ملصق هذا المنتج نفسه؛ اقرأ الملصق قبل الرش.",
+  "spOrderMessage": "السلام عليكم، أرغب في طلب:\n{items}\nمن تطبيق مزارع عُمان.",
+  "@spOrderMessage": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  }
 }
