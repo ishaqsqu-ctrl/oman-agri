@@ -2240,5 +2240,7 @@
   "statWaterToday": "ري اليوم",
   "statToday": "اليوم",
   "statDays": "يوم",
-  "statNextSpray": "الرش القادم"
+  "statNextSpray": "الرش القادم",
+  "storeSponsored": "ممول",
+  "storeSponsoredNote": "«ممول» يعني أن المحل دفع ليظهر أولاً في قائمة المحلات فقط. توصيات التطبيق (المنتج والجرعة وأرخص محل) لا تتأثر بالدفع."
 }

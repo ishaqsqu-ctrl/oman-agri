@@ -1177,5 +1177,7 @@
   "statWaterToday": "Water today",
   "statToday": "Today",
   "statDays": "days",
-  "statNextSpray": "Next spray"
+  "statNextSpray": "Next spray",
+  "storeSponsored": "Sponsored",
+  "storeSponsoredNote": "«Sponsored» means the shop paid to appear first in this list only. The app's recommendations (product, dose, cheapest shop) are never affected by payment."
 }

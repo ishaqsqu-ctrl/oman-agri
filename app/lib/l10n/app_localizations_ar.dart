@@ -3756,4 +3756,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statNextSpray => 'الرش القادم';
+
+  @override
+  String get storeSponsored => 'ممول';
+
+  @override
+  String get storeSponsoredNote =>
+      '«ممول» يعني أن المحل دفع ليظهر أولاً في قائمة المحلات فقط. توصيات التطبيق (المنتج والجرعة وأرخص محل) لا تتأثر بالدفع.';
 }

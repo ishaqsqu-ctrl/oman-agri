@@ -76,6 +76,28 @@ void main() {
     expect(lines.firstWhere((x) => x.need.product.id == 'sop').offer, isNull);
   });
 
+  test('payment never changes the recommendation: a sponsored pricier shop is not chosen (SPEC §17)', () {
+    final season = farmFertilizerPlan(
+            farm: _farm(m: IrrigationMethod.flood, yieldT: 40), crop: _crop('tomato'), products: _snap.fertilizerProducts, today: DateTime(2026, 12, 1))
+        .plan!
+        .seasonProducts;
+    final cheap = _shop('a', 'محل الوادي');
+    final plain = _shop('b', 'مشتل السيح');
+    final paid = Shop(
+        id: 'b', ownerId: 'o-b', name: 'مشتل السيح', wilayatId: plain.wilayatId, phone: plain.phone,
+        status: ShopStatus.approved, sponsoredUntil: DateTime(2027, 12, 31));
+    List<BuyLine> pick(Shop b) => bestOffers(season, [
+          FertOffer(b, _p('b', 'urea', 20, 50)),
+          FertOffer(cheap, _p('a', 'urea', 5, 50)),
+        ]);
+    final before = pick(plain), after = pick(paid);
+    expect(after.map((l) => l.need.product.id), before.map((l) => l.need.product.id));
+    expect(after.map((l) => l.need.kg), before.map((l) => l.need.kg));
+    expect(after.map((l) => l.offer?.shop.id), before.map((l) => l.offer?.shop.id));
+    expect(after.map((l) => l.cost), before.map((l) => l.cost));
+    expect(after.firstWhere((l) => l.need.product.id == 'urea').offer!.shop.id, 'a');
+  });
+
   group('the plan', () {
     test('drip tomato: weekly soluble doses, Omani average yield, an estimate without tests', () {
       final r = farmFertilizerPlan(farm: _farm(), crop: _crop('tomato'), products: _snap.fertilizerProducts, today: DateTime(2026, 12, 1));

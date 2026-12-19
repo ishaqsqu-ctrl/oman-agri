@@ -3813,4 +3813,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statNextSpray => 'Next spray';
+
+  @override
+  String get storeSponsored => 'Sponsored';
+
+  @override
+  String get storeSponsoredNote =>
+      '«Sponsored» means the shop paid to appear first in this list only. The app\'s recommendations (product, dose, cheapest shop) are never affected by payment.';
 }

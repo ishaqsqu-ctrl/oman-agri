@@ -7,27 +7,30 @@ import 'package:oman_agri/core/config.dart';
 import 'package:oman_agri/core/motion.dart';
 import 'package:oman_agri/features/crops/data/knowledge_repository.dart';
 import 'package:oman_agri/features/crops/data/models.dart';
+import 'package:oman_agri/features/farm/farm_screen.dart' show todayProvider;
 import 'package:oman_agri/features/store/needs_now.dart';
 import 'package:oman_agri/features/store/store_repository.dart';
 import 'package:oman_agri/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 String categoryName(AppLocalizations l, ProductCategory c) => switch (c) {
-      ProductCategory.seeds => l.catSeeds,
-      ProductCategory.seedlings => l.catSeedlings,
-      ProductCategory.fertilizer => l.catFertilizer,
-      ProductCategory.pesticide => l.catPesticide,
-      ProductCategory.irrigation => l.catIrrigation,
-      ProductCategory.tools => l.catTools,
-      ProductCategory.greenhouse => l.catGreenhouse,
-      ProductCategory.services => l.catServices,
-      ProductCategory.other => l.catOther,
-    };
+  ProductCategory.seeds => l.catSeeds,
+  ProductCategory.seedlings => l.catSeedlings,
+  ProductCategory.fertilizer => l.catFertilizer,
+  ProductCategory.pesticide => l.catPesticide,
+  ProductCategory.irrigation => l.catIrrigation,
+  ProductCategory.tools => l.catTools,
+  ProductCategory.greenhouse => l.catGreenhouse,
+  ProductCategory.services => l.catServices,
+  ProductCategory.other => l.catOther,
+};
 
 /// Region names from the knowledge snapshot, by id.
 Map<String, Region> _regions(WidgetRef ref) {
   final s = ref.watch(knowledgeProvider).asData?.value;
-  return {for (final r in [...?s?.governorates, ...?s?.wilayats]) r.id: r};
+  return {
+    for (final r in [...?s?.governorates, ...?s?.wilayats]) r.id: r,
+  };
 }
 
 String _regionName(Region? r, Locale l) => r == null ? '' : (l.languageCode == 'ar' ? r.nameAr : r.nameEn);
@@ -70,12 +73,15 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
     final locale = Localizations.localeOf(context);
     final header = TerraceHeader(title: l10n.storeTitle, subtitle: l10n.storeSubtitle, seed: 4);
     if (!ref.watch(hasBackendProvider)) {
-      return TabPage(header: header, children: [
-        NeedsNowCard(onSearch: (_) {}),
-        const SizedBox(height: 12),
-        _Notice(icon: Icons.wifi_off_rounded, title: l10n.storeOfflineTitle, text: l10n.storeNeedsInternet),
-        const _WhatYouFind(),
-      ]);
+      return TabPage(
+        header: header,
+        children: [
+          NeedsNowCard(onSearch: (_) {}),
+          const SizedBox(height: 12),
+          _Notice(icon: Icons.wifi_off_rounded, title: l10n.storeOfflineTitle, text: l10n.storeNeedsInternet),
+          const _WhatYouFind(),
+        ],
+      );
     }
     final regions = _regions(ref);
     final shops = ref.watch(approvedShopsProvider);
@@ -93,47 +99,65 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
           const SizedBox(height: 12),
           SizedBox(
             height: 48,
-            child: ListView(scrollDirection: Axis.horizontal, children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8),
-                child: FilterChip(
-                  label: Text(l10n.allCategories,
-                      style: _governorate == null ? TextStyle(color: theme.colorScheme.onPrimary) : null),
-                  selected: _governorate == null,
-                  onSelected: (_) => setState(() => _governorate = null),
-                ),
-              ),
-              for (final g in govs)
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 8),
                   child: FilterChip(
-                    label: Text(_regionName(g, locale),
-                        style: _governorate == g.id ? TextStyle(color: theme.colorScheme.onPrimary) : null),
-                    selected: _governorate == g.id,
-                    onSelected: (_) => setState(() => _governorate = _governorate == g.id ? null : g.id),
+                    label: Text(
+                      l10n.allCategories,
+                      style: _governorate == null ? TextStyle(color: theme.colorScheme.onPrimary) : null,
+                    ),
+                    selected: _governorate == null,
+                    onSelected: (_) => setState(() => _governorate = null),
                   ),
                 ),
-            ]),
+                for (final g in govs)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 8),
+                    child: FilterChip(
+                      label: Text(
+                        _regionName(g, locale),
+                        style: _governorate == g.id ? TextStyle(color: theme.colorScheme.onPrimary) : null,
+                      ),
+                      selected: _governorate == g.id,
+                      onSelected: (_) => setState(() => _governorate = _governorate == g.id ? null : g.id),
+                    ),
+                  ),
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           ...shops.when(
-            loading: () => [const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator()))],
+            loading: () => [
+              const Padding(
+                padding: EdgeInsets.all(32),
+                child: Center(child: CircularProgressIndicator()),
+              ),
+            ],
             error: (_, _) => [_Notice(icon: Icons.cloud_off, text: l10n.loadError)],
             data: (list) {
-              final shown = [
+              final today = ref.watch(todayProvider);
+              final shown = directoryOrder([
                 for (final s in list)
-                  if (_governorate == null || regions[s.wilayatId]?.parentId == _governorate) s
-              ];
+                  if (_governorate == null || regions[s.wilayatId]?.parentId == _governorate) s,
+              ], today);
               if (shown.isEmpty) {
-                return [
-                  _Notice(icon: Icons.storefront_outlined, title: l10n.storeEmpty, text: l10n.storeEmptyBody),
-                ];
+                return [_Notice(icon: Icons.storefront_outlined, title: l10n.storeEmpty, text: l10n.storeEmptyBody)];
               }
               return [
                 for (final s in shown)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: _ShopCard(shop: s, place: _place(regions, s, locale)),
+                    child: _ShopCard(shop: s, place: _place(regions, s, locale), sponsored: s.sponsoredOn(today)),
+                  ),
+                if (shown.any((s) => s.sponsoredOn(today)))
+                  Text(
+                    l10n.storeSponsoredNote,
+                    key: const ValueKey('sponsored-note'),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.outline),
                   ),
               ];
             },
@@ -158,21 +182,24 @@ class _OwnerCta extends StatelessWidget {
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
       decoration: sectionDecoration(context, color: theme.colorScheme.primaryContainer.withValues(alpha: 0.5)),
-      child: Row(children: [
-        Icon(Icons.add_business_outlined, color: theme.colorScheme.primary),
-        const SizedBox(width: 10),
-        Expanded(child: Text(l10n.storeOwnerCta, style: theme.textTheme.titleSmall)),
-        const SizedBox(width: 8),
-        FilledButton(onPressed: () => context.push('/store/mine'), child: Text(l10n.storeRegisterButton)),
-      ]),
+      child: Row(
+        children: [
+          Icon(Icons.add_business_outlined, color: theme.colorScheme.primary),
+          const SizedBox(width: 10),
+          Expanded(child: Text(l10n.storeOwnerCta, style: theme.textTheme.titleSmall)),
+          const SizedBox(width: 8),
+          FilledButton(onPressed: () => context.push('/store/mine'), child: Text(l10n.storeRegisterButton)),
+        ],
+      ),
     );
   }
 }
 
 class _ShopCard extends StatelessWidget {
-  const _ShopCard({required this.shop, required this.place});
+  const _ShopCard({required this.shop, required this.place, this.sponsored = false});
   final Shop shop;
   final String place;
+  final bool sponsored;
 
   @override
   Widget build(BuildContext context) {
@@ -190,34 +217,57 @@ class _ShopCard extends StatelessWidget {
           onTap: () => context.push('/store/shop/${shop.id}', extra: shop),
           child: Padding(
             padding: const EdgeInsets.all(14),
-            child: Row(children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, shape: BoxShape.circle),
-                alignment: Alignment.center,
-                child: Text(
-                  shop.name.characters.isEmpty ? '?' : shop.name.characters.first,
-                  style: theme.textTheme.headlineMedium?.copyWith(color: theme.colorScheme.secondary, height: 1),
+            child: Row(
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  child: Text(
+                    shop.name.characters.isEmpty ? '?' : shop.name.characters.first,
+                    style: theme.textTheme.headlineMedium?.copyWith(color: theme.colorScheme.secondary, height: 1),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(shop.name, style: theme.textTheme.titleMedium),
-                  if (place.isNotEmpty)
-                    Row(children: [
-                      Icon(Icons.place_outlined, size: 14, color: theme.colorScheme.outline),
-                      const SizedBox(width: 4),
-                      Flexible(
-                        child: Text(place, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
-                      ),
-                    ]),
-                ]),
-              ),
-              Icon(Icons.chevron_right_rounded /* mirrors itself in RTL */,
-                  color: theme.colorScheme.outline),
-            ]),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(shop.name, style: theme.textTheme.titleMedium),
+                      if (sponsored)
+                        Container(
+                          key: ValueKey('sponsored-${shop.id}'),
+                          margin: const EdgeInsets.only(top: 2, bottom: 2),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: theme.colorScheme.outline),
+                          ),
+                          child: Text(
+                            AppLocalizations.of(context).storeSponsored,
+                            style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                          ),
+                        ),
+                      if (place.isNotEmpty)
+                        Row(
+                          children: [
+                            Icon(Icons.place_outlined, size: 14, color: theme.colorScheme.outline),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                place,
+                                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right_rounded /* mirrors itself in RTL */, color: theme.colorScheme.outline),
+              ],
+            ),
           ),
         ),
       ),
@@ -236,20 +286,24 @@ class _Notice extends StatelessWidget {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
-      child: Column(children: [
-        Container(
-          width: 88,
-          height: 88,
-          decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, shape: BoxShape.circle),
-          child: Icon(icon, size: 40, color: theme.colorScheme.secondary),
-        ),
-        const SizedBox(height: 16),
-        if (title != null) Text(title!, style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
-        const SizedBox(height: 6),
-        Text(text,
+      child: Column(
+        children: [
+          Container(
+            width: 88,
+            height: 88,
+            decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, shape: BoxShape.circle),
+            child: Icon(icon, size: 40, color: theme.colorScheme.secondary),
+          ),
+          const SizedBox(height: 16),
+          if (title != null) Text(title!, style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
+          const SizedBox(height: 6),
+          Text(
+            text,
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.75)),
-            textAlign: TextAlign.center),
-      ]),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -270,48 +324,66 @@ class ShopScreen extends ConsumerWidget {
     final products = ref.watch(shopProductsProvider(shop.id));
     return Scaffold(
       appBar: AppBar(title: Text(shop.name)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
-        Text(shop.name, style: theme.textTheme.headlineMedium),
-        Text([_regionName(w, locale), ?shop.address].where((x) => x.isNotEmpty).join(' · '),
-            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.outline)),
-        const SizedBox(height: 16),
-        Row(children: [
-          Expanded(
-            child: FilledButton.icon(
-              onPressed: () => _open(Uri(scheme: 'tel', path: shop.phone.replaceAll(' ', ''))),
-              icon: const Icon(Icons.call),
-              label: Text(l10n.shopCall),
-            ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+        children: [
+          Text(shop.name, style: theme.textTheme.headlineMedium),
+          Text(
+            [_regionName(w, locale), ?shop.address].where((x) => x.isNotEmpty).join(' · '),
+            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.outline),
           ),
-          if (shop.whatsapp != null && shop.whatsapp!.isNotEmpty) ...[
-            const SizedBox(width: 12),
-            Expanded(
-              child: FilledButton.tonalIcon(
-                onPressed: () => _open(Uri.parse('https://wa.me/${waNumber(shop.whatsapp!)}')),
-                icon: const Icon(Icons.chat_outlined),
-                label: Text(l10n.shopWhatsapp),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => _open(Uri(scheme: 'tel', path: shop.phone.replaceAll(' ', ''))),
+                  icon: const Icon(Icons.call),
+                  label: Text(l10n.shopCall),
+                ),
               ),
-            ),
-          ],
-        ]),
-        Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Text(shop.phone,
+              if (shop.whatsapp != null && shop.whatsapp!.isNotEmpty) ...[
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: () => _open(Uri.parse('https://wa.me/${waNumber(shop.whatsapp!)}')),
+                    icon: const Icon(Icons.chat_outlined),
+                    label: Text(l10n.shopWhatsapp),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              shop.phone,
               textDirection: TextDirection.ltr,
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline)),
-        ),
-        const SizedBox(height: 20),
-        Text(l10n.productsTitle, style: theme.textTheme.titleLarge),
-        const SizedBox(height: 8),
-        ...products.when(
-          loading: () => [const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()))],
-          error: (_, _) => [Text(l10n.loadError)],
-          data: (list) => list.isEmpty
-              ? [Text(l10n.shopNoProducts, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.outline))]
-              : [for (final p in list) _ProductRow(product: p)],
-        ),
-      ]),
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.outline),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(l10n.productsTitle, style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          ...products.when(
+            loading: () => [
+              const Center(
+                child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()),
+              ),
+            ],
+            error: (_, _) => [Text(l10n.loadError)],
+            data: (list) => list.isEmpty
+                ? [
+                    Text(
+                      l10n.shopNoProducts,
+                      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.outline),
+                    ),
+                  ]
+                : [for (final p in list) _ProductRow(product: p)],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -325,9 +397,7 @@ class _ProductRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final price = product.priceOmr == null
-        ? l10n.priceOnRequest
-        : l10n.priceOmr(product.priceOmr!.toStringAsFixed(3));
+    final price = product.priceOmr == null ? l10n.priceOnRequest : l10n.priceOmr(product.priceOmr!.toStringAsFixed(3));
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
@@ -336,17 +406,22 @@ class _ProductRow extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         clipBehavior: Clip.antiAlias,
         child: ListTile(
-        onTap: onTap,
-        title: Text(product.name, style: theme.textTheme.titleSmall),
-        subtitle: Text(
-          [categoryName(l10n, product.category), ?product.unit, if (!product.available) l10n.productUnavailable]
-              .where((x) => x.isNotEmpty)
-              .join(' · '),
-          style: theme.textTheme.bodySmall,
-        ),
-        trailing: Text(price,
+          onTap: onTap,
+          title: Text(product.name, style: theme.textTheme.titleSmall),
+          subtitle: Text(
+            [
+              categoryName(l10n, product.category),
+              ?product.unit,
+              if (!product.available) l10n.productUnavailable,
+            ].where((x) => x.isNotEmpty).join(' · '),
+            style: theme.textTheme.bodySmall,
+          ),
+          trailing: Text(
+            price,
             style: theme.textTheme.titleSmall?.copyWith(
-                color: product.available ? theme.colorScheme.primary : theme.colorScheme.outline)),
+              color: product.available ? theme.colorScheme.primary : theme.colorScheme.outline,
+            ),
+          ),
         ),
       ),
     );
@@ -418,45 +493,51 @@ class _MyShopScreenState extends ConsumerState<MyShopScreen> {
       body: !ref.watch(hasBackendProvider)
           ? _Notice(icon: Icons.wifi_off, text: l10n.storeNeedsInternet)
           : !signedIn
-              ? _authForm(l10n)
-              : ref.watch(myShopProvider).when(
-                    loading: () => const Center(child: CircularProgressIndicator()),
-                    error: (_, _) => _Notice(icon: Icons.cloud_off, text: l10n.loadError),
-                    data: (shop) => shop == null
-                        ? _ShopForm(onSubmit: (d) async {
+          ? _authForm(l10n)
+          : ref
+                .watch(myShopProvider)
+                .when(
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (_, _) => _Notice(icon: Icons.cloud_off, text: l10n.loadError),
+                  data: (shop) => shop == null
+                      ? _ShopForm(
+                          onSubmit: (d) async {
                             await _repo.registerShop(d);
                             ref.invalidate(myShopProvider);
-                          })
-                        : _OwnShop(shop: shop, snack: _snack),
-                  ),
+                          },
+                        )
+                      : _OwnShop(shop: shop, snack: _snack),
+                ),
     );
   }
 
-  Widget _authForm(AppLocalizations l10n) => ListView(padding: const EdgeInsets.all(24), children: [
-        Text(l10n.signInToRegister, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 16),
-        TextField(
-          key: const ValueKey('store-email'),
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
-          autofillHints: const [AutofillHints.email],
-          decoration: InputDecoration(labelText: l10n.email),
-        ),
-        const SizedBox(height: 12),
-        TextField(
-          key: const ValueKey('store-password'),
-          controller: _password,
-          obscureText: true,
-          autofillHints: const [AutofillHints.password],
-          decoration: InputDecoration(labelText: l10n.password),
-        ),
-        if (_message != null)
-          Padding(padding: const EdgeInsets.only(top: 12), child: Text(_message!)),
-        const SizedBox(height: 16),
-        FilledButton(onPressed: _busy ? null : () => _auth(create: false), child: Text(l10n.signIn)),
-        const SizedBox(height: 8),
-        OutlinedButton(onPressed: _busy ? null : () => _auth(create: true), child: Text(l10n.createAccount)),
-      ]);
+  Widget _authForm(AppLocalizations l10n) => ListView(
+    padding: const EdgeInsets.all(24),
+    children: [
+      Text(l10n.signInToRegister, style: Theme.of(context).textTheme.titleMedium),
+      const SizedBox(height: 16),
+      TextField(
+        key: const ValueKey('store-email'),
+        controller: _email,
+        keyboardType: TextInputType.emailAddress,
+        autofillHints: const [AutofillHints.email],
+        decoration: InputDecoration(labelText: l10n.email),
+      ),
+      const SizedBox(height: 12),
+      TextField(
+        key: const ValueKey('store-password'),
+        controller: _password,
+        obscureText: true,
+        autofillHints: const [AutofillHints.password],
+        decoration: InputDecoration(labelText: l10n.password),
+      ),
+      if (_message != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_message!)),
+      const SizedBox(height: 16),
+      FilledButton(onPressed: _busy ? null : () => _auth(create: false), child: Text(l10n.signIn)),
+      const SizedBox(height: 8),
+      OutlinedButton(onPressed: _busy ? null : () => _auth(create: true), child: Text(l10n.createAccount)),
+    ],
+  );
 }
 
 class _OwnShop extends ConsumerWidget {
@@ -476,7 +557,10 @@ class _OwnShop extends ConsumerWidget {
       ShopStatus.suspended => (l10n.shopSuspendedNote, theme.colorScheme.errorContainer),
     };
     Future<void> edit([ShopProduct? p]) async {
-      final d = await showDialog<ProductDraft>(context: context, builder: (_) => _ProductDialog(initial: p));
+      final d = await showDialog<ProductDraft>(
+        context: context,
+        builder: (_) => _ProductDialog(initial: p),
+      );
       if (d == null) return;
       try {
         await repo.saveProduct(shop.id, d, id: p?.id);
@@ -487,62 +571,67 @@ class _OwnShop extends ConsumerWidget {
       }
     }
 
-    return ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 96), children: [
-      Container(
-        key: ValueKey('shop-status-${shop.status.name}'),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
-        child: Text(note, style: theme.textTheme.bodyMedium),
-      ),
-      const SizedBox(height: 16),
-      ExpansionTile(
-        tilePadding: EdgeInsets.zero,
-        title: Text(shop.name, style: theme.textTheme.titleLarge),
-        children: [
-          _ShopForm(
-            initial: shop,
-            onSubmit: (d) async {
-              await repo.updateShop(shop.id, d);
-              ref.invalidate(myShopProvider);
-              snack(l10n.saved);
-            },
-          ),
-        ],
-      ),
-      const SizedBox(height: 8),
-      Row(children: [
-        Expanded(child: Text(l10n.productsTitle, style: theme.textTheme.titleLarge)),
-        FilledButton.icon(onPressed: () => edit(), icon: const Icon(Icons.add), label: Text(l10n.addProduct)),
-      ]),
-      const SizedBox(height: 8),
-      ...products.when(
-        loading: () => [const Center(child: CircularProgressIndicator())],
-        error: (_, _) => [Text(l10n.loadError)],
-        data: (list) => [
-          for (final p in list)
-            Dismissible(
-              key: ValueKey(p.id),
-              direction: DismissDirection.endToStart,
-              background: Container(
-                alignment: AlignmentDirectional.centerEnd,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Icon(Icons.delete_outline, color: theme.colorScheme.error),
-              ),
-              confirmDismiss: (_) async {
-                try {
-                  await repo.deleteProduct(p.id);
-                  ref.invalidate(shopProductsProvider(shop.id));
-                  return true;
-                } catch (_) {
-                  snack(l10n.operationFailed);
-                  return false;
-                }
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+      children: [
+        Container(
+          key: ValueKey('shop-status-${shop.status.name}'),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
+          child: Text(note, style: theme.textTheme.bodyMedium),
+        ),
+        const SizedBox(height: 16),
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(shop.name, style: theme.textTheme.titleLarge),
+          children: [
+            _ShopForm(
+              initial: shop,
+              onSubmit: (d) async {
+                await repo.updateShop(shop.id, d);
+                ref.invalidate(myShopProvider);
+                snack(l10n.saved);
               },
-              child: _ProductRow(product: p, onTap: () => edit(p)),
             ),
-        ],
-      ),
-    ]);
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(child: Text(l10n.productsTitle, style: theme.textTheme.titleLarge)),
+            FilledButton.icon(onPressed: () => edit(), icon: const Icon(Icons.add), label: Text(l10n.addProduct)),
+          ],
+        ),
+        const SizedBox(height: 8),
+        ...products.when(
+          loading: () => [const Center(child: CircularProgressIndicator())],
+          error: (_, _) => [Text(l10n.loadError)],
+          data: (list) => [
+            for (final p in list)
+              Dismissible(
+                key: ValueKey(p.id),
+                direction: DismissDirection.endToStart,
+                background: Container(
+                  alignment: AlignmentDirectional.centerEnd,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Icon(Icons.delete_outline, color: theme.colorScheme.error),
+                ),
+                confirmDismiss: (_) async {
+                  try {
+                    await repo.deleteProduct(p.id);
+                    ref.invalidate(shopProductsProvider(shop.id));
+                    return true;
+                  } catch (_) {
+                    snack(l10n.operationFailed);
+                    return false;
+                  }
+                },
+                child: _ProductRow(product: p, onTap: () => edit(p)),
+              ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -575,8 +664,7 @@ class _ShopFormState extends ConsumerState<_ShopForm> {
     final locale = Localizations.localeOf(context);
     final s = ref.watch(knowledgeProvider).asData?.value;
     final govs = {for (final g in s?.governorates ?? const <Region>[]) g.id: g};
-    final wilayats = [...?s?.wilayats]
-      ..sort((a, b) => _regionName(a, locale).compareTo(_regionName(b, locale)));
+    final wilayats = [...?s?.wilayats]..sort((a, b) => _regionName(a, locale).compareTo(_regionName(b, locale)));
     String? req(String? v) => (v == null || v.trim().isEmpty) ? l10n.fieldRequired : null;
     String? phone(String? v, {bool optional = false}) {
       final t = (v ?? '').trim();
@@ -588,99 +676,106 @@ class _ShopFormState extends ConsumerState<_ShopForm> {
       key: _form,
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          TextFormField(
-            key: const ValueKey('shop-name'),
-            controller: _name,
-            maxLength: 80,
-            decoration: InputDecoration(labelText: l10n.shopName),
-            validator: (v) => req(v) ?? ((v!.trim().length < 2) ? l10n.fieldRequired : null),
-          ),
-          DropdownButtonFormField<String>(
-            key: const ValueKey('shop-wilayat'),
-            initialValue: _wilayat,
-            isExpanded: true,
-            decoration: InputDecoration(labelText: l10n.shopWilayat),
-            items: [
-              for (final w in wilayats)
-                DropdownMenuItem(
-                  value: w.id,
-                  child: Text('${_regionName(w, locale)} (${_regionName(govs[w.parentId], locale)})',
-                      overflow: TextOverflow.ellipsis),
-                ),
-            ],
-            onChanged: (v) => setState(() => _wilayat = v),
-            validator: (v) => v == null ? l10n.fieldRequired : null,
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            key: const ValueKey('shop-phone'),
-            controller: _phone,
-            keyboardType: TextInputType.phone,
-            textDirection: TextDirection.ltr,
-            decoration: InputDecoration(labelText: l10n.shopPhone),
-            validator: phone,
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            controller: _wa,
-            keyboardType: TextInputType.phone,
-            textDirection: TextDirection.ltr,
-            decoration: InputDecoration(labelText: l10n.shopWhatsappField),
-            validator: (v) => phone(v, optional: true),
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            controller: _address,
-            maxLength: 200,
-            decoration: InputDecoration(labelText: l10n.shopAddress),
-          ),
-          // Vendor approval documents (SPEC §12).
-          TextFormField(
-            key: const ValueKey('shop-cr'),
-            controller: _cr,
-            maxLength: 30,
-            textDirection: TextDirection.ltr,
-            decoration: InputDecoration(labelText: l10n.shopCr),
-            validator: (v) => (v ?? '').trim().length < 3 ? l10n.shopCrRequired : null,
-          ),
-          TextFormField(
-            key: const ValueKey('shop-license'),
-            controller: _lic,
-            maxLength: 40,
-            textDirection: TextDirection.ltr,
-            decoration: InputDecoration(labelText: l10n.shopLicense),
-          ),
-          const SizedBox(height: 8),
-          FilledButton(
-            key: const ValueKey('shop-submit'),
-            onPressed: _busy
-                ? null
-                : () async {
-                    if (!(_form.currentState?.validate() ?? false)) return;
-                    setState(() => _busy = true);
-                    try {
-                      String? opt(TextEditingController c) => c.text.trim().isEmpty ? null : c.text.trim();
-                      await widget.onSubmit(ShopDraft(
-                        name: _name.text.trim(),
-                        wilayatId: _wilayat!,
-                        phone: _phone.text.trim(),
-                        whatsapp: opt(_wa),
-                        address: opt(_address),
-                        crNumber: opt(_cr),
-                        agLicenseNumber: opt(_lic),
-                      ));
-                    } catch (_) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.operationFailed)));
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              key: const ValueKey('shop-name'),
+              controller: _name,
+              maxLength: 80,
+              decoration: InputDecoration(labelText: l10n.shopName),
+              validator: (v) => req(v) ?? ((v!.trim().length < 2) ? l10n.fieldRequired : null),
+            ),
+            DropdownButtonFormField<String>(
+              key: const ValueKey('shop-wilayat'),
+              initialValue: _wilayat,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l10n.shopWilayat),
+              items: [
+                for (final w in wilayats)
+                  DropdownMenuItem(
+                    value: w.id,
+                    child: Text(
+                      '${_regionName(w, locale)} (${_regionName(govs[w.parentId], locale)})',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _wilayat = v),
+              validator: (v) => v == null ? l10n.fieldRequired : null,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              key: const ValueKey('shop-phone'),
+              controller: _phone,
+              keyboardType: TextInputType.phone,
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(labelText: l10n.shopPhone),
+              validator: phone,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _wa,
+              keyboardType: TextInputType.phone,
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(labelText: l10n.shopWhatsappField),
+              validator: (v) => phone(v, optional: true),
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _address,
+              maxLength: 200,
+              decoration: InputDecoration(labelText: l10n.shopAddress),
+            ),
+            // Vendor approval documents (SPEC §12).
+            TextFormField(
+              key: const ValueKey('shop-cr'),
+              controller: _cr,
+              maxLength: 30,
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(labelText: l10n.shopCr),
+              validator: (v) => (v ?? '').trim().length < 3 ? l10n.shopCrRequired : null,
+            ),
+            TextFormField(
+              key: const ValueKey('shop-license'),
+              controller: _lic,
+              maxLength: 40,
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(labelText: l10n.shopLicense),
+            ),
+            const SizedBox(height: 8),
+            FilledButton(
+              key: const ValueKey('shop-submit'),
+              onPressed: _busy
+                  ? null
+                  : () async {
+                      if (!(_form.currentState?.validate() ?? false)) return;
+                      setState(() => _busy = true);
+                      try {
+                        String? opt(TextEditingController c) => c.text.trim().isEmpty ? null : c.text.trim();
+                        await widget.onSubmit(
+                          ShopDraft(
+                            name: _name.text.trim(),
+                            wilayatId: _wilayat!,
+                            phone: _phone.text.trim(),
+                            whatsapp: opt(_wa),
+                            address: opt(_address),
+                            crNumber: opt(_cr),
+                            agLicenseNumber: opt(_lic),
+                          ),
+                        );
+                      } catch (_) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.operationFailed)));
+                        }
+                      } finally {
+                        if (mounted) setState(() => _busy = false);
                       }
-                    } finally {
-                      if (mounted) setState(() => _busy = false);
-                    }
-                  },
-            child: Text(widget.initial == null ? l10n.registerShop : l10n.saveShop),
-          ),
-        ]),
+                    },
+              child: Text(widget.initial == null ? l10n.registerShop : l10n.saveShop),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -724,180 +819,213 @@ class _ProductDialogState extends State<_ProductDialog> {
       content: Form(
         key: _form,
         child: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            TextFormField(
-              key: const ValueKey('product-name'),
-              controller: _name,
-              maxLength: 80,
-              decoration: InputDecoration(labelText: l10n.productName),
-              validator: (v) => (v == null || v.trim().length < 2) ? l10n.fieldRequired : null,
-            ),
-            DropdownButtonFormField<ProductCategory>(
-              initialValue: _cat,
-              isExpanded: true,
-              decoration: InputDecoration(labelText: l10n.productCategory),
-              items: [
-                for (final c in ProductCategory.values) DropdownMenuItem(value: c, child: Text(categoryName(l10n, c))),
-              ],
-              onChanged: (v) => setState(() => _cat = v ?? _cat),
-            ),
-            const SizedBox(height: 8),
-            TextFormField(
-              key: const ValueKey('product-price'),
-              controller: _price,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              textDirection: TextDirection.ltr,
-              decoration: InputDecoration(labelText: l10n.productPrice),
-              validator: (v) {
-                final t = (v ?? '').trim();
-                if (t.isEmpty) return null;
-                final x = double.tryParse(t);
-                return (x == null || x < 0) ? l10n.invalidPrice : null;
-              },
-            ),
-            const SizedBox(height: 8),
-            TextFormField(controller: _unit, maxLength: 30, decoration: InputDecoration(labelText: l10n.productUnit)),
-            // Fertilizers name their generic type and pack, so farm schedules
-            // can find, price and count them (SPEC §7).
-            if (_cat == ProductCategory.fertilizer) ...[
-              Consumer(builder: (context, ref, _) {
-                final types = ref.watch(knowledgeProvider).asData?.value.fertilizerProducts ?? const <FertilizerProductInfo>[];
-                final locale = Localizations.localeOf(context);
-                return DropdownButtonFormField<String>(
-                  key: const ValueKey('product-generic'),
-                  initialValue: types.any((t) => t.id == _generic) ? _generic : null,
-                  isExpanded: true,
-                  decoration: InputDecoration(labelText: l10n.productGeneric, helperText: l10n.productGenericHelp, helperMaxLines: 2),
-                  items: [for (final t in types) DropdownMenuItem(value: t.id, child: Text(t.localizedName(locale)))],
-                  onChanged: (v) => setState(() => _generic = v),
-                );
-              }),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                key: const ValueKey('product-name'),
+                controller: _name,
+                maxLength: 80,
+                decoration: InputDecoration(labelText: l10n.productName),
+                validator: (v) => (v == null || v.trim().length < 2) ? l10n.fieldRequired : null,
+              ),
+              DropdownButtonFormField<ProductCategory>(
+                initialValue: _cat,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: l10n.productCategory),
+                items: [
+                  for (final c in ProductCategory.values)
+                    DropdownMenuItem(value: c, child: Text(categoryName(l10n, c))),
+                ],
+                onChanged: (v) => setState(() => _cat = v ?? _cat),
+              ),
               const SizedBox(height: 8),
               TextFormField(
-                key: const ValueKey('product-pack'),
-                controller: _pack,
+                key: const ValueKey('product-price'),
+                controller: _price,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 textDirection: TextDirection.ltr,
-                decoration: InputDecoration(labelText: l10n.productPackKg),
+                decoration: InputDecoration(labelText: l10n.productPrice),
                 validator: (v) {
                   final t = (v ?? '').trim();
                   if (t.isEmpty) return null;
                   final x = double.tryParse(t);
-                  return (x == null || x <= 0 || x > 2000) ? l10n.invalidPack : null;
+                  return (x == null || x < 0) ? l10n.invalidPrice : null;
                 },
               ),
-            ],
-            // Pesticides carry their label (SPEC §8); prohibited active
-            // ingredients are refused (CLAUDE.md rule 3).
-            if (_cat == ProductCategory.pesticide) ...[
-              Text(l10n.pLabelNote, style: Theme.of(context).textTheme.bodySmall),
-              Consumer(builder: (context, ref, _) {
-                final snap = ref.watch(knowledgeProvider).asData?.value;
-                return TextFormField(
-                  key: const ValueKey('product-ai'),
-                  controller: _ai,
-                  textDirection: TextDirection.ltr,
-                  decoration: InputDecoration(labelText: l10n.pAi),
-                  validator: (v) {
-                    final t = (v ?? '').trim();
-                    if (t.length < 2) return l10n.fieldRequired;
-                    if (snap?.bannedMatch(t) != null) return l10n.pBanned;
-                    return null;
-                  },
-                );
-              }),
+              const SizedBox(height: 8),
               TextFormField(
-                key: const ValueKey('product-dose'),
-                controller: _dose,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                textDirection: TextDirection.ltr,
-                decoration: InputDecoration(labelText: l10n.pDose),
-                validator: (v) {
-                  final x = double.tryParse((v ?? '').trim());
-                  return (x == null || x <= 0) ? l10n.fieldRequired : null;
-                },
+                controller: _unit,
+                maxLength: 30,
+                decoration: InputDecoration(labelText: l10n.productUnit),
               ),
-              SegmentedButton<bool>(
-                segments: [
-                  ButtonSegment(value: false, label: Text(l10n.pPerLitre)),
-                  ButtonSegment(value: true, label: Text(l10n.pPerHa)),
-                ],
-                selected: {_perHa},
-                onSelectionChanged: (v) => setState(() => _perHa = v.first),
-              ),
-              for (final (c, label, key, required) in [
-                (_phi, l10n.pPhi, 'product-phi', true),
-                (_rei, l10n.pRei, 'product-rei', false),
-                (_rainFree, l10n.pRainFree, 'product-rainfree', false),
-              ])
-                TextFormField(
-                  key: ValueKey(key),
-                  controller: c,
-                  keyboardType: TextInputType.number,
-                  textDirection: TextDirection.ltr,
-                  decoration: InputDecoration(labelText: label),
-                  validator: (v) {
-                    final t = (v ?? '').trim();
-                    if (t.isEmpty) return required ? l10n.fieldRequired : null;
-                    final x = int.tryParse(t);
-                    return (x == null || x < 0 || x > 720) ? l10n.fieldRequired : null;
+              // Fertilizers name their generic type and pack, so farm schedules
+              // can find, price and count them (SPEC §7).
+              if (_cat == ProductCategory.fertilizer) ...[
+                Consumer(
+                  builder: (context, ref, _) {
+                    final types =
+                        ref.watch(knowledgeProvider).asData?.value.fertilizerProducts ??
+                        const <FertilizerProductInfo>[];
+                    final locale = Localizations.localeOf(context);
+                    return DropdownButtonFormField<String>(
+                      key: const ValueKey('product-generic'),
+                      initialValue: types.any((t) => t.id == _generic) ? _generic : null,
+                      isExpanded: true,
+                      decoration: InputDecoration(
+                        labelText: l10n.productGeneric,
+                        helperText: l10n.productGenericHelp,
+                        helperMaxLines: 2,
+                      ),
+                      items: [
+                        for (final t in types) DropdownMenuItem(value: t.id, child: Text(t.localizedName(locale))),
+                      ],
+                      onChanged: (v) => setState(() => _generic = v),
+                    );
                   },
                 ),
-              TextFormField(controller: _moa, maxLength: 12, decoration: InputDecoration(labelText: l10n.pMoa)),
-              Row(children: [
-                Expanded(
-                  child: TextFormField(
-                    key: const ValueKey('product-packsize'),
-                    controller: _packSize,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                const SizedBox(height: 8),
+                TextFormField(
+                  key: const ValueKey('product-pack'),
+                  controller: _pack,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  textDirection: TextDirection.ltr,
+                  decoration: InputDecoration(labelText: l10n.productPackKg),
+                  validator: (v) {
+                    final t = (v ?? '').trim();
+                    if (t.isEmpty) return null;
+                    final x = double.tryParse(t);
+                    return (x == null || x <= 0 || x > 2000) ? l10n.invalidPack : null;
+                  },
+                ),
+              ],
+              // Pesticides carry their label (SPEC §8); prohibited active
+              // ingredients are refused (CLAUDE.md rule 3).
+              if (_cat == ProductCategory.pesticide) ...[
+                Text(l10n.pLabelNote, style: Theme.of(context).textTheme.bodySmall),
+                Consumer(
+                  builder: (context, ref, _) {
+                    final snap = ref.watch(knowledgeProvider).asData?.value;
+                    return TextFormField(
+                      key: const ValueKey('product-ai'),
+                      controller: _ai,
+                      textDirection: TextDirection.ltr,
+                      decoration: InputDecoration(labelText: l10n.pAi),
+                      validator: (v) {
+                        final t = (v ?? '').trim();
+                        if (t.length < 2) return l10n.fieldRequired;
+                        if (snap?.bannedMatch(t) != null) return l10n.pBanned;
+                        return null;
+                      },
+                    );
+                  },
+                ),
+                TextFormField(
+                  key: const ValueKey('product-dose'),
+                  controller: _dose,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  textDirection: TextDirection.ltr,
+                  decoration: InputDecoration(labelText: l10n.pDose),
+                  validator: (v) {
+                    final x = double.tryParse((v ?? '').trim());
+                    return (x == null || x <= 0) ? l10n.fieldRequired : null;
+                  },
+                ),
+                SegmentedButton<bool>(
+                  segments: [
+                    ButtonSegment(value: false, label: Text(l10n.pPerLitre)),
+                    ButtonSegment(value: true, label: Text(l10n.pPerHa)),
+                  ],
+                  selected: {_perHa},
+                  onSelectionChanged: (v) => setState(() => _perHa = v.first),
+                ),
+                for (final (c, label, key, required) in [
+                  (_phi, l10n.pPhi, 'product-phi', true),
+                  (_rei, l10n.pRei, 'product-rei', false),
+                  (_rainFree, l10n.pRainFree, 'product-rainfree', false),
+                ])
+                  TextFormField(
+                    key: ValueKey(key),
+                    controller: c,
+                    keyboardType: TextInputType.number,
                     textDirection: TextDirection.ltr,
-                    decoration: InputDecoration(labelText: l10n.pPackSize),
+                    decoration: InputDecoration(labelText: label),
+                    validator: (v) {
+                      final t = (v ?? '').trim();
+                      if (t.isEmpty) return required ? l10n.fieldRequired : null;
+                      final x = int.tryParse(t);
+                      return (x == null || x < 0 || x > 720) ? l10n.fieldRequired : null;
+                    },
                   ),
+                TextFormField(
+                  controller: _moa,
+                  maxLength: 12,
+                  decoration: InputDecoration(labelText: l10n.pMoa),
                 ),
-                const SizedBox(width: 8),
-                DropdownButton<String>(
-                  value: _packUnit,
-                  items: const [DropdownMenuItem(value: 'ml', child: Text('ml')), DropdownMenuItem(value: 'g', child: Text('g'))],
-                  onChanged: (v) => setState(() => _packUnit = v ?? 'ml'),
-                ),
-              ]),
-            ],
-            if (_cat == ProductCategory.seedlings) ...[
-              TextFormField(controller: _variety, maxLength: 60, decoration: InputDecoration(labelText: l10n.seedVariety)),
-              DropdownButtonFormField<Propagation>(
-                key: const ValueKey('product-propagation'),
-                isExpanded: true,
-                initialValue: _propagation,
-                decoration: InputDecoration(labelText: l10n.seedPropagation),
-                items: [
-                  for (final p in Propagation.values)
-                    DropdownMenuItem(
-                      value: p,
-                      child: Text(switch (p) {
-                        Propagation.offshoot => l10n.prop_offshoot,
-                        Propagation.tissue_culture => l10n.prop_tissue_culture,
-                        Propagation.seed => l10n.prop_seed,
-                        Propagation.grafted => l10n.prop_grafted,
-                        Propagation.cutting => l10n.prop_cutting,
-                      }),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        key: const ValueKey('product-packsize'),
+                        controller: _packSize,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        textDirection: TextDirection.ltr,
+                        decoration: InputDecoration(labelText: l10n.pPackSize),
+                      ),
                     ),
-                ],
-                onChanged: (v) => setState(() => _propagation = v),
-              ),
-              CheckboxListTile(
+                    const SizedBox(width: 8),
+                    DropdownButton<String>(
+                      value: _packUnit,
+                      items: const [
+                        DropdownMenuItem(value: 'ml', child: Text('ml')),
+                        DropdownMenuItem(value: 'g', child: Text('g')),
+                      ],
+                      onChanged: (v) => setState(() => _packUnit = v ?? 'ml'),
+                    ),
+                  ],
+                ),
+              ],
+              if (_cat == ProductCategory.seedlings) ...[
+                TextFormField(
+                  controller: _variety,
+                  maxLength: 60,
+                  decoration: InputDecoration(labelText: l10n.seedVariety),
+                ),
+                DropdownButtonFormField<Propagation>(
+                  key: const ValueKey('product-propagation'),
+                  isExpanded: true,
+                  initialValue: _propagation,
+                  decoration: InputDecoration(labelText: l10n.seedPropagation),
+                  items: [
+                    for (final p in Propagation.values)
+                      DropdownMenuItem(
+                        value: p,
+                        child: Text(switch (p) {
+                          Propagation.offshoot => l10n.prop_offshoot,
+                          Propagation.tissue_culture => l10n.prop_tissue_culture,
+                          Propagation.seed => l10n.prop_seed,
+                          Propagation.grafted => l10n.prop_grafted,
+                          Propagation.cutting => l10n.prop_cutting,
+                        }),
+                      ),
+                  ],
+                  onChanged: (v) => setState(() => _propagation = v),
+                ),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: _health,
+                  onChanged: (v) => setState(() => _health = v ?? false),
+                  title: Text(l10n.seedHealth),
+                ),
+              ],
+              SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                value: _health,
-                onChanged: (v) => setState(() => _health = v ?? false),
-                title: Text(l10n.seedHealth),
+                title: Text(l10n.productAvailable),
+                value: _available,
+                onChanged: (v) => setState(() => _available = v),
               ),
             ],
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.productAvailable),
-              value: _available,
-              onChanged: (v) => setState(() => _available = v),
-            ),
-          ]),
+          ),
         ),
       ),
       actions: [
@@ -952,28 +1080,33 @@ class _WhatYouFind extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     Widget row(IconData icon, String text) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Row(children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, shape: BoxShape.circle),
-              child: Icon(icon, size: 20, color: theme.colorScheme.primary),
-            ),
-            const SizedBox(width: 12),
-            Expanded(child: Text(text, style: theme.textTheme.bodyMedium)),
-          ]),
-        );
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, shape: BoxShape.circle),
+            child: Icon(icon, size: 20, color: theme.colorScheme.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(child: Text(text, style: theme.textTheme.bodyMedium)),
+        ],
+      ),
+    );
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
       decoration: sectionDecoration(context),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(l10n.storeWhatTitle, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 4),
-        row(Icons.storefront_outlined, l10n.storeFeatShops),
-        row(Icons.sell_outlined, l10n.storeFeatPrices),
-        row(Icons.call_outlined, l10n.storeFeatContact),
-      ]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.storeWhatTitle, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          row(Icons.storefront_outlined, l10n.storeFeatShops),
+          row(Icons.sell_outlined, l10n.storeFeatPrices),
+          row(Icons.call_outlined, l10n.storeFeatContact),
+        ],
+      ),
     );
   }
 }

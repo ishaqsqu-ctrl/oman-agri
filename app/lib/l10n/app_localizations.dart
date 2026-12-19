@@ -6685,6 +6685,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الرش القادم'**
   String get statNextSpray;
+
+  /// No description provided for @storeSponsored.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممول'**
+  String get storeSponsored;
+
+  /// No description provided for @storeSponsoredNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'«ممول» يعني أن المحل دفع ليظهر أولاً في قائمة المحلات فقط. توصيات التطبيق (المنتج والجرعة وأرخص محل) لا تتأثر بالدفع.'**
+  String get storeSponsoredNote;
 }
 
 class _AppLocalizationsDelegate

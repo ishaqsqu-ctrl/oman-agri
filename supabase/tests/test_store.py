@@ -103,3 +103,18 @@ def test_one_shop_per_account_and_field_checks(db):
         with db.transaction():
             db.execute("insert into shop_products(shop_id, name, category, price_omr) "
                        "select id, 'x1', 'seeds', -1 from shops limit 1")
+
+
+def test_only_the_admin_sets_sponsorship(db):
+    _setup(db)
+    with as_role(db, "authenticated", OWNER):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            _shop(db, sponsored_until="2027-01-31")
+    sid = _shop(db)
+    with as_role(db, "authenticated", OWNER):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("update shops set sponsored_until = '2027-01-31' where id = %s", [sid])
+    with as_role(db, "authenticated", ADMIN):
+        db.execute("update shops set status = 'approved', sponsored_until = '2027-01-31' where id = %s", [sid])
+    with as_role(db, "anon"):
+        assert db.execute("select sponsored_until::text from shops where id = %s", [sid]).fetchone() == ("2027-01-31",)
